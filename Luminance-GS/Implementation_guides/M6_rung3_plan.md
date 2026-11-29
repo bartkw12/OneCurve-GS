@@ -17,7 +17,7 @@ Written on the evening of 2026-11-25 in the project thread, for Claude Code on B
 - Step 5 done (2026-11-27; log: "M6 results"; `M6_results.md`):
   - **Readings, applied as logged:** H4 **hurts**, bike's hue **fixes at a cost**, 4.3 **as predicted**.
   - **Outputs:** `results/rung3/summary/`, `summary_h1/` and `results/overexp/summary_m6/` are protected (rule 6).
-  - **Step 6 (A2)** is optional and not run.
+  - **Step 6 (A2)** done 2026-11-28 on Bart's request (log: "M6 A2 result"): Rung 3 is early-stopped like its base, and longer training leaves the contrast loss in place.
 
 **Labels:** every number is *measured* unless marked *inferred*. Sources are named. Numbers from the quick photo check of section 1.4 are *measured* on the training photos only, with a quick script, and step 3's preview recomputes them with the trainer's loader.
 
@@ -481,6 +481,11 @@ Apply the readings as logged; log entries; `M6_results.md`; update `CLAUDE.md`'s
 
 ### Step 6 (optional): A2, a long replay of the zone curves
 `rung2_replay.py --mode rung3long`: replay `rung3`'s curve training to 50k steps, as A1, and report how far the zone curves at 10k are from their 50k end. CPU, about 10 min (*inferred*). A1 took 698 s for 600k Rung 2 steps, about 1.2 ms per step (*measured*); a Rung 3 step costs about two, and the zone targets are fixed per view as in the trainer. Time 1k steps first and ask Bart if the estimate is above 30 min. It says whether Rung 3 is early-stopped like its base; no decision depends on it.
+- **Done 2026-11-28** (log: "M6 A2: `--mode rung3long` written" and "M6 A2 result"; `results/rung3/replay_long/`, now protected).
+  - **Run time:** 879 s, at 1.8 ms per Rung 3 step (*measured*), with `rung2id` replayed alongside as the reference.
+  - **Reading:** early-stopped in every scene, for both models (max |F(10k) − F(50k)| 0.047–0.070 against 0.034–0.059, at the dark end).
+  - **Contrast:** the pseudo-targets' lit/shadow ratio moves by at most +0.04 by 50k.
+  - **Check:** the built-in check passes (the 10k replays reproduce the preview exactly).
 
 ### Schedule (*inferred*)
 
