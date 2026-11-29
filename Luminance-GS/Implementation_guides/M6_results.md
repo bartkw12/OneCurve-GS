@@ -1,6 +1,7 @@
 # M6 results: Rung 3 (two zone curves, `rung3`) on the identity base
 
 Written 2026-11-27 by Claude Code for Bart, and as source material for the final report and the next update to Wei.
+- **Addendum 2026-11-28:** A2, the long replay, is at the end of this file. Sections 1–10 are unchanged.
 - **Plan:** `M6_rung3_plan.md`.
 - **Pre-registration:** the readings were pre-registered in `docs/RESEARCH_LOG.md` before any M6 code or run ("M6 step 1", 2026-11-26). The 4.3 predictions were fixed before the batch ("M6 step 3, test 5", 2026-11-27). The analysis checks the predictions file's sha256 (`991f45a9…3974f`) and found it unchanged.
 - **Labels:** every number is *measured* unless marked *inferred* or *post hoc*.
@@ -254,3 +255,40 @@ Rung 3 keeps Rung 2's exposure handling. The pseudo-targets still do not follow 
 - Send Wei the M6 headline (draft in the git-ignored `wei_drafts/` on request), with E5's if not yet sent.
 - Optional A2 (plan step 6, `rung2_replay.py --mode rung3long`, about 10 min of CPU): would only say whether Rung 3 is early-stopped like its base. After a "hurts", it decides nothing.
 - M7: final tables and figures; freeze on Sat 5 Dec.
+
+---
+
+## Addendum (2026-11-28): A2, the long replay
+
+Added 2026-11-28 with Bart's OK, after this file was protected. Section 10's optional A2 is now done.
+
+- **What was run:** `rung2_replay.py --mode rung3long` (plan step 6), 879 s on the CPU.
+  - Curve loss only: no 3DGS, and no normal-light image is read.
+  - On the LOM training photos, `rung3`'s two zone curves and `rung2id`'s F are each replayed for 10k and for 50k steps: seed 0, the same view order, the learning rate decayed to 1% over each replay.
+  - Output: `results/rung3/replay_long/` (protected).
+- **Reading, fixed in the log before the run:** D = max over the grid of |F(10k) − F(50k)|. A model is early-stopped in a scene if its largest D ≥ 0.01, converged by 10k otherwise. No decision depends on it.
+- **Built-in check: passes in every scene.** The 10k replays reproduce the preview's final objectives exactly (|Δ| < 1e-6). Their zone curves are within 2e-5 to 7e-5 of the trainer's seed-mean curves.
+
+D on the 0–1 scale; ratio = the pseudo-targets' lit/shadow brightness, photo-only, with section 2's definition (`results/rung3/replay_long/tables.md`):
+
+| Scene | `rung3` D (sh, lit) | `rung2id` D | split 10k → 50k | `rung3` ratio 10k → 50k | `rung2id` ratio 10k → 50k | GT ratio (section 2) |
+|---|---|---|---|---|---|---|
+| buu | 0.047, 0.046 | 0.034 | 0.386 → 0.395 | 1.231 → 1.241 | 1.544 → 1.549 | 1.56 |
+| chair | 0.029, 0.055 | 0.036 | 0.344 → 0.365 | 1.267 → 1.280 | 1.568 → 1.566 | 1.70 |
+| sofa | 0.054, 0.038 | 0.038 | 0.375 → 0.392 | 1.238 → 1.249 | 1.558 → 1.564 | 1.59 |
+| bike | 0.068, 0.070 | 0.059 | 0.175 → 0.260 | 1.124 → 1.162 | 1.292 → 1.357 | 1.33 |
+| shrub | 0.021, 0.060 | 0.045 | 0.171 → 0.192 | 1.132 → 1.134 | 1.280 → 1.278 | 1.56 |
+
+**What it shows:**
+- **Rung 3 is early-stopped at 10k, like its base.**
+  - Every D is at least 0.01, and Rung 3's largest D exceeds `rung2id`'s in every scene.
+  - The curves move at levels 1–2. For example, buu's F_sh at level 1 goes from 40 to 50 (×255), and `rung2id`'s F from 42 to 51. That is A1's dark-end pattern.
+  - γ does not move (buu 0.1649 → 0.1645).
+  - So section 1 compares two models that are both stopped early in the same way.
+- **Longer training does not undo the contrast loss of section 2.**
+  - By 50k, Rung 3's lit/shadow ratio rises by only 0.002 to 0.038 and stays at 1.13–1.28. That is still well below `rung2id`'s ratio at 50k (1.28–1.57) and the GT's (1.33–1.70).
+  - The curve split grows in every scene, most in bike (0.175 → 0.260). So with longer training the two curves move further apart, not closer together.
+- *Inferred:* H4's "hurts" is not an artefact of the 10k training budget.
+- **What it cannot show:**
+  - The replay has no 3DGS, so the validation metrics of a 50k-step training run are not measured.
+  - It uses one seed. The curves depend on the seed only through the view order.
