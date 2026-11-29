@@ -25,6 +25,8 @@ FINISHED = [RESULTS / p for p in (
     "rung3/preview",
     # M6 results (since 2026-11-27): --mode rung3, and the two exploratory --mode h1 outputs
     "rung3/summary", "rung3/summary_h1", "overexp/summary_m6",
+    # M6 A2, the long replay (since 2026-11-28)
+    "rung3/replay_long",
 )]
 
 
