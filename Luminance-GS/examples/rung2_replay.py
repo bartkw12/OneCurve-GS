@@ -13,6 +13,11 @@ with no 3DGS, by rung2_preview.py's machinery (the trainer's data loading, model
                                             gamma, zone shares, s against rung2id, section 1.4's photo statistics, the
                                             zone brightness of both models' pseudo-targets and the predicted directions
                                             of plan 4.3 -> results/rung3/preview/ (finished once logged: protected.py)
+    python rung2_replay.py --mode rung3long A2 (M6_rung3_plan.md step 6): rung3's and rung2id's curve training replayed
+                                            for 10k (--check_steps) and 50k (--steps) steps per LOM scene, the same
+                                            seeded view order; how far the 10k curves are from the 50k end, the zone
+                                            split, and the pseudo-targets' lit/shadow ratio at both lengths
+                                            -> results/rung3/replay_long/
 
 Training photos only: no normal-light image is read. CPU only (--threads, default 2, leaves room for a training
 batch). Readings fixed in the research log on 2026-11-24 before any run:
@@ -25,6 +30,12 @@ batch). Readings fixed in the research log on 2026-11-24 before any run:
   (40k to 50k); "undecided" otherwise. The learning rate decays to 1% over the replay, so a 50k replay models a
   50k-step run. Built-in check: the 10k replays' final gap is within 0.01 of the trainer's
   (results/rung2/summary_headstart_seeds012/curves.csv, seeds 0-2).
+- rung3long (A2; reading logged 2026-11-28 before the run, no decision depends on it): D = max over the 255-bin grid of
+  |F(10k replay) - F(50k replay)|, per zone curve (rung3) and for rung2id's F. A scene's model is "early-stopped" if
+  its largest D >= 0.01 (A1's line), "converged by 10k" otherwise. Built-in check: the 10k replays reproduce the
+  preview's final objectives (results/rung3/preview/numbers.json, seed 0) within 1e-6. Reported only: the split
+  max |F_sh - F_lit| and the pseudo-targets' lit/shadow ratio (the preview's definition) at 10k and 50k, gamma, the
+  s RMS between the two lengths, and the 10k replay's distance from the trainer's mean zone curves (seeds 0-2).
 Writes only to its mode's folder or to a git-ignored smoke* folder under results/ (tests), never to a folder that
 CLAUDE.md rule 6 protects (protected.py). Both modes' folders are finished since 2026-11-26, so --mode overexp and
 --mode long now refuse unless --out names a smoke* folder.
@@ -57,7 +68,10 @@ from vexp_analyze import rmse_c  # noqa: E402
 
 RESULTS = EXAMPLES.parent / "results"
 OUT = {"overexp": RESULTS / "overexp" / "preview", "long": RESULTS / "rung2" / "replay_long",
-       "rung3": RESULTS / "rung3" / "preview"}
+       "rung3": RESULTS / "rung3" / "preview", "rung3long": RESULTS / "rung3" / "replay_long"}
+PREVIEW_M6 = RESULTS / "rung3" / "preview" / "numbers.json"   # read only (protected)
+TRAINER_M6 = RESULTS / "rung3" / "summary" / "numbers.json"   # read only (protected): the trainer's mean zone curves
+OBJ_TOL = 1e-6  # rung3long: the 10k replays reproduce the preview's final objectives
 LOW_PREVIEW = RESULTS / "rung2" / "preview_final" / "P1_fit.csv"
 HEADSTART = RESULTS / "rung2" / "summary_headstart_seeds012" / "curves.csv"
 LR_F, LR_S, K, LAM = 1e-2, 1e-3, 32, 0.1  # the trainer's Rung 2 defaults (simple_trainer_ours.Config)
@@ -526,14 +540,177 @@ def run_rung3(a, out: Path, t0: float):
     print(f"[rung2_replay] wrote {out} in {time.time() - t0:.0f} s")
 
 
+# ------------------------------------------------------------------ M6 A2: the long replay (plan step 6)
+@torch.no_grad()
+def zone_ratio(d: dict, model, weights) -> float:
+    """The lit/shadow brightness ratio of a model's pseudo-targets, as pseudo_and_photo_stats defines it: the
+    w-weighted mean grey per view, averaged over views per zone, lit over shadow."""
+    sh, lit = [], []
+    for k, img in enumerate(d["images"]):
+        Y = model.map_pixels(img, k)[0].mean(-1)
+        ws, wl = weights[k, 0], weights[k, 1]
+        sh.append(float((ws * Y).sum() / ws.sum()))
+        lit.append(float((wl * Y).sum() / wl.sum()))
+    return float(np.mean(lit) / np.mean(sh))
+
+
+def run_rung3long(a, out: Path, t0: float):
+    short, steps = a.check_steps, a.steps or 50_000
+    every = a.every or 1000
+    prev = {r["scene"]: r for r in json.loads(PREVIEW_M6.read_text())["lom"]}
+    trainer = json.loads(TRAINER_M6.read_text())["zone_curves"] if TRAINER_M6.exists() else {}
+    check_on = short == 10_000 and a.seed == 0  # the preview's length and seed
+    rows, traj_rows, figd = [], [], {}
+    for sc in a.scenes:
+        tc = time.time()
+        d = load_set(sc, "lom")
+        fit, sec = {}, {}
+        for n in (short, steps):
+            ts = time.time()
+            z = zone_model(d)
+            tz = replay_zones(z, settings(n, every, a.seed), LR_F)
+            sec[f"rung3_{n}"] = time.time() - ts
+            ts = time.time()
+            r2, targets, _ = build(d, IDENTITY, K, {})
+            t2 = replay(r2, targets, settings(n, every, a.seed), LR_F)
+            sec[f"rung2id_{n}"] = time.time() - ts
+            fit[n] = (z, tz, r2, t2)
+        (zs, tzs, rs, t2s), (zl, tzl, rl, t2l) = fit[short], fit[steps]
+        assert torch.equal(zs.weights, zl.weights), "the zone weights must not depend on the replay length"
+        with torch.no_grad():
+            Fz_s, Fz_l = zs.F_zones(zs.grid).numpy(), zl.F_zones(zl.grid).numpy()
+            F2_s, F2_l = rs.F(rs.grid).numpy(), rl.F(rl.grid).numpy()
+            ts = time.time()
+            ratio = {"rung2id_short": zone_ratio(d, rs, zs.weights), "rung3_short": zone_ratio(d, zs, zs.weights),
+                     "rung2id_long": zone_ratio(d, rl, zs.weights), "rung3_long": zone_ratio(d, zl, zs.weights)}
+            sec["ratios"] = time.time() - ts
+        D_z = np.abs(Fz_s - Fz_l).max(axis=1)
+        D_2 = float(np.abs(F2_s - F2_l).max())
+        for (t, jz, Fz), (t2, j2, F2) in zip(tzl, t2l):  # the long replays' distance to their own end
+            assert t == t2
+            traj_rows.append({"scene": sc, "step": t, "dist_sh": float(np.abs(Fz[0] - Fz_l[0]).max()),
+                              "dist_lit": float(np.abs(Fz[1] - Fz_l[1]).max()),
+                              "dist_rung2id": float(np.abs(F2 - F2_l).max()), "objective_rung3": jz,
+                              "objective_rung2id": j2})
+        p = prev.get(sc, {})
+        d_obj3 = abs(tzs[-1][1] - p["objective_rung3"]) if check_on and p else None
+        d_obj2 = abs(t2s[-1][1] - p["objective_rung2id"]) if check_on and p else None
+        check_ok = (d_obj3 <= OBJ_TOL and d_obj2 <= OBJ_TOL) if check_on and p else None
+        trz = trainer.get(sc, {}).get("F_zones_mean")
+        dist_trainer = float(np.abs(Fz_s - np.asarray(trz)).max()) if trz is not None and short == 10_000 else None
+        rows.append({
+            "scene": sc, "views": zs.N, "short": short, "long": steps,
+            "D_sh": float(D_z[0]), "D_lit": float(D_z[1]), "D_rung2id": D_2,
+            "outcome_rung3": "early-stopped" if float(D_z.max()) >= F_CLOSE else f"converged by {short // 1000}k",
+            "outcome_rung2id": "early-stopped" if D_2 >= F_CLOSE else f"converged by {short // 1000}k",
+            "split_short": float(np.abs(Fz_s[0] - Fz_s[1]).max()), "split_long": float(np.abs(Fz_l[0] - Fz_l[1]).max()),
+            "ratio_photo_preview": p.get("photo_lit_over_sh"), "ratio_rung2id_short": ratio["rung2id_short"],
+            "ratio_rung2id_long": ratio["rung2id_long"], "ratio_rung3_short": ratio["rung3_short"],
+            "ratio_rung3_long": ratio["rung3_long"],
+            "F_sh_long_x255": [round(255 * float(Fz_l[0, b]), 1) for b in Z_LEVELS],
+            "F_lit_long_x255": [round(255 * float(Fz_l[1, b]), 1) for b in Z_LEVELS],
+            "F_rung2id_long_x255": [round(255 * float(F2_l[b]), 1) for b in Z_LEVELS],
+            "gamma_rung3_short": float(zs.gamma()), "gamma_rung3_long": float(zl.gamma()),
+            "gamma_rung2id_short": float(rs.gamma()), "gamma_rung2id_long": float(rl.gamma()),
+            "s_rms_short_vs_long_rung3": rmse_c(zl.s.detach().double().numpy() - zs.s.detach().double().numpy()),
+            "s_rms_short_vs_long_rung2id": rmse_c(rl.s.detach().double().numpy() - rs.s.detach().double().numpy()),
+            "objective_rung3_short": tzs[-1][1], "objective_rung3_long": tzl[-1][1],
+            "objective_rung2id_short": t2s[-1][1], "objective_rung2id_long": t2l[-1][1],
+            "check_d_objective_rung3": d_obj3, "check_d_objective_rung2id": d_obj2, "check_ok": check_ok,
+            "dist_10k_replay_to_trainer_mean": dist_trainer,
+            "ms_per_step_rung3": 1000 * sec[f"rung3_{steps}"] / steps,
+            "ms_per_step_rung2id": 1000 * sec[f"rung2id_{steps}"] / steps,
+            "seconds_ratios": round(sec["ratios"], 1), "seconds": round(time.time() - tc, 1)})
+        figd[sc] = {"x": zs.grid.numpy(), "Fz_s": Fz_s, "Fz_l": Fz_l, "F2_s": F2_s, "F2_l": F2_l}
+        r = rows[-1]
+        print(f"[rung2_replay] {sc}: D sh {r['D_sh']:.4f} lit {r['D_lit']:.4f} ({r['outcome_rung3']}); rung2id "
+              f"{r['D_rung2id']:.4f} ({r['outcome_rung2id']}); split {r['split_short']:.3f} -> {r['split_long']:.3f}; "
+              f"lit/sh rung3 {r['ratio_rung3_short']:.3f} -> {r['ratio_rung3_long']:.3f}, rung2id "
+              f"{r['ratio_rung2id_short']:.3f} -> {r['ratio_rung2id_long']:.3f}; check {check_ok} "
+              f"({r['ms_per_step_rung3']:.2f} / {r['ms_per_step_rung2id']:.2f} ms per step; {r['seconds']:.0f} s)",
+              flush=True)
+
+    write_csv("rung3long_summary", [{k: (json.dumps(v) if isinstance(v, list) else v) for k, v in r.items()}
+                                    for r in rows], out)
+    write_csv("dist_by_step", traj_rows, out)
+    m = meta(a, t0)
+    (out / "numbers.json").write_text(json.dumps({"meta": m, "rows": rows}, indent=1))
+
+    # figures: each long replay's distance to its own end; the dark end of the curves at both lengths
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    for sc, col in zip(figd, SERIES):
+        tr = [t for t in traj_rows if t["scene"] == sc and t["step"] < steps]
+        axes[0].plot([t["step"] for t in tr], [max(t["dist_sh"], t["dist_lit"]) for t in tr], color=col, lw=1.6, label=sc)
+        axes[1].plot([t["step"] for t in tr], [t["dist_rung2id"] for t in tr], color=col, lw=1.6, label=sc)
+    for ax, title in zip(axes, ("rung3: max over F_sh, F_lit", "rung2id: F")):
+        ax.axhline(F_CLOSE, color=MUTED, lw=1.0, ls="--", label=f"{F_CLOSE}")
+        ax.axvline(short, color=MUTED, lw=0.8, ls=":")
+        ax.set_yscale("log")
+        ax.set_xlabel(f"step of the {steps}-step replay")
+        ax.set_title(title)
+    axes[0].set_ylabel("max |F(t) - F(end)| (0-1 scale)")
+    axes[1].legend(fontsize=8)
+    savefig(fig, "dist_by_step", out / "figures")
+    fig, axes = plt.subplots(1, len(figd), figsize=(3.4 * len(figd), 3.6), squeeze=False)
+    for ax, (sc, f) in zip(axes[0], figd.items()):
+        keep = f["x"] <= 64 / 254 + 1e-9
+        x = f["x"][keep]
+        for (s_, l_), col, lab in (((f["F2_s"], f["F2_l"]), INK, "rung2id F"),
+                                   ((f["Fz_s"][0], f["Fz_l"][0]), SERIES[0], "F_sh"),
+                                   ((f["Fz_s"][1], f["Fz_l"][1]), SERIES[1], "F_lit")):
+            ax.plot(x, s_[keep], color=col, lw=1.8, label=f"{lab}, {short // 1000}k")
+            ax.plot(x, l_[keep], color=col, lw=1.2, ls="--", label=f"{lab}, {steps // 1000}k")
+        ax.set_title(f"{sc} (dark end)")
+        ax.set_xlabel("input x")
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 0.0))
+    savefig(fig, "curves_short_long", out / "figures")
+
+    def pick(keys):
+        return [{k: (json.dumps(r[k]) if isinstance(r[k], list) else r[k]) for k in keys} for r in rows]
+
+    md = ["# M6 A2: are Rung 3's zone curves early-stopped at 10k? (curve loss only, no 3DGS)\n",
+          f"LOM low-light training photos, `rung3` (fixed zone weights at s_init, {BLUR}-px guide) and `rung2id` (its "
+          f"base), identity init, replayed for {short} and {steps} steps (the learning rate decays to 1% over each "
+          f"replay, so a {steps}-step replay models a {steps}-step run), seed {a.seed}, the same view order. Generated "
+          f"{m['date']} in {m['seconds']} s by `rung2_replay.py` ({m['rung2_replay.py_sha256_16']}; rung3.py "
+          f"{m['rung3.py_sha256_16']}). Every number is *measured* on the replays; no normal-light image is read.\n",
+          f"**Reading** (log, 2026-11-28, before the run; no decision depends on it): D = max over the grid of "
+          f"|F({short // 1000}k) − F({steps // 1000}k)|; early-stopped if the largest D ≥ {F_CLOSE}, converged by "
+          f"{short // 1000}k otherwise. Built-in check: the {short // 1000}k replays reproduce the preview's final "
+          f"objectives within {OBJ_TOL:g}" + ("" if check_on else " (not applied: not the preview's length and seed)")
+          + ".\n",
+          "## Distance from the 50k end, outcome, built-in check\n",
+          md_table(pick(["scene", "D_sh", "D_lit", "outcome_rung3", "D_rung2id", "outcome_rung2id",
+                         "check_d_objective_rung3", "check_d_objective_rung2id", "check_ok",
+                         "dist_10k_replay_to_trainer_mean"]), nd=5),
+          "\n## Split and lit/shadow ratio of the pseudo-targets at both lengths (photo-only; the preview's definition)\n",
+          md_table(pick(["scene", "split_short", "split_long", "ratio_photo_preview", "ratio_rung2id_short",
+                         "ratio_rung2id_long", "ratio_rung3_short", "ratio_rung3_long"]), nd=3),
+          f"\n## Curves at {steps // 1000}k on the grid at b = 1, 2, 4, 8, 16, 32, 64 (×255), γ, s, objectives\n",
+          md_table(pick(["scene", "F_sh_long_x255", "F_lit_long_x255", "F_rung2id_long_x255", "gamma_rung3_short",
+                         "gamma_rung3_long", "gamma_rung2id_short", "gamma_rung2id_long", "s_rms_short_vs_long_rung3",
+                         "s_rms_short_vs_long_rung2id"]), nd=4),
+          md_table(pick(["scene", "objective_rung3_short", "objective_rung3_long", "objective_rung2id_short",
+                         "objective_rung2id_long", "ms_per_step_rung3", "ms_per_step_rung2id", "seconds"]), nd=5),
+          "\nFigures: `figures/dist_by_step.png` (each long replay's distance to its own end); "
+          "`figures/curves_short_long.png` (dark end, both lengths). Per-step values: `dist_by_step.csv`.\n"]
+    (out / "tables.md").write_text("\n".join(md), encoding="utf-8")
+    bad = [r["scene"] for r in rows if r["check_ok"] is False]
+    if bad:
+        print(f"[rung2_replay] BUILT-IN CHECK FAILED in {bad}: the 10k replays do not reproduce the preview")
+    print(f"[rung2_replay] wrote {out} in {time.time() - t0:.0f} s")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mode", required=True, choices=list(OUT))
     ap.add_argument("--scenes", nargs="+", default=SCENES, choices=SCENES)
-    ap.add_argument("--steps", type=int, default=None, help="default: 10000 (overexp, rung3), 50000 (long)")
+    ap.add_argument("--steps", type=int, default=None, help="default: 10000 (overexp, rung3), 50000 (long, rung3long)")
     ap.add_argument("--every", type=int, default=None,
-                    help="checkpoint interval; default: 100 (overexp), 1000 (long, rung3)")
-    ap.add_argument("--check_steps", type=int, default=10_000, help="long: the replays checked against the trainer")
+                    help="checkpoint interval; default: 100 (overexp), 1000 (long, rung3, rung3long)")
+    ap.add_argument("--check_steps", type=int, default=10_000,
+                    help="long: the replays checked against the trainer; rung3long: the short replay")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=2, help="CPU threads (2 leaves room for a training batch)")
     ap.add_argument("--out", type=Path, default=None, help="default: the mode's folder; tests: a smoke* folder")
@@ -541,7 +718,7 @@ def main():
     torch.set_num_threads(a.threads)
     out = guard(a.out or OUT[a.mode], a.mode)
     t0 = time.time()
-    {"overexp": run_overexp, "long": run_long, "rung3": run_rung3}[a.mode](a, out, t0)
+    {"overexp": run_overexp, "long": run_long, "rung3": run_rung3, "rung3long": run_rung3long}[a.mode](a, out, t0)
 
 
 if __name__ == "__main__":
