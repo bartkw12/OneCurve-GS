@@ -1580,3 +1580,63 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `summary/tables.md` has the same hash before and after.
 - **Rounding note on the previous entry:** "within 0.03 in buu, sofa and bike" uses the exact gaps (0.015, 0.030, 0.033). From the ratios rounded to two decimals, bike's gap reads 0.04, so `M6_results.md` says "within 0.04".
 - **Next:** Bart commits; Wei update (draft in `wei_drafts/` on request); A2 optional.
+
+### 2026-11-28: M6 A2: `rung2_replay.py --mode rung3long` written; its reading fixed before the run
+
+- **Rung / type:** Rung 3 (M6) · code (curve-only replay; CPU; the trainer does not import it) and the reading, fixed before the run. Plan step 6, on Bart's request today.
+- **What it does:**
+  - Per LOM scene, it replays `rung3`'s zone-curve training and `rung2id`'s curve training for 10k and for 50k steps. The machinery is the preview's (`replay_zones`, `replay`): identity init, seed 0, the same view order, and the learning rate decayed to 1% over each replay.
+  - Output: `results/rung3/replay_long/`.
+- **Reading (no decision depends on it; H4's verdict stands whatever it says):**
+  - D = max over the 255-bin grid of |F(10k) − F(50k)|, per zone curve for `rung3` and for `rung2id`'s F.
+  - A model is **early-stopped** in a scene if its largest D ≥ 0.01 (A1's line), and **converged by 10k** otherwise.
+- **Built-in check:** the 10k replays reproduce the preview's final objectives (`results/rung3/preview/numbers.json`, read only) within 1e-6.
+- **Reported only:**
+  - the split max |F_sh − F_lit| at both lengths;
+  - the pseudo-targets' lit/shadow ratio at both lengths (photo-only, the preview's definition), which shows whether longer training would change the contrast finding of "M6 results";
+  - γ, the s RMS between lengths, and the 10k replay's distance from the trainer's mean zone curves.
+- **Smoke (measured):** `--scenes buu --steps 1000 --check_steps 1000 --out ../results/rung3/smoke_a2` (git-ignored) runs in 9 s.
+  - D = 0 exactly at equal lengths, so the replay is deterministic.
+  - Cost: 1.97 ms per `rung3` step and 1.11 ms per `rung2id` step. *Inferred:* about 3 min per scene, so about 16 min in all.
+- **Reproduce:** branch `main`, commit HEAD plus the uncommitted `--mode rung3long` in `rung2_replay.py`. From `examples/`: `python rung2_replay.py --mode rung3long`.
+- **Next:** run it, then log the result.
+
+### 2026-11-28: M6 A2 result: Rung 3 is early-stopped like its base, but longer training leaves the contrast loss in place
+
+- **Rung / type:** Rung 3 (M6) · experiment (curve-only replay; CPU). The reading was fixed in the previous entry, before the run.
+- **What was done:** `python rung2_replay.py --mode rung3long` (from `examples/`), 879 s. Branch `main`, the HEAD commit plus the uncommitted `--mode rung3long` (`rung2_replay.py` sha256 prefix `bdfb0c2788cfae13`). Output: `results/rung3/replay_long/` (`tables.md`, `numbers.json`, `dist_by_step.csv`, two figures).
+- **Built-in check: passes in every scene.**
+  - The 10k replays reproduce the preview's final objectives exactly (|Δ| < 1e-6, both models).
+  - Reported only: the 10k replay's zone curves are within 2e-5 to 7e-5 of the trainer's seed-mean curves.
+- **Results** (measured; D = max |F(10k) − F(50k)|, 0–1 scale; ratio = the pseudo-targets' lit/shadow brightness, photo-only):
+
+  | scene | `rung3` D (sh, lit) | `rung2id` D | split 10k → 50k | `rung3` ratio 10k → 50k | `rung2id` ratio 10k → 50k |
+  |---|---|---|---|---|---|
+  | buu | 0.047, 0.046 | 0.034 | 0.386 → 0.395 | 1.231 → 1.241 | 1.544 → 1.549 |
+  | chair | 0.029, 0.055 | 0.036 | 0.344 → 0.365 | 1.267 → 1.280 | 1.568 → 1.566 |
+  | sofa | 0.054, 0.038 | 0.038 | 0.375 → 0.392 | 1.238 → 1.249 | 1.558 → 1.564 |
+  | bike | 0.068, 0.070 | 0.059 | 0.175 → 0.260 | 1.124 → 1.162 | 1.292 → 1.357 |
+  | shrub | 0.021, 0.060 | 0.045 | 0.171 → 0.192 | 1.132 → 1.134 | 1.280 → 1.278 |
+
+- **Reading:**
+  - **Both models are early-stopped in every scene.** Every D ≥ 0.01, and Rung 3's largest D exceeds `rung2id`'s in all five scenes.
+  - **Where the curves move:** at levels 1–2. For example, buu's F_sh at level 1 goes from 40 to 50 (×255), and `rung2id`'s F from 42 to 51, A1's dark-end pattern.
+  - **What does not move:** γ (for example buu 0.1649 → 0.1645). The curve objectives fall slightly at 50k for both models.
+- **Takeaway:**
+  - Rung 3 stops early in the same way as its base, so the comparison at 10k is like for like.
+  - Longer training does not undo the contrast loss behind H4's "hurts". Rung 3's lit/shadow ratio moves by +0.002 to +0.038 and stays at 1.13–1.28, against `rung2id`'s 1.28–1.57 and the GT's 1.33–1.70 ("M6 results", post hoc).
+  - *Inferred:* the verdict is not an artefact of the 10k budget. No decision depends on this (plan step 6).
+- **Next:**
+  - protect `results/rung3/replay_long/` (rule 6);
+  - add A2 to `CLAUDE.md` and the plan, and the A2 line to the Wei draft.
+  - `M6_results.md` is protected; an A2 addendum there needs Bart's OK.
+
+### 2026-11-28: M6 A2 added to `M6_results.md` as an addendum (Bart's OK)
+
+- **Rung / type:** Rung 3 (M6) · decision (report). No code, no runs.
+- **What was done:** with Bart's OK, a section "Addendum (2026-11-28): A2, the long replay" was added at the end of the protected `M6_results.md`, with a one-line pointer under its header. Sections 1–10 are unchanged.
+  - The addendum repeats the previous entry's table and reading, and adds the GT ratio column from section 2.
+  - It also states two limits: there is no 3DGS in the replay, so 50k-step validation metrics are not measured; and it uses one seed.
+  - The numbers come from `results/rung3/replay_long/tables.md`.
+- **Also:** CLAUDE.md rule 6 notes the addendum. The file stays protected.
+- **Next:** M7, the final tables and figures; freeze on Sat 5 Dec.
