@@ -87,3 +87,7 @@ cd Luminance-GS
 [NIPS 2024] [Lighting Every Darkness with 3DGS: Fast Training and Real-Time Rendering for HDR View Synthesis](https://srameo.github.io/projects/le3d)
 
 [NIPS 2024] [From Chaos to Clarity: 3DGS in the Dark](https://arxiv.org/html/2406.08300v1)
+
+Current Status.
+
+Finishing up Rung 3 at the moment. I will try to have a few more ablations and improvements created before submitting my final report.
