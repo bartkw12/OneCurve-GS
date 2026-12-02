@@ -2,9 +2,10 @@
 
 Written 2026-12-01 by Claude Code at M6b's step 0 (log entry "M6b step 0"), for Bart. Bart chose to add it on 2026-12-01 (M6b plan D8).
 
-**Status: draft, for Bart's OK.**
-- It runs only after M6b's step-1 commit, so M6b's pre-registered readings cannot be shaped by it.
-- Its predictions are logged before it runs.
+**Status: approved; predictions P1–P5 logged 2026-12-02** (log entry "A3 predictions"). No A3 code or run exists.
+- Bart approved the plan and set the predictions on 2026-12-02, after M6b's step-1 commit (`8928c33`).
+- It runs only after that commit, so M6b's pre-registered readings cannot be shaped by it.
+- Its predictions (section 4) were logged before any code or run.
 - It decides nothing, and no parameter of any method is tuned on it.
 
 **Labels:** every number in its results will be *measured*; this plan has none yet.
@@ -21,6 +22,7 @@ Written 2026-12-01 by Claude Code at M6b's step 0 (log entry "M6b step 0"), for 
 | **GT used** | Training views only: the `high/` images the re-score already uses for its pseudo-target scores (`diagnostics.load_train_gt`). Never test views. |
 | **Cost** | About half a day of code; about 25 min of CPU; no GPU. It can run during M6b's batch. |
 | **Decides** | Nothing. It is an oracle diagnostic in the explainer's sense: "a measurement that uses ground truth the method never sees, to understand it, not to train it". It may guide which future work is prioritised (for example the other plan's E7). |
+| **Predictions** | P1–P5 (section 4), logged 2026-12-02 before any code or run: the reduction, locality, target against locality, and two on colour. Threshold 0.5 dB bm PSNR. |
 
 ---
 
@@ -74,12 +76,29 @@ All classes use Rung 2's monotone knots (K = 32, quadratic; F(0) = 0, F(1) = 1, 
 
 ---
 
-## 4. Predictions (Bart sets them; logged before the run, after M6b's step-1 commit)
+## 4. Predictions (set by Bart 2026-12-02, after M6b's step-1 commit; logged before any A3 code or run)
 
-Candidates:
-- **P1:** O-view − O-R2 < 0.5 dB bm PSNR in every decision scene. One curve plus exposure loses little against per-view curves, even with perfect targets.
-- **P2:** O-R3 − O-R2 < 0.5 dB bm PSNR pooled. Locality has little headroom on LOM.
-- **P3:** O-R2 − actual > O-R3 − O-R2 in every decision scene. The unsupervised target costs more than locality could ever gain.
+**Definitions:**
+- **Score:** bm PSNR (`diagnostics.psnr_gt_mean`) per training view at full resolution, averaged over the views of a scene. Raw PSNR is reported alongside but decides nothing.
+- **O-X:** the score of fit O-X (section 1).
+- **actual:** the score of `rung2id`'s trained curves, scored per seed (0–2) and averaged over the seeds.
+- **Pooled:** the mean of the five scene values, checked against pooled without shrub (say so if they differ). The decision scenes are buu, chair, sofa and bike. Shrub is reported but decides nothing.
+- **Threshold:** d = **0.5 dB** (Bart, 2026-12-02). The fits are deterministic, and `rung2id`'s curves barely move with the seed: F varies by at most 7.4e-5 across seeds 0–2 ("M6 step 0", 2026-11-26). So each prediction is a fixed comparison with no noise test.
+
+| # | Prediction | Holds if | If it holds (*inferred*) |
+|---|---|---|---|
+| **P1** | The reduction to one curve plus exposure loses little, even with perfect targets | O-view − O-R2 < 0.5 dB in every decision scene | The research question's model class is not the bottleneck |
+| **P2** | Locality has little headroom on LOM | O-R3 − O-R2 < 0.5 dB pooled | No two-zone model of M6's class can gain much here |
+| **P3** | The unsupervised target costs more than locality could ever gain | O-R2 − actual > O-R3 − O-R2 in every decision scene | Future gains lie in the target, not in local curves |
+| **P4** | With perfect curves, per-channel application beats luminance mode | O-lum < O-R2 in every decision scene | Luminance is not the right model as such; E5's bike gain came from compensating the unsupervised curve's shape |
+| **P5** | One curve for all three channels is enough | O-RGB − O-R2 < 0.5 dB in every decision scene | No per-channel colour shift separates the low and normal photos |
+
+- **Basis for P4 and P5** (*inferred*): an exposure change scales linear RGB and passes through the camera's tone curve channel by channel. So the low → normal mapping should be one per-channel curve, with no change in white balance. Luminance mode keeps sRGB channel ratios, which that mapping does not keep.
+- **Readings:**
+  - each prediction "holds" or "fails", with the per-scene values reported for all of them;
+  - if a built-in check of section 5 fails, the predictions it affects read "not testable" until the code is fixed;
+  - nothing is retuned to make a prediction hold.
+- **Nothing is decided by them.** They say where the remaining error lies; no default or method parameter changes.
 
 ---
 
@@ -104,7 +123,7 @@ Candidates:
 
 ## 7. Steps
 
-1. Bart approves this plan (it can be committed with M6b's step-1 entry). After that commit, Bart sets the predictions, and they are logged.
+1. Bart approves this plan, and after M6b's step-1 commit sets the predictions, which are logged. **Done 2026-12-02** (log entry "A3 predictions").
 2. Code `oracle_budget.py`; a smoke on one scene, written to a git-ignored `results/oracle/smoke*/` folder.
 3. Run it (about 25 min), log the results, and protect `results/oracle/` (rule 6, `protected.FINISHED`, the `ask` list).
 4. **Report:**
