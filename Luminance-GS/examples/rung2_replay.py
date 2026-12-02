@@ -18,6 +18,13 @@ with no 3DGS, by rung2_preview.py's machinery (the trainer's data loading, model
                                             seeded view order; how far the 10k curves are from the 50k end, the zone
                                             split, and the pseudo-targets' lit/shadow ratio at both lengths
                                             -> results/rung3/replay_long/
+    python rung2_replay.py --mode rung3b    M6b's preview (M6b_rung3b_plan.md test 5): rung2id's, rung3b's (anchored
+                                            zone targets, two curves) and rung3bt's (the same targets, one tied curve)
+                                            curve training replayed 10k steps per scene on the LOM low-light photos and,
+                                            for the exposure check, on the varying set; plus tied rung3 on LOM, which must
+                                            reproduce rung2id. Curves, split, gamma, betas, s against rung2id, the
+                                            pseudo-targets' lit/shadow ratio and colour, the stop rule and the predicted
+                                            directions of plan 4.4 -> results/rung3b/preview/
 
 Training photos only: no normal-light image is read. CPU only (--threads, default 2, leaves room for a training
 batch). Readings fixed in the research log on 2026-11-24 before any run:
@@ -36,6 +43,14 @@ batch). Readings fixed in the research log on 2026-11-24 before any run:
   preview's final objectives (results/rung3/preview/numbers.json, seed 0) within 1e-6. Reported only: the split
   max |F_sh - F_lit| and the pseudo-targets' lit/shadow ratio (the preview's definition) at 10k and 50k, gamma, the
   s RMS between the two lengths, and the 10k replay's distance from the trainer's mean zone curves (seeds 0-2).
+- rung3b (M6b; readings pre-registered 2026-12-02, "M6b step 1"): stop rule (ask Bart before the batch) if a curve is
+  not strictly increasing; every decision scene has rung3b's max |F_sh - F_lit| < 0.01; rung3b's or rung3bt's s differ
+  from the rung2id replay by more than 0.05 stops RMS in any scene of either set; rung3b's lit/shadow ratio is more than
+  0.05 below rung2id's in a decision scene (LOM); or a built-in check fails. Built-in checks: the rung2id replay
+  reproduces M6's preview (objective and ratio within 1e-6); the replays reproduce step 0's printed numbers (plan 1.3,
+  log 2026-12-01); tied rung3 reproduces the rung2id replay's F within 1e-4. Predictions (plan 4.4): a decision scene's
+  change in chromatic saturation, rung3b - rung3bt, of at least 0.02 predicts its sign; bike's hue drift change of at
+  least 1 deg predicts the direction of its hue error.
 Writes only to its mode's folder or to a git-ignored smoke* folder under results/ (tests), never to a folder that
 CLAUDE.md rule 6 protects (protected.py). Both modes' folders are finished since 2026-11-26, so --mode overexp and
 --mode long now refuse unless --out names a smoke* folder.
@@ -68,7 +83,8 @@ from vexp_analyze import rmse_c  # noqa: E402
 
 RESULTS = EXAMPLES.parent / "results"
 OUT = {"overexp": RESULTS / "overexp" / "preview", "long": RESULTS / "rung2" / "replay_long",
-       "rung3": RESULTS / "rung3" / "preview", "rung3long": RESULTS / "rung3" / "replay_long"}
+       "rung3": RESULTS / "rung3" / "preview", "rung3long": RESULTS / "rung3" / "replay_long",
+       "rung3b": RESULTS / "rung3b" / "preview"}
 PREVIEW_M6 = RESULTS / "rung3" / "preview" / "numbers.json"   # read only (protected)
 TRAINER_M6 = RESULTS / "rung3" / "summary" / "numbers.json"   # read only (protected): the trainer's mean zone curves
 OBJ_TOL = 1e-6  # rung3long: the 10k replays reproduce the preview's final objectives
@@ -702,6 +718,325 @@ def run_rung3long(a, out: Path, t0: float):
     print(f"[rung2_replay] wrote {out} in {time.time() - t0:.0f} s")
 
 
+# ------------------------------------------------------------------ M6b: the Rung 3b preview (plan test 5)
+# Step 0's replay (M6b_rung3b_plan.md section 1.3, log 2026-12-01), at the precision it was printed: lit/shadow ratios
+# and the split to 3 decimals, curves x255 at Z_LEVELS to integers. Same machinery and seed, so the preview must agree
+# within 0.6 of the last printed digit (step 0 kept no unrounded values).
+STEP0_M6B = {
+    "buu": {"ratio_rung2id": 1.544, "ratio_rung3b": 1.504, "ratio_rung3bt": 1.550, "split_rung3b": 0.161,
+            "F_sh": [42, 52, 64, 76, 123, 215, 231], "F_lit": [44, 57, 75, 93, 118, 188, 232],
+            "F_rung2id": [42, 52, 66, 83, 119, 188, 230], "F_tied": [43, 54, 69, 84, 121, 203, 231]},
+    "chair": {"ratio_rung2id": 1.568, "ratio_rung3b": 1.622, "ratio_rung3bt": 1.678, "split_rung3b": 0.107,
+              "F_sh": [53, 66, 84, 118, 199, 230, 239], "F_lit": [56, 69, 86, 109, 172, 230, 239],
+              "F_rung2id": [57, 72, 93, 121, 173, 229, 239], "F_tied": [54, 68, 85, 113, 184, 230, 239]},
+    "sofa": {"ratio_rung2id": 1.558, "ratio_rung3b": 1.516, "ratio_rung3bt": 1.595, "split_rung3b": 0.156,
+             "F_sh": [47, 58, 71, 95, 185, 226, 236], "F_lit": [51, 63, 80, 101, 150, 214, 236],
+             "F_rung2id": [47, 58, 72, 96, 153, 210, 234], "F_tied": [50, 61, 76, 98, 168, 221, 236]},
+    "bike": {"ratio_rung2id": 1.292, "ratio_rung3b": 1.279, "ratio_rung3bt": 1.288, "split_rung3b": 0.049,
+             "F_sh": [65, 84, 117, 188, 231, 239, 245], "F_lit": [71, 91, 124, 178, 227, 238, 245],
+             "F_rung2id": [66, 85, 117, 176, 226, 238, 244], "F_tied": [68, 88, 121, 183, 229, 239, 245]},
+    "shrub": {"ratio_rung2id": 1.280, "ratio_rung3b": 1.276, "ratio_rung3bt": 1.283, "split_rung3b": 0.033,
+              "F_sh": [71, 93, 128, 177, 224, 238, 244], "F_lit": [76, 98, 130, 172, 218, 237, 244],
+              "F_rung2id": [74, 96, 129, 171, 218, 236, 244], "F_tied": [74, 96, 129, 175, 221, 237, 244]},
+}
+STEP0_TOL = {"3dec": 0.0006, "x255": 0.6}  # 0.6 of the printed unit
+TIED_TOL = 1e-4                            # tied rung3 (M6's targets, one curve) against the rung2id replay
+RATIO_DROP_MAX = 0.05                      # stop rule 4: rung3b's lit/shadow ratio this far below rung2id's
+
+
+def zone_model_from(d: dict, zd: dict, target: str, curves: str):
+    """A Rung 3 model as the trainer builds it (Runner.build_rung3), on given zone constants, identity curves."""
+    from rung2 import init_heights, make_knots
+    from rung3 import ZoneExposureCurve
+    knots = make_knots(K, "quadratic")
+    return ZoneExposureCurve(knots, init_heights("identity", knots), d["s0"], zd, blur=BLUR, curves=curves,
+                             target=target)
+
+
+@torch.no_grad()
+def photo_stats_models(d: dict, weights, models: dict) -> dict:
+    """pseudo_and_photo_stats for any named models (the same arithmetic): per model, the mean HSV saturation and hue
+    drift from the photo on chromatic photo pixels, and the zone brightness (w-weighted mean grey per view, averaged
+    over views; lit/shadow ratio; share of views with the shadow zone brighter). Photo-only: no normal-light image."""
+    from diagnostics import HUE_PRED_SAT_MIN, rgb_to_hsv
+    names = ["photo"] + list(models)
+    acc = {n: {"sat": 0.0, "hue": 0.0, "n_hue": 0, "sh": [], "lit": [], "inv": 0} for n in names}
+    n_chroma = 0
+    for k, img in enumerate(d["images"]):
+        x = img[0]
+        mx, mn = x.max(-1).values, x.min(-1).values
+        chroma = ((mx - mn) / mx.clamp_min(1e-8) > CHROMA_SAT) & (mx * 255 >= CHROMA_LEVEL - 0.5)
+        ws, wl = weights[k, 0], weights[k, 1]
+        n_chroma += int(chroma.sum())
+        hp, _, _ = rgb_to_hsv(x)
+        outs = {"photo": x, **{n: m.map_pixels(img, k)[0] for n, m in models.items()}}
+        for n, P in outs.items():
+            h, s, _ = rgb_to_hsv(P)
+            a = acc[n]
+            a["sat"] += float(s[chroma].double().sum())
+            ok = chroma & (s > HUE_PRED_SAT_MIN)
+            dh = torch.remainder((h - hp)[ok].abs(), 360.0)
+            a["hue"] += float(torch.minimum(dh, 360.0 - dh).double().sum())
+            a["n_hue"] += int(ok.sum())
+            Y = P.mean(-1)
+            m_sh, m_lit = float((ws * Y).sum() / ws.sum()), float((wl * Y).sum() / wl.sum())
+            a["sh"].append(m_sh)
+            a["lit"].append(m_lit)
+            a["inv"] += int(m_sh > m_lit)
+    out = {}
+    for n, a in acc.items():
+        sh, lit = float(np.mean(a["sh"])), float(np.mean(a["lit"]))
+        out[n] = {"sat_chroma": a["sat"] / n_chroma, "hue_drift_deg": a["hue"] / max(a["n_hue"], 1),
+                  "zone_sh_x255": 255 * sh, "zone_lit_x255": 255 * lit, "lit_over_sh": lit / sh,
+                  "inverted_share": a["inv"] / len(d["images"])}
+    return out
+
+
+def preview_scene_m6b(sc: str, which: str, a, lom: bool) -> tuple:
+    """The M6b replays on one scene and set: rung2id, rung3b (anchored, free) and rung3bt (anchored, tied); on LOM also
+    tied rung3 (M6's targets, one curve), which must reproduce rung2id. The per-scene numbers and the figure data."""
+    from rung3 import build_zones
+    tc = time.time()
+    d = load_set(sc, which)
+    cfg = settings(a.steps or 10_000, a.every or 1000, a.seed)
+    r2, targets, _ = build(d, IDENTITY, K, {})
+    tr2 = replay(r2, targets, cfg, LR_F)
+    zd_a = build_zones(d["images"], d["s0"], BLUR, 2, "anchored")
+    zb = zone_model_from(d, zd_a, "anchored", "free")
+    trb = replay_zones(zb, cfg, LR_F)
+    zt = zone_model_from(d, zd_a, "anchored", "tied")
+    trt = replay_zones(zt, cfg, LR_F)
+    with torch.no_grad():
+        F2, Fb, Ft = r2.F(r2.grid).numpy(), zb.F_zones(zb.grid).numpy(), zt.F_zones(zt.grid).numpy()
+    s0, s2 = d["s0"].double().numpy(), r2.s.detach().double().numpy()
+    sb, st = zb.s.detach().double().numpy(), zt.s.detach().double().numpy()
+    b = zb.zone_betas.numpy()
+
+    def lv(F):
+        return [round(255 * float(F[i]), 1) for i in Z_LEVELS]
+
+    row = {"scene": sc, "set": which, "views": zb.N,
+           "F_sh_x255": lv(Fb[0]), "F_lit_x255": lv(Fb[1]), "F_tied_x255": lv(Ft[0]), "F_rung2id_x255": lv(F2),
+           "split_rung3b": float(np.abs(Fb[0] - Fb[1]).max()), "split_rung3bt": float(np.abs(Ft[0] - Ft[1]).max()),
+           "gamma_rung3b": float(zb.gamma()), "gamma_rung3bt": float(zt.gamma()), "gamma_rung2id": float(r2.gamma()),
+           "beta_sh": [float(np.median(b[:, 0])), float(b[:, 0].min()), float(b[:, 0].max())],
+           "beta_lit": [float(np.median(b[:, 1])), float(b[:, 1].min()), float(b[:, 1].max())],
+           "zone_shares_mean": zb.zone_shares.mean(0).tolist(),
+           "s_rms_rung3b_vs_rung2id": rmse_c(sb - s2), "s_rms_rung3bt_vs_rung2id": rmse_c(st - s2),
+           "s_move_rung3b": rmse_c(sb - s0), "s_move_rung3bt": rmse_c(st - s0), "s_move_rung2id": rmse_c(s2 - s0),
+           "increasing_rung3b": zb.strictly_increasing(), "increasing_rung3bt": zt.strictly_increasing(),
+           "increasing_rung2id": r2.strictly_increasing(),
+           "objective_rung3b": trb[-1][1], "objective_rung3bt": trt[-1][1], "objective_rung2id": tr2[-1][1]}
+    fig = {"x": zb.grid.numpy(), "Fb": Fb, "Ft": Ft[0], "F2": F2, "gamma": float(zb.gamma())}
+    if lom:
+        z6t = zone_model_from(d, build_zones(d["images"], d["s0"], BLUR, 2, "zone"), "zone", "tied")
+        replay_zones(z6t, cfg, LR_F)
+        with torch.no_grad():
+            F6t = z6t.F_zones(z6t.grid).numpy()[0]
+        row.update({"tied_rung3_minus_rung2id_max": float(np.abs(F6t - F2).max()),
+                    "increasing_rung3_tied": z6t.strictly_increasing()})
+        st_ = photo_stats_models(d, zd_a["weights"], {"rung2id": r2, "rung3bt": zt, "rung3b": zb})
+        for n, v in st_.items():
+            row.update({f"{n}_{k}": x for k, x in v.items()})
+        row["d_sat_rung3b_vs_rung3bt"] = st_["rung3b"]["sat_chroma"] - st_["rung3bt"]["sat_chroma"]
+        row["d_hue_rung3b_vs_rung3bt"] = st_["rung3b"]["hue_drift_deg"] - st_["rung3bt"]["hue_drift_deg"]
+        row["d_sat_rung3b_vs_rung2id"] = st_["rung3b"]["sat_chroma"] - st_["rung2id"]["sat_chroma"]
+        row["d_hue_rung3b_vs_rung2id"] = st_["rung3b"]["hue_drift_deg"] - st_["rung2id"]["hue_drift_deg"]
+        if sc == "bike":
+            from diagnostics import to_uint8
+            k = next(i for i, n in enumerate(d["names"]) if Path(n).stem == BIKE_VIEW)
+            img = d["images"][k]
+            with torch.no_grad():
+                fig["example"] = np.concatenate(
+                    [to_uint8(torch.clamp(4 * img[0], 0, 1)), to_uint8(zb.weights[k, 1])]
+                    + [to_uint8(m.map_pixels(img, k)[0]) for m in (r2, zt, zb)], axis=1)
+    row["seconds"] = round(time.time() - tc, 1)
+    msg = (f"[rung2_replay] {sc}/{which}: split {row['split_rung3b']:.3f}, s RMS vs rung2id "
+           f"{row['s_rms_rung3b_vs_rung2id']:.4f} (3bt {row['s_rms_rung3bt_vs_rung2id']:.4f})")
+    if lom:
+        msg += (f", ratio 2id/3bt/3b {row['rung2id_lit_over_sh']:.3f}/{row['rung3bt_lit_over_sh']:.3f}/"
+                f"{row['rung3b_lit_over_sh']:.3f}, tied rung3 - rung2id {row['tied_rung3_minus_rung2id_max']:.1e}, "
+                f"d sat {row['d_sat_rung3b_vs_rung3bt']:+.3f}, d hue {row['d_hue_rung3b_vs_rung3bt']:+.2f} deg")
+    print(msg + f" ({row['seconds']:.0f} s)", flush=True)
+    return row, fig
+
+
+def m6b_checks(lom: list, a) -> tuple:
+    """The preview's built-in checks: the rung2id replay reproduces M6's preview (objective and ratio within 1e-6); the
+    replays reproduce step 0's printed numbers (plan 1.3); tied rung3 reproduces rung2id (within TIED_TOL). Returns the
+    rows and the failures."""
+    prev = {r["scene"]: r for r in json.loads(PREVIEW_M6.read_text())["lom"]}
+    on = (a.steps or 10_000) == 10_000 and a.seed == 0
+    rows, fails = [], []
+    for r in lom:
+        sc, p, s0 = r["scene"], prev.get(r["scene"]), STEP0_M6B.get(r["scene"])
+        c = {"scene": sc}
+        if on and p is not None:
+            c["d_objective_rung2id_vs_m6"] = abs(r["objective_rung2id"] - p["objective_rung2id"])
+            c["d_ratio_rung2id_vs_m6"] = abs(r["rung2id_lit_over_sh"] - p["rung2id_lit_over_sh"])
+            if max(c["d_objective_rung2id_vs_m6"], c["d_ratio_rung2id_vs_m6"]) > OBJ_TOL:
+                fails.append(f"{sc}: the rung2id replay does not reproduce M6's preview")
+        if on and s0 is not None:
+            got = {"ratio_rung2id": r["rung2id_lit_over_sh"], "ratio_rung3b": r["rung3b_lit_over_sh"],
+                   "ratio_rung3bt": r["rung3bt_lit_over_sh"], "split_rung3b": r["split_rung3b"]}
+            gap3 = max(abs(got[k] - s0[k]) for k in got)
+            gap255 = max(abs(x - w) for key, col in (("F_sh", "F_sh_x255"), ("F_lit", "F_lit_x255"),
+                                                     ("F_rung2id", "F_rung2id_x255"), ("F_tied", "F_tied_x255"))
+                         for x, w in zip(r[col], s0[key]))
+            c.update({"step0_max_gap_3dec": gap3, "step0_max_gap_x255": gap255})
+            if gap3 > STEP0_TOL["3dec"] or gap255 > STEP0_TOL["x255"]:
+                fails.append(f"{sc}: the replay differs from step 0's printed numbers (ratio/split {gap3:.4f}, "
+                             f"curves {gap255:.2f} x255)")
+        c["tied_rung3_minus_rung2id_max"] = r["tied_rung3_minus_rung2id_max"]
+        if r["tied_rung3_minus_rung2id_max"] > TIED_TOL:
+            fails.append(f"{sc}: tied rung3 differs from rung2id by {r['tied_rung3_minus_rung2id_max']:.1e} (> {TIED_TOL:g})")
+        rows.append(c)
+    return rows, fails, on
+
+
+def run_rung3b(a, out: Path, t0: float):
+    import imageio.v2 as imageio
+    lom, vexp, figs = [], [], {}
+    for sc in a.scenes:
+        row, fig = preview_scene_m6b(sc, "lom", a, lom=True)
+        lom.append(row)
+        figs[sc] = fig
+    for sc in a.scenes:
+        vexp.append(preview_scene_m6b(sc, "vexp", a, lom=False)[0])
+    prev = {r["scene"]: r for r in json.loads(PREVIEW_M6.read_text())["lom"]}
+    for r in lom:  # M6's rung3 numbers, from its protected preview (read only), and the contrast differences
+        p = prev.get(r["scene"], {})
+        r["rung3_lit_over_sh"], r["split_rung3"] = p.get("rung3_lit_over_sh"), p.get("max_F_sh_minus_lit")
+        r["ratio_3b_minus_2id"] = r["rung3b_lit_over_sh"] - r["rung2id_lit_over_sh"]
+        r["ratio_3b_minus_3bt"] = r["rung3b_lit_over_sh"] - r["rung3bt_lit_over_sh"]   # locality's own effect
+        r["ratio_3_minus_2id"] = (r["rung3_lit_over_sh"] - r["rung2id_lit_over_sh"]     # M6's
+                                  if r["rung3_lit_over_sh"] is not None else None)
+
+    # built-in checks and the stop rule (plan test 5; photo-only)
+    check_rows, fails, check_on = m6b_checks(lom, a)
+    reasons = [f"built-in check: {f}" for f in fails]
+    reasons += [f"{r['set']} {r['scene']}: a curve is not strictly increasing" for r in lom + vexp
+                if not all(v for k, v in r.items() if k.startswith("increasing_"))]
+    dec = [r for r in lom if r["scene"] in DECISION]
+    if dec and all(r["split_rung3b"] < SPLIT_MIN for r in dec):
+        reasons.append(f"every decision scene has max |F_sh - F_lit| < {SPLIT_MIN} on LOM (rung3b collapses to its control)")
+    for r in lom + vexp:
+        for v in ("rung3b", "rung3bt"):
+            if r[f"s_rms_{v}_vs_rung2id"] > S_RMS_MAX:
+                reasons.append(f"{r['set']} {r['scene']}: {v}'s s differ from the rung2id replay by "
+                               f"{r[f's_rms_{v}_vs_rung2id']:.4f} stops RMS (> {S_RMS_MAX})")
+    for r in dec:
+        drop = r["rung3b_lit_over_sh"] - r["rung2id_lit_over_sh"]
+        if drop < -RATIO_DROP_MAX:
+            reasons.append(f"lom {r['scene']}: rung3b's lit/shadow ratio is {drop:+.3f} from rung2id's (manipulation check, "
+                           f"limit -{RATIO_DROP_MAX})")
+    verdict = "STOP: ask Bart before the batch" if reasons else "pass: the batch can be proposed"
+
+    # predicted directions (plan 4.4, on H4b's contrast rung3b - rung3bt; LOM)
+    sat_pred = {r["scene"]: {"delta": float(r["d_sat_rung3b_vs_rung3bt"]),
+                             "prediction": (("+" if r["d_sat_rung3b_vs_rung3bt"] > 0 else "-")
+                                            if abs(r["d_sat_rung3b_vs_rung3bt"]) >= SAT_MIN else None)} for r in dec}
+    bike = next((r for r in lom if r["scene"] == "bike"), None)
+    hue_pred = {}
+    if bike is not None:
+        dh = float(bike["d_hue_rung3b_vs_rung3bt"])
+        hue_pred["bike"] = {"delta_deg": dh, "prediction": ("lower" if dh < 0 else "higher") if abs(dh) >= HUE_MIN else None}
+    predictions = {
+        "rule": "M6b plan 4.4: saturation, a decision scene's preview change in mean pseudo-target saturation on chromatic "
+                f"pixels (rung3b - rung3bt) of at least {SAT_MIN} predicts the sign of its LOM validation saturation-ratio "
+                f"change (rung3b - rung3bt); hue, a bike preview hue-drift change (rung3b - rung3bt) of at least {HUE_MIN} "
+                "deg predicts the direction of its LOM validation hue error (smaller drift -> lower error)",
+        "saturation": sat_pred, "hue": hue_pred}
+
+    write_csv("preview_lom", [{k: (json.dumps(v) if isinstance(v, (list, dict)) else v) for k, v in r.items()}
+                              for r in lom], out)
+    write_csv("preview_vexp", [{k: (json.dumps(v) if isinstance(v, (list, dict)) else v) for k, v in r.items()}
+                               for r in vexp], out)
+    m = meta(a, t0)
+    (out / "numbers.json").write_text(json.dumps({"meta": m, "lom": lom, "vexp": vexp, "checks": check_rows,
+                                                  "checks_applied": check_on, "stop_reasons": reasons,
+                                                  "verdict": verdict, "predictions": predictions}, indent=1))
+
+    # figures: the curves per scene (full range and the dark end); bike's view 29
+    fig, axes = plt.subplots(2, len(figs), figsize=(3.4 * len(figs), 6.6), squeeze=False)
+    for j, (sc, f) in enumerate(figs.items()):
+        for i, xmax in enumerate((1.0, 64 / 254)):
+            ax = axes[i, j]
+            keep = f["x"] <= xmax + 1e-9
+            x = f["x"][keep]
+            ax.plot(x, x, color=MUTED, lw=1.0, ls="--", label="identity")
+            ax.plot(x, np.clip(x, 1e-3, 1) ** f["gamma"], color=SERIES[3], lw=1.2, ls=":", label="prior x^gamma (rung3b)")
+            ax.plot(x, f["F2"][keep], color=INK, lw=2.0, label="rung2id F")
+            ax.plot(x, f["Ft"][keep], color=SERIES[2], lw=1.6, ls="--", label="rung3bt F (tied control)")
+            ax.plot(x, f["Fb"][0][keep], color=SERIES[0], lw=1.6, label="rung3b F_sh (shadow)")
+            ax.plot(x, f["Fb"][1][keep], color=SERIES[1], lw=1.6, label="rung3b F_lit (lit)")
+            ax.set_title(f"{sc}" + ("" if i == 0 else " (dark end)"))
+            ax.set_xlabel("input x")
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 0.0))
+    savefig(fig, "zone_curves", out / "figures")
+    if "example" in figs.get("bike", {}):
+        imageio.imwrite(out / "figures" / f"bike_{BIKE_VIEW}_photo4_wlit_rung2id_rung3bt_rung3b.png",
+                        figs["bike"]["example"])
+
+    def pick(rows, keys):
+        return [{k: (json.dumps(r[k]) if isinstance(r[k], list) else r[k]) for k in keys} for r in rows]
+
+    md = ["# M6b preview: rung3b's, rung3bt's and rung2id's curve training replayed on the training photos (no 3DGS)\n",
+          f"{a.steps or 10_000} steps per scene (learning rate decayed to 1%), identity init, seed {a.seed}, the same view "
+          f"order for every model; zone weights fixed at s_init with a {BLUR}-px guide, as the trainer builds them. "
+          f"rung3b: anchored zone targets, two curves; rung3bt: the same targets, one tied curve (the control). Training "
+          f"photos only: no normal-light image is read. Generated {m['date']} in {m['seconds']} s by `rung2_replay.py` "
+          f"({m['rung2_replay.py_sha256_16']}; rung3.py {m['rung3.py_sha256_16']}). Every number is *measured* on the "
+          f"replay. Plan: `M6b_rung3b_plan.md` test 5 and section 4.4.\n",
+          f"**Stop rule** (plan test 5): a curve not strictly increasing; every decision scene with max |F_sh − F_lit| < "
+          f"{SPLIT_MIN}; s (rung3b or rung3bt) more than {S_RMS_MAX} stops RMS from the rung2id replay's; rung3b's "
+          f"lit/shadow ratio more than {RATIO_DROP_MAX} below rung2id's in a decision scene; a failed built-in check. "
+          f"**{verdict}**" + (": " + "; ".join(reasons) if reasons else "."), "",
+          "## Built-in checks\n",
+          "rung2id replay against M6's preview (objective and ratio, within 1e-6); the replays against step 0's printed "
+          f"numbers (plan 1.3; within {STEP0_TOL['3dec']} for 3-decimal values and {STEP0_TOL['x255']} for x255 levels)"
+          f"; tied rung3 (M6's targets, one curve) against the rung2id replay (within {TIED_TOL:g})"
+          + ("" if check_on else " — the first two not applied: not the preview's length and seed") + ".\n",
+          md_table([{k: (f"{v:.1e}" if isinstance(v, float) else v) for k, v in c.items()} for c in check_rows]),
+          "\n## Predicted directions (plan 4.4, on rung3b − rung3bt; logged before the batch)\n",
+          md_table([{"scene": sc, "Δ sat (rung3b − rung3bt)": p["delta"],
+                     "prediction (LOM val sat ratio)": p["prediction"] or "no prediction"} for sc, p in sat_pred.items()],
+                   nd=4),
+          md_table([{"scene": sc, "Δ hue drift (°, rung3b − rung3bt)": p["delta_deg"],
+                     "prediction (LOM val hue error)": p["prediction"] or "no prediction"} for sc, p in hue_pred.items()],
+                   nd=3),
+          "\n## Lit/shadow brightness of the pseudo-targets (w-weighted mean grey; rung3 from M6's preview)\n",
+          md_table(pick(lom, ["scene", "photo_lit_over_sh", "rung2id_lit_over_sh", "rung3_lit_over_sh",
+                              "rung3bt_lit_over_sh", "rung3b_lit_over_sh", "ratio_3b_minus_2id", "ratio_3b_minus_3bt",
+                              "ratio_3_minus_2id", "rung3b_inverted_share", "rung3bt_inverted_share"]), nd=3),
+          "\n## Curves at b = 1, 2, 4, 8, 16, 32, 64 (×255), split, γ, exposures, objectives (LOM)\n",
+          md_table(pick(lom, ["scene", "F_sh_x255", "F_lit_x255", "F_tied_x255", "F_rung2id_x255", "split_rung3b",
+                              "split_rung3"]), nd=3),
+          md_table(pick(lom, ["scene", "gamma_rung3b", "gamma_rung3bt", "gamma_rung2id", "s_rms_rung3b_vs_rung2id",
+                              "s_rms_rung3bt_vs_rung2id", "s_move_rung3b", "s_move_rung3bt", "s_move_rung2id",
+                              "objective_rung3b", "objective_rung3bt", "objective_rung2id"]), nd=5),
+          "\n## Anchoring powers (median, min, max over views) and zone shares (LOM)\n",
+          md_table(pick(lom, ["scene", "views", "beta_sh", "beta_lit", "zone_shares_mean"]), nd=3),
+          "\n## Colour on chromatic photo pixels (mean HSV saturation; hue drift from the photo, °)\n",
+          md_table(pick(lom, ["scene", "photo_sat_chroma", "rung2id_sat_chroma", "rung3bt_sat_chroma", "rung3b_sat_chroma",
+                              "d_sat_rung3b_vs_rung3bt", "d_sat_rung3b_vs_rung2id", "rung2id_hue_drift_deg",
+                              "rung3bt_hue_drift_deg", "rung3b_hue_drift_deg", "d_hue_rung3b_vs_rung3bt",
+                              "d_hue_rung3b_vs_rung2id"]), nd=4),
+          "\n## Varying set (exposure check)\n",
+          md_table(pick(vexp, ["scene", "split_rung3b", "s_rms_rung3b_vs_rung2id", "s_rms_rung3bt_vs_rung2id",
+                               "s_move_rung3b", "s_move_rung3bt", "s_move_rung2id", "increasing_rung3b",
+                               "increasing_rung3bt", "increasing_rung2id"]), nd=4),
+          "\nFigures: `figures/zone_curves.png`; `figures/bike_29_photo4_wlit_rung2id_rung3bt_rung3b.png` (photo ×4 | "
+          "w_lit | rung2id | rung3bt | rung3b pseudo-targets).\n"]
+    (out / "tables.md").write_text("\n".join(md), encoding="utf-8")
+    sha = hashlib.sha256((out / "numbers.json").read_bytes()).hexdigest()
+    print(f"[rung2_replay] {verdict}{': ' + '; '.join(reasons) if reasons else ''}")
+    print(f"[rung2_replay] predictions: {json.dumps(predictions['saturation'])} {json.dumps(predictions['hue'])}")
+    print(f"[rung2_replay] numbers.json sha256 {sha}")
+    print(f"[rung2_replay] wrote {out} in {time.time() - t0:.0f} s")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mode", required=True, choices=list(OUT))
@@ -718,7 +1053,8 @@ def main():
     torch.set_num_threads(a.threads)
     out = guard(a.out or OUT[a.mode], a.mode)
     t0 = time.time()
-    {"overexp": run_overexp, "long": run_long, "rung3": run_rung3, "rung3long": run_rung3long}[a.mode](a, out, t0)
+    {"overexp": run_overexp, "long": run_long, "rung3": run_rung3, "rung3long": run_rung3long,
+     "rung3b": run_rung3b}[a.mode](a, out, t0)
 
 
 if __name__ == "__main__":
