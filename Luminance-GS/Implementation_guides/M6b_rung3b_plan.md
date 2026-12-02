@@ -4,10 +4,9 @@ Written on the evening of 2026-12-01 in the project thread, for Claude Code on B
 - **A second plan** (another project thread: the final model with E5's luminance mode, novel-view videos, a 50k-step 3DGS run) runs only after M6b's batch (Bart, 2026-12-01; section 8.2).
 - **Freeze:** Mon 7 Dec (Bart, 2026-12-01; D5).
 
-**Status: step 1 done (2026-12-02): design and readings pre-registered** (log entry "M6b step 1").
+**Status: step 2 done (2026-12-02): code and unit tests** (log entry "M6b step 2"). Steps 0 and 1 are done (design and readings pre-registered 2026-12-02, commit `8928c33`).
 - Bart settled D1, D5, D7 and D8 on 2026-12-01, and confirmed section 4 and D2–D4 and D6 on 2026-12-02.
-- Bart commits this plan with that entry before any 3b code.
-- No 3b code or run exists.
+- Next: step 3 (regression, smokes, preview). No batch run exists.
 
 **Labels:** every number is *measured* unless marked *inferred*.
 - Section 1.3's numbers are step 0's, on the low-light training photos only (no normal-light image read):
@@ -559,7 +558,7 @@ On `over_exp` (if run): `--a_roots ../results/overexp --b_roots ../results/overe
 - `CLAUDE.md`: H4b and H4c in the goal section; the Rung 3 row gets "3b planned".
 - **Bart commits this plan with that entry before any 3b code,** so the pre-registration has a git timestamp. A3's predictions are logged only after this commit.
 
-**Step 2: code and unit tests** (section 3, tests 1–2).
+**Step 2: code and unit tests** (section 3, tests 1–2). **Done 2026-12-02** (log entry "M6b step 2"). As in M6, the preview mode (`rung2_replay.py --mode rung3b`) is written in step 3 and the analysis mode (`rung2_ablation.py --mode rung3b`) in step 4.
 
 **Step 3: regression, smokes, preview** (tests 3–5).
 - Log the preview, its stop rule and 4.4's predicted directions with the sha256 in one entry.
