@@ -66,6 +66,8 @@ MODEL_DEFAULTS = {
     "rung2_color": "rgb",  # E5: Rung 2's colour handling (rgb = per channel, the M3 code)
     "rung3_zones": 1,      # M6: Rung 3's zones (1 = Rung 2) and its guide's block size
     "rung3_blur": 16,
+    "rung3_target": "zone",  # M6b: Rung 3's zone targets (anchored = rung3b) and curves (tied = the control rung3bt)
+    "rung3_curves": "free",
 }
 
 
@@ -320,7 +322,10 @@ class Diagnostics:
                 curve_global = None
                 extra = {"s": r.s.cpu().numpy(), "s_init": r.s_init.cpu().numpy(), "F_knots": r.knots.cpu().numpy(),
                          "curve_global_zones": r.F_zones(r.grid).cpu().numpy(),
-                         "F_heights_zones": r.zone_heights().cpu().numpy(), "zone_centres": r.centres.cpu().numpy()}
+                         "F_heights_zones": r.zone_heights().cpu().numpy(), "zone_centres": r.centres.cpu().numpy(),
+                         # M6b: which targets and curves (M6: "zone", "free"), and the anchoring's betas [N, M]
+                         "rung3_target": np.array(r.target), "rung3_curves": np.array(r.curves),
+                         **({"zone_betas": r.zone_betas.cpu().numpy()} if r.zone_betas is not None else {})}
                 self._log_exposures(step, extra["s"], extra["s_init"])
             elif rung2:
                 r = runner.rung2
