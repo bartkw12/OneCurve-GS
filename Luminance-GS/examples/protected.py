@@ -27,6 +27,8 @@ FINISHED = [RESULTS / p for p in (
     "rung3/summary", "rung3/summary_h1", "overexp/summary_m6",
     # M6 A2, the long replay (since 2026-11-28)
     "rung3/replay_long",
+    # M6b: the preview holding plan 4.4's pre-registered predictions (logged 2026-12-02 with its sha256)
+    "rung3b/preview",
 )]
 
 
