@@ -1780,3 +1780,43 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart commits the plan with this entry.
   - Then M6b step 2 (code and unit tests).
   - A3's script (`examples/oracle_budget.py`; plan section 7) is written while M6b's batch runs, or earlier if the CPU is free; it never edits a file the trainer imports.
+
+### 2026-12-02: M6b step 2: Rung 3b code behind `--rung3_target` and `--rung3_curves`; unit tests and the CUDA check pass
+
+- **Rung / type:** Rung 3b (M6b) · code. As pre-registered ("M6b step 1"); `M6b_rung3b_plan.md` section 3, tests 1–2.
+- **What was done:**
+  - **`rung3.py`:**
+    - `zone_mean`, `anchor_beta`, `anchor_view` and `anchor_targets` (plan 2.1: bisection on ln β in [−6, 6], 80 halvings, float64, T* cast once to float32);
+    - `build_zones(..., target)`: `anchored` replaces the targets by T* and adds `betas`; `zone` returns M6's dict unchanged;
+    - `ZoneExposureCurve(..., curves, target)`: `tied` uses one θ [1, K] for both zones; `zone_betas` is a non-persistent buffer; `M` now counts zones; `summary()` gains `target`, `curves` and `zone_betas`.
+  - **`simple_trainer_ours.py`:** `Config.rung3_target` (`zone`/`anchored`) and `Config.rung3_curves` (`free`/`tied`), both `Literal`s; the refusal without `--rung3_zones 2`; `build_rung3` passes both and prints the β medians and ranges.
+  - **Other files:**
+    - `diagnostics.MODEL_DEFAULTS` and `rescore_runs.MODEL_FLAGS` gain both flags; the npz gains `rung3_target`, `rung3_curves` and `zone_betas`;
+    - `run_rung0.py`: variants `rung3b` and `rung3bt`, both in `NOT_IN_RUNG0`;
+    - `test_rung3.py`: tests 10–16, and `--cuda` in three configurations;
+    - docs: `curve_estimation.md` ("Rung 3b as built"), `CLAUDE.md` (flags, repo map) and the plan's status.
+- **Reproduce:** branch `main`, commit `2746269` plus uncommitted changes to the six `examples/` files above. From `examples/`:
+  - `python test_rung3.py`, `python test_rung3.py --cuda`, `python test_rung2.py`;
+  - check runs: `run_rung0.py --root <scratchpad>/m6b_check --variants rung3b rung3bt --scenes buu --seeds 0 --max_steps 300`, then `rescore_runs.py --root <same> --ref_root ../results/rung0`.
+- **Results (measured; console output and the scratchpad run files):**
+  - **Unit tests: `test_rung3.py` 16/16 (M6's 9 unchanged), and `test_rung2.py` 16/16.**
+    - Decomposition: max |Σ_m π_m T_m − T| is 7.6e-8 (synthetic) and 1.0e-7 (buu).
+    - Anchoring: |μ(T*) − μ(T)| at most 2.2e-16 in float64 and 1.1e-8 after the cast.
+    - On buu's training photos β_sh is 1.99 (1.72–2.81) and β_lit 0.37 (0.33–0.41), step 0's values.
+    - Tied curves against Rung 2: the gradients agree to 3.0e-8 (relative), with M6's targets and with Rung 2 fitted to Σ_m π_m T*_m. The losses differ by a constant (drift 1.5e-8); the pseudo-targets differ by 3.0e-8.
+    - Also checked: w ≡ ½ gives β = 1 (to 2.2e-16); empty zones, the no-root case, refusals, determinism, and the state round trip.
+  - **CUDA check:** GPU against CPU within 2.4e-7 in all three configurations (zone/free, anchored/free, anchored/tied). M6's configuration gives its step-2 values (1.2e-7, 1.8e-7, 1.5e-8).
+  - **Trainer refusals (buu data):**
+    - `--rung3_target anchored` and `--rung3_curves tied` without two zones exit with the message, though the TensorBoard event file is already written, as for M6's refusals;
+    - `--rung3_target global` is refused by tyro.
+    - The runner refuses `rung3b` in `results/rung0`.
+  - **300-step check runs** (buu, seed 0; scratchpad, not the plan's smokes):
+    - `rung3b`: 87 curve parameters, θ (2, 32), split 0.0058; `rung3bt`: 55 parameters, θ (1, 32), identical zone curves. Both are strictly increasing, with |mean s| ≤ 2.7e-9.
+    - The stored betas and `zone_targets` equal a CPU rebuild from `rung2_preview.load_set` bit for bit, so the preview sees the trainer's targets.
+    - The re-score's val PSNR equals the training eval (8.6778 and 8.6894). The new state and npz keys are present; there is no `F_grid` or `curve_global`.
+    - 0.57 and 0.53 min.
+- **Takeaway:** Rung 3b and its control are built. The default path's unit tests and M6's CUDA values are unchanged; test 3 (step 3) checks the default training path bit for bit.
+- **Next:** step 3:
+  - regression smokes (`rung3` against `smoke_m6`, `rung2id` against `smoke_e5`) and the plan's smokes;
+  - `rung2_replay.py --mode rung3b` (the preview, which must reproduce step 0's replay within 1e-6);
+  - the preview's predictions and sha256 logged, then Bart's OK on the batch.
