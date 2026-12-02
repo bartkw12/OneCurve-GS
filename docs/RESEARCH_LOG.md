@@ -1688,3 +1688,58 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - **D5:** the experiment freeze moves from Sat 5 Dec to **Mon 7 Dec** (`CLAUDE.md` updated).
 - **Takeaway:** the plan is sound, and with the control it is a clean 2×2 test of M6's explanation. *Inferred:* the likely outcome is explanatory rather than a performance gain. Locality's own contrast effect with anchored targets (`rung3b` − tied control) is 75–95% smaller than M6's (`rung3` − `rung2id`) in the decision scenes.
 - **Next:** Bart reviews section 4 and the A3 plan. Then step 1 (the decision entry, H4b and H4c in `CLAUDE.md`, the commit) before any 3b code.
+
+### 2026-12-02: M6b step 1: Rung 3b design and readings pre-registered (H4b, H4c), before any M6b code or run
+
+- **Rung / type:** Rung 3b (M6b) · decision. Bart confirmed `M6b_rung3b_plan.md` section 4 as written, and D2–D4 and D6 as recommended. D1, D5, D7 and D8 are in "M6b step 0" (2026-12-01). No M6b code or run exists.
+- **Design (plan section 2):**
+  - **Flags:** `--rung3_target {zone, anchored}` and `--rung3_curves {free, tied}`, both acting only with `--rung3_zones 2`; the defaults are M6 exactly. Variants: `rung3b` (anchored) and `rung3bt` (anchored, tied).
+  - **Anchored targets:** per view k and zone m, T*_k,m = T_k,m^β_k,m.
+    - β is the root of μ_k,m(T_k,m^β) = μ_k,m(T_k). μ is the zone mean on M6's zone-weighted 1/4-size grey histogram, and T_k is the global HE target (D2).
+    - Bisection on ln β in [−6, 6], 80 halvings, float64, then cast. Built once on the CPU. An empty zone gets β = 1; a failed root stops the build.
+    - Everything else is `rung3`'s.
+  - **Tied control:** both zone curves share one θ [1, K].
+    - With zone targets it has `rung2id`'s gradients, because M6's zone targets decompose the global target.
+    - With anchored targets it fits one curve to their share-weighted average.
+  - **Parameters:** `rung3b` 2K + N + 1 (87–108); `rung3bt` K + N + 1 (55–76).
+- **The 2×2, paired by seed, seeds 0–2:**
+  - **Effects:** L_z = `rung3` − `rung2id` (M6); L_a = `rung3b` − `rung3bt`; A = `rung3bt` − `rung2id`.
+  - **Roots:** on LOM, `results/rung3b/` (D6) against `results/rung3/` and `results/rung2/`; on the varying set, all in `results/vexp/`.
+  - **Noise:** sqrt(mean of the arms' seed variances); for the four-arm interaction, sqrt(half the sum of the four variances). Real above 2×. Pooled is checked against pooled without shrub; shrub never decides.
+- **H4b (4.1):** "With each zone's histogram-equalisation target raised to the power that gives that zone the global target's mean brightness, letting the two curves separate (mixed per pixel by M6's fixed brightness-zone weights) changes quality relative to the same targets with the curves tied, on LOM or the varying set."
+  - M6's help rule and harms 1–4, applied to L_a.
+    - Harm 3: `rel_l1_pseudo` of `rung3b` against `rung3bt`, decision-scene mean above +20%.
+    - Harm 4: `rung3b`'s pooled leak above 0.1, or its slope outside −0.9 to −1.1.
+  - Verdict: helps, hurts, mixed or no effect. No direction predicted.
+- **H4c (4.2):** "M6's loss comes from the brightness allocation of its zone targets: when the targets give each zone the global target's mean brightness, letting the curves separate costs much less than it did in M6, on LOM and on the varying set."
+  - **Quantities:** R′ = 1 − L_a / L_z on pooled bm PSNR; the interaction I = L_a − L_z, per seed.
+  - **Explained:** on both sets, I > 2× noise and R′ ≥ 0.75 (D3).
+  - **Partly explained:** I > 2× noise on at least one set, and not "explained".
+  - **Not explained:** I not above 2× noise on either set ("worse" if below −2× on both).
+  - **Not testable:** the preview's manipulation check failed and the batch ran anyway.
+  - **Prediction: explained.** Basis (*inferred*, photo-only): with anchored targets, locality's own contrast effect is 75–95% smaller than M6's in the decision scenes ("M6b step 0").
+- **4.3 and 4.4:** bike's hue (fixes, fixes at a cost, no fix) and the saturation mechanism check, both on L_a. The 4.4 directions come from the preview (`rung3b` − `rung3bt`) and are logged with its sha256 before the batch.
+- **Stop rule (test 5; ask Bart before the batch if any holds):**
+  - a curve not strictly increasing;
+  - max |F_sh − F_lit| < 0.01 in every decision scene;
+  - s more than 0.05 stops RMS from the `rung2id` replay;
+  - `rung3b`'s lit/shadow ratio more than 0.05 below `rung2id`'s in a decision scene.
+  - **Built-in checks:** the preview reproduces step 0's replay within 1e-6, and tied `rung3` matches `rung2id` within 1e-4.
+- **Reported without a decision (4.5):**
+  - A, `rung3b` − `rung2id`, and R as first drafted;
+  - every metric, with `detach` as context;
+  - the exploratory H1 rule;
+  - the optional `over_exp` arm (D4: `rung3b` only, not attributed to locality);
+  - A3, separately.
+- **Limits stated before results (section 5):**
+  - the power anchors each zone's mean but keeps its saturation;
+  - 3b's split is 28–42% of M6's;
+  - `rung3bt` is a control, not a candidate;
+  - one configuration;
+  - seeds re-test mainly the 3DGS randomness.
+  - No default changes before the freeze (Mon 7 Dec).
+- **Reproduce:** branch `main`, commit `79f0545` plus the uncommitted step-1 edits (the plan's status, step 1 and section 11; `CLAUDE.md`). The design and readings are `Luminance-GS/Implementation_guides/M6b_rung3b_plan.md` sections 2 and 4.
+- **Next:**
+  - Bart commits the plan with this entry.
+  - Then Bart sets A3's predictions (logged), and step 2 starts: code and unit tests (plan section 3, tests 1–2).
+  - No run before the regression, the smokes, the preview (step 3) and Bart's OK on the batch (about 5 h, or 6.3 h with `over_exp`, *inferred*).
