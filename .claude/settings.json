@@ -59,7 +59,8 @@
       "Edit(/Luminance-GS/results/rung3/summary_h1/**)",
       "Edit(/Luminance-GS/results/overexp/summary_m6/**)",
       "Edit(/Luminance-GS/Implementation_guides/M6_results.md)",
-      "Edit(/Luminance-GS/results/rung3/replay_long/**)"
+      "Edit(/Luminance-GS/results/rung3/replay_long/**)",
+      "Edit(/Luminance-GS/results/rung3b/preview/**)"
     ]
   },
   "hooks": {
