@@ -1820,3 +1820,52 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - regression smokes (`rung3` against `smoke_m6`, `rung2id` against `smoke_e5`) and the plan's smokes;
   - `rung2_replay.py --mode rung3b` (the preview, which must reproduce step 0's replay within 1e-6);
   - the preview's predictions and sha256 logged, then Bart's OK on the batch.
+
+### 2026-12-02: M6b step 3: the default paths are unchanged, the smokes pass, and the preview passes its stop rule; plan 4.4's predicted directions fixed before the batch
+
+- **Rung / type:** Rung 3b (M6b) · code (tests) and experiment (photo-only curve replay), plus pre-registered predictions. `M6b_rung3b_plan.md` tests 3–5. No normal-light image was read, and no batch run exists.
+- **What was done:**
+  - **Smokes:** eight 300-step runs (buu, seed 0), all `ok` and re-scored against `results/rung0/buu_baseline_seed0`. The commands are plan section 6's four smoke commands, run into `results/rung3b/smoke_m6b/`, `results/rung3/smoke_m6b/`, `results/vexp/smoke_m6b/` and `results/overexp/smoke_m6b/`.
+  - **Checks:** a read-only scratchpad script compared the smokes with M6's and E5's.
+  - **New `rung2_replay.py --mode rung3b`** (the preview): `rung2id`, `rung3b`, `rung3bt` and tied `rung3` replayed 10k steps per scene with M6's machinery (seed 0, the same view order). LOM in full; the varying set for the exposure check.
+- **Reproduce:** branch `main`, commit `3b88d1e` plus the uncommitted `--mode rung3b` in `rung2_replay.py`. From `examples/`: the smoke commands, then `rescore_runs.py --root <each> --ref_root ../results/rung0`; then `python rung2_replay.py --mode rung3b` (574 s) → `results/rung3b/preview/`.
+- **Test 3, regression:** the curve side is identical to M6's and E5's smokes (max |Δ| 0) for `rung3` on LOM and on the varying set (against `smoke_m6`) and for `rung2id` (against `smoke_e5`).
+  - **Compared:** curves, heights, s, γ, shares and centres; `exposures_by_step.csv` (88 rows); every pseudo-target column (5 in `diagnostics/`, 21 in `rescore/`).
+  - The 3DGS side differs by at most 0.0017 dB of validation PSNR (GPU nondeterminism, as in E5 and M6).
+- **Test 4, smokes:**
+  - `rung3b` has 87 curve parameters and `rung3bt` 55 (θ (1, 32), identical zone curves).
+  - All curves are strictly increasing, with |mean s| ≤ 2.2e-8.
+  - The betas and `zone_targets` equal a CPU rebuild bit for bit on LOM, the varying set and `over_exp`, and the npz betas equal the state's.
+  - The re-score equals the training eval.
+  - 0.50–0.57 min per run, against `rung3`'s 0.50–0.52. The last two runs overlapped a 30-s test of the preview mode.
+- **Test 5, preview: the stop rule passes.**
+  - Every curve is strictly increasing on both sets.
+  - `rung3b`'s split is 0.049–0.161 on LOM (no collapse).
+  - s RMS against the `rung2id` replay is at most 0.0199 (`rung3b`) and 0.0324 (`rung3bt`) stops, both on varying-set buu (limit 0.05).
+  - The manipulation check passes: `rung3b`'s ratio minus `rung2id`'s is −0.040 (buu), +0.054, −0.042, −0.014 (limit −0.05).
+- **Built-in checks: pass.**
+  - The `rung2id` replay reproduces M6's preview exactly (objective and ratio |Δ| = 0).
+  - The replays reproduce step 0's printed numbers: gaps ≤ 4.7e-4 for 3-decimal values and ≤ 0.5 at ×255.
+  - Tied `rung3` matches the `rung2id` replay's F within 1.2e-7.
+  - **Plan deviation (rule 8):** the plan said "within 1e-6" for step 0. Step 0 printed rounded values only, so this check ran at that precision (0.6 of the last digit).
+- **Pre-registration record:** `results/rung3b/preview/numbers.json`, sha256 `80a23e912a4169184998abba6ebf5ae26c622073555f604599d5ea5306af0787`. `--mode rung3b` of the analysis will check it.
+- **Predicted directions (plan 4.4, on `rung3b` − `rung3bt`; LOM; source `results/rung3b/preview/tables.md`):**
+
+  | scene | Δ sat, chromatic pixels | prediction (val sat ratio) | lit/shadow: rung2id / rung3 (M6) / rung3bt / rung3b | split |
+  |---|---|---|---|---|
+  | buu | +0.039 | up | 1.544 / 1.231 / 1.550 / 1.504 | 0.161 |
+  | chair | +0.030 | up | 1.568 / 1.267 / 1.678 / 1.622 | 0.107 |
+  | sofa | +0.036 | up | 1.558 / 1.238 / 1.595 / 1.516 | 0.156 |
+  | bike | −0.001 | no prediction | 1.292 / 1.124 / 1.288 / 1.279 | 0.049 |
+  | shrub (reported only) | +0.001 | – | 1.280 / 1.132 / 1.283 / 1.276 | 0.033 |
+
+  - **Hue:** bike's hue drift changes by −0.34° (`rung3b` − `rung3bt`), below the 1° minimum, so there is **no hue prediction**.
+  - **Also measured:**
+    - no view of any model has its shadow zone brighter than its lit zone;
+    - γ of `rung3b` and `rung3bt` agree (buu 0.1546 / 0.1546; `rung2id` 0.1647);
+    - the betas are as step 0's (buu β_sh 1.99, range 1.72–2.81).
+- **Protected:** `results/rung3b/preview/` was added to `protected.FINISHED`, CLAUDE.md rule 6 and the `ask` list. A re-run of the preview now refuses (exit 1), and the file's sha256 is unchanged.
+- **Takeaway:**
+  - Rung 3b behaves as planned. `rung3b` differs from its tied control by a split of 0.05–0.16 and lowers the lit/shadow ratio by 0.007–0.079, against M6's 0.15–0.32.
+  - *Inferred:* the saturation change against the control is small but positive in buu, chair and sofa.
+- **Next:** Bart's OK on the batch (step 4). It is 60 runs, about 5 h, or about 75 runs and 6.3 h with `over_exp` (*inferred* from M6's minutes), so it needs the stay-awake helper. Then `rung2_ablation.py --mode rung3b`, with the sha256 above as a constant, is written during the batch.
