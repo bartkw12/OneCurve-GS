@@ -29,6 +29,18 @@ Conventions
   M K + N + 1. Only the shape prior "F" is supported (the trainer refuses the others).
 - Method names differ from ExposureCurve's on purpose (F_zones, zone_heights, composed_curves): a Rung 2 code path
   that is handed this model stops with an AttributeError instead of misreading a [M, ...] array as one curve.
+
+M6b (Implementation_guides/M6b_rung3b_plan.md section 2; pre-registered 2026-12-02): two options whose defaults are M6
+exactly ("zone", "free"); the trainer passes them as --rung3_target and --rung3_curves.
+- target "anchored" (build_zones(target=...); variant rung3b): each zone target is raised to the power beta that gives
+  that zone the global target's mean brightness, T*_k,m = T_k,m ^ beta_k,m with mu_k,m(T_k,m ^ beta) = mu_k,m(T_k), where
+  mu_k,m(f) = sum_b h_k,m(b) f(b) / sum_b h_k,m(b) on M6's zone-weighted histograms and T_k is the view's global target
+  (zone_histograms with all-ones weights: Rung 2's target bit for bit). beta is found by bisection on ln beta in [-6, 6],
+  80 halvings, float64, and T* is cast once to float32. A zone whose share in a view is below 1e-6 keeps beta = 1; a view
+  and zone with no root stops the build.
+- curves "tied" (ZoneExposureCurve(curves=...); the control rung3bt): one theta [1, K] serves every zone. M6's zone
+  targets decompose the global target (sum_m pi_m T_m = T), so with them this is Rung 2's curve loss plus a constant:
+  rung2id's gradients. With anchored targets it fits one curve to sum_m pi_m T*_m.
 """
 
 import math
@@ -43,6 +55,11 @@ from rung2 import GAMMA_X_FLOOR, LN2, N_BINS, curve_loss, hist_target, interp, t
 
 MIN_ZONE_GAP = 0.05   # c_2 - c_1 below this (stops) and the zones would not separate (plan 2.4)
 HIST_SCALE = 0.25     # the 1/4-size grid of HistogramPriorLoss.compute_histogram_equalization
+TARGETS = ("zone", "anchored")   # M6b: M6's zone targets, or each raised to the power matching the global zone mean
+CURVES = ("free", "tied")        # M6b: one curve per zone (M6), or one curve shared by every zone (the control)
+BETA_LOG_RANGE = 6.0             # M6b: bisection on ln beta in [-6, 6], i.e. beta from 0.0025 to 403
+BETA_HALVINGS = 80
+EMPTY_ZONE = 1e-6                # M6b: a zone with a smaller share in a view keeps beta = 1 (its loss weight is ~0)
 Index = Union[int, Tensor]
 
 
@@ -112,12 +129,80 @@ def zone_constants(images: Sequence[Tensor], weights: Tensor) -> Dict[str, Tenso
     return {"targets": torch.stack(targets), "shares": torch.stack(shares)}
 
 
-def build_zones(images: Sequence[Tensor], s_init: Tensor, blur: int = 16, zones: int = 2) -> Dict[str, Tensor]:
+def zone_mean(h: np.ndarray, f: np.ndarray) -> float:
+    """M6b: mu(f) = sum_b h(b) f(b) / sum_b h(b), the mean of a curve f on the 255-point grid over a histogram h (both
+    float64; bin b <-> grid point b, the pairing the curve loss uses)."""
+    return float((h * f).sum() / h.sum())
+
+
+def anchor_beta(h: np.ndarray, t_zone: np.ndarray, goal: float) -> float:
+    """M6b: the beta > 0 with zone_mean(h, t_zone ** beta) = goal, by bisection on ln beta in [-6, 6] (80 halvings,
+    float64; deterministic). zone_mean(h, t_zone ** beta) falls as beta grows; ValueError if the goal is not bracketed."""
+    def excess(u: float) -> float:
+        return zone_mean(h, t_zone ** math.exp(u)) - goal
+
+    lo, hi = -BETA_LOG_RANGE, BETA_LOG_RANGE
+    e_lo, e_hi = excess(lo), excess(hi)
+    if not e_lo > 0.0 > e_hi:
+        raise ValueError(f"no beta in [{math.exp(lo):.4g}, {math.exp(hi):.4g}] gives the zone mean {goal:.6f} "
+                         f"(zone means there {e_lo + goal:.6f} and {e_hi + goal:.6f})")
+    for _ in range(BETA_HALVINGS):
+        mid = 0.5 * (lo + hi)
+        if excess(mid) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return math.exp(0.5 * (lo + hi))
+
+
+def anchor_view(img: Tensor, weights: Tensor, targets: Tensor) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """M6b, one view: the anchored targets T*_m = T_m ** beta_m [M, 255] (float64, before the cast), beta [M] and the goals
+    mu_m(T) [M] (NaN for an empty zone), from the photo img [1, H, W, 3], its weight maps [M, H, W] and its zone
+    targets [M, 255] (M6's). T is the view's global target: zone_histograms with all-ones weights, which reproduces
+    torch.histc's counts and so Rung 2's target bit for bit."""
+    t_glob = zone_targets(zone_histograms(img, torch.ones(1, *img.shape[1:3]))[0])[0].double().numpy()
+    hists, shares = zone_histograms(img, weights)
+    hists, t_zone = hists.double().numpy(), targets.detach().double().cpu().numpy()
+    t_star, betas, goals = t_zone.copy(), np.ones(t_zone.shape[0]), np.full(t_zone.shape[0], np.nan)
+    for m in range(t_zone.shape[0]):
+        if float(shares[m]) < EMPTY_ZONE:
+            continue  # beta = 1 and M6's target (a zone with no pixels has the all-zero target)
+        goals[m] = zone_mean(hists[m], t_glob)
+        try:
+            betas[m] = anchor_beta(hists[m], t_zone[m], goals[m])
+        except ValueError as e:
+            raise ValueError(f"zone {m}: {e}") from None
+        t_star[m] = t_zone[m] ** betas[m]
+    return t_star, betas, goals
+
+
+def anchor_targets(images: Sequence[Tensor], weights: Tensor, targets: Tensor) -> Tuple[Tensor, Tensor]:
+    """M6b: the anchored targets T* [N, M, 255] (float32, cast once) and beta [N, M] (float64) of every view, from the
+    photos, their weight maps [N, M, H, W] and M6's zone targets [N, M, 255]. ValueError names the view with no root."""
+    t_star, betas = [], []
+    for k, (img, w, t) in enumerate(zip(images, weights, targets)):
+        try:
+            ts, b, _ = anchor_view(img, w, t)
+        except ValueError as e:
+            raise ValueError(f"anchored targets, view {k}: {e}") from None
+        t_star.append(ts)
+        betas.append(b)
+    return torch.tensor(np.stack(t_star), dtype=torch.float32), torch.tensor(np.stack(betas), dtype=torch.float64)
+
+
+def build_zones(images: Sequence[Tensor], s_init: Tensor, blur: int = 16, zones: int = 2,
+                target: str = "zone") -> Dict[str, Tensor]:
     """The zone constants of a run, from its training photos (each [1, H, W, 3] in [0, 1], in s_init's order, all one
     size) and initial exposures s_init [N]: weights [N, M, H, W] (float32), targets [N, M, 255], shares [N, M],
-    centres [2] (float64; NaN for M = 1). zones = 1 gives weight 1 everywhere (Rung 2; tests only)."""
+    centres [2] (float64; NaN for M = 1). zones = 1 gives weight 1 everywhere (Rung 2; tests only).
+    M6b: target "anchored" replaces the targets by anchor_targets' T* and adds betas [N, M] (float64); "zone" (the
+    default) returns M6's dict unchanged."""
     if zones not in (1, 2):
         raise ValueError(f"zones must be 1 or 2, got {zones}")
+    if target not in TARGETS:
+        raise ValueError(f"unknown zone target {target!r}; expected one of {TARGETS}")
+    if target != "zone" and zones != 2:
+        raise ValueError(f"target {target!r} needs two zones")
     s = s_init.detach().double().cpu().tolist()
     if len(s) != len(images):
         raise ValueError(f"{len(images)} photos but {len(s)} exposures")
@@ -137,26 +222,40 @@ def build_zones(images: Sequence[Tensor], s_init: Tensor, blur: int = 16, zones:
         w_lit = torch.stack([lit_weight(g, c1, c2) for g in guides])                 # [N, H, W]
         weights = torch.stack([1.0 - w_lit, w_lit], dim=1)                           # [N, 2, H, W]: shadow, lit
         c = torch.tensor([c1, c2], dtype=torch.float64)
-    return {"weights": weights, **zone_constants(images, weights), "centres": c}
+    out = {"weights": weights, **zone_constants(images, weights), "centres": c}
+    if target == "anchored":
+        out["targets"], out["betas"] = anchor_targets(images, weights, out["targets"])
+    return out
 
 
 # ------------------------------------------------------------------ the model
 class ZoneExposureCurve(torch.nn.Module):
     """Rung 3: L_k(x, p) = sum_m w_m(p) F_m(min(1, 2^{s_k} x)) with M shared monotone curves F_m on Rung 2's knots, one
     exposure s_k per view and one shape-prior gamma. The zone constants of build_zones are buffers: centres, targets and
-    shares persistent (saved in curve_state.pt and checked at re-score), the weight maps not (rebuilt in build)."""
+    shares persistent (saved in curve_state.pt and checked at re-score), the weight maps not (rebuilt in build).
+    M6b: curves "tied" makes every F_m the same curve (theta [1, K]); target names the zone targets the constants hold
+    ("anchored": T*, with the build's betas as a non-persistent buffer, so curve_state.pt keeps M6's keys)."""
 
     def __init__(self, knots: Tensor, h_init: Tensor, s_init: Tensor, zones: Dict[str, Tensor], prior: str = "F",
-                 blur: int = 16):
+                 blur: int = 16, curves: str = "free", target: str = "zone"):
         super().__init__()
         if prior != "F":
             raise ValueError(f"Rung 3 supports only the shape prior 'F', got {prior!r}")
+        if curves not in CURVES:
+            raise ValueError(f"unknown zone curves {curves!r}; expected one of {CURVES}")
+        if target not in TARGETS:
+            raise ValueError(f"unknown zone target {target!r}; expected one of {TARGETS}")
+        if (target == "anchored") != ("betas" in zones):
+            raise ValueError(f"target {target!r} does not match the zone constants "
+                             f"({'with' if 'betas' in zones else 'without'} betas)")
         if h_init.numel() != knots.numel():
             raise ValueError(f"{h_init.numel()} heights for {knots.numel()} knots")
         N, M = zones["targets"].shape[:2]
         if s_init.numel() != N or zones["weights"].shape[:2] != (N, M) or zones["shares"].shape != (N, M):
             raise ValueError("zone constants and exposures do not agree in N or M")
-        self.prior, self.blur = prior, int(blur)
+        if "betas" in zones and zones["betas"].shape != (N, M):
+            raise ValueError(f"betas {tuple(zones['betas'].shape)} do not match {(N, M)}")
+        self.prior, self.blur, self.curves, self.target = prior, int(blur), curves, target
         self.register_buffer("knots", knots.detach().clone().float())
         self.register_buffer("grid", torch.linspace(0, 1, N_BINS))
         self.register_buffer("s_init", s_init.detach().clone().float().reshape(-1))
@@ -164,13 +263,18 @@ class ZoneExposureCurve(torch.nn.Module):
         self.register_buffer("zone_targets", zones["targets"].detach().clone().float())
         self.register_buffer("zone_shares", zones["shares"].detach().clone().float())
         self.register_buffer("weights", zones["weights"].detach().clone().float(), persistent=False)
-        self.theta = torch.nn.Parameter(theta_from_heights(h_init).repeat(M, 1).to(self.knots.device))  # [M, K]
+        # M6b: the build's betas, for the state and npz only (not persistent: zone_targets already holds T*)
+        betas = zones["betas"].detach().clone().double() if "betas" in zones else None
+        self.register_buffer("zone_betas", betas, persistent=False)
+        n_theta = 1 if curves == "tied" else M  # M6b: one curve shared by every zone, or one per zone (M6)
+        self.theta = torch.nn.Parameter(theta_from_heights(h_init).repeat(n_theta, 1).to(self.knots.device))  # [., K]
         self.s = torch.nn.Parameter(self.s_init.clone())
         self.rho = torch.nn.Parameter(torch.zeros((), device=self.knots.device))  # gamma = 1 at the start
 
     @property
     def M(self) -> int:
-        return self.theta.shape[0]
+        """The number of zones (with tied curves, theta has one row but there are still M zones)."""
+        return self.zone_targets.shape[1]
 
     @property
     def K(self) -> int:
@@ -181,16 +285,19 @@ class ZoneExposureCurve(torch.nn.Module):
         return self.s.numel()
 
     def n_params(self) -> int:
-        return self.M * self.K + self.N + 1
+        """M K + N + 1, or K + N + 1 with tied curves."""
+        return self.theta.numel() + self.N + 1
 
     def f_params(self) -> list:
         """The curves' side (theta of both curves and the prior's rho), which shares F's learning rate."""
         return [self.theta, self.rho]
 
     def zone_heights(self) -> Tensor:
-        """[M, K+1]: each F_m at the knots, [0, c / c_K] with c = cumsum(softplus(theta_m))."""
+        """[M, K+1]: each F_m at the knots, [0, c / c_K] with c = cumsum(softplus(theta_m)). M6b, tied curves: the one
+        row of theta, expanded to every zone (gradient from every zone reaches it)."""
         c = torch.cumsum(nnf.softplus(self.theta), dim=-1)
-        return torch.cat([c.new_zeros(c.shape[0], 1), c / c[:, -1:]], dim=1)
+        h = torch.cat([c.new_zeros(c.shape[0], 1), c / c[:, -1:]], dim=1)
+        return h if h.shape[0] == self.M else h.expand(self.M, -1)
 
     def F_zones(self, y: Tensor) -> Tensor:
         """[M, *y.shape]: every curve at y in [0, 1]; gradient to theta."""
@@ -274,8 +381,12 @@ class ZoneExposureCurve(torch.nn.Module):
     def summary(self) -> Dict[str, object]:
         """Plain numbers for json (the diagnostics' rung2_state.json). Per-zone arrays only under new keys (no "heights",
         no "F_grid"), so a single-curve reader stops instead of misreading them (plan 2.5)."""
-        return {"K": self.K, "N": self.N, "zones": self.M, "n_params": self.n_params(), "prior": self.prior,
-                "gamma": float(self.gamma()), "knots": self.knots.cpu().tolist(),
-                "heights_zones": self.zone_heights().cpu().tolist(), "F_strictly_increasing": self.strictly_increasing(),
-                "s_init": self.s_init.cpu().tolist(), "s_final": self.s.cpu().tolist(), "mean_s": float(self.s.mean()),
-                "blur": self.blur, "centres": self.centres.cpu().tolist(), "zone_shares": self.zone_shares.cpu().tolist()}
+        out = {"K": self.K, "N": self.N, "zones": self.M, "n_params": self.n_params(), "prior": self.prior,
+               "gamma": float(self.gamma()), "knots": self.knots.cpu().tolist(),
+               "heights_zones": self.zone_heights().cpu().tolist(), "F_strictly_increasing": self.strictly_increasing(),
+               "s_init": self.s_init.cpu().tolist(), "s_final": self.s.cpu().tolist(), "mean_s": float(self.s.mean()),
+               "blur": self.blur, "centres": self.centres.cpu().tolist(), "zone_shares": self.zone_shares.cpu().tolist(),
+               "target": self.target, "curves": self.curves}  # M6b
+        if self.zone_betas is not None:
+            out["zone_betas"] = self.zone_betas.cpu().tolist()  # M6b: [N][M]
+        return out
