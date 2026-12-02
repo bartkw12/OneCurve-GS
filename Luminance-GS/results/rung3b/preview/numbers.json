@@ -1,0 +1,998 @@
+{
+ "meta": {
+  "date": "2026-12-02 15:35",
+  "seconds": 574,
+  "torch": "1.13.1",
+  "args": {
+   "mode": "rung3b",
+   "scenes": [
+    "buu",
+    "chair",
+    "sofa",
+    "bike",
+    "shrub"
+   ],
+   "steps": null,
+   "every": null,
+   "check_steps": 10000,
+   "seed": 0,
+   "threads": 2,
+   "out": null
+  },
+  "rung2_replay.py_sha256_16": "6040d186d772b877",
+  "rung2_preview.py_sha256_16": "160c4a67e8c2909b",
+  "rung2.py_sha256_16": "a91a269e3fe00074",
+  "rung3.py_sha256_16": "d8d973674f20d78e"
+ },
+ "lom": [
+  {
+   "scene": "buu",
+   "set": "lom",
+   "views": 22,
+   "F_sh_x255": [
+    42.4,
+    52.0,
+    63.8,
+    76.3,
+    123.2,
+    214.7,
+    231.2
+   ],
+   "F_lit_x255": [
+    44.4,
+    57.1,
+    75.2,
+    93.4,
+    118.3,
+    188.4,
+    231.8
+   ],
+   "F_tied_x255": [
+    43.0,
+    54.2,
+    69.0,
+    84.4,
+    120.9,
+    203.0,
+    231.5
+   ],
+   "F_rung2id_x255": [
+    42.2,
+    52.2,
+    66.1,
+    82.8,
+    118.8,
+    187.6,
+    230.0
+   ],
+   "split_rung3b": 0.16146373748779297,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.15463131666183472,
+   "gamma_rung3bt": 0.1545729786157608,
+   "gamma_rung2id": 0.16470451653003693,
+   "beta_sh": [
+    1.993256060732552,
+    1.7249900066873274,
+    2.8133152136799446
+   ],
+   "beta_lit": [
+    0.37453452864537856,
+    0.3293935559540575,
+    0.4108266736105103
+   ],
+   "zone_shares_mean": [
+    0.5350906848907471,
+    0.46490925550460815
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.018711227157983658,
+   "s_rms_rung3bt_vs_rung2id": 0.030771692836216172,
+   "s_move_rung3b": 0.020207126393306667,
+   "s_move_rung3bt": 0.032423200771026034,
+   "s_move_rung2id": 0.0025785538916062545,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.008139929734170437,
+   "objective_rung3bt": 0.008507255464792252,
+   "objective_rung2id": 0.00749548152089119,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07,
+   "increasing_rung3_tied": true,
+   "photo_sat_chroma": 0.5249087377040177,
+   "photo_hue_drift_deg": 0.0,
+   "photo_zone_sh_x255": 15.326471887528896,
+   "photo_zone_lit_x255": 31.665358340198342,
+   "photo_lit_over_sh": 2.066056596232323,
+   "photo_inverted_share": 0.0,
+   "rung2id_sat_chroma": 0.35545179232382834,
+   "rung2id_hue_drift_deg": 4.8766342134863585,
+   "rung2id_zone_sh_x255": 114.71657429906455,
+   "rung2id_zone_lit_x255": 177.14905752377078,
+   "rung2id_lit_over_sh": 1.544232458179457,
+   "rung2id_inverted_share": 0.0,
+   "rung3bt_sat_chroma": 0.35385481170579497,
+   "rung3bt_hue_drift_deg": 7.935370728109527,
+   "rung3bt_zone_sh_x255": 119.30939752269875,
+   "rung3bt_zone_lit_x255": 184.90236046639356,
+   "rung3bt_lit_over_sh": 1.549771973588381,
+   "rung3bt_inverted_share": 0.0,
+   "rung3b_sat_chroma": 0.3928118776075839,
+   "rung3b_hue_drift_deg": 6.159353050225885,
+   "rung3b_zone_sh_x255": 119.2383779517629,
+   "rung3b_zone_lit_x255": 179.33603155342016,
+   "rung3b_lit_over_sh": 1.504012673050361,
+   "rung3b_inverted_share": 0.0,
+   "d_sat_rung3b_vs_rung3bt": 0.038957065901788934,
+   "d_hue_rung3b_vs_rung3bt": -1.776017677883642,
+   "d_sat_rung3b_vs_rung2id": 0.03736008528375556,
+   "d_hue_rung3b_vs_rung2id": 1.2827188367395266,
+   "seconds": 66.9,
+   "rung3_lit_over_sh": 1.230902954263716,
+   "split_rung3": 0.3861677348613739,
+   "ratio_3b_minus_2id": -0.040219785129096186,
+   "ratio_3b_minus_3bt": -0.04575930053802013,
+   "ratio_3_minus_2id": -0.3133295039157411
+  },
+  {
+   "scene": "chair",
+   "set": "lom",
+   "views": 43,
+   "F_sh_x255": [
+    52.6,
+    65.7,
+    84.2,
+    118.5,
+    199.4,
+    230.4,
+    238.6
+   ],
+   "F_lit_x255": [
+    55.7,
+    69.0,
+    86.0,
+    108.9,
+    172.0,
+    229.7,
+    238.7
+   ],
+   "F_tied_x255": [
+    54.4,
+    67.6,
+    85.3,
+    113.1,
+    184.2,
+    229.9,
+    238.6
+   ],
+   "F_rung2id_x255": [
+    56.9,
+    71.6,
+    93.3,
+    120.8,
+    173.5,
+    229.4,
+    238.6
+   ],
+   "split_rung3b": 0.10741657018661499,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.10827666521072388,
+   "gamma_rung3bt": 0.10825750976800919,
+   "gamma_rung2id": 0.10862953960895538,
+   "beta_sh": [
+    2.9961993721012954,
+    2.7077153371118508,
+    3.3494185625001327
+   ],
+   "beta_lit": [
+    0.4322864713765118,
+    0.39606332521018545,
+    0.4604629615497175
+   ],
+   "zone_shares_mean": [
+    0.4390755891799927,
+    0.5609244108200073
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.004195597216872634,
+   "s_rms_rung3bt_vs_rung2id": 0.005036180997954797,
+   "s_move_rung3b": 0.0029397604396192646,
+   "s_move_rung3bt": 0.0036897117933516886,
+   "s_move_rung2id": 0.003105868725741433,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.006441254168748856,
+   "objective_rung3bt": 0.006554982624948025,
+   "objective_rung2id": 0.0057598017156124115,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07,
+   "increasing_rung3_tied": true,
+   "photo_sat_chroma": 0.37003995194182043,
+   "photo_hue_drift_deg": 0.0,
+   "photo_zone_sh_x255": 7.487035863707925,
+   "photo_zone_lit_x255": 17.361474783094817,
+   "photo_lit_over_sh": 2.3188715933967243,
+   "photo_inverted_share": 0.0,
+   "rung2id_sat_chroma": 0.22455478401771267,
+   "rung2id_hue_drift_deg": 4.272138433140127,
+   "rung2id_zone_sh_x255": 115.15050996181577,
+   "rung2id_zone_lit_x255": 180.5968895208004,
+   "rung2id_lit_over_sh": 1.5683550996056104,
+   "rung2id_inverted_share": 0.0,
+   "rung3bt_sat_chroma": 0.22037797360270137,
+   "rung3bt_hue_drift_deg": 6.651684539655255,
+   "rung3bt_zone_sh_x255": 111.2267943766228,
+   "rung3bt_zone_lit_x255": 186.63705848677213,
+   "rung3bt_lit_over_sh": 1.6779864917692777,
+   "rung3bt_inverted_share": 0.0,
+   "rung3b_sat_chroma": 0.2507081981705981,
+   "rung3b_hue_drift_deg": 5.114577523530005,
+   "rung3b_zone_sh_x255": 111.76646704590597,
+   "rung3b_zone_lit_x255": 181.2860527080159,
+   "rung3b_lit_over_sh": 1.622007543940313,
+   "rung3b_inverted_share": 0.0,
+   "d_sat_rung3b_vs_rung3bt": 0.03033022456789672,
+   "d_hue_rung3b_vs_rung3bt": -1.5371070161252502,
+   "d_sat_rung3b_vs_rung2id": 0.026153414152885412,
+   "d_hue_rung3b_vs_rung2id": 0.8424390903898775,
+   "seconds": 70.0,
+   "rung3_lit_over_sh": 1.2674378678341083,
+   "split_rung3": 0.34380513429641724,
+   "ratio_3b_minus_2id": 0.05365244433470262,
+   "ratio_3b_minus_3bt": -0.05597894782896473,
+   "ratio_3_minus_2id": -0.3009172317715021
+  },
+  {
+   "scene": "sofa",
+   "set": "lom",
+   "views": 29,
+   "F_sh_x255": [
+    46.9,
+    57.7,
+    71.1,
+    95.1,
+    185.2,
+    226.3,
+    236.0
+   ],
+   "F_lit_x255": [
+    51.2,
+    63.5,
+    79.7,
+    100.6,
+    149.6,
+    214.2,
+    236.0
+   ],
+   "F_tied_x255": [
+    49.7,
+    61.0,
+    75.5,
+    97.9,
+    168.1,
+    220.6,
+    235.8
+   ],
+   "F_rung2id_x255": [
+    47.2,
+    57.9,
+    72.0,
+    96.3,
+    152.7,
+    209.9,
+    234.0
+   ],
+   "split_rung3b": 0.15634357929229736,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.1246039867401123,
+   "gamma_rung3bt": 0.12443666905164719,
+   "gamma_rung2id": 0.1368366926908493,
+   "beta_sh": [
+    2.400533906742858,
+    2.276615965384706,
+    2.5970641424115257
+   ],
+   "beta_lit": [
+    0.3543615274815661,
+    0.3232783775426621,
+    0.39886180638507884
+   ],
+   "zone_shares_mean": [
+    0.519137442111969,
+    0.4808625876903534
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.010220945611164052,
+   "s_rms_rung3bt_vs_rung2id": 0.011312672698365424,
+   "s_move_rung3b": 0.008246771651253402,
+   "s_move_rung3bt": 0.009618794066396189,
+   "s_move_rung2id": 0.0025724736170088342,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.006955738645046949,
+   "objective_rung3bt": 0.007276108488440514,
+   "objective_rung2id": 0.006356339901685715,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07,
+   "increasing_rung3_tied": true,
+   "photo_sat_chroma": 0.577919934380321,
+   "photo_hue_drift_deg": 0.0,
+   "photo_zone_sh_x255": 11.117823978821779,
+   "photo_zone_lit_x255": 25.21691157386221,
+   "photo_lit_over_sh": 2.2681517194279768,
+   "photo_inverted_share": 0.0,
+   "rung2id_sat_chroma": 0.38854469208741377,
+   "rung2id_hue_drift_deg": 2.580396481724226,
+   "rung2id_zone_sh_x255": 118.21438637273064,
+   "rung2id_zone_lit_x255": 184.20505852534853,
+   "rung2id_lit_over_sh": 1.5582287755108664,
+   "rung2id_inverted_share": 0.0,
+   "rung3bt_sat_chroma": 0.4070077651243759,
+   "rung3bt_hue_drift_deg": 3.294451962645682,
+   "rung3bt_zone_sh_x255": 124.5349098228175,
+   "rung3bt_zone_lit_x255": 198.64109294167878,
+   "rung3bt_lit_over_sh": 1.5950635305738459,
+   "rung3bt_inverted_share": 0.0,
+   "rung3b_sat_chroma": 0.44259377572016795,
+   "rung3b_hue_drift_deg": 4.028758113402809,
+   "rung3b_zone_sh_x255": 125.5995629008474,
+   "rung3b_zone_lit_x255": 190.44346838161863,
+   "rung3b_lit_over_sh": 1.5162749294912852,
+   "rung3b_inverted_share": 0.0,
+   "d_sat_rung3b_vs_rung3bt": 0.03558601059579203,
+   "d_hue_rung3b_vs_rung3bt": 0.7343061507571269,
+   "d_sat_rung3b_vs_rung2id": 0.05404908363275418,
+   "d_hue_rung3b_vs_rung2id": 1.4483616316785826,
+   "seconds": 67.5,
+   "rung3_lit_over_sh": 1.2381067576316795,
+   "split_rung3": 0.37514978647232056,
+   "ratio_3b_minus_2id": -0.04195384601958119,
+   "ratio_3b_minus_3bt": -0.0787886010825607,
+   "ratio_3_minus_2id": -0.3201220178791868
+  },
+  {
+   "scene": "bike",
+   "set": "lom",
+   "views": 36,
+   "F_sh_x255": [
+    65.2,
+    84.3,
+    117.4,
+    188.3,
+    231.0,
+    239.4,
+    244.7
+   ],
+   "F_lit_x255": [
+    70.5,
+    91.4,
+    124.0,
+    178.4,
+    226.9,
+    238.4,
+    244.6
+   ],
+   "F_tied_x255": [
+    68.1,
+    88.0,
+    121.0,
+    183.3,
+    228.9,
+    238.9,
+    244.6
+   ],
+   "F_rung2id_x255": [
+    65.9,
+    84.9,
+    116.7,
+    176.3,
+    225.8,
+    237.6,
+    244.0
+   ],
+   "split_rung3b": 0.04919850826263428,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.07093498110771179,
+   "gamma_rung3bt": 0.07088255882263184,
+   "gamma_rung2id": 0.07449152320623398,
+   "beta_sh": [
+    1.9344484238686017,
+    1.7727372215440331,
+    2.034149174119624
+   ],
+   "beta_lit": [
+    0.4979503717589137,
+    0.4798558422972829,
+    0.521636606390844
+   ],
+   "zone_shares_mean": [
+    0.4849761426448822,
+    0.5150238871574402
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.0009675060900865151,
+   "s_rms_rung3bt_vs_rung2id": 0.0010873451137185786,
+   "s_move_rung3b": 0.00210849835688203,
+   "s_move_rung3bt": 0.0022485685798326917,
+   "s_move_rung2id": 0.001853085349258861,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.004551188554614782,
+   "objective_rung3bt": 0.004581032320857048,
+   "objective_rung2id": 0.004497146233916283,
+   "tied_rung3_minus_rung2id_max": 5.960464477539063e-08,
+   "increasing_rung3_tied": true,
+   "photo_sat_chroma": 0.6325372300135589,
+   "photo_hue_drift_deg": 0.0,
+   "photo_zone_sh_x255": 5.303878236251573,
+   "photo_zone_lit_x255": 9.11601217308392,
+   "photo_lit_over_sh": 1.7187446179998487,
+   "photo_inverted_share": 0.0,
+   "rung2id_sat_chroma": 0.36511737817337775,
+   "rung2id_hue_drift_deg": 10.399997990489942,
+   "rung2id_zone_sh_x255": 135.18059668441614,
+   "rung2id_zone_lit_x255": 174.71685029566288,
+   "rung2id_lit_over_sh": 1.2924698853308476,
+   "rung2id_inverted_share": 0.0,
+   "rung3bt_sat_chroma": 0.3569789762183058,
+   "rung3bt_hue_drift_deg": 10.976613281496741,
+   "rung3bt_zone_sh_x255": 140.32915068169436,
+   "rung3bt_zone_lit_x255": 180.6815836081902,
+   "rung3bt_lit_over_sh": 1.2875555986084917,
+   "rung3bt_inverted_share": 0.0,
+   "rung3b_sat_chroma": 0.3561432153199386,
+   "rung3b_hue_drift_deg": 10.639856238295133,
+   "rung3b_zone_sh_x255": 139.27282087504864,
+   "rung3b_zone_lit_x255": 178.1114526093006,
+   "rung3b_lit_over_sh": 1.2788672728119497,
+   "rung3b_inverted_share": 0.0,
+   "d_sat_rung3b_vs_rung3bt": -0.0008357608983672327,
+   "d_hue_rung3b_vs_rung3bt": -0.33675704320160804,
+   "d_sat_rung3b_vs_rung2id": -0.00897416285343916,
+   "d_hue_rung3b_vs_rung2id": 0.23985824780519138,
+   "seconds": 68.5,
+   "rung3_lit_over_sh": 1.1243330966561231,
+   "split_rung3": 0.17509901523590088,
+   "ratio_3b_minus_2id": -0.013602612518897939,
+   "ratio_3b_minus_3bt": -0.008688325796541996,
+   "ratio_3_minus_2id": -0.16813678867472448
+  },
+  {
+   "scene": "shrub",
+   "set": "lom",
+   "views": 30,
+   "F_sh_x255": [
+    71.4,
+    93.1,
+    127.9,
+    177.5,
+    224.3,
+    237.8,
+    244.1
+   ],
+   "F_lit_x255": [
+    75.7,
+    97.8,
+    130.1,
+    172.1,
+    218.1,
+    236.6,
+    244.0
+   ],
+   "F_tied_x255": [
+    73.6,
+    95.5,
+    129.1,
+    174.7,
+    221.2,
+    237.2,
+    244.0
+   ],
+   "F_rung2id_x255": [
+    73.8,
+    95.8,
+    128.6,
+    171.3,
+    218.0,
+    236.3,
+    243.7
+   ],
+   "split_rung3b": 0.032612502574920654,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.07440314441919327,
+   "gamma_rung3bt": 0.07439348101615906,
+   "gamma_rung2id": 0.07647015899419785,
+   "beta_sh": [
+    1.6991549553591185,
+    1.6279725754550596,
+    1.7989162779545467
+   ],
+   "beta_lit": [
+    0.6074644076601068,
+    0.5702217140557877,
+    0.6352482694940688
+   ],
+   "zone_shares_mean": [
+    0.4845634400844574,
+    0.515436589717865
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.0008779689940261486,
+   "s_rms_rung3bt_vs_rung2id": 0.0009141824609647702,
+   "s_move_rung3b": 0.00194802717839914,
+   "s_move_rung3bt": 0.001956102998041189,
+   "s_move_rung2id": 0.0016090425135965015,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.0037405495531857014,
+   "objective_rung3bt": 0.0037546835374087095,
+   "objective_rung2id": 0.0036588844377547503,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07,
+   "increasing_rung3_tied": true,
+   "photo_sat_chroma": 0.7002875438016969,
+   "photo_hue_drift_deg": 0.0,
+   "photo_zone_sh_x255": 5.5819169748574495,
+   "photo_zone_lit_x255": 10.325452510267496,
+   "photo_lit_over_sh": 1.8498040291133473,
+   "photo_inverted_share": 0.0,
+   "rung2id_sat_chroma": 0.4431924864972562,
+   "rung2id_hue_drift_deg": 4.475536764512676,
+   "rung2id_zone_sh_x255": 129.04547257721424,
+   "rung2id_zone_lit_x255": 165.13987383246422,
+   "rung2id_lit_over_sh": 1.2797029646557567,
+   "rung2id_inverted_share": 0.0,
+   "rung3bt_sat_chroma": 0.4468777462127453,
+   "rung3bt_hue_drift_deg": 4.602386933643704,
+   "rung3bt_zone_sh_x255": 130.4400023072958,
+   "rung3bt_zone_lit_x255": 167.357115149498,
+   "rung3bt_lit_over_sh": 1.2830198726555628,
+   "rung3bt_inverted_share": 0.0,
+   "rung3b_sat_chroma": 0.44738323456420986,
+   "rung3b_hue_drift_deg": 4.488242242192937,
+   "rung3b_zone_sh_x255": 130.2732046842575,
+   "rung3b_zone_lit_x255": 166.22013559937477,
+   "rung3b_lit_over_sh": 1.2759349553290076,
+   "rung3b_inverted_share": 0.0,
+   "d_sat_rung3b_vs_rung3bt": 0.000505488351464578,
+   "d_hue_rung3b_vs_rung3bt": -0.11414469145076644,
+   "d_sat_rung3b_vs_rung2id": 0.004190748066953687,
+   "d_hue_rung3b_vs_rung2id": 0.01270547768026109,
+   "seconds": 67.6,
+   "rung3_lit_over_sh": 1.132434180344436,
+   "split_rung3": 0.17109376192092896,
+   "ratio_3b_minus_2id": -0.0037680093267491443,
+   "ratio_3b_minus_3bt": -0.007084917326555251,
+   "ratio_3_minus_2id": -0.14726878431132073
+  }
+ ],
+ "vexp": [
+  {
+   "scene": "buu",
+   "set": "vexp",
+   "views": 22,
+   "F_sh_x255": [
+    36.9,
+    47.0,
+    59.6,
+    73.5,
+    123.4,
+    215.9,
+    232.7
+   ],
+   "F_lit_x255": [
+    41.3,
+    54.0,
+    71.8,
+    90.5,
+    116.4,
+    188.9,
+    233.2
+   ],
+   "F_tied_x255": [
+    39.1,
+    50.3,
+    65.4,
+    81.6,
+    120.1,
+    203.8,
+    232.9
+   ],
+   "F_rung2id_x255": [
+    37.6,
+    48.2,
+    62.7,
+    80.5,
+    117.9,
+    188.0,
+    231.5
+   ],
+   "split_rung3b": 0.16384398937225342,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.15544943511486053,
+   "gamma_rung3bt": 0.1553279459476471,
+   "gamma_rung2id": 0.16551131010055542,
+   "beta_sh": [
+    2.0574163943541484,
+    1.6265290882749013,
+    2.810719456231452
+   ],
+   "beta_lit": [
+    0.3764810623553205,
+    0.3283850128121417,
+    0.4135300954330144
+   ],
+   "zone_shares_mean": [
+    0.5329015851020813,
+    0.4670984148979187
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.0198582642124608,
+   "s_rms_rung3bt_vs_rung2id": 0.03236452040316591,
+   "s_move_rung3b": 0.021821980372179858,
+   "s_move_rung3bt": 0.0345101071641378,
+   "s_move_rung2id": 0.0058440661984707045,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.008384705521166325,
+   "objective_rung3bt": 0.008783884346485138,
+   "objective_rung2id": 0.0076953349635005,
+   "seconds": 46.3
+  },
+  {
+   "scene": "chair",
+   "set": "vexp",
+   "views": 43,
+   "F_sh_x255": [
+    48.8,
+    61.9,
+    81.6,
+    118.3,
+    200.6,
+    231.9,
+    239.7
+   ],
+   "F_lit_x255": [
+    50.6,
+    64.1,
+    82.5,
+    107.2,
+    172.7,
+    231.3,
+    239.8
+   ],
+   "F_tied_x255": [
+    49.9,
+    63.3,
+    82.3,
+    112.1,
+    185.0,
+    231.4,
+    239.7
+   ],
+   "F_rung2id_x255": [
+    53.3,
+    68.0,
+    90.4,
+    119.2,
+    174.3,
+    230.7,
+    239.7
+   ],
+   "split_rung3b": 0.10947275161743164,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.10768156498670578,
+   "gamma_rung3bt": 0.10764510929584503,
+   "gamma_rung2id": 0.10827132314443588,
+   "beta_sh": [
+    3.0089494268937202,
+    2.62581238456808,
+    3.385835921361984
+   ],
+   "beta_lit": [
+    0.4322443431140227,
+    0.3939591521404212,
+    0.4634186689414526
+   ],
+   "zone_shares_mean": [
+    0.43971771001815796,
+    0.5602823495864868
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.005979877952726324,
+   "s_rms_rung3bt_vs_rung2id": 0.0070399669688670586,
+   "s_move_rung3b": 0.0033602901265611766,
+   "s_move_rung3bt": 0.004378279671526421,
+   "s_move_rung2id": 0.0039164093038882505,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.006608150899410248,
+   "objective_rung3bt": 0.006740893237292767,
+   "objective_rung2id": 0.005912894383072853,
+   "seconds": 47.0
+  },
+  {
+   "scene": "sofa",
+   "set": "vexp",
+   "views": 29,
+   "F_sh_x255": [
+    42.1,
+    52.9,
+    67.0,
+    92.2,
+    183.9,
+    227.7,
+    237.0
+   ],
+   "F_lit_x255": [
+    45.3,
+    57.8,
+    75.0,
+    97.2,
+    146.9,
+    215.0,
+    237.0
+   ],
+   "F_tied_x255": [
+    44.2,
+    55.7,
+    71.2,
+    94.6,
+    165.9,
+    221.8,
+    236.9
+   ],
+   "F_rung2id_x255": [
+    41.8,
+    52.8,
+    68.0,
+    93.2,
+    150.6,
+    210.9,
+    235.2
+   ],
+   "split_rung3b": 0.16570883989334106,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.12585099041461945,
+   "gamma_rung3bt": 0.1257665902376175,
+   "gamma_rung2id": 0.13814470171928406,
+   "beta_sh": [
+    2.372001667103896,
+    2.1706864019932777,
+    2.642147822978829
+   ],
+   "beta_lit": [
+    0.35339816122967793,
+    0.3245297233152165,
+    0.39981273748775664
+   ],
+   "zone_shares_mean": [
+    0.5204935669898987,
+    0.4795064330101013
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.011188765125435136,
+   "s_rms_rung3bt_vs_rung2id": 0.01215908271937688,
+   "s_move_rung3b": 0.008178581286956381,
+   "s_move_rung3bt": 0.009699975009148907,
+   "s_move_rung2id": 0.004795791171570245,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.007278251461684704,
+   "objective_rung3bt": 0.007654219400137663,
+   "objective_rung2id": 0.006607569754123688,
+   "seconds": 46.6
+  },
+  {
+   "scene": "bike",
+   "set": "vexp",
+   "views": 36,
+   "F_sh_x255": [
+    64.3,
+    83.2,
+    117.3,
+    187.7,
+    231.5,
+    240.1,
+    245.1
+   ],
+   "F_lit_x255": [
+    69.4,
+    89.9,
+    123.0,
+    177.7,
+    227.4,
+    239.2,
+    245.0
+   ],
+   "F_tied_x255": [
+    67.0,
+    86.7,
+    120.3,
+    182.6,
+    229.5,
+    239.6,
+    245.0
+   ],
+   "F_rung2id_x255": [
+    64.5,
+    83.2,
+    115.7,
+    175.6,
+    226.4,
+    238.5,
+    244.4
+   ],
+   "split_rung3b": 0.04842245578765869,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.07055369019508362,
+   "gamma_rung3bt": 0.07050721347332001,
+   "gamma_rung2id": 0.07413536310195923,
+   "beta_sh": [
+    1.9255287334338926,
+    1.6239247214047754,
+    2.1110427368681335
+   ],
+   "beta_lit": [
+    0.49840910951397066,
+    0.4703893257768515,
+    0.5451947847972993
+   ],
+   "zone_shares_mean": [
+    0.48632732033729553,
+    0.5136726498603821
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.0015436813809908884,
+   "s_rms_rung3bt_vs_rung2id": 0.0016840900639607343,
+   "s_move_rung3b": 0.005624366529305401,
+   "s_move_rung3bt": 0.005573089622985297,
+   "s_move_rung2id": 0.005386298484593161,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.004665113985538483,
+   "objective_rung3bt": 0.004697236232459545,
+   "objective_rung2id": 0.0046083577908575535,
+   "seconds": 46.6
+  },
+  {
+   "scene": "shrub",
+   "set": "vexp",
+   "views": 30,
+   "F_sh_x255": [
+    69.8,
+    91.1,
+    126.1,
+    176.5,
+    224.9,
+    238.7,
+    244.5
+   ],
+   "F_lit_x255": [
+    74.0,
+    95.6,
+    127.9,
+    170.9,
+    218.4,
+    237.5,
+    244.4
+   ],
+   "F_tied_x255": [
+    72.0,
+    93.4,
+    127.0,
+    173.7,
+    221.7,
+    238.0,
+    244.4
+   ],
+   "F_rung2id_x255": [
+    72.1,
+    93.6,
+    126.4,
+    170.3,
+    218.4,
+    237.2,
+    244.1
+   ],
+   "split_rung3b": 0.033025383949279785,
+   "split_rung3bt": 0.0,
+   "gamma_rung3b": 0.07428929209709167,
+   "gamma_rung3bt": 0.07427264750003815,
+   "gamma_rung2id": 0.07637878507375717,
+   "beta_sh": [
+    1.704298888525717,
+    1.6179005443817704,
+    1.7881119417901676
+   ],
+   "beta_lit": [
+    0.6053745526715979,
+    0.5709622776797233,
+    0.6385936800539517
+   ],
+   "zone_shares_mean": [
+    0.48437270522117615,
+    0.5156272649765015
+   ],
+   "s_rms_rung3b_vs_rung2id": 0.0010220156023079635,
+   "s_rms_rung3bt_vs_rung2id": 0.0010684126545470332,
+   "s_move_rung3b": 0.004202348723024574,
+   "s_move_rung3bt": 0.004225761537162871,
+   "s_move_rung2id": 0.0038151330923404344,
+   "increasing_rung3b": true,
+   "increasing_rung3bt": true,
+   "increasing_rung2id": true,
+   "objective_rung3b": 0.0038267201744019985,
+   "objective_rung3bt": 0.003842454170808196,
+   "objective_rung2id": 0.003743121400475502,
+   "seconds": 46.7
+  }
+ ],
+ "checks": [
+  {
+   "scene": "buu",
+   "d_objective_rung2id_vs_m6": 0.0,
+   "d_ratio_rung2id_vs_m6": 0.0,
+   "step0_max_gap_3dec": 0.00046373748779296453,
+   "step0_max_gap_x255": 0.5,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07
+  },
+  {
+   "scene": "chair",
+   "d_objective_rung2id_vs_m6": 0.0,
+   "d_ratio_rung2id_vs_m6": 0.0,
+   "step0_max_gap_3dec": 0.00041657018661499234,
+   "step0_max_gap_x255": 0.5,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07
+  },
+  {
+   "scene": "sofa",
+   "d_objective_rung2id_vs_m6": 0.0,
+   "d_ratio_rung2id_vs_m6": 0.0,
+   "step0_max_gap_3dec": 0.0003435792922973635,
+   "step0_max_gap_x255": 0.5,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07
+  },
+  {
+   "scene": "bike",
+   "d_objective_rung2id_vs_m6": 0.0,
+   "d_ratio_rung2id_vs_m6": 0.0,
+   "step0_max_gap_3dec": 0.0004698853308475748,
+   "step0_max_gap_x255": 0.5,
+   "tied_rung3_minus_rung2id_max": 5.960464477539063e-08
+  },
+  {
+   "scene": "shrub",
+   "d_objective_rung2id_vs_m6": 0.0,
+   "d_ratio_rung2id_vs_m6": 0.0,
+   "step0_max_gap_3dec": 0.00038749742507934726,
+   "step0_max_gap_x255": 0.5,
+   "tied_rung3_minus_rung2id_max": 1.1920928955078125e-07
+  }
+ ],
+ "checks_applied": true,
+ "stop_reasons": [],
+ "verdict": "pass: the batch can be proposed",
+ "predictions": {
+  "rule": "M6b plan 4.4: saturation, a decision scene's preview change in mean pseudo-target saturation on chromatic pixels (rung3b - rung3bt) of at least 0.02 predicts the sign of its LOM validation saturation-ratio change (rung3b - rung3bt); hue, a bike preview hue-drift change (rung3b - rung3bt) of at least 1.0 deg predicts the direction of its LOM validation hue error (smaller drift -> lower error)",
+  "saturation": {
+   "buu": {
+    "delta": 0.038957065901788934,
+    "prediction": "+"
+   },
+   "chair": {
+    "delta": 0.03033022456789672,
+    "prediction": "+"
+   },
+   "sofa": {
+    "delta": 0.03558601059579203,
+    "prediction": "+"
+   },
+   "bike": {
+    "delta": -0.0008357608983672327,
+    "prediction": null
+   }
+  },
+  "hue": {
+   "bike": {
+    "delta_deg": -0.33675704320160804,
+    "prediction": null
+   }
+  }
+ }
+}
