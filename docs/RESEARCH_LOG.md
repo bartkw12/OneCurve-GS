@@ -1640,3 +1640,51 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - The numbers come from `results/rung3/replay_long/tables.md`.
 - **Also:** CLAUDE.md rule 6 notes the addendum. The file stays protected.
 - **Next:** M7, the final tables and figures; freeze on Sat 5 Dec.
+
+### 2026-12-01: M6b step 0: plan checked against the code; the anchored targets shift the average target, so a tied control is added; freeze moved to 7 Dec
+
+- **Rung / type:** Rung 3b (M6b) · decision (step 0 of `M6b_rung3b_plan.md`). No code, no runs.
+- **Why:** the plan (written in the project thread on 2026-12-01) asks for its code claims and its approximate quick check (section 1.3) to be checked before Bart settles its decisions.
+- **What was done:**
+  - Read every code path the plan names.
+  - Ran two read-only scripts, piped to the env's Python. Nothing was saved, and only the low-light training photos were read (no normal-light image):
+    1. the anchored targets of plan 2.1 with `rung2_preview.load_set` and `rung3.build_zones`, on LOM, the varying set and `over_exp`;
+    2. 10k-step replays on LOM with `rung2_replay`'s machinery (seed 0): `rung2id`, `rung3b` (T* in `replay_zones`) and a tied control (one Rung 2 curve fitted to Σ_m π_m T*_m).
+  - Revised `M6b_rung3b_plan.md` (status "step 0 done") and wrote `A3_oracle_budget_plan.md` (a draft).
+- **Reproduce:** branch `main`, commit `9808e28`, `examples/` clean; both plans untracked. The scripts are described in plan section 1.3. Test 5's preview will reproduce the replay numbers with saved outputs.
+- **Results** (measured; source: this session's script output; full tables in plan section 1.3):
+  - **Confirmed:**
+    - every code claim;
+    - the all-ones histogram gives Rung 2's target bit for bit (every view, 5 scenes, 3 sets);
+    - every β root exists, exact to 3e-16 in float64;
+    - the `rung2id` replay reproduces M6's protected preview (`results/rung3/preview/numbers.json`).
+  - **Quick check:** target-level numbers within 0.02, except bike's and shrub's global ratios (2.342 and 1.789, against 2.30 and 1.73) and shrub's β_sh median (1.70 against 1.66).
+
+  | scene | lit/shadow ratio: rung2id / rung3 / rung3b / tied control | split rung3 → rung3b | max \|F_tied − F_rung2id\| |
+  |---|---|---|---|
+  | buu | 1.544 / 1.231 / 1.504 / 1.550 | 0.386 → 0.161 | 0.070 |
+  | chair | 1.568 / 1.267 / 1.622 / 1.678 | 0.344 → 0.107 | 0.042 |
+  | sofa | 1.558 / 1.238 / 1.516 / 1.595 | 0.375 → 0.156 | 0.082 |
+  | bike | 1.292 / 1.124 / 1.279 / 1.288 | 0.175 → 0.049 | 0.029 |
+  | shrub | 1.280 / 1.132 / 1.276 / 1.283 | 0.171 → 0.033 | 0.017 |
+
+  - **Discrepancies (rule 8; corrected in the plan):**
+    - the approximation's fitted numbers were off by up to 0.064 (sofa's ratio; bike's split 0.049 against 0.106), so its "a gap above 0.03 means check the code" rule would have fired on correct code;
+    - the manipulation check passes with 0.008–0.010 to spare (buu −0.040, sofa −0.042; limit −0.05);
+    - plan 1.2's "the flattening … does not need locality" is wrong (New 1);
+    - test 1's 1e-9 anchoring tolerance holds only before the float32 cast;
+    - the planned β re-score check reads `rung2_state.json`, which `_load_run_state` never reads;
+    - a bool tie flag would not survive `rescore_runs`' `--flag value`, so the flag is `--rung3_curves {free, tied}`.
+  - **New 1:** M6's zone targets decompose the global target exactly, Σ_m π_m T_m = T (max deviation 1.2e-7).
+    - So M6 with tied curves has `rung2id`'s gradients: M6's whole change was letting the curves separate.
+    - The anchored targets do not decompose it (Σ_m π_m T*_m − T up to +0.16). The tied control moves F by up to 0.08 and chair's ratio to 1.678.
+    - So `rung3b` − `rung2id` mixes locality with a shifted average target.
+  - **New 2:** 1^β = 1, so each anchored zone target saturates near M6's level (shadow target reaches 0.99 at levels 14–35, global 22–42). F_sh is pulled up at the shadow zone's top (buu level 32: 215 against 188).
+- **Decisions (Bart, 2026-12-01):**
+  - **D7:** add the tied control `rung3bt` (`--rung3_curves tied`) on LOM and the varying set, 30 more runs.
+    - Section 4 is redrafted on the 2×2: H4b on `rung3b` − `rung3bt`; H4c on R′ = 1 − (`rung3b` − `rung3bt`)/(`rung3` − `rung2id`). The plan's comparisons are reported alongside.
+    - Bart confirms section 4 at step 1.
+  - **D8:** A3, an oracle error budget (least-squares fits of five curve classes to the training views' GT; CPU), runs only after M6b's step-1 commit and decides nothing.
+  - **D5:** the experiment freeze moves from Sat 5 Dec to **Mon 7 Dec** (`CLAUDE.md` updated).
+- **Takeaway:** the plan is sound, and with the control it is a clean 2×2 test of M6's explanation. *Inferred:* the likely outcome is explanatory rather than a performance gain. Locality's own contrast effect with anchored targets (`rung3b` − tied control) is 75–95% smaller than M6's (`rung3` − `rung2id`) in the decision scenes.
+- **Next:** Bart reviews section 4 and the A3 plan. Then step 1 (the decision entry, H4b and H4c in `CLAUDE.md`, the commit) before any 3b code.
