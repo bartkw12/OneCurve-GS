@@ -220,3 +220,34 @@ L_hist becomes L_curve: the MSE between F(min(1, 2^{s_k} x_b)) and CDF_k on the 
   - Each example view also gets `example_*_wlit.png`: input | w_lit | pseudo-target.
 - **Re-scoring:** `MODEL_FLAGS` and `MODEL_DEFAULTS` gain `rung3_zones` and `rung3_blur`.
 - **Checks (2026-11-26, research log "M6 step 2"):** `test_rung3.py` 9/9 and its `--cuda` check; `test_rung2.py` 16/16; the refusals; a 300-step check run with a re-score.
+
+## Rung 3b as built (M6b step 2, 2026-12-02)
+
+Two options on Rung 3, both needing `--rung3_zones 2`; their defaults are M6 exactly. Variants: `rung3b` (anchored targets) and `rung3bt` (anchored targets, tied curves: the control). Design and readings: `Luminance-GS/Implementation_guides/M6b_rung3b_plan.md`, pre-registered on 2026-12-02.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--rung3_target` | `zone` | `zone`: M6's zone targets. `anchored`: each raised to the power that gives its zone the global target's mean brightness |
+| `--rung3_curves` | `free` | `free`: one curve per zone (M6). `tied`: one curve shared by both zones |
+
+- **Anchored targets** (`rung3.anchor_targets`, called by `build_zones(..., target="anchored")` on the CPU):
+  - T*_k,m = T_k,m^β_k,m, where β solves μ_k,m(T_k,m^β) = μ_k,m(T_k);
+  - μ_k,m(f) = Σ_b h_k,m(b) f(b) / Σ_b h_k,m(b) on M6's zone-weighted histograms;
+  - T_k is the view's global target (`zone_histograms` with all-ones weights, which reproduces Rung 2's target bit for bit).
+  - **Root search:** bisection on ln β in [−6, 6], 80 halvings, float64; T* is cast once to float32.
+  - **Special cases:** a zone with share below 1e-6 in a view keeps β = 1. A view and zone with no root stops the build, naming both.
+  - **The betas** are a non-persistent buffer (`zone_betas`), so `curve_state.pt` keeps M6's keys. `zone_targets` holds T*, and the re-score's 1e-6 check covers it.
+- **Tied curves:** θ is [1, K], expanded to both zones; K + N + 1 parameters (55–76).
+  - M6's zone targets decompose the global target exactly (Σ_m π_m T_m = T; measured 1.2e-7 on LOM), so with them the zone loss is Rung 2's plus a constant, with the same gradients.
+  - With anchored targets the tied model fits one curve to Σ_m π_m T*_m.
+- **Why strings, not bools:** `rescore_runs.py` passes each `MODEL_FLAGS` entry on as `--flag value`, which suits a tyro `Literal` but not a tyro bool.
+- **Refused:** either option without `--rung3_zones 2` (`Runner.__init__`); other values (tyro); a failed root (build).
+- **Diagnostics and state:**
+  - `rung2_state.json` gains `target`, `curves` and, when anchored, `zone_betas` [N][M], through `ZoneExposureCurve.summary`.
+  - The npz gains `rung3_target`, `rung3_curves` and, when anchored, `zone_betas`.
+  - `MODEL_FLAGS` and `MODEL_DEFAULTS` gain `rung3_target` and `rung3_curves`.
+  - `build_rung3` prints the β medians and ranges.
+- **Checks (2026-12-02, research log "M6b step 2"):**
+  - `test_rung3.py` 16/16 (tests 10–16 are new) and `--cuda` in all three configurations; `test_rung2.py` 16/16;
+  - the refusals;
+  - 300-step check runs of `rung3b` and `rung3bt` with a re-score (scratchpad).
