@@ -4,9 +4,9 @@ Written on the evening of 2026-12-01 in the project thread, for Claude Code on B
 - **A second plan** (another project thread: the final model with E5's luminance mode, novel-view videos, a 50k-step 3DGS run) runs only after M6b's batch (Bart, 2026-12-01; section 8.2).
 - **Freeze:** Mon 7 Dec (Bart, 2026-12-01; D5).
 
-**Status: step 0 done (2026-12-01).**
-- **Settled by Bart:** D1, D5, D7 and D8.
-- **Wait for Bart's OK at step 1:** D2–D4, D6 and section 4.
+**Status: step 1 done (2026-12-02): design and readings pre-registered** (log entry "M6b step 1").
+- Bart settled D1, D5, D7 and D8 on 2026-12-01, and confirmed section 4 and D2–D4 and D6 on 2026-12-02.
+- Bart commits this plan with that entry before any 3b code.
 - No 3b code or run exists.
 
 **Labels:** every number is *measured* unless marked *inferred*.
@@ -554,7 +554,7 @@ On `over_exp` (if run): `--a_roots ../results/overexp --b_roots ../results/overe
 - Re-ran the quick check with the trainer's loader and added a faithful 10k replay (1.3).
 - Found the decomposition and the average-target confound (1.2), the saturation effect (1.3) and smaller gaps. Bart chose the control arm, A3 and the freeze date (section 11).
 
-**Step 1: log the decisions and readings, before any code.**
+**Step 1: log the decisions and readings, before any code.** **Done 2026-12-02** (log entry "M6b step 1"; section 4 confirmed by Bart as written).
 - One `/log-experiment` decision entry: the design (section 2, with Bart's choices on section 11) and section 4 as Bart confirms it, including H4c's prediction.
 - `CLAUDE.md`: H4b and H4c in the goal section; the Rung 3 row gets "3b planned".
 - **Bart commits this plan with that entry before any 3b code,** so the pre-registration has a git timestamp. A3's predictions are logged only after this commit.
@@ -646,10 +646,10 @@ Never keep `rung3b` on a set without `rung3bt`: the readings need both. Seeds ar
 | # | Decision | Recommended | Alternatives | Why |
 |---|---|---|---|---|
 | D1 | The Rung 3b design (**decided by Bart 2026-12-01: anchored**) | Anchored zone targets: each zone's HE target raised to the power that gives it the global target's zone mean (section 2) | Tie the zone curves to a global F (λ); blend zone and global targets (α); CLAHE-style clip limit | The only option that holds locality fixed and changes the brightness allocation with no free knob. The others shrink both factors together and need a tuned knob (1.4) |
-| D2 | The anchor statistic | The zone mean on the curve loss's grey histogram | The zone median; mean and spread (two numbers, needs a two-parameter family) | One number, solved exactly; it is the quantity M6's ratio measures, up to per-channel application |
-| D3 | H4c's "explained" threshold | R′ ≥ 0.75 on both sets, with the interaction beyond 2× noise | R′ ≥ 0.5 | Allows locality under the anchored targets up to a quarter of M6's loss (about 0.9 dB) while the allocation is still the main cause |
-| D4 | The `over_exp` arm | Include `rung3b` last, exploratory (15 runs, about 1.3 h) | Leave it out | M6 helped there although its targets flatten `over_exp` too (1.3), so 3b says where that gain came from. First to drop |
+| D2 | The anchor statistic (**confirmed by Bart 2026-12-02**) | The zone mean on the curve loss's grey histogram | The zone median; mean and spread (two numbers, needs a two-parameter family) | One number, solved exactly; it is the quantity M6's ratio measures, up to per-channel application |
+| D3 | H4c's "explained" threshold (**confirmed by Bart 2026-12-02**) | R′ ≥ 0.75 on both sets, with the interaction beyond 2× noise | R′ ≥ 0.5 | Allows locality under the anchored targets up to a quarter of M6's loss (about 0.9 dB) while the allocation is still the main cause |
+| D4 | The `over_exp` arm (**confirmed by Bart 2026-12-02**) | Include `rung3b` last, exploratory (15 runs, about 1.3 h) | Leave it out | M6 helped there although its targets flatten `over_exp` too (1.3), so 3b says where that gain came from. First to drop |
 | D5 | The freeze (**decided by Bart 2026-12-01: Mon 7 Dec**) | Mon 7 Dec | Keep Sat 5 Dec | Two extra days for two plans that share one GPU |
-| D6 | The LOM root | A new `results/rung3b/` for both new variants | `results/rung3/` | M6's root holds protected outputs and its own `runs.csv`; a new rung-level root keeps M6 untouched |
+| D6 | The LOM root (**confirmed by Bart 2026-12-02**) | A new `results/rung3b/` for both new variants | `results/rung3/` | M6's root holds protected outputs and its own `runs.csv`; a new rung-level root keeps M6 untouched |
 | D7 | The tied control (**decided by Bart 2026-12-01: `rung3bt` on LOM and the varying set**, with H4b on L_a and H4c on R′) | As decided | LOM only; no control | The anchored targets shift the average target (1.2). Without the control, H4b cannot attribute a change to locality |
 | D8 | A3, the oracle error budget (**decided by Bart 2026-12-01: run after the step-1 commit**) | As decided | Before the commit; not at all | It bounds what any local or colour model could gain with perfect targets. Running it after the commit means M6b's readings cannot be shaped by GT |
