@@ -35,7 +35,8 @@ REF_VARIANT, REF_SEED = "baseline", 0
 MODEL_FLAGS = ["dark_branch", "curve_model", "rung2_knots", "rung2_knot_spacing", "rung2_F_init", "rung2_s_init",
                "rung2_attach", "rung2_prior", "rung2_smooth_lambda", "rung2_lr_F", "rung2_lr_s",
                "rung2_color",  # E5
-               "rung3_zones", "rung3_blur"]  # M6
+               "rung3_zones", "rung3_blur",  # M6
+               "rung3_target", "rung3_curves"]  # M6b
 
 
 def final_ckpt(run_dir: Path) -> Path:
