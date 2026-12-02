@@ -217,6 +217,12 @@ class Config:
     # --curve_model rung2 with the identity init; rung3_blur = the guide's block size in pixels
     rung3_zones: int = 1
     rung3_blur: int = 16
+    # M6b (Implementation_guides/M6b_rung3b_plan.md; pre-registered 2026-12-02): Rung 3b, with --rung3_zones 2 only.
+    # rung3_target: "zone" = M6's zone-wise HE targets; "anchored" = each raised to the power that gives its zone the
+    # global target's mean brightness (variant rung3b). rung3_curves: "free" = one curve per zone (M6); "tied" = one
+    # curve shared by both zones (the control rung3bt). Strings, not bools, so rescore_runs can pass them as --flag value
+    rung3_target: Literal["zone", "anchored"] = "zone"
+    rung3_curves: Literal["free", "tied"] = "free"
 
     def adjust_steps(self, factor: float):
         self.eval_steps = [int(i * factor) for i in self.eval_steps]
@@ -368,6 +374,10 @@ class Runner:
         # M6 (plan 2.4): Rung 3 runs only in its pre-registered configuration; the rest is out of scope, so refused
         if cfg.rung3_zones not in (1, 2):
             raise SystemExit(f"--rung3_zones {cfg.rung3_zones}: only 1 (Rung 2) or 2 (Rung 3, M6)")
+        # M6b (plan 2.4): the anchored targets and the tied curves exist only with two zones
+        if cfg.rung3_zones != 2 and (cfg.rung3_target != "zone" or cfg.rung3_curves != "free"):
+            raise SystemExit(f"--rung3_target {cfg.rung3_target} / --rung3_curves {cfg.rung3_curves} need "
+                             f"--rung3_zones 2")
         if cfg.rung3_zones == 2:
             bad = [] if cfg.curve_model == "rung2" else [f"--curve_model {cfg.curve_model} (needs rung2)"]
             for flag, want in (("rung2_attach", "none"), ("rung2_color", "rgb"), ("rung2_prior", "F"),
@@ -1049,7 +1059,8 @@ class Runner:
         print(f"[grad_check] Rung 2 (rung2_attach={cfg.rung2_attach}, dark_branch={cfg.dark_branch}, "
               f"rung2_prior={cfg.rung2_prior}, rung2_color={cfg.rung2_color})")
         if cfg.rung3_zones == 2:
-            print(f"[grad_check]   Rung 3: theta holds all {r.M} zone curves [M, K]; the zone weights are fixed buffers")
+            print(f"[grad_check]   Rung 3: theta {tuple(r.theta.shape)} holds the {r.M} zones' curves ({r.curves}; targets "
+                  f"{r.target}); the zone weights are fixed buffers")
         for lname, loss in losses.items():
             if loss is None:
                 continue
@@ -1100,18 +1111,24 @@ class Runner:
         images = [self.trainset[i]["image"][None] / 255.0 for i in range(n)]  # [1, H, W, 3] on the CPU
         s_init = self.s_measured.detach().cpu()
         try:
-            zones = build_zones(images, s_init, cfg.rung3_blur, cfg.rung3_zones)
+            zones = build_zones(images, s_init, cfg.rung3_blur, cfg.rung3_zones, cfg.rung3_target)  # M6b: target
         except ValueError as e:
-            raise SystemExit(f"--rung3_zones {cfg.rung3_zones}: {e}")
+            raise SystemExit(f"--rung3_zones {cfg.rung3_zones} --rung3_target {cfg.rung3_target}: {e}")
         knots = make_knots(cfg.rung2_knots, cfg.rung2_knot_spacing)
         model = ZoneExposureCurve(knots, init_heights(cfg.rung2_F_init, knots), s_init, zones, prior=cfg.rung2_prior,
-                                  blur=cfg.rung3_blur).to(self.device)
+                                  blur=cfg.rung3_blur, curves=cfg.rung3_curves, target=cfg.rung3_target).to(self.device)
         c1, c2 = (float(c) for c in model.centres)
-        print(f"[rung3] curve parameters: {model.n_params()} ({model.M} x K = {model.K} increments, N = {model.N} "
-              f"exposures, 1 prior gamma); knots {cfg.rung2_knot_spacing}, F init {cfg.rung2_F_init}; guide blur "
-              f"{cfg.rung3_blur} px, centres {255 * 2 ** c1:.2f} / {255 * 2 ** c2:.2f} (x255; c_2 - c_1 = {c2 - c1:.3f} "
-              f"stops); mean zone shares {[round(float(x), 3) for x in model.zone_shares.mean(0)]}; lr F "
-              f"{cfg.rung2_lr_F:g}, lr s {cfg.rung2_lr_s:g}")
+        print(f"[rung3] curve parameters: {model.n_params()} ({tuple(model.theta.shape)[0]} x K = {model.K} increments "
+              f"for {model.M} zones, N = {model.N} exposures, 1 prior gamma); knots {cfg.rung2_knot_spacing}, F init "
+              f"{cfg.rung2_F_init}; guide blur {cfg.rung3_blur} px, centres {255 * 2 ** c1:.2f} / {255 * 2 ** c2:.2f} "
+              f"(x255; c_2 - c_1 = {c2 - c1:.3f} stops); mean zone shares "
+              f"{[round(float(x), 3) for x in model.zone_shares.mean(0)]}; targets {cfg.rung3_target}, curves "
+              f"{cfg.rung3_curves}; lr F {cfg.rung2_lr_F:g}, lr s {cfg.rung2_lr_s:g}")
+        if model.zone_betas is not None:  # M6b: the anchoring's powers per zone, median (range) over views
+            b = model.zone_betas.cpu().numpy()
+            print("[rung3] anchored targets, beta " + "; ".join(
+                f"zone {m} median {np.median(b[:, m]):.3f} ({b[:, m].min():.3f}-{b[:, m].max():.3f})"
+                for m in range(b.shape[1])))
         return model
 
     # ------------------------------------------------------------------ M2: exposure-aware dark branch
