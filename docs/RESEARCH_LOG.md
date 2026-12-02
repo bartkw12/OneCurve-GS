@@ -1743,3 +1743,40 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart commits the plan with this entry.
   - Then Bart sets A3's predictions (logged), and step 2 starts: code and unit tests (plan section 3, tests 1–2).
   - No run before the regression, the smokes, the preview (step 3) and Bart's OK on the batch (about 5 h, or 6.3 h with `over_exp`, *inferred*).
+
+### 2026-12-02: A3 predictions: the oracle error budget's predictions fixed before any A3 code or run
+
+- **Rung / type:** analysis (A3, alongside M6b) · decision. Bart approved `A3_oracle_budget_plan.md` and set its predictions after M6b's step-1 commit (`8928c33`). No A3 code or run exists, and no normal-light image has been read for it.
+- **Why:** A3 reads the training views' GT, so its predictions must be fixed before it runs. It runs after M6b's pre-registration, so M6b's readings cannot be shaped by it.
+- **What A3 is (plan sections 1–2):**
+  - least-squares fits of five curve classes to the LOM training views' normal-light images, all on Rung 2's 32 quadratic knots:
+    - O-R2: one F plus s_k;
+    - O-view: one curve per view;
+    - O-R3: M6's two zone curves;
+    - O-RGB: one curve per channel;
+    - O-lum: E5's luminance mode;
+  - scored as pseudo-targets, next to `rung2id`'s trained curves ("actual") and the 2D enhancers that LOM ships;
+  - CPU only. It decides nothing.
+- **Definitions (plan section 4):**
+  - the score is bm PSNR (`psnr_gt_mean`) per training view at full resolution, averaged per scene;
+  - "actual" is averaged over seeds 0–2;
+  - pooled is the five-scene mean;
+  - the decision scenes are buu, chair, sofa and bike;
+  - threshold d = 0.5 dB (Bart).
+  - The fits are deterministic, so each prediction holds or fails with no noise test.
+- **Predictions (Bart, 2026-12-02):**
+  - **P1:** O-view − O-R2 < 0.5 dB in every decision scene. The reduction to one curve plus exposure loses little, even with perfect targets.
+  - **P2:** O-R3 − O-R2 < 0.5 dB pooled. Locality has little headroom on LOM.
+  - **P3:** O-R2 − actual > O-R3 − O-R2 in every decision scene. The unsupervised target costs more than locality could gain.
+  - **P4:** O-lum < O-R2 in every decision scene. With perfect curves, per-channel application beats luminance mode.
+  - **P5:** O-RGB − O-R2 < 0.5 dB in every decision scene. One curve for all channels is enough.
+  - **Basis of P4 and P5** (*inferred*): an exposure change passes through the camera's tone curve channel by channel, so the low → normal mapping should be one per-channel curve.
+- **Readings:**
+  - each prediction holds or fails, with the per-scene values reported;
+  - a failed built-in check (plan section 5) makes the affected predictions "not testable" until the code is fixed;
+  - nothing is retuned.
+- **Reproduce:** branch `main`, commit `db2cc84` (`examples/` clean) plus the uncommitted status, section 0, section 4 and step 1 edits to `Luminance-GS/Implementation_guides/A3_oracle_budget_plan.md`.
+- **Next:**
+  - Bart commits the plan with this entry.
+  - Then M6b step 2 (code and unit tests).
+  - A3's script (`examples/oracle_budget.py`; plan section 7) is written while M6b's batch runs, or earlier if the CPU is free; it never edits a file the trainer imports.
