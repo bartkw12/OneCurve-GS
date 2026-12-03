@@ -1938,3 +1938,48 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `python rung2_ablation.py --mode rung3 --out ../results/rung3/smoke_m6b_regress/post2/summary`.
 - **Takeaway:** the M6b analysis is fixed in code before any M6b result is read, and M6's own analysis is unchanged by the refactor.
 - **Next:** A3's `oracle_budget.py` (CPU) while the batch runs. When the batch finishes: `--mode rung3b` and the two exploratory `--mode h1` commands, then the readings entry.
+
+### 2026-12-02: A3 results: the oracle error budget (P1, P2, P3 hold; P4, P5 fail)
+
+- **Rung / type:** A3 (`A3_oracle_budget_plan.md`) · experiment (CPU, oracle diagnostic; decides nothing). Run during the M6b batch, after M6b's step-1 commit. Predictions logged before any code ("A3 predictions").
+- **What was done:** `examples/oracle_budget.py` (new).
+  - Five curve-model classes fitted by least squares to the LOM training views' GT (training views only).
+  - Scored as pseudo-targets with the re-score's raw and bm PSNR, next to `rung2id` (the "actual" method), M6's `rung3`, E5's `rung2idlum` (seeds 0–2) and LOM's 2D enhancers.
+- **Deviations from the plan:**
+  1. **Exact fits.** The fits minimise the exact MSE over all full-resolution pixels, computed from per-level statistics, instead of on a 1/4-size grid. Starts: O-R2 from the identity; O-R3 and O-RGB from O-R2's solution; O-view and O-lum from two starts each, keeping the better. Adam, then an L-BFGS polish. Every class with two starts ends at the same MSE from both.
+  2. **Rule 8:** LOM's `Exposure_correction/{HE, IAT, MSEC}` are computed from `over_exp/`, not `low/` (grey-level rank correlation 0.83–0.99 with `over_exp/` against 0.73–0.93 with `low/`; buu and bike, view 10). They are reported in a separate context table, so plan section 1's "its HE is the raw form of our target" is wrong.
+  3. **Two checks added after the buu smoke** (the smoke showed O-lum − O-R2 = −5.85 dB): `rung3` scored through O-R3's code, and `rung2idlum` through O-lum's, must each match their own re-score. These checks can only make a prediction "not testable". The L-BFGS rounds were raised from 40 to 150 for convergence margin only.
+  4. **Output** goes to `results/oracle/summary/`, not `results/oracle/`.
+- **Built-in checks: all pass, every scene.**
+  - `rung2id`, `rung3` and `rung2idlum`, scored through A3's class code, reproduce their own `rescore/pseudo_targets.csv` to 0.0000 dB in every view.
+  - Each fitted class's MSE is at most its trained method's; O-R3 and O-RGB are at most O-R2's.
+  - Convergence: the relative change over the last 10% of L-BFGS is at most 8.4e-7.
+  - The GT loader copy matches `load_train_gt` exactly.
+- **Results** (bm PSNR, pseudo-targets, mean over training views; *measured*; `results/oracle/summary/tables.md`):
+
+| Scene | actual | O-R2 | O-view | O-R3 | O-RGB | O-lum | best 2D (MBLLEN, paired) | zerodce (unsup.) |
+|---|---|---|---|---|---|---|---|---|
+| buu | 27.57 | 30.66 | 30.87 | 31.15 | 31.68 | 24.81 | 28.85 | 26.97 |
+| chair | 23.76 | 25.35 | 25.41 | 25.97 | 30.48 | 26.09 | 25.27 | 25.63 |
+| sofa | 29.65 | 31.82 | 31.88 | 32.08 | 32.06 | 28.46 | 29.33 | 29.39 |
+| bike | 22.83 | 24.11 | 24.12 | 24.21 | 24.30 | 24.60 | 23.80 | 23.54 |
+| shrub | 17.73 | 21.03 | 21.06 | 21.06 | 21.41 | 20.77 | 19.26 | 20.36 |
+| pooled | 24.31 | 26.59 | 26.67 | 26.90 | 27.98 | 24.95 | 25.30 | 25.18 |
+
+- **Readings** (threshold 0.5 dB; decision scenes buu, chair, sofa, bike):
+  - **P1 holds:** O-view − O-R2 is +0.21, +0.06, +0.06 and +0.01 (shrub +0.02). With perfect targets, per-view curves (704–1376 parameters) beat one curve plus exposure (54–75) by at most 0.21 dB.
+  - **P2 holds:** O-R3 − O-R2 is +0.30 pooled (+0.37 without shrub). Per scene it ranges from +0.10 to +0.62; chair alone is above 0.5.
+  - **P3 holds:** O-R2 − actual against O-R3 − O-R2 is +3.09 vs +0.49 (buu), +1.59 vs +0.62 (chair), +2.17 vs +0.27 (sofa), +1.28 vs +0.10 (bike). Pooled, the target costs +2.29 dB bm and +7.40 dB raw.
+  - **P4 fails:** O-lum − O-R2 is −5.85 (buu) and −3.36 (sofa), but +0.74 (chair) and +0.49 (bike).
+  - **P5 fails:** O-RGB − O-R2 is +1.02 (buu) and +5.13 (chair); sofa +0.24, bike +0.19.
+- **Reported only:**
+  - **Within-class target cost:** O-R3 − `rung3` is +6.68 dB pooled bm (zone targets); O-lum − `rung2idlum` is +1.22.
+  - **2D enhancers** (per view, no 3D consistency): `rung2id`'s pooled 24.31 bm is below MBLLEN's 25.30 and zerodce's 25.18. Its raw PSNR (19.20) lies between theirs (21.90 and 13.54).
+- **Takeaway** (*inferred*):
+  - **The reduction holds at the oracle level.** One curve plus one exposure per view loses ≤ 0.21 dB against per-view curves even with perfect targets. That is a strong positive result for the research question.
+  - **The remaining error is mostly the unsupervised target** (1.3–3.1 dB). Two-zone locality has little headroom (≤ 0.62 dB).
+  - **P5's premise fails in chair, and partly in buu:** their low-light photos carry a white-balance-like shift against the GT. Chair's fitted blue curve lifts 15–35 levels less than red at input levels 4–64. Buu's shift is about 10 levels; sofa and bike show almost none.
+  - **Luminance mode is not a better class as such.** It loses 3–6 dB in buu and sofa (colour ratios and clipping) and gains a little in chair and bike, so E5's mixed result reflects the class, not only the curve.
+- **Protected:** `results/oracle/summary/` added to rule 6, `protected.FINISHED` and the `ask` list. The `CLAUDE.md` rung row and repo map are updated.
+- **Reproduce:** branch `main`, commit `338f80b` plus the new `examples/oracle_budget.py` (sha256 prefix `da444d1c…`). From `examples/`: `python oracle_budget.py` (553 s, 4 threads). The smoke `python oracle_budget.py --scenes buu --out ../results/oracle/smoke_a3` writes to a git-ignored folder.
+- **Next:** M6b's readings when the batch finishes. In the report, A3 becomes the "error budget" section, with one line each in the M6b and E5 write-ups, and the colour headroom goes to the other plan's E7.
