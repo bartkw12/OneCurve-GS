@@ -29,6 +29,8 @@ FINISHED = [RESULTS / p for p in (
     "rung3/replay_long",
     # M6b: the preview holding plan 4.4's pre-registered predictions (logged 2026-12-02 with its sha256)
     "rung3b/preview",
+    # A3, the oracle error budget (since 2026-12-02)
+    "oracle/summary",
 )]
 
 
