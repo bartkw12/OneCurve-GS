@@ -1983,3 +1983,60 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Protected:** `results/oracle/summary/` added to rule 6, `protected.FINISHED` and the `ask` list. The `CLAUDE.md` rung row and repo map are updated.
 - **Reproduce:** branch `main`, commit `338f80b` plus the new `examples/oracle_budget.py` (sha256 prefix `da444d1c…`). From `examples/`: `python oracle_budget.py` (553 s, 4 threads). The smoke `python oracle_budget.py --scenes buu --out ../results/oracle/smoke_a3` writes to a git-ignored folder.
 - **Next:** M6b's readings when the batch finishes. In the report, A3 becomes the "error budget" section, with one line each in the M6b and E5 write-ups, and the colour headroom goes to the other plan's E7.
+
+### 2026-12-02: M6b results: H4c **explained** (R′ 1.10 on LOM, 1.00 on the varying set); H4b **mixed**; bike's hue "no fix"; the 4.4 check "as predicted"
+
+- **Rung / type:** Rung 3b (M6b) · experiment (results). Readings pre-registered in "M6b step 1" (commit `8928c33`); the 4.4 predictions in "M6b step 3" (sha256 `80a23e91…af0787`, checked unchanged by the analysis).
+- **Batch:** 75 runs, all `ok` and re-scored against `results/rung0/<scene>_baseline_seed0` (no error in any re-score log).
+  - `rung3b` and `rung3bt` on LOM and the varying set; `rung3b` on `over_exp`.
+  - The launcher finished at 22:09:45. The stay-awake helper cleared its request at 22:10:03.
+  - 3.95–6.84 min per run (`over_exp` shrub up to 8.93).
+- **Reproduce:** training at commit `a1b7b03` (commands in "M6b batch launched"); analysis at `9e75bc6`. From `examples/`:
+  - `python rung2_ablation.py --mode rung3b` → `results/rung3b/summary/`;
+  - the two `--mode h1` commands in the script's docstring → `results/rung3b/summary_h1/` and `results/overexp/summary_m6b/`.
+  - **One cosmetic edit afterwards:** the m6b saturation figure's x label was clipped, so it now wraps onto two lines. The summary was re-run with it; `numbers.json` is identical apart from `meta`. Script sha256 prefix `c0147525…` (was `f5bf4962…`).
+- **Built-in checks: pass.**
+  - L_z equals M6's protected summary (max |Δ| 0).
+  - β is identical across seeds and both anchored arms.
+  - The curve losses at 10k are within 2% of the preview's (for example buu 0.00801 against 0.00814).
+- **Results** (pooled bm PSNR, paired by seed, ×noise, * = real; *measured*; `results/rung3b/summary/tables.md`):
+
+| Set | L_z = `rung3` − `rung2id` (M6) | L_a = `rung3b` − `rung3bt` | A = `rung3bt` − `rung2id` | I = L_a − L_z (four-arm noise) | R′ | `rung3b` − `rung2id` |
+|---|---|---|---|---|---|---|
+| LOM | −3.45 (−45.1×) * | +0.35 (+3.8×) * | −0.36 (−3.4×) * | +3.81 (+31.7×) * (0.120) | 1.10 | −0.00 (−0.1×) |
+| varying | −3.64 (−31.2×) * | −0.00 (−0.0×) | −0.28 (−2.7×) * | +3.64 (+27.8×) * (0.131) | 1.00 | −0.29 (−2.6×) * |
+
+- **Readings (pre-registered):**
+  - **H4c: explained, as predicted.**
+    - On both sets, I > 2× noise and R′ ≥ 0.75; the same holds without shrub (R′ 1.105 and 1.001).
+    - Per scene, I is real in all 10 scene-set cells (+0.36 to +7.90 dB), with R′ between 0.91 and 1.23.
+  - **H4b: mixed.**
+    - Help signals: LOM pooled bm PSNR +0.35 (+3.8×); pooled LPIPS −0.0092 (−4.2×) on LOM and −0.0059 (−5.1×) on the varying set.
+    - Harm 1 fires once, just past the bar: varying-set sofa, bm PSNR −0.76 (−2.1×). Sofa's pseudo-target bm PSNR also falls, deterministically, on both sets (−0.77 and −0.95).
+    - L_a per scene (LOM / varying): buu +0.70* / +0.29, chair +0.81* / +0.53*, sofa +0.21 / −0.76*, bike +0.06 / −0.05.
+    - Harms 2–4 do not fire: harm 3 +6.1% (limit +20%); leak 0.008; slope −1.005.
+  - **Bike's hue: no fix.** L_a is −0.31° on LOM and −0.58° on the varying set; bike's LOM hue error is 35.0° against 35.3°.
+  - **4.4 check: as predicted.** The saturation ratio rises in buu (+0.108*), chair (+0.057*) and sofa (+0.113*). Bike had no prediction.
+- **Reported only:**
+  - **`rung3b` − `rung2id`:** "hurts" by M6's signals. On LOM, bm PSNR is level, while raw PSNR (−0.80*), SSIM and LPIPS are worse; on the varying set, −0.29* bm. Chair is the exception: +1.53* (LOM), +1.00* (varying).
+  - **Exploratory H1 rule, `rung3b` − `detach`:** LOM 12 of 12 checks meet (pooled +0.41, +8.6×); `over_exp` 1 of 12.
+  - **`over_exp`:** `rung3b` − `rung2id` −0.81 (−10.7×); `rung3b` − `rung3` −1.38 (−13.8×). M6's +0.56 there does not survive the anchoring. There is no tied control, so this is not attributed to locality.
+  - **Validation follows the pseudo-targets** in sign in 8 of 10 L_a cells. The two exceptions are within noise: LOM sofa +0.21 (0.4×) and varying bike −0.05 (−1.1×).
+- **Takeaway** (*inferred*):
+  - **M6's loss comes from the zone targets' brightness allocation,** not from letting the curves separate. With each zone anchored to the global mean, separation costs nothing pooled (R′ ≈ 1) and helps a little on LOM.
+  - **Anchoring shifts the average target,** and that shift (A) costs about what locality then recovers. So Rung 3b ends level with `rung2id` on LOM and below it on the varying set.
+  - **No default changes** (plan 4.6). `rung2id` stays the report's model.
+- **Next:** `M6b_results.md`; protect `results/rung3b/summary/`, `summary_h1/` and `results/overexp/summary_m6b/` (rule 6, `protected.FINISHED`, the `ask` list); update `CLAUDE.md` (H4b and H4c, the rung row, the repo map).
+
+### 2026-12-02: M6b outputs protected (rule 6); `M6b_results.md` written; `CLAUDE.md` updated
+
+- **Rung / type:** Rung 3b (M6b) · setup (documentation and protection). No run or number changed.
+- **What was done:**
+  - **`Implementation_guides/M6b_results.md` (new):** verdicts, the 2×2 per scene, H4b in detail, the target shift A, curves and contrast, hue and 4.4, exposure and consistency, `detach` and `over_exp`, A3 context, limits, and the report wording. Every number comes from `results/rung3b/summary/`, `summary_h1/`, `results/overexp/summary_m6b/` or A3's `results/oracle/summary/`.
+  - **Protected:** `results/rung3b/summary/`, `results/rung3b/summary_h1/`, `results/overexp/summary_m6b/` and `M6b_results.md`, added to `protected.FINISHED` (outputs only), the `ask` list in `.claude/settings.json` and `CLAUDE.md` rule 6. A re-run of `--mode rung3b` now refuses (exit 1).
+  - **`CLAUDE.md`:** the H4b and H4c results under the goal, the Rung 3 row ("M6b done"), the repo map (`rung2_ablation.py --mode rung3b`; `results/rung3b/`, `oracle/summary/`), and the docs index (`M6b_results.md`, `M6b_rung3b_plan.md`, `A3_oracle_budget_plan.md`).
+  - **`M6b_rung3b_plan.md`:** status "done 2026-12-02".
+- **Reported in `M6b_results.md`, from existing outputs** (*measured*):
+  - `rung3b`'s pseudo-targets sit 2.92 dB below A3's O-R3 (pooled bm; 26.90 − 23.98), against 6.68 dB for M6's `rung3`.
+  - `rung2id` − `detach` on the varying set is +2.68 dB (pooled means 23.71 − 21.03), against +2.40 for `rung3b`.
+- **Next:** send Wei the M6b and A3 headlines (on request); the GPU is free for the other plan (E7, E8, V1) before the freeze on Mon 7 Dec; then M7 (final tables and figures).
