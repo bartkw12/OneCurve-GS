@@ -2,12 +2,12 @@
 
 Written on the evening of Tue 1 Dec 2026 in the project thread, for Claude Code on Bart's PC. Bart asked for the coordinator's ideas 2, 3 and 4 after M6 and A2. **Revised on Thu 3 Dec by Claude Code at step 0.** It was checked against the code and the local files (log entry "E7/E8/V1/E9 step 0"), and section 1.5 lists what changed. M6b (Rung 3b) finished on 2 Dec, so this plan no longer shares the GPU. It follows `M6_results.md` (with the A2 addendum), `M6b_results.md` and A3 (`results/oracle/summary/`).
 
-**Status: step 0 done (2026-12-03); waiting for step 1.** No reading is logged yet, and nothing is built or run. Sections 3.4, 4.4 and 5.4 hold the readings that get logged before any run (rule 4).
+**Status: step 1 done (2026-12-03): decisions taken and readings pre-registered (log, "E7/E8/E9/V1 step 1"); waiting for Bart's commit.** Nothing is built or run. Sections 3.4, 4.4 and 5.4 hold the pre-registered readings (rule 4).
 - **Decided:**
   - D1: freeze on Mon 7 Dec;
   - D2: E7, the fixed 50/50 blend (Bart, 2026-12-01, evening);
-  - D8: add E9 at ±2 stops, and D4's shrub tier, run last (Bart, 2026-12-03).
-- **Open:** D3–D7 (section 9), and Bart's confirmation of the readings.
+  - D8: add E9 at ±2 stops, and D4's shrub tier, run last (Bart, 2026-12-03);
+  - D3–D7 as recommended in section 9, and the readings of sections 2, 3.4, 4.4 and 5.4 as written (Bart, 2026-12-03).
 
 **Labels:** every number is *measured* unless marked *inferred*. Sources are named. Every run time is *inferred* from measured per-step times or minutes (section 1.4).
 
@@ -651,7 +651,7 @@ Seeds are never dropped: three seeds are the minimum for a noise estimate.
 Claude Code read every code path the plan names and ran read-only scripts on existing results; no file was written and no GPU job ran. Findings are in section 1.5 and in the log ("E7/E8/V1/E9 step 0").
 - Still to measure, at step 2: the GPU memory of one E8 run plus a render, and the copy's first run (the smoke).
 
-### Step 1: decisions and readings, before any code or run
+### Step 1: decisions and readings, before any code or run (done 2026-12-03; Bart's commit pending)
 
 - Bart decides D3–D7.
 - One `/log-experiment` decision entry with:
