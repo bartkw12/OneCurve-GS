@@ -2,7 +2,8 @@
 
 Written 2026-12-01 by Claude Code at M6b's step 0 (log entry "M6b step 0"), for Bart. Bart chose to add it on 2026-12-01 (M6b plan D8).
 
-**Status: approved; predictions P1–P5 logged 2026-12-02** (log entry "A3 predictions"). No A3 code or run exists.
+**Status: done 2026-12-02** (log entry "A3 results"; `examples/oracle_budget.py` → `results/oracle/summary/`, protected). P1, P2 and P3 hold; P4 and P5 fail. Deviations from sections 1, 2 and 5 are listed in that entry: exact full-resolution fits on level statistics instead of the 1/4 grid; `Exposure_correction/` comes from `over_exp/`, so it is reported separately; two method checks were added (`rung3` through O-R3's code, `rung2idlum` through O-lum's); the output folder is `results/oracle/summary/`.
+- *Before the run:* predictions P1–P5 were logged 2026-12-02 (log entry "A3 predictions"), before any A3 code or run.
 - Bart approved the plan and set the predictions on 2026-12-02, after M6b's step-1 commit (`8928c33`).
 - It runs only after that commit, so M6b's pre-registered readings cannot be shaped by it.
 - Its predictions (section 4) were logged before any code or run.
