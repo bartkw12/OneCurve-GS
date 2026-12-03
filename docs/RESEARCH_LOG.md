@@ -2082,3 +2082,42 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart decides D3–D7 and confirms the readings (plan 3.4, 4.4 and 5.4).
   - Then the step-1 entry, `CLAUDE.md`, and Bart's commit of the plan.
   - Then E8's code, copy and smoke, and tiers 1–2 overnight.
+
+### 2026-12-03: E7/E8/E9/V1 step 1: decisions taken and readings pre-registered, before any code or run
+
+- **Rung / type:** pre-freeze extras · decision. Bart took D3–D7 as recommended and confirmed the readings of `E7_E8_V1_plan.md` (sections 2, 3.4, 4.4 and 5.4) as written. D1, D2, D8 and the shrub tier are in earlier entries ("E7/E8/V1 step 0"). No code, build or run exists.
+- **Decisions:**
+  - **D3:** `--max_steps 50000` only.
+  - **D4:** 3 arms × 4 decision scenes; shrub as tier 3.
+  - **D5:** E8 runs from a frozen copy, `examples_e8/`.
+  - **D6:** V1 uses seed 0 and the first test view. P1 orders the cameras by azimuth; P2 is an arc 15° beyond the captured range.
+  - **D7:** no overexposure arm for E7.
+- **E8 readings** (plan 3.4; paired by seed, seeds 0–2; real above 2× noise; pooled = four decision scenes):
+  - **C0:** each 50k run's step-1 curves equal its 10k partner's: max |Δ| 0 for `rung2id` and `rung2`, at most 1e-4 for `detach`.
+  - **C1** (seed 0): the F gap at 10k, 25k and 50k is within 0.005 of A1's replay. Only the 10k point discriminates. If C0 or C1 fails, stop.
+  - **R1 (primary):** Δ50 = `rung2id` − `rung2`, pooled bm PSNR, against Δ10 = +0.540 dB.
+    - closes: |Δ50| ≤ 2× noise and < 0.27 dB;
+    - inconclusive: |Δ50| ≤ 2× noise but ≥ 0.27 dB;
+    - shrinks: Δ50 > 2× noise and < 0.27 dB;
+    - persists: Δ50 > 2× noise and ≥ 0.27 dB;
+    - reverses: Δ50 < −2× noise.
+    - **Predicted: closes.**
+  - **R1b** (exploratory): Δ at the 10k checkpoint inside the 50k runs, next to Δ10. Predicted smaller than Δ10.
+  - **R2** (exploratory): the H1 rule at 50k for `rung2` and `rung2id` against `detach`, as "x of 12".
+  - **R3:** 50k − 10k per arm, reported only.
+- **E9 readings** (plan 5.4; pooled = five scenes, checked without shrub):
+  - **Primary:** I = (`rung2` − `detach`)@±2 − (`rung2` − `detach`)@±1, pooled bm PSNR, with the four-arm noise. grows: I > 2× noise; shrinks: I < −2× noise; no change otherwise. **Predicted: grows.**
+  - **Power, stated in advance** (*inferred*): "grows" needs I of about 1–1.5 dB.
+  - **Replication:** H2's rule at ±2 (shared column).
+  - **Reported:** the mechanism (s_k tracking, leak, dark fit), `rung2id`, and the three-point curve LOM / ±1 / ±2.
+- **E7 readings** (plan 4.4; `rung2idmix` − `rung2id` on LOM and the varying set):
+  - **Verdict:** H4's form (help: pooled bm PSNR higher or pooled LPIPS lower; harm signals 1 and 2) → improves / mixed / hurts / no effect.
+  - **Also read:** bike's hue (fixes / fixes at a cost / no fix), and the mechanism check (LOM saturation ratio strictly between `rung2id`'s and `rung2idlum`'s in each decision scene).
+  - **The preview's predictions** are logged with their sha256 before the batch. Gate: if they predict harm in every decision scene on both sets, ask Bart.
+  - The report changes colour variant only on "improves".
+- **V1:** decides nothing. Its fixed choices are plan section 2.
+- **Reproduce:** branch `main`, commit `1c95b00`; `examples/` clean. The readings are `Luminance-GS/Implementation_guides/E7_E8_V1_plan.md` (uncommitted; status "step 1 done"). `CLAUDE.md` is updated (goal, Rung 2 row, repo map, docs index).
+- **Next:**
+  - Bart commits the plan with this entry and step 0's.
+  - Then step 2: E8's runner change (`--extra_eval_steps`, the STOP file), the copy, and the 600-step smoke from it.
+  - Then Bart's OK to launch tiers 1–2 (about 15.5 h, *inferred*; stay-awake helper).
