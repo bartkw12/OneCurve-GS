@@ -3,6 +3,8 @@
 .DS_Store
 Luminance-GS/data/
 *.pt
+# E8 (E7_E8_V1_plan.md 3.2): frozen copies of examples/ that a long batch runs from
+Luminance-GS/examples_*/
 
 # Claude Code: personal settings and instructions, and the Stop hook's state file
 .claude/settings.local.json
