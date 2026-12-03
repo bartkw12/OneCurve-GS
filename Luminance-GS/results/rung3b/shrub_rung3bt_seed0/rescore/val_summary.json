@@ -1,0 +1,21 @@
+{
+ "psnr": 11.746813201904297,
+ "ssim": 0.5818337976932526,
+ "lpips": 0.3331628978252411,
+ "psnr_gtmean": 18.278902053833008,
+ "psnr_png": 11.800649204460036,
+ "psnr_gtmean_png": 18.29086045395661,
+ "mean_render": 0.5901612639427185,
+ "mean_gt": 0.36670559644699097,
+ "ang_err_deg": 8.898937797546386,
+ "ang_err_p95_deg": 18.89137840270996,
+ "sat_ratio": 0.7306346893310547,
+ "hue_err_sat_deg": 10.161354637145996,
+ "hue_px_frac": 0.9634949326515198,
+ "hue_excluded_frac": 0.05373250246047974,
+ "n_views": 5,
+ "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung3b\\shrub_rung3bt_seed0",
+ "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung3b\\shrub_rung3bt_seed0\\ckpts\\ckpt_9999.pt",
+ "ref_depth_run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung0\\shrub_baseline_seed0",
+ "seconds": 4.787888050079346
+}

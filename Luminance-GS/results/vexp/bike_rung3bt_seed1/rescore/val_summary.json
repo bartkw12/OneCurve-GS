@@ -1,0 +1,21 @@
+{
+ "psnr": 15.583952903747559,
+ "ssim": 0.7686402052640915,
+ "lpips": 0.29154640436172485,
+ "psnr_gtmean": 21.50076198577881,
+ "psnr_png": 15.665364168913797,
+ "psnr_gtmean_png": 21.498038023222104,
+ "mean_render": 0.6286559700965881,
+ "mean_gt": 0.488936610519886,
+ "ang_err_deg": 2.6016681790351868,
+ "ang_err_p95_deg": 16.44586491584778,
+ "sat_ratio": 0.542693555355072,
+ "hue_err_sat_deg": 25.043778896331787,
+ "hue_px_frac": 0.09107118286192417,
+ "hue_excluded_frac": 0.15646563470363617,
+ "n_views": 4,
+ "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\vexp\\bike_rung3bt_seed1",
+ "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\vexp\\bike_rung3bt_seed1\\ckpts\\ckpt_9999.pt",
+ "ref_depth_run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung0\\bike_baseline_seed0",
+ "seconds": 3.712604522705078
+}
