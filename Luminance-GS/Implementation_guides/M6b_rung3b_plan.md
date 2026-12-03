@@ -4,9 +4,9 @@ Written on the evening of 2026-12-01 in the project thread, for Claude Code on B
 - **A second plan** (another project thread: the final model with E5's luminance mode, novel-view videos, a 50k-step 3DGS run) runs only after M6b's batch (Bart, 2026-12-01; section 8.2).
 - **Freeze:** Mon 7 Dec (Bart, 2026-12-01; D5).
 
-**Status: step 3 done (2026-12-02): regression, smokes and preview pass; predictions logged and protected** (log entry "M6b step 3"; preview sha256 `80a23e91…af0787`). Steps 0–2 are done (design and readings pre-registered 2026-12-02, commit `8928c33`).
+**Status: done 2026-12-02** (log entry "M6b results"; `M6b_results.md`; `results/rung3b/summary/`, protected). H4c **explained** (R′ 1.10 LOM, 1.00 varying); H4b **mixed**; bike's hue no fix; 4.4 as predicted. 75 runs, all `ok`. The only deviation is cosmetic: the m6b saturation figure's x label was wrapped and the summary re-run (numbers unchanged).
+- *Before the batch:* step 3 done 2026-12-02 (regression, smokes and preview pass; predictions logged and protected; log entry "M6b step 3"; preview sha256 `80a23e91…af0787`). Steps 0–2 done (design and readings pre-registered 2026-12-02, commit `8928c33`).
 - Bart settled D1, D5, D7 and D8 on 2026-12-01, and confirmed section 4 and D2–D4 and D6 on 2026-12-02.
-- Next: Bart's OK on the batch (step 4). No batch run exists.
 
 **Labels:** every number is *measured* unless marked *inferred*.
 - Section 1.3's numbers are step 0's, on the low-light training photos only (no normal-light image read):
