@@ -31,6 +31,8 @@ FINISHED = [RESULTS / p for p in (
     "rung3b/preview",
     # A3, the oracle error budget (since 2026-12-02)
     "oracle/summary",
+    # M6b results (since 2026-12-02): --mode rung3b, and the two exploratory --mode h1 outputs
+    "rung3b/summary", "rung3b/summary_h1", "overexp/summary_m6b",
 )]
 
 
