@@ -2040,3 +2040,45 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `rung3b`'s pseudo-targets sit 2.92 dB below A3's O-R3 (pooled bm; 26.90 − 23.98), against 6.68 dB for M6's `rung3`.
   - `rung2id` − `detach` on the varying set is +2.68 dB (pooled means 23.71 − 21.03), against +2.40 for `rung3b`.
 - **Next:** send Wei the M6b and A3 headlines (on request); the GPU is free for the other plan (E7, E8, V1) before the freeze on Mon 7 Dec; then M7 (final tables and figures).
+
+### 2026-12-03: E7/E8/V1 step 0: plan checked against the code; four fixes, tighter E8 readings, E9 added
+
+- **Rung / type:** pre-freeze extras (E7, E8, E9, V1) · decision (step 0 of `E7_E8_V1_plan.md`). No code and no runs. Read-only scripts were piped to the env's Python; nothing was saved, no GPU job ran, and no normal-light image was read.
+- **Why:** the plan (drafted 1 Dec in Claude Desktop) asks for step 0 before Bart settles D3–D7. Bart asked Claude Code to check it against the code and gave it the final say on changes.
+- **What was done:**
+  - Read every code path the plan names: the trainer, the runner, the re-score, diagnostics, `rung2.py`, `rung2_ablation.py`, the parser, `rendering_double.py` and `build_vexp.py`.
+  - Checked the plan's numbers against the existing result files.
+  - Revised `Implementation_guides/E7_E8_V1_plan.md` (status "step 0 done"; its section 1.5 lists every change).
+- **Reproduce:** branch `main`, commit `1c95b00`; `examples/` clean; the plan file untracked.
+- **Confirmed** (*measured*):
+  - **A1's gaps as the plan quotes them for C1** (`results/rung2/replay_long/gap_by_step.csv`): 10k 0.004–0.007, 25k 0.0004–0.0019, 50k 0.0004–0.0017; the end of a 10k run 0.031–0.051. A1's `gap` is the same quantity as the trainer's `curve_global`.
+  - Δ10 = +0.540 dB (+6.2×, noise 0.087), `summary_headstart_seeds012/`.
+  - **The plan's per-step times.** 50k estimates per four-scene seed block: `rung2id` 79 min, `rung2` 81, `detach` about 150.
+  - **Trainer:** only the means and the curves have learning-rate schedules, and both decay over `max_steps`.
+  - **Runner:** runs that are not 10k get `--eval_steps`/`--save_steps <max>` and `--diag_steps 1 <max/2> <max>`. `final_ckpt` uses `max_steps − 1`.
+  - The paths for the E8 copy resolve.
+  - torch 1.13.1's `_BaseDataLoaderIter.__init__` draws from the global RNG, so evals do shift the view order.
+  - **V1 and the machine:** all V1 inputs exist (5 scenes × 7 models, seed 0). The viewer switch is `--no-disable-viewer`. The GPU is idle and 3.5 TB is free.
+- **Discrepancies (rule 8; fixed in the plan):**
+  1. **V1a's PSNR check would fail.** It compared each PNG with `val_step9999.json` within 0.05 dB. The PNGs' 8-bit truncation moves PSNR by +0.04 to +0.22 dB: 19 of 20 runs exceed 0.05 (`rescore/val_metrics.csv`, `psnr` against `psnr_png`, seed 0, 5 scenes × 4 models). The check now compares with `psnr_png`.
+  2. **The fly-through zigzags.** The parser orders the cameras train-then-test, and `transforms_train.json` is in string order. Steps along `camtoworlds[10:60]` reach 1.6–5.9 scene units, and 2.6–6.4 in file-name order. Azimuth order gives 0.74–1.91 (0.36–0.63 of the scene scale), so it becomes V1c's path P1.
+  3. **The captures span only 37–59° of azimuth.** P2 becomes an arc 15° beyond the captured range on each side, not a full orbit.
+  4. **The schedule assumed Rung 3b was still running.**
+- **Changed design and readings (for Bart's step 1):**
+  - **E8:**
+    - C0: each 50k run's step-1 curves must equal its 10k partner's; the partners' snapshots exist;
+    - checkpoints at 10k and 25k, for R1b (exploratory);
+    - R1 reads "inconclusive" when |Δ50| ≤ 2× noise but ≥ 0.27 dB;
+    - C1's limit is stated: only its 10k point discriminates.
+  - **V1c** becomes a standalone `render_3d.py`, with no trainer change.
+  - **E7** gets a CPU preview of its exact pseudo-targets (F, s and γ do not depend on the colour mode), with a gate.
+- **Decisions (Bart, 2026-12-03):**
+  - **E9 added:** an H2 dose-response on a ±2-stop set (`build_vexp.py --u_max 2.0` with the same seed, so every u_k doubles). Three arms (`detach`, `rung2`, `rung2id`), 45 runs, about 4.3 h (*inferred* from `results/vexp/runs.csv`).
+  - **E8's shrub tier added** as tier 3.
+  - D1 and D2 stand; D3–D7 are open.
+  - **E9's basis** (*measured* on the ±1 manifest `results/vexp/dataset/gains.json`): at ±2, only 3 bike views would exceed level 255, and the darkest views fall to about 2–5 levels mean.
+- **Takeaway:** the plan's science and its code claims hold. The fixes are in V1's check and paths and in E8's readings. *Inferred:* E9 is the extra most likely to add a positive result. E7 most likely reads "mixed": A3 found the luminance class loses 5.85 dB in buu and 3.36 dB in sofa even with perfect curves.
+- **Next:**
+  - Bart decides D3–D7 and confirms the readings (plan 3.4, 4.4 and 5.4).
+  - Then the step-1 entry, `CLAUDE.md`, and Bart's commit of the plan.
+  - Then E8's code, copy and smoke, and tiers 1–2 overnight.
