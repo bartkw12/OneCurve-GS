@@ -89,3 +89,7 @@ finished,run,scene,variant,seed,ok,return_code,minutes
 2026-11-27 18:19:58,sofa_rung3_seed2,sofa,rung3,2,True,0,4.38
 2026-11-27 18:24:50,bike_rung3_seed2,bike,rung3,2,True,0,4.86
 2026-11-27 18:33:45,shrub_rung3_seed2,shrub,rung3,2,True,0,8.91
+2026-12-02 20:42:35,buu_rung3b_seed0,buu,rung3b,0,True,0,4.18
+2026-12-02 20:46:58,chair_rung3b_seed0,chair,rung3b,0,True,0,4.38
+2026-12-02 20:51:12,sofa_rung3b_seed0,sofa,rung3b,0,True,0,4.23
+2026-12-02 20:56:04,bike_rung3b_seed0,bike,rung3b,0,True,0,4.88

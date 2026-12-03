@@ -1,0 +1,12 @@
+{
+  "snapshot_curves": {
+    "calls": 9,
+    "total_s": 3.62081241607666,
+    "mean_s": 0.4023124906751845
+  },
+  "final_snapshot": {
+    "calls": 1,
+    "total_s": 2.395597219467163,
+    "mean_s": 2.395597219467163
+  }
+}
