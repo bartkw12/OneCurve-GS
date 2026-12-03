@@ -32,6 +32,13 @@ Run from Luminance-GS/examples:
 --exp_name over_exp trains on <scene>/over_exp/ and is accepted only with a root inside results/overexp/ (run names
 do not include the exposure type, so another root would skip the runs as already done); --exp_name low is refused
 inside results/overexp/.
+
+E8 (Implementation_guides/E7_E8_V1_plan.md, section 3): a run that is not 10k gets --eval_steps/--save_steps <max> and
+--diag_steps 1 <max/2> <max>; --extra_eval_steps adds steps (1-indexed) to all three, so each gets an eval, a
+checkpoint and a curve snapshot there (default: none, the command is unchanged). Run E8 from the frozen copy:
+    cd ../examples_e8; python run_rung0.py --root ../results/long50k --variants rung2id rung2 \\
+        --scenes buu chair sofa bike --max_steps 50000 --extra_eval_steps 10000 25000
+A file <root>/STOP makes the runner exit before its next run; delete it and rerun the same command to resume.
 """
 
 import argparse
@@ -100,8 +107,16 @@ def main():
                     help="folder holding <scene>/ in the LOM layout (default: data/LOM_full)")
     ap.add_argument("--exp_name", default="low", choices=EXP_NAMES,
                     help="training input folder <scene>/<exp_name>/; over_exp only with a root inside results/overexp/")
+    ap.add_argument("--extra_eval_steps", nargs="+", type=int, default=[],
+                    help="E8: extra eval, checkpoint and curve-snapshot steps (1-indexed) for runs that are not 10k")
     ap.add_argument("--dry_run", action="store_true")
     args = ap.parse_args()
+    extra = sorted(set(args.extra_eval_steps))
+    if extra and args.max_steps == 10_000:
+        raise SystemExit("[run_rung0] --extra_eval_steps is for runs that are not 10k (10k runs keep the trainer's "
+                         "default eval, save and diag steps)")
+    if any(not 0 < s < args.max_steps for s in extra):
+        raise SystemExit(f"[run_rung0] --extra_eval_steps must lie in (0, {args.max_steps}): {extra}")
 
     data = args.data_root.resolve()
     scenes = [s for s in args.scenes if (data / s).is_dir()]
@@ -137,17 +152,23 @@ def main():
     todo = [j for j in jobs if not (root / run_name(*j) / "stats" / done_file).exists()]
     print(f"[run_rung0] {len(jobs)} runs, {len(jobs) - len(todo)} already done, {len(todo)} to go -> {root}")
 
+    stop_file = root / "STOP"  # E8: create it to stop before the next run; delete it and rerun to resume
+    extra_s = [str(s) for s in extra]
     for k, (scene, variant, seed) in enumerate(todo, 1):
         name = run_name(scene, variant, seed)
         run_dir = root / name
+        if not args.dry_run and stop_file.exists():
+            print(f"[run_rung0] {stop_file} exists: stopping before {name} ({len(todo) - k + 1} runs left). Delete it "
+                  f"and rerun the same command to resume.", flush=True)
+            break
         cmd = [
             sys.executable, "simple_trainer_ours.py",
             "--data_dir", str(data / scene), "--exp_name", args.exp_name, "--result_dir", str(run_dir),
             "--seed", str(seed), "--max_steps", str(args.max_steps), "--diagnostics",
         ] + VARIANTS[variant]
         if args.max_steps != 10_000:
-            cmd += ["--eval_steps", str(args.max_steps), "--save_steps", str(args.max_steps),
-                    "--diag_steps", "1", str(args.max_steps // 2), str(args.max_steps)]
+            cmd += ["--eval_steps", str(args.max_steps), *extra_s, "--save_steps", str(args.max_steps), *extra_s,
+                    "--diag_steps", "1", str(args.max_steps // 2), str(args.max_steps), *extra_s]
         print(f"[run_rung0] ({k}/{len(todo)}) {datetime.now():%H:%M:%S} {name}", flush=True)
         if args.dry_run:
             print("    " + " ".join(cmd))
@@ -169,7 +190,7 @@ def main():
                 new_status = False
             w.writerow([f"{datetime.now():%Y-%m-%d %H:%M:%S}", name, scene, variant, seed, ok, ret, f"{minutes:.2f}"])
 
-    print("[run_rung0] all done")
+    print("[run_rung0] stopped by the STOP file" if not args.dry_run and stop_file.exists() else "[run_rung0] all done")
 
 
 if __name__ == "__main__":
