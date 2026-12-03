@@ -1869,3 +1869,72 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Rung 3b behaves as planned. `rung3b` differs from its tied control by a split of 0.05–0.16 and lowers the lit/shadow ratio by 0.007–0.079, against M6's 0.15–0.32.
   - *Inferred:* the saturation change against the control is small but positive in buu, chair and sofa.
 - **Next:** Bart's OK on the batch (step 4). It is 60 runs, about 5 h, or about 75 runs and 6.3 h with `over_exp` (*inferred* from M6's minutes), so it needs the stay-awake helper. Then `rung2_ablation.py --mode rung3b`, with the sha256 above as a constant, is written during the batch.
+
+### 2026-12-02: M6b batch launched (75 runs, `rung3b` and `rung3bt`), readings fixed before results
+
+- **Rung / type:** Rung 3b (M6b) · experiment (batch), step 4. Started by Claude at 15:47 on Bart's explicit request ("include the optional over_exp runs ... launch"), after the run-batch pre-flight.
+- **Readings:** pre-registered in "M6b step 1" (2026-12-02, commit `8928c33`) and "M6b step 3" (the 4.4 predictions, sha256 `80a23e91…af0787`). `results/rung3b/preview/` is protected.
+- **Pre-flight:**
+  - HEAD `a1b7b03`, clean apart from `.vscode/`;
+  - all 10 scene folders complete (`low/`, `high/`, COLMAP, transforms; `over_exp/` on LOM);
+  - GPU free (RTX 3080 Ti, no training process); 3.8 TB free;
+  - the dry runs list 30 (`results/rung3b`), 30 (`results/vexp`) and 15 (`results/overexp`) runs, none already done, with the planned flags (`--curve_model rung2 --rung2_F_init identity --rung3_zones 2 --rung3_target anchored`, plus `--rung3_curves tied` for `rung3bt`).
+- **Launch:**
+  - A detached PowerShell launcher (PID 39216; scratchpad `m6b_batch.ps1`) runs plan section 6's three `run_rung0.py` commands, then `rescore_runs.py --ref_root ../results/rung0` on `results/rung3b`, `results/vexp` and `results/overexp`.
+  - Console: `results/rung3b/batch_console_m6b.log`. The launcher holds it open while a step runs, so progress is read from each root's `runs.csv` and `logs/`.
+- **Stay-awake:** M5's helper, recreated as scratchpad `stay_awake.ps1` (PID 49844). It renews `SetThreadExecutionState` ES_CONTINUOUS | ES_SYSTEM_REQUIRED every minute, and clears the request when the launcher exits. No power setting was changed. Log: `results/rung3b/batch_console_m6b_stayawake.log`.
+- **Reproduce:** branch `main`, commit `a1b7b03`. From `examples/`:
+  - `python run_rung0.py --root ../results/rung3b --variants rung3b rung3bt --seeds 0 1 2`;
+  - the same with `--data_root ../data/LOM_vexp --root ../results/vexp`;
+  - `python run_rung0.py --exp_name over_exp --root ../results/overexp --variants rung3b --seeds 0 1 2`;
+  - then `rescore_runs.py` on each root.
+- **Results:** pending.
+  - The first run (`buu_rung3b_seed0`) was at 15% after 31 s (48.9 it/s; `results/rung3b/logs/buu_rung3b_seed0.log`).
+  - *Inferred* from M6's `rung3` minutes per scene and set (`runs.csv`; LOM 4.10–6.76, varying 4.13–6.66, `over_exp` 4.28–8.55): about 6.2 h of training plus about 12 min of re-scoring, so it should finish around 22:15.
+- **Next:**
+  - While it runs (CPU only; no edits to files the trainer imports, or to `run_rung0.py` and `rescore_runs.py`): `rung2_ablation.py --mode rung3b` and its selftest (plan test 6), then A3's script.
+  - When it finishes: check all 75 are `ok` and re-scored; run `--mode rung3b` and the exploratory `--mode h1` commands of plan section 7; log the readings.
+
+### 2026-12-02: M6b step 4 (during the batch): `rung2_ablation.py --mode rung3b` and its selftest (plan test 6)
+
+- **Rung / type:** Rung 3b (M6b) · code (analysis). CPU only. Written while the batch ran; no file that the trainer, `run_rung0.py` or `rescore_runs.py` imports was touched.
+- **Why:** plan section 7 and test 6. The readings pre-registered in "M6b step 1" are coded before any M6b result is read.
+- **What was done** (`examples/rung2_ablation.py`):
+  - **`--mode rung3b`** writes `results/rung3b/summary/`.
+    - **Arms per set:** `rung3b`, `rung3bt`, `rung3` and `rung2id`. LOM reads `results/rung3b`, `rung3` and `rung2`; the varying set reads `results/vexp`.
+    - **`over_exp`:** `rung3b`, `rung3` and `rung2id` (`results/overexp`). `detach` is context everywhere.
+    - **Contrasts:** L_a, L_z, A, `rung3b` − `rung2id` and `rung3b` − `rung3`, paired by seed, on every metric and extra.
+  - **Readings, as logged:**
+    - **H4b on L_a,** with M6's help signals and harms 1–4. Harm 3 compares `rung3b` against `rung3bt`; harm 4 uses `rung3b`'s leak and slope.
+    - **H4c:** the interaction I = L_a − L_z per seed. Its noise is sqrt(half the sum of the four arms' seed variances). R′ = 1 − L_a/L_z on pooled bm PSNR. Verdicts: explained, partly, not explained (worse), or not testable (used only if the preview's manipulation check had failed).
+    - **Bike's hue and the 4.4 check,** both on L_a. The predictions are read only if `results/rung3b/preview/numbers.json` has sha256 `80a23e91…af0787` (constant `PREVIEW_M6B_SHA256`).
+  - **Reported, not decided:**
+    - R (first draft); A and `rung3b` − `rung2id` with M6's signals; harm 3 per contrast;
+    - mechanism: leak, slope, drift, and max |Δs| against `rung2id` for the three Rung 3 arms;
+    - curves at grid levels 1–64, split, γ, β and zone shares;
+    - the previews' lit/shadow ratios beside M6's GT ratios (a constant from `M6_results.md` section 2; no GT is read);
+    - curve losses, the `over_exp` contrasts, and five figures.
+  - **Built-in checks:**
+    - L_z must equal M6's protected `results/rung3/summary/numbers.json` (effects and noises, within 1e-9);
+    - β must be identical across seeds and both anchored arms.
+  - **Other edits:**
+    - `EXPECTED_ALL["rung3"]` and `CFG_DEFAULTS_ALL` gain `rung3_target: zone` and `rung3_curves: free`;
+    - new `EXPECTED_ALL` entries `rung3b` and `rung3bt`;
+    - `results/rung3b` added to `guard_out`'s roots;
+    - the exploratory `--mode h1` commands added to the docstring.
+  - **Refactor:** M6's reading code moved into shared helpers (`consistency`, `signals`, `hue_reading`, `mechanism_check`; `mechanism_rows(ds=…)`; `load_preview_predictions(path, sha)`). The defaults are unchanged.
+- **Checks** (*measured*):
+  - **Refactor regression:** `--mode rung3` after the refactor reproduces the protected `results/rung3/summary/`. `numbers.json` (without meta), `tables.md` (without the "Generated" line), `cells.csv` and `effects.csv` are identical. The three figures are byte-identical to a pre-refactor run. Output went to the git-ignored `results/rung3/smoke_m6b_regress/`.
+  - **`--mode rung3b --selftest`** (`rung3b` and `rung3bt` read from `rung2id`'s runs; output in `results/rung2/smoke_m5/ablation_rung3b_selftest/`): passes.
+    - Every effect of L_a, A and `rung3b` − `rung2id` is exactly 0, on all three sets, every metric and group.
+    - R′ = 1 and I = −L_z (within 1e-12) on both sets.
+    - The L_z check gives max |Δ| 0.0.
+    - The verdicts it prints (H4b "no effect", H4c "explained") are forced by the selftest's construction. They are not results.
+  - **Flags against real runs:** the 30 finished LOM `cfg.json` files each match their own variant's `EXPECTED_ALL`, and none matches the other two Rung 3 variants.
+  - **Output guard:** `results/rung3b/summary`, `summary_h1` and `results/overexp/summary_m6b` are allowed; the protected `results/rung3b/preview` and other folders are refused.
+- **Batch at 20:32** (`runs.csv`): LOM 30/30 `ok` (3.95–6.55 min per run); varying set 29/30 `ok`. `over_exp` and the re-scoring are pending.
+- **Reproduce:** branch `main`, commit `a1b7b03` plus uncommitted changes to `examples/rung2_ablation.py` (sha256 prefix `f5bf4962…`). From `examples/`:
+  - `python rung2_ablation.py --mode rung3b --selftest`;
+  - `python rung2_ablation.py --mode rung3 --out ../results/rung3/smoke_m6b_regress/post2/summary`.
+- **Takeaway:** the M6b analysis is fixed in code before any M6b result is read, and M6's own analysis is unchanged by the refactor.
+- **Next:** A3's `oracle_budget.py` (CPU) while the batch runs. When the batch finishes: `--mode rung3b` and the two exploratory `--mode h1` commands, then the readings entry.
