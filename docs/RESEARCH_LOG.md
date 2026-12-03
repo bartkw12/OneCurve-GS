@@ -2121,3 +2121,37 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart commits the plan with this entry and step 0's.
   - Then step 2: E8's runner change (`--extra_eval_steps`, the STOP file), the copy, and the 600-step smoke from it.
   - Then Bart's OK to launch tiers 1–2 (about 15.5 h, *inferred*; stay-awake helper).
+
+### 2026-12-03: E8 step 2: runner change, the frozen copy `examples_e8/`, and the smoke from it (C0 exact)
+
+- **Rung / type:** pre-freeze extras (E8) · code + test. `E7_E8_V1_plan.md` 3.3, tests 1 and 4. Plan and readings committed at `a03d68a`.
+- **What was done:**
+  - **`run_rung0.py`:**
+    - `--extra_eval_steps` (default none) adds steps to `--eval_steps`, `--save_steps` and `--diag_steps` of runs that are not 10k. It is refused for 10k runs and for steps outside (0, max).
+    - The runner exits before its next run while `<root>/STOP` exists.
+  - **`.gitignore`:** `Luminance-GS/examples_*/`.
+  - **The copy:** `Luminance-GS/examples_e8/` was made from `examples/` (git-ignored).
+    - 30 `.py` files, identical to `examples/` (sha256); the list is in `examples_e8/SHA256SUMS_e8.txt`.
+    - Key hashes: `run_rung0.py` `26a8882d…`, `simple_trainer_ours.py` `834e0e0e…`, `rescore_runs.py` `6fe42aea…`, `diagnostics.py` `c5932f9a…`, `rung2.py` `a91a269e…`.
+- **Reproduce:** branch `main`, commit `a03d68a` plus the uncommitted `run_rung0.py` and `.gitignore`. From `examples_e8/`:
+  - `python run_rung0.py --root ../results/long50k/smoke_e8 --variants rung2id detach --scenes buu --seeds 0 --max_steps 600 --extra_eval_steps 200 400`;
+  - then `python rescore_runs.py --root ../results/long50k/smoke_e8 --ref_root ../results/rung0`.
+- **Results** (*measured*; `results/long50k/smoke_e8/`, git-ignored):
+  - **Dry runs:**
+    - the 10k command and the non-10k command without extras are unchanged;
+    - tier 1 lists 24 runs and tier 2 lists 12, each with `--eval_steps 50000 10000 25000 --save_steps 50000 10000 25000 --diag_steps 1 25000 50000 10000 25000`.
+  - **Smoke** (both arms):
+    - evals, checkpoints, videos and curve snapshots at 200, 400 and 600, plus snapshots at 1 and 300;
+    - the re-score scores `ckpt_599.pt` and equals the training eval (|Δ psnr| 6.4e-7);
+    - 0.8 and 1.0 min per run.
+  - **STOP file:** created during the first run, it stopped the runner before `buu_detach_seed0`; deleting it and rerunning the same command ran it.
+  - **C0 on the smoke:** the step-1 curves equal the 10k partners' exactly.
+    - `rung2id` against `results/rung2/buu_rung2id_seed0`: max |Δ| 0 on F, the 22 composed curves and s.
+    - `detach` against `results/rung0/buu_detach_seed0`: max |Δ| 0 on F and `curve_adj`. So the official path is unchanged at step 1 since Rung 0, stricter than the 1e-4 allowed.
+  - **GPU memory:** peak allocated in the 10k runs (`train_step9999.json`) is at most 1.91 GB (shrub `detach`; decision scenes 0.21–0.78 GB), on a 12 GB card with about 2 GB in use at idle.
+- **Deferred to step 3:** test 1's `render_3d.py --score` check on `ckpt_599.pt` (the script does not exist yet; the smoke's checkpoints are kept for it).
+- **Takeaway:** E8's runner, its copy and C0 work as planned; tiers 1–2 are ready to launch.
+- **Next:**
+  - Bart commits `run_rung0.py` and `.gitignore`, so the copy matches a commit.
+  - Then Bart launches tiers 1–2 with `/run-batch` from `examples_e8/` (about 15.5 h, *inferred*), with the stay-awake helper and a re-score between the tiers.
+  - Step 3 (CPU) starts while they run.
