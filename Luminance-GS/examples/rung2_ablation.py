@@ -1346,7 +1346,7 @@ def figures_rung3b(a, book, runs, pred, scenes, seeds, lab):
                     capsize=3, ms=8)
     ax.axhline(0, color=MUTED, lw=0.8)
     ax.axvline(0, color=MUTED, lw=0.8)
-    ax.set_xlabel("preview: Δ mean pseudo-target saturation, chromatic pixels")
+    ax.set_xlabel("preview: Δ mean pseudo-target saturation\n(chromatic pixels)")
     ax.set_ylabel("LOM validation: Δ saturation ratio (±2× noise)")
     ax.set_title("rung3b − rung3bt: predicted vs measured")
     ax.legend(fontsize=8)
