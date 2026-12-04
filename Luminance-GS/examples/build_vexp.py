@@ -255,9 +255,12 @@ def slope_r(y: np.ndarray, u: np.ndarray):
 
 
 # ------------------------------------------------------------------ verify
-def verify_scene(scene: str, src: Path, dst: Path):
+def verify_scene(scene: str, src: Path, dst: Path, ratio_tol: float = 0.1):
     """Load both versions of the scene with the trainer's own Parser/Dataset and check the new set.
-    Then measure how well the histogram-equalisation targets alone recover u_k (the 'oracle')."""
+    Then measure how well the histogram-equalisation targets alone recover u_k (the 'oracle').
+    ratio_tol: the largest |log2(mean new / mean original) - u_k| accepted, in stops (default 0.1, as in M1).
+    E9 (2026-12-03): the JPEG round trip moves a view's mean by up to about 0.28 levels, which is about
+    0.1 stops on the darkest +-2-stop views (about 3 levels mean), so the +-2 set is verified with 0.15."""
     import contextlib
     import io as _io
     import sys
@@ -302,11 +305,11 @@ def verify_scene(scene: str, src: Path, dst: Path):
     # the trainer must see the gained images: brightness ratio new/original should equal 2^u up to rounding
     ratio = np.log2(m1 / m0)
     ratio_err = ratio - u
-    assert np.corrcoef(ratio, u)[0, 1] > 0.99 and np.abs(ratio_err).max() < 0.1, \
+    assert np.corrcoef(ratio, u)[0, 1] > 0.99 and np.abs(ratio_err).max() < ratio_tol, \
         f"{scene}: the loaded images do not carry the gains (max error {np.abs(ratio_err).max():.3f} stops)"
     if np.abs(ratio_err).max() > 0.05:
         print(f"[verify] {scene}: note, brightness ratio differs from 2^u by up to {np.abs(ratio_err).max():.3f} stops "
-              f"(8-bit rounding of very dark views); check gains.csv")
+              f"(8-bit rounding and the JPEG round trip of very dark views); check gains.csv")
 
     # the planned s_k initialisation log2(m_bar / m_k) with m_bar the GEOMETRIC mean over views, so the
     # init has mean 0, the same gauge as Rung 2's s_k (an arithmetic mean shifts it by about +0.12 stops)
@@ -373,6 +376,8 @@ def main():
     ap.add_argument("--verify", action="store_true", help="load with the trainer's Parser/Dataset and check (needs torch)")
     ap.add_argument("--verify_only", action="store_true", help="skip building; verify an existing --dst")
     ap.add_argument("--dry_run", action="store_true")
+    ap.add_argument("--ratio_tol", type=float, default=0.1,
+                    help="verify: largest |log2 brightness ratio - u_k| accepted, in stops (E9's +-2 set: 0.15)")
     args = ap.parse_args()
 
     src, dst = args.src.resolve(), args.dst.resolve()
@@ -405,7 +410,7 @@ def main():
         print(f"[build_vexp] wrote {dst} and {args.manifest_dir / 'gains.csv'}")
 
     if args.verify or args.verify_only:
-        orc = [verify_scene(scene, src, dst) for scene in args.scenes]
+        orc = [verify_scene(scene, src, dst, args.ratio_tol) for scene in args.scenes]
         orc = merge_rows(args.manifest_dir / "oracle.json", orc, args.scenes, meta)
         write_table(orc, args.manifest_dir / "oracle.csv", args.manifest_dir / "oracle.json", meta)
         print(f"[build_vexp] wrote {args.manifest_dir / 'oracle.csv'}")
