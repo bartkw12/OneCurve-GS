@@ -24,7 +24,7 @@
   "rung2idmix"
  ],
  "png_check": {
-  "n": 147,
+  "n": 168,
   "max_abs_d_db": 1.4586672598682071e-06,
   "tol_db": 0.01
  },
