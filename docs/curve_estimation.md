@@ -146,7 +146,7 @@ L_hist becomes L_curve: the MSE between F(min(1, 2^{s_k} x_b)) and CDF_k on the 
 | `--rung2_prior` | `F` | the shape-prior term (below): `F`, `composed` (the official form), `none` (the first draft; M5 ablation) |
 | `--rung2_smooth_lambda` | 0.1 | first-difference smoothness of the composed curve |
 | `--rung2_lr_F`, `--rung2_lr_s` | 1e-2, 1e-3 | Adam on (θ, ρ) and on s; no weight decay; ExponentialLR to 1% |
-| `--rung2_color` | `rgb` | E5 (2026-11-25): how L_k maps a pixel. `rgb`: on R, G and B separately. `luminance`: on the channel-mean grey Y = (R+G+B)/3, out_c = clamp(x_c · L_k(Y) / max(Y, 1e-6), 0, 1) (variant `rung2idlum`, with the identity init). Refused without `--curve_model rung2` |
+| `--rung2_color` | `rgb` | E5 (2026-11-25): how L_k maps a pixel. `rgb`: on R, G and B separately. `luminance`: on the channel-mean grey Y = (R+G+B)/3, out_c = clamp(x_c · L_k(Y) / max(Y, 1e-6), 0, 1) (variant `rung2idlum`, with the identity init). `mix` (E7, 2026-12-03): ½ `rgb` + ½ `luminance` (`rung2.MIX = 0.5`, fixed, not a flag; variant `rung2idmix`); its clipped share counts a channel value where either half clips; `projected` stays (R, G, B). Refused without `--curve_model rung2` |
 
 - **Curve loss (decided by Bart, 2026-11-13):** L_curve = w(t)·mse(L_k, T_k) + 0.1·mean(L_k[b+1] − L_k[b])² + 0.5·[mse(p, F) + 0.01·mse(p, T_k)], with p = clamp(x_b, 1e-3, 1)^γ (`losses.gamma_curve`; the clamp only touches b = 0) and one learned global γ = exp(ρ), starting at 1. The total loss uses 10·L_curve, as the official uses 10·L_hist.
   - This is the official L_hist with the shape network replaced by one γ, and the prior moved from each view's curve to the shared F. So the prior never trains s_k.
