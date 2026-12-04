@@ -431,10 +431,84 @@ def test_16_color_gradients():
     assert math.isclose(grad_s, fd, rel_tol=1e-5), f"autograd d/ds_k {grad_s:.8g} vs central differences {fd:.8g}"
 
 
+def test_17_mix_mode():
+    """E7 (E7_E8_V1_plan.md 4.3): mix = 0.5 (rgb + luminance) to 1e-7 for every attach; grey pixels get the rgb
+    value; the output stays in [0, 1]; rgb and luminance are what they were (bit for bit against the formulas of
+    test 15); the clipped share counts a channel value where either half clips."""
+    import rung2 as r2
+    assert r2.MIX == 0.5, "MIX is fixed at 0.5 (D2)"
+    m = _model(N=5, seed=13, s_scale=0.8)
+    g = _gen(14)
+    px = torch.rand(1, 40, 50, 3, generator=g)
+    px[0, 0, :3] = torch.tensor([[1.0, 0.2, 0.1], [0.0, 0.0, 0.0], [0.95, 0.95, 0.0]])
+    err = 0.0
+    for k in range(m.N):
+        rgb_old = interp(torch.clamp(m.gain(k).view(-1, 1, 1, 1) * px, max=1.0), m.knots, m.heights()).detach()
+        Y = px.mean(-1, keepdim=True)
+        FY = interp(torch.clamp(m.gain(k).view(-1, 1, 1, 1) * Y, max=1.0), m.knots, m.heights()).detach()
+        lum_old = torch.clamp(px * (FY / torch.clamp(Y, min=r2.LUM_EPS)), 0.0, 1.0)
+        for attach in ("none", "s", "all"):
+            assert torch.equal(m.map_pixels(px, k, attach, "rgb").detach(), rgb_old), f"view {k}: rgb changed"
+            assert torch.equal(m.map_pixels(px, k, attach, "luminance").detach(), lum_old), f"view {k}: luminance changed"
+            mix = m.map_pixels(px, k, attach, "mix").detach()
+            err = max(err, float((mix - 0.5 * (rgb_old + lum_old)).abs().max()))
+            assert float(mix.min()) >= 0.0 and float(mix.max()) <= 1.0, f"view {k}: mix leaves [0, 1]"
+    assert err <= 1e-7, f"mix differs from 0.5 (rgb + luminance) by {err:.2e}"
+    grey = torch.rand(1, 30, 30, 1, generator=g).expand(1, 30, 30, 3).contiguous()
+    err_grey = max(float((m.map_pixels(grey, k, "none", "mix") - m.map_pixels(grey, k, "none")).abs().max())
+                   for k in range(m.N))
+    assert err_grey <= 1e-6, f"grey pixels: mix and rgb differ by {err_grey:.2e}"
+    # clipped share, on an identity F (both halves clip the same values there): (0.9, 0.3, 0.3) clips nothing at
+    # s = 0 and R alone at gain 2^0.6 = 1.52
+    knots = make_knots(K, "uniform")
+    mi = ExposureCurve(knots, init_heights("identity", knots), torch.tensor([0.0, 0.6]))
+    red = torch.tensor([0.9, 0.3, 0.3]).view(1, 1, 1, 3).expand(1, 4, 4, 3).contiguous()
+    assert mi.clipped_share(red, 0, "mix") == 0.0
+    assert abs(mi.clipped_share(red, 1, "mix") - 1 / 3) <= 1e-7, "mix: R clips in both halves"
+    # "either half", on a non-identity F where the two halves clip different values: the share equals the union of
+    # the two definitions and is at least each mode's own share
+    m2 = _model(N=3, seed=15, s_scale=0.8)
+    px2 = torch.rand(1, 60, 60, 3, generator=_gen(16))
+    for k in range(m2.N):
+        gk = m2.gain(k).view(-1, 1, 1, 1)
+        Y2 = px2.mean(-1, keepdim=True)
+        FY2 = m2.F(torch.clamp(gk * Y2, max=1.0)).detach()
+        c_rgb, c_lum = gk * px2 > 1.0, px2 * (FY2 / torch.clamp(Y2, min=r2.LUM_EPS)) > 1.0
+        want = float((c_rgb | c_lum).float().mean())
+        assert abs(m2.clipped_share(px2, k, "mix") - want) <= 1e-7, f"view {k}: mix clipped share is not 'either half'"
+        assert m2.clipped_share(px2, k, "mix") >= max(m2.clipped_share(px2, k, "rgb"),
+                                                       m2.clipped_share(px2, k, "luminance")) - 1e-7
+    print(f"    |mix - (rgb + lum)/2| max {err:.1e}; grey |mix - rgb| max {err_grey:.1e}")
+
+
+def test_18_mix_gradients():
+    """E7: the mix mode's gradients follow --rung2_attach as the other modes' do, and its d/ds_k is the mean of the two
+    halves' (linearity)."""
+    m = _model(N=4, seed=17, dtype=torch.float64)
+    k = 2
+    with torch.no_grad():
+        m.s[k] = 0.25
+    px = torch.rand(1, 8, 8, 3, generator=_gen(18), dtype=torch.float64) * 0.2
+    assert not m.map_pixels(px, k, "none", "mix").requires_grad, "attach none: the output carries gradient"
+    grads = {}
+    for color in ("rgb", "luminance", "mix"):
+        m.zero_grad(set_to_none=True)
+        m.map_pixels(px, k, "s", color).sum().backward()
+        assert m.theta.grad is None or float(m.theta.grad.abs().max()) == 0.0, f"attach s ({color}): theta gets gradient"
+        others = [i for i in range(m.N) if i != k]
+        assert float(m.s.grad[others].abs().max()) == 0.0, f"attach s ({color}): other views' s get gradient"
+        grads[color] = float(m.s.grad[k])
+    assert math.isclose(grads["mix"], 0.5 * (grads["rgb"] + grads["luminance"]), rel_tol=1e-9), \
+        f"d/ds_k: mix {grads['mix']:.10g}, half sum {0.5 * (grads['rgb'] + grads['luminance']):.10g}"
+    m.zero_grad(set_to_none=True)
+    m.map_pixels(px, k, "all", "mix").sum().backward()
+    assert m.theta.grad is not None and float(m.theta.grad.abs().max()) > 0, "attach all: no gradient to theta"
+
+
 TESTS = [test_1_knots, test_2_heights, test_3_interp, test_4_identity, test_5_gradients, test_6_composed_vs_map,
          test_7_gauge, test_8_n_params, test_9_synthetic_recovery, test_10_curve_loss,
          test_11_target_and_roundtrip, test_12_used_range_max, test_13_alignment_matches_official_lut,
-         test_14_shape_prior, test_15_color_modes, test_16_color_gradients]
+         test_14_shape_prior, test_15_color_modes, test_16_color_gradients, test_17_mix_mode, test_18_mix_gradients]
 
 
 def main():
