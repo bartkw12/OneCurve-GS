@@ -210,8 +210,9 @@ class Config:
     rung2_lr_s: float = 1e-3
     # E5 (Implementation_guides/E5_luminance_plan.md): how Rung 2's curve maps a pixel. "rgb": on R, G and B
     # separately (default). "luminance": on the channel-mean grey Y, each channel scaled by L_k(Y) / Y (keeps hue and
-    # saturation); F, s_k and the curve loss are unchanged. Needs --curve_model rung2
-    rung2_color: Literal["rgb", "luminance"] = "rgb"
+    # saturation); F, s_k and the curve loss are unchanged. Needs --curve_model rung2. E7 (E7_E8_V1_plan.md section 4):
+    # "mix" = 0.5 rgb + 0.5 luminance (rung2.MIX, fixed); the diagnostics' projected input stays per channel
+    rung2_color: Literal["rgb", "luminance", "mix"] = "rgb"
     # M6 (Implementation_guides/M6_rung3_plan.md; pre-registered 2026-11-26): Rung 3. 1 = Rung 2 (no Rung 3 code runs);
     # 2 = two shared curves mixed per pixel by fixed brightness-zone weights (rung3.py; variant rung3). Needs
     # --curve_model rung2 with the identity init; rung3_blur = the guide's block size in pixels
@@ -642,7 +643,7 @@ class Runner:
         r = self.rung2
         curve_adj = r.composed_curve(image_ids)  # [1, 255] F(min(1, 2^{s_k} x_b)); attached, for the curve loss
         nan = torch.full((1,), float("nan"), device=self.device)
-        if self.cfg.rung2_color == "rgb":
+        if self.cfg.rung2_color in ("rgb", "mix"):  # E7 mix: half its output is per channel; keep the rgb inputs
             projected = (pixels[..., 0], pixels[..., 1], pixels[..., 2])  # F acts on R, G and B: the fixed basis
         else:
             grey = pixels.mean(dim=-1)  # E5 luminance: F acts on the channel-mean grey only
