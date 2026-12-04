@@ -1,0 +1,59 @@
+{
+ "seed": 0,
+ "scenes": [
+  "buu",
+  "chair",
+  "sofa",
+  "bike",
+  "shrub"
+ ],
+ "main_models": [
+  "official",
+  "detach",
+  "rung2",
+  "rung2id"
+ ],
+ "appendix_models": [
+  "official",
+  "detach",
+  "rung2",
+  "rung2id",
+  "rung2idlum",
+  "rung3",
+  "rung3b",
+  "rung2idmix"
+ ],
+ "png_check": {
+  "n": 147,
+  "max_abs_d_db": 1.4586672598682071e-06,
+  "tol_db": 0.01
+ },
+ "files": [
+  "main_buu_val0000.png",
+  "appendix_buu_val0000_1.png",
+  "appendix_buu_val0001_13.png",
+  "appendix_buu_val0002_19.png",
+  "main_chair_val0000.png",
+  "appendix_chair_val0000_1.png",
+  "appendix_chair_val0001_17.png",
+  "appendix_chair_val0002_24.png",
+  "appendix_chair_val0003_31.png",
+  "appendix_chair_val0004_46.png",
+  "main_sofa_val0000.png",
+  "appendix_sofa_val0000_1.png",
+  "appendix_sofa_val0001_17.png",
+  "appendix_sofa_val0002_24.png",
+  "appendix_sofa_val0003_31.png",
+  "main_bike_val0000.png",
+  "appendix_bike_val0000_1.png",
+  "appendix_bike_val0001_17.png",
+  "appendix_bike_val0002_24.png",
+  "appendix_bike_val0003_39.png",
+  "main_shrub_val0000.png",
+  "appendix_shrub_val0000_1.png",
+  "appendix_shrub_val0001_17.png",
+  "appendix_shrub_val0002_24.png",
+  "appendix_shrub_val0003_31.png",
+  "appendix_shrub_val0004_7.png"
+ ]
+}
