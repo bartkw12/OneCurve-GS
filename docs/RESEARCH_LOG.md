@@ -2326,3 +2326,32 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Estimate: about 2.2 h (median 3.9–4.4 min per run for `rung2id` and `rung2idlum`), finishing about 16:00.
 - **Reproduce:** commit `205235c` plus the uncommitted `rung2_ablation.py` change; `python rung2_ablation.py --mode long50k` from `examples/`.
 - **Next:** after E7, `rung2_ablation.py --mode mix` and the H1 run (plan 4.5), logged; then V1a again with `rung2idmix`, and V1c. Then E9 and E8 tier 3 overnight (Bart's OK); R2-PH is recomputed with shrub after tier 3.
+
+### 2026-12-04: E7 results (`rung2idmix`, the fixed colour half-blend): "mixed"; bike's hue "fixes"; mechanism "as predicted"
+
+- **Rung / type:** Rung 2 (pre-freeze extras, E7) · experiment. Readings as pre-registered 2026-12-03 (plan 4.4; preview predictions and sha256 in "step 3, part 1"). Exploratory; no default or verdict changes.
+- **Runs:** 30 of 30 ok (5 scenes × seeds 0–2 on LOM in `results/rung2/` and on the varying set in `results/vexp/`), 3.58–6.41 min each. LOM 13:44–14:49, varying set to 15:55, re-scores to 15:59. All four launcher steps exited 0. No traceback or NaN loss in any run log.
+- **Analysis:** `rung2_ablation.py --mode mix` → `results/rung2/summary_e7/`; `--mode h1 --a rung2idmix ... --out ../results/rung2/summary_e7_h1`. All numbers *measured*.
+- **Built-in check passes:** F, s_final and γ are identical to `rung2id`'s at the same seed (max |Δ| 0).
+- **Verdict: mixed** (pooled = five scenes, as pre-registered).
+  - **Help:** LOM pooled bm PSNR +0.65 dB (+7.9×) and LPIPS −0.0113 (−4.3×); varying-set pooled bm PSNR +0.52 (+2.2×) and LPIPS −0.0109 (−5.0×).
+  - **Harm 1:** none.
+  - **Harm 2:** pooled SSIM −0.0034 (−3.5×) on LOM and −0.0040 (−3.8×) on the varying set.
+- **Check against pooled without shrub (reported, decides nothing):** this check and the verdict disagree. On the four decision scenes the SSIM harm is not beyond 2× (LOM −0.0009, −0.8×; varying −0.0021, −1.6×). The LOM help remains (bm PSNR +0.68, +6.6×); the varying-set help is not beyond 2× (+0.51, +1.8×). Shrub alone loses SSIM −0.0134 (−12.9×) and −0.0115 (−7.0×). So the four-scene reading would be "improves". By plan 4.4, `rung2idmix` is reported as an ablation next to E5.
+
+| `rung2idmix` − `rung2id`, bm PSNR | buu | chair | sofa | bike | shrub |
+|---|---|---|---|---|---|
+| LOM | +0.13 (+0.5×) | +1.10 (+4.1×) * | +0.33 (+0.8×) | +1.16 (+6.4×) * | +0.52 (+24.4×) * |
+| varying | +0.47 (+0.9×) | +1.04 (+3.2×) * | −0.53 (−0.9×) | +1.08 (+4.6×) * | +0.54 (+31.3×) * |
+
+- **Bike's hue: fixes.** LOM −16.64° (−7.2×), varying −11.72° (−2.6×). Bike's bm PSNR rises on both sets.
+- **Mechanism check: as predicted, 4 of 4.** LOM saturation ratio, `rung2id` / mix / `rung2idlum`: buu 0.866 / 1.078 / 1.260, chair 0.465 / 0.625 / 0.764, sofa 0.856 / 1.106 / 1.344, bike 0.522 / 0.699 / 0.882.
+- **Preview predictions:** signs agree in 6 of 8. Both buu cells disagree: the preview had −0.04 (LOM) and −0.61 (varying); validation has +0.13 and +0.47, neither beyond 2×.
+- **Reported:**
+  - mix − `rung2idlum`, pooled bm PSNR: +0.52 (+3.0×) on LOM, +0.55 (+2.6×) on the varying set. Mix beats both pure modes on pooled bm PSNR.
+  - Clipped share +0.049 pooled (LOM).
+  - Gaussians −12k pooled (shrub −49k).
+  - H1 rule `rung2idmix` − `detach` (LOM, exploratory): 12 of 12.
+- **Takeaway (*inferred*):** the half-blend keeps most of the luminance mode's hue fix without its buu and sofa losses. It also gains bm PSNR and LPIPS on both sets; the LOM gain (+0.65 dB) is about the size of H1b's head start at 10k (Δ10 +0.54). Its one cost is pooled SSIM, which comes from shrub. Unlike E5's "fixes at a cost", this is the most positive colour result so far, but it stays exploratory: the blend weight 0.5 was fixed, not tuned.
+- **Reproduce:** commit `205235c` (the batch's code; `rung2_ablation.py` has an uncommitted R2-PH change that `--mode mix` does not use). Commands as above, from `examples/`.
+- **Next:** V1a re-run (adds `rung2idmix` to the appendix); V1c; E9 and E8 tier 3 overnight (Bart's OK); `E7_results.md` on Sat; protect `summary_e7/` and `summary_e7_h1/` then.
