@@ -29,6 +29,8 @@ Run from Luminance-GS/examples:
     python run_rung0.py --root ../results/rung3b --variants rung3b rung3bt
                                               # M6b (M6b_rung3b_plan.md): Rung 3b and its tied control on LOM; the
                                               # varying set goes to results/vexp, over_exp (rung3b) to results/overexp
+    python run_rung0.py --root ../results/rung2 --variants rung2idmix
+                                              # E7 (E7_E8_V1_plan.md section 4); also on the varying set
 --exp_name over_exp trains on <scene>/over_exp/ and is accepted only with a root inside results/overexp/ (run names
 do not include the exposure type, so another root would skip the runs as already done); --exp_name low is refused
 inside results/overexp/.
@@ -86,10 +88,13 @@ VARIANTS = {
                "--rung3_target", "anchored"],
     "rung3bt": ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung3_zones", "2",
                 "--rung3_target", "anchored", "--rung3_curves", "tied"],
+    # E7 (E7_E8_V1_plan.md section 4, pre-registered 2026-12-03): the identity init with a fixed half-blend of the
+    # per-channel and luminance pseudo-targets (rung2.MIX = 0.5)
+    "rung2idmix": ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung2_color", "mix"],
 }
 # results/rung0 holds Rungs 0 and 0.5 only (CLAUDE.md rule 6): these variants must go to another root
 NOT_IN_RUNG0 = {"rung2", "rung2exp", "rung2att", "rung2id", "rung2idexp", "rung2noprior", "rung2idlum", "rung3",
-                "rung3b", "rung3bt"}
+                "rung3b", "rung3bt", "rung2idmix"}
 
 
 def run_name(scene: str, variant: str, seed: int) -> str:
