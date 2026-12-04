@@ -100,7 +100,9 @@ EXPECTED_ALL = {**EXPECTED,
                 "rung3": _RUNG3,
                 # M6b (M6b_rung3b_plan.md 2.6): anchored targets, free curves; and its tied control
                 "rung3b": {**_RUNG3, "rung3_target": "anchored"},
-                "rung3bt": {**_RUNG3, "rung3_target": "anchored", "rung3_curves": "tied"}}
+                "rung3bt": {**_RUNG3, "rung3_target": "anchored", "rung3_curves": "tied"},
+                # E7 (E7_E8_V1_plan.md section 4): the fixed half-blend of the two colour modes
+                "rung2idmix": {**EXPECTED["rung2id"], "rung2_color": "mix", "rung3_zones": 1}}
 CFG_DEFAULTS_ALL = {**CFG_DEFAULTS, "rung2_color": "rgb", "rung3_zones": 1, "rung3_blur": 16, "rung3_target": "zone",
                     "rung3_curves": "free"}
 NAME = {**NAME, "clip_share": "clipped share", "rel_l1_pseudo": "pseudo inconsistency (rel. L1)"}
@@ -127,26 +129,41 @@ LZ_TOL = 1e-9          # built-in check: L_z here equals M6's summary (same runs
 # the GT lit/shadow ratios, M6_results.md section 2 (post hoc, 2 decimals; no normal-light image is read here)
 GT_RATIO_M6 = {"buu": 1.56, "chair": 1.70, "sofa": 1.59, "bike": 1.33, "shrub": 1.56}
 M6B_ARMS = ("rung3b", "rung3bt", "rung3", "rung2id")
+# E8 (E7_E8_V1_plan.md 3.4; readings in the log, 2026-12-03 "E7/E8/E9/V1 step 1")
+LONG50K = RESULTS / "long50k"
+LONG_STEPS = 50_000
+LONG_ARMS = {"rung2id": [RUNG2], "rung2": [RUNG2], "detach": [RUNG0]}  # variant -> its 10k partners' root
+DELTA10 = 0.540        # R1's reference: rung2id - rung2 at 10k, pooled bm PSNR without shrub (summary_headstart_seeds012)
+DELTA10_TOL = 5e-4     # built-in check: the 10k partners loaded here reproduce it (it is logged to 3 decimals)
+H1_10K = {"rung2": 11, "rung2id": 12}  # R2's 10k counts (Rung2_results.md; h1b/summary_headstart): checked here too
+C0_DETACH_TOL = 1e-4   # C0: detach's curve_adj at step 1 (cuDNN backward in the official networks need not be exact)
+C1_TOL = 0.005         # C1: |gap - A1's replay gap| at 10k, seed 0, decision scenes
+A1_GAPS = RUNG2 / "replay_long" / "gap_by_step.csv"  # protected; read only
+LONG_EVAL = [10_000, 25_000, 50_000]  # the in-run evals, checkpoints and curve snapshots (--extra_eval_steps 10000 25000)
+# E7 (E7_E8_V1_plan.md 4.4; readings in the log, 2026-12-03 "E7/E8/E9/V1 step 1"; preview predictions logged 2026-12-03)
+PREVIEW_E7 = RUNG2 / "preview_e7" / "numbers.json"
+PREVIEW_E7_SHA256 = "5e8777c96af81f19979d5b9368a451e6599fa5012a8ac4be825477c2af41ecc4"  # as logged before the batch
 
 
 # ------------------------------------------------------------------ output guard
 def guard_out(out: Path) -> Path:
-    """Never a finished folder (rule 6, protected.py); otherwise only results/{rung2,h1b,overexp,rung3,rung3b}/summary*/
+    """Never a finished folder (rule 6, protected.py); otherwise only results/{rung2,h1b,overexp,rung3,rung3b,long50k}/summary*/
     or a git-ignored results/**/smoke*/ folder."""
     out = refuse_finished(out, "rung2_ablation")
     in_smoke = any(p.name.startswith("smoke") and RESULTS.resolve() in p.parents for p in out.parents)
-    roots = {RUNG2.resolve(), H1B.resolve(), OVEREXP.resolve(), RUNG3.resolve(), RUNG3B.resolve()}
+    roots = {RUNG2.resolve(), H1B.resolve(), OVEREXP.resolve(), RUNG3.resolve(), RUNG3B.resolve(), LONG50K.resolve()}
     if not (in_smoke or (out.parent in roots and out.name.startswith("summary"))):
         raise SystemExit(f"[rung2_ablation] refusing to write to {out}")
     return out
 
 
 # ------------------------------------------------------------------ arms and loading
-def arm(name, variant, roots, set_="lom", exp_name="low", ref=None):
-    """One arm: its label, run-folder variant, roots (searched in order; a run in two roots is an error), data set and
-    exp_name. `ref` = the reference arm's variant and roots, used by --selftest."""
+def arm(name, variant, roots, set_="lom", exp_name="low", ref=None, steps=STEPS):
+    """One arm: its label, run-folder variant, roots (searched in order; a run in two roots is an error), data set,
+    exp_name and step count (E8: 50k arms). `ref` = the reference arm's variant and roots, used by --selftest (the
+    reference runs are 10k runs)."""
     return {"name": name, "variant": variant, "expect": variant, "roots": [Path(r).resolve() for r in roots],
-            "set": set_, "exp_name": exp_name, "ref": ref}
+            "set": set_, "exp_name": exp_name, "ref": ref, "steps": steps}
 
 
 def as_selftest(a):
@@ -154,7 +171,7 @@ def as_selftest(a):
     if a["ref"] is None:
         return a
     v, roots = a["ref"]
-    return {**a, "variant": v, "expect": v, "roots": [Path(r).resolve() for r in roots]}
+    return {**a, "variant": v, "expect": v, "roots": [Path(r).resolve() for r in roots], "steps": STEPS}
 
 
 _OK = {}
@@ -199,8 +216,8 @@ def check_run(r, a, sc, s, problems):
         got = c.get(k, CFG_DEFAULTS_ALL.get(k))
         if (abs(got - x) > 1e-12) if isinstance(x, float) else got != x:
             problems.append(f"{tag}: {k} = {got!r}, expected {x!r} for {a['expect']}")
-    if int(c["max_steps"]) != STEPS:
-        problems.append(f"{tag}: max_steps {c['max_steps']}")
+    if int(c["max_steps"]) != a.get("steps", STEPS):
+        problems.append(f"{tag}: max_steps {c['max_steps']}, expected {a.get('steps', STEPS)}")
     if int(c["seed"]) != s:
         problems.append(f"{tag}: seed {c['seed']}, expected {s}")
     ref = (RUNG0 / run_name(sc, REF_VARIANT, REF_SEED)).resolve()
@@ -644,6 +661,124 @@ def mode_lum(a, book_args):
            f"{'**colour accounts for part of the overexposure gap**' if part else 'no rise beyond 2× noise'}; "
            f"rung2id − detach there {fx(gap, 2)}, fraction of that gap closed {frac:+.2f}; pooled saturation ratio "
            f"rung2idlum {sat['rung2idlum']}, rung2id {sat['rung2id']}, detach {sat['detach']}. It cannot change H1-over."]
+    return book, dec
+
+
+def mode_mix(a, book_args):
+    """E7 (E7_E8_V1_plan.md 4.4): rung2idmix - rung2id on LOM (results/rung2) and the varying set (results/vexp);
+    rung2idlum and detach as context."""
+    scenes, seeds = book_args
+    pred = load_preview_predictions(PREVIEW_E7, PREVIEW_E7_SHA256, "E7 plan 4.3")
+    sets = [("LOM", "lom", RUNG2), ("varying", "vexp", VEXP)]
+    arms, ctx = [], []
+    for tag, set_, root in sets:
+        arms += [arm(f"{tag} rung2idmix", "rung2idmix", [root], set_, ref=("rung2id", [root])),
+                 arm(f"{tag} rung2id", "rung2id", [root], set_)]
+        ctx += [arm(f"{tag} rung2idlum", "rung2idlum", [root], set_),
+                arm(f"{tag} detach", "detach", [RUNG0 if tag == "LOM" else root], set_)]
+    if a.selftest:
+        arms = [as_selftest(x) for x in arms]
+    runs = load_all(arms + ctx, *book_args)
+    add_clip_shares(runs, arms + [c for c in ctx if c["variant"] == "rung2idlum"], scenes, seeds)
+    book = Book(runs, *book_args)
+    keys = VAL + EXTRA + ["clip_share"]
+    book.cell_rows("Validation and extras per arm (rung2idlum and detach: context only)",
+                   [x["name"] for x in arms + ctx], keys)
+    lab = {tag: f"{tag}: rung2idmix − rung2id" for tag, *_ in sets}
+    book.diff_rows("rung2idmix − rung2id, paired by seed (×noise, * = real above 2×)",
+                   [(lab[tag], f"{tag} rung2idmix", f"{tag} rung2id") for tag, *_ in sets], keys)
+    book.diff_rows("Context, paired by seed (reported only)",
+                   [(f"{tag}: {v} − {w}", f"{tag} {v}", f"{tag} {w}") for tag, *_ in sets
+                    for v, w in (("rung2idmix", "rung2idlum"), ("rung2idlum", "rung2id"), ("rung2idmix", "detach"))], keys)
+
+    # built-in check: F, s and gamma equal rung2id's at the same seed (the colour mode never reaches the curve loss)
+    fs_rows, worst = [], 0.0
+    for tag, *_ in sets:
+        for sc in scenes:
+            d = {"F": [], "s": [], "gamma": []}
+            for s in seeds:
+                sm, si = runs[f"{tag} rung2idmix"][(sc, s)]["state"], runs[f"{tag} rung2id"][(sc, s)]["state"]
+                assert sm["view_names"] == si["view_names"], f"{tag} {sc} seed {s}: view order differs"
+                d["F"].append(float(np.max(np.abs(np.subtract(sm["F_grid"], si["F_grid"])))))
+                d["s"].append(float(np.max(np.abs(np.subtract(sm["s_final"], si["s_final"])))))
+                d["gamma"].append(abs(fnum(sm["gamma"]) - fnum(si["gamma"])))
+            worst = max(worst, *(max(v) for v in d.values()))
+            fs_rows.append({"set": tag, "scene": sc, **{f"max |Δ{k}| over seeds": f"{max(v):.1e}" for k, v in d.items()}})
+    fs_ok = worst <= FS_TOL
+    book.numbers.update(fs_check_max=worst, fs_check_ok=fs_ok)
+    book.tables[f"Built-in check: F, s_final and γ of rung2idmix against rung2id, same seed (tolerance {FS_TOL:g})"] = fs_rows
+
+    # verdict (the form of H4): help, harm 1 (a decision scene's bm PSNR), harm 2 (pooled bm, SSIM, LPIPS)
+    help_, harm1, harm2 = [], [], []
+    for tag, *_ in sets:
+        lb = lab[tag]
+        for g in ("pooled", "pooled_no_shrub"):
+            bm, lp, ss = (book.eff(lb, g, k) for k in ("psnr_gtmean", "lpips", "ssim"))
+            if bm["x_noise"] > REAL:
+                help_.append(f"{tag} {g} bm PSNR {fx(bm, 2)}")
+            if lp["x_noise"] < -REAL:
+                help_.append(f"{tag} {g} LPIPS {fx(lp, 4)}")
+            if bm["x_noise"] < -REAL:
+                harm2.append(f"{tag} {g} bm PSNR {fx(bm, 2)}")
+            if ss["x_noise"] < -REAL:
+                harm2.append(f"{tag} {g} SSIM {fx(ss, 4)}")
+            if lp["x_noise"] > REAL:
+                harm2.append(f"{tag} {g} LPIPS {fx(lp, 4)}")
+        for sc in [s for s in H1_SCENES if s in scenes]:
+            e = book.eff(lb, sc, "psnr_gtmean")
+            if e["x_noise"] < -REAL:
+                harm1.append(f"{tag} {sc} bm PSNR {fx(e, 2)}")
+    # pooled (five scenes) decides; the without-shrub check is reported next to it
+    help5 = [h for h in help_ if "pooled_no_shrub" not in h]
+    harm5 = harm1 + [h for h in harm2 if "pooled_no_shrub" not in h]
+    verdict = ("improves" if help5 and not harm5 else "mixed" if help5 and harm5 else "hurts" if harm5 else "no effect")
+
+    # bike's hue (LOM decides)
+    hl, hv = book.eff(lab["LOM"], "bike", "hue_err_sat_deg"), book.eff(lab["varying"], "bike", "hue_err_sat_deg")
+    bike_cost = [tag for tag, *_ in sets if book.eff(lab[tag], "bike", "psnr_gtmean")["x_noise"] < -REAL]
+    falls = hl["x_noise"] < -REAL
+    hue = ("no fix" if not falls else "fixes at a cost" if bike_cost else
+           "no fix" if hv["x_noise"] > REAL else "fixes")
+
+    # mechanism check (LOM): validation saturation ratio of rung2idmix strictly between rung2id's and rung2idlum's
+    mech_rows, n_between = [], 0
+    for sc in [s for s in H1_SCENES if s in scenes]:
+        m = {v: float(np.mean(book.vals(f"LOM {v}", "sat_ratio", sc))) for v in ("rung2id", "rung2idmix", "rung2idlum")}
+        between = min(m["rung2id"], m["rung2idlum"]) < m["rung2idmix"] < max(m["rung2id"], m["rung2idlum"])
+        n_between += between
+        mech_rows.append({"scene": sc, **{f"sat ratio {v}": f"{x:.3f}" for v, x in m.items()},
+                          "mix strictly between": "yes" if between else "no"})
+    mech = "as predicted" if n_between == 4 else "partly" if n_between >= 2 else "not as predicted"
+    book.tables["Mechanism check (LOM): validation saturation ratio, mean over seeds"] = mech_rows
+
+    # the preview's predictions against validation (decide nothing)
+    pv_rows, agree = [], 0
+    for tag, set_, _ in sets:
+        for sc in [s for s in H1_SCENES if s in scenes]:
+            p = pred["predictions"][f"{set_}/{sc}"]
+            e = book.eff(lab[tag], sc, "psnr_gtmean")
+            ok = (e["diff"] > 0) == (p["sign"] == "+")
+            agree += ok
+            pv_rows.append({"set / scene": f"{tag} / {sc}", "preview: mix − rgb, pseudo bm": f"{p['mix_minus_rgb_pseudo_bm_db']:+.3f}",
+                            "validation: rung2idmix − rung2id, bm": fx(e, 2), "signs": "agree" if ok else "disagree"})
+    book.tables[f"Preview predictions (sha256 {pred['sha256'][:16]}…) against validation, bm PSNR"] = pv_rows
+
+    book.numbers["e7"] = {"verdict": verdict, "help": help_, "harm1": harm1, "harm2": harm2, "bike_hue": hue,
+                          "bike_hue_lom": hl, "bike_hue_varying": hv, "bike_bm_cost": bike_cost, "mechanism": mech,
+                          "mechanism_n_between": n_between, "preview_agree": agree, "preview_n": len(pv_rows),
+                          "fs_check_ok": fs_ok, "preview_sha256": pred["sha256"]}
+    dec = [f"- **Built-in check** (F, s, γ identical to rung2id): max |Δ| {worst:.1e} -> "
+           f"**{'passes' if fs_ok else 'FAILS: the colour mode changed the curve training; stop and investigate'}**.",
+           f"- **Help** (pooled bm PSNR up or LPIPS down beyond 2×, either set): {'; '.join(help_) or 'none'}.",
+           f"- **Harm 1** (a decision scene's bm PSNR below −2× noise): {'; '.join(harm1) or 'none'}.",
+           f"- **Harm 2** (pooled bm PSNR, SSIM or LPIPS worse beyond 2×): {'; '.join(harm2) or 'none'}.",
+           f"- **Verdict** (pooled = five scenes; without shrub reported above): **{verdict}**.",
+           f"- **Bike's hue** (LOM decides): LOM {fx(hl, 2)}, varying {fx(hv, 2)}; bike bm PSNR cost on "
+           f"{', '.join(bike_cost) or 'no set'} -> **{hue}**.",
+           f"- **Mechanism check** (LOM sat ratio of rung2idmix strictly between rung2id and rung2idlum): "
+           f"{n_between} of 4 -> **{mech}**.",
+           f"- **Preview predictions** (sign of mix − rgb, pseudo-target -> validation bm): {agree} of {len(pv_rows)} agree "
+           f"(decide nothing)."]
     return book, dec
 
 
@@ -1353,12 +1488,218 @@ def figures_rung3b(a, book, runs, pred, scenes, seeds, lab):
     savefig(fig, "saturation_predicted_vs_measured_m6b", figs)
 
 
+# ------------------------------------------------------------------ E8: the 50k-step run
+def npz_diff(pa: Path, pb: Path):
+    """Max |a - b| per numeric key of two curve snapshots (NaN where both are NaN counts as equal; a NaN in one only is
+    inf), plus whether the keys, shapes and view names agree."""
+    A, B = np.load(pa), np.load(pb)
+    same = sorted(A.files) == sorted(B.files)
+    out = {}
+    for k in A.files:
+        if k not in B.files:
+            continue
+        x, y = A[k], B[k]
+        if x.dtype.kind not in "fiu" or y.dtype.kind not in "fiu":
+            same &= x.shape == y.shape and bool(np.all(x == y))
+            continue
+        if x.shape != y.shape:
+            same, out[k] = False, float("inf")
+            continue
+        x, y = x.astype(np.float64), y.astype(np.float64)
+        both = np.isnan(x) & np.isnan(y)
+        if (np.isnan(x) ^ np.isnan(y)).any():
+            out[k] = float("inf")
+        else:
+            out[k] = float(np.abs(x - y)[~both].max()) if (~both).any() else 0.0
+    return same, out
+
+
+def snapshot(r, step):
+    return r["dir"] / "diagnostics" / f"curves_step{step:05d}.npz"
+
+
+def step_value(r, step, key):
+    """A metric at an in-run step. The last step: the re-score (value()). Earlier steps: render_3d.py --score in
+    <root>/ckpt_scores/<run>/val_step<step>.json (NaN if not scored yet); raw psnr/ssim/lpips also from the training
+    eval in stats/ (key 'stats:<metric>')."""
+    n = int(r["cfg"]["max_steps"])
+    if key.startswith("stats:"):
+        p = r["dir"] / "stats" / f"val_step{step - 1:04d}.json"
+        return float(json.loads(p.read_text())[key[6:]]) if p.exists() else float("nan")
+    if step == n:
+        return value(r, key)
+    p = r["dir"].parent / "ckpt_scores" / r["dir"].name / f"val_step{step - 1:05d}.json"
+    return float(json.loads(p.read_text())[key]) if p.exists() else float("nan")
+
+
+def a1_gaps():
+    return {(row["scene"], int(row["step"])): float(row["gap"]) for row in csv.DictReader(open(A1_GAPS))}
+
+
+def r1_reading(e):
+    """Plan 3.4, R1: closes / inconclusive / shrinks / persists / reverses (half = 0.27 dB = DELTA10 / 2)."""
+    d, n, half = e["diff"], e["noise"], DELTA10 / 2
+    if d < -REAL * n:
+        return "reverses"
+    if abs(d) <= REAL * n:
+        return "closes" if abs(d) < half else "inconclusive"
+    return "shrinks" if d < half else "persists"
+
+
+def mode_long50k(a, book_args):
+    scenes, seeds = book_args
+    arms = []
+    for v, roots10 in LONG_ARMS.items():
+        arms.append(arm(f"{v}@50k", v, [LONG50K], ref=(v, roots10), steps=LONG_STEPS))
+        arms.append(arm(f"{v}@10k", v, roots10))
+    if a.selftest:
+        arms = [as_selftest(x) for x in arms]
+    runs = load_all(arms, scenes, seeds)
+    book = Book(runs, scenes, seeds)
+    names = [x["name"] for x in arms]
+    dec, dscenes = [], [s for s in scenes if s != "shrub"]
+    P = "pooled_no_shrub"  # the four decision scenes in every reading (plan 3.2); shrub is reported in "pooled"
+
+    # ---- C0 (every run; read first): the step-1 curve snapshot equals the 10k partner's
+    c0_rows, c0_fail = [], []
+    for v in LONG_ARMS:
+        for sc in scenes:
+            for s in seeds:
+                r50, r10 = runs[f"{v}@50k"][(sc, s)], runs[f"{v}@10k"][(sc, s)]
+                same, d = npz_diff(snapshot(r50, 1), snapshot(r10, 1))
+                worst = max(d.values()) if d else float("inf")
+                ok = same and (d.get("curve_adj", float("inf")) <= C0_DETACH_TOL if v == "detach" else worst == 0.0)
+                c0_rows.append({"arm": v, "scene": sc, "seed": s, "keys and names equal": same,
+                                "max |Δ| all keys": f"{worst:.3g}", "max |Δ| curve_global": f"{d.get('curve_global', float('nan')):.3g}",
+                                "max |Δ| curve_adj": f"{d.get('curve_adj', float('nan')):.3g}",
+                                "check": "pass" if ok else "FAIL"})
+                if not ok:
+                    c0_fail.append(f"{v}/{sc}/seed{s}")
+    book.tables["C0: step-1 curve snapshot against the 10k partner (rung2, rung2id: max |Δ| = 0 on every key; "
+                f"detach: curve_adj ≤ {C0_DETACH_TOL:g})"] = c0_rows
+    book.numbers["C0"] = {"pass": not c0_fail, "failed": c0_fail, "rows": c0_rows}
+    dec.append(f"- **C0** ({len(c0_rows)} runs): " + ("**pass**." if not c0_fail else
+                                                       f"**FAIL** in {', '.join(c0_fail)}: stop and report (plan 3.4)."))
+
+    # ---- C1 (seed 0 decides, at 10k only): the 50k runs' F gap against A1's replay
+    gaps, c1_rows, c1_fail, c1_missing = a1_gaps(), [], [], []
+    for sc in scenes:
+        for s in seeds:
+            row = {"scene": sc, "seed": s}
+            for st in LONG_EVAL:
+                pi, pc = snapshot(runs["rung2id@50k"][(sc, s)], st), snapshot(runs["rung2@50k"][(sc, s)], st)
+                if pi.exists() and pc.exists():
+                    g = float(np.abs(np.load(pi)["curve_global"].astype(np.float64)
+                                     - np.load(pc)["curve_global"].astype(np.float64)).max())
+                else:
+                    g = float("nan")
+                ref = gaps[(sc, st)]
+                row[f"gap {st // 1000}k"] = f"{g:.4f}"
+                row[f"A1 {st // 1000}k"] = f"{ref:.4f}"
+                if st == 10_000 and s == 0 and sc != "shrub":
+                    if not np.isfinite(g):
+                        c1_missing.append(sc)
+                    elif abs(g - ref) > C1_TOL:
+                        c1_fail.append(f"{sc} (gap {g:.4f}, A1 {ref:.4f})")
+                book.numbers.setdefault("C1", {}).setdefault("gaps", {}).setdefault(sc, {}).setdefault(str(s), {})[st] = g
+            c1_rows.append(row)
+    book.tables[f"C1: max over the 255 bins of |F_rung2id − F_rung2| in the 50k runs, against A1's replay "
+                f"(seed 0 at 10k decides, tolerance {C1_TOL}; 25k and 50k and seeds 1–2 reported)"] = c1_rows
+    c1 = "pass" if not c1_fail and not c1_missing else ("FAIL" if c1_fail else "incomplete")
+    book.numbers["C1"].update(verdict=c1, failed=c1_fail, missing=c1_missing)
+    dec.append(f"- **C1** (seed 0, 10k, decision scenes): **{c1}**"
+               + (f"; outside {C1_TOL}: {'; '.join(c1_fail)} -> R1 waits until the cause is found (plan 3.4)" if c1_fail else "")
+               + (f"; snapshot missing: {', '.join(c1_missing)}" if c1_missing else "") + ".")
+
+    # ---- validation per arm, and every paired comparison
+    book.cell_rows("Validation per arm (mean ± sd over seeds; pooled_no_shrub = the four decision scenes)", names, VAL)
+    pairs = [("rung2id − rung2 @50k (R1)", "rung2id@50k", "rung2@50k"),
+             ("rung2id − rung2 @10k (Δ10)", "rung2id@10k", "rung2@10k"),
+             ("rung2 − detach @50k (R2)", "rung2@50k", "detach@50k"),
+             ("rung2id − detach @50k (R2)", "rung2id@50k", "detach@50k"),
+             ("rung2 − detach @10k", "rung2@10k", "detach@10k"),
+             ("rung2id − detach @10k", "rung2id@10k", "detach@10k")]
+    book.diff_rows("Paired by seed (×noise, * = real above 2×)", pairs, VAL)
+
+    # ---- built-in check: the 10k partners reproduce Δ10 and the 10k H1 counts
+    d10 = book.eff("rung2id − rung2 @10k (Δ10)", P, "psnr_gtmean")
+    chk = {"delta10": d10["diff"], "delta10_ok": abs(d10["diff"] - DELTA10) <= DELTA10_TOL}
+    for v in ("rung2", "rung2id"):
+        _, n10, _ = h1_rule(book, f"{v} − detach @10k")
+        chk[f"h1_10k_{v}"] = n10
+        chk[f"h1_10k_{v}_ok"] = n10 == H1_10K[v]
+    book.numbers["check_10k"] = chk
+    if not a.selftest and not (chk["delta10_ok"] and chk["h1_10k_rung2_ok"] and chk["h1_10k_rung2id_ok"]) \
+            and seeds == [0, 1, 2] and dscenes == H1_SCENES:
+        raise SystemExit(f"[rung2_ablation] the 10k partners do not reproduce the logged 10k values: {chk}")
+
+    # ---- R1 (primary)
+    e = book.eff("rung2id − rung2 @50k (R1)", P, "psnr_gtmean")
+    r1 = r1_reading(e)
+    book.numbers["R1"] = {"delta50": e, "delta10": d10, "reading": r1, "predicted": "closes",
+                          "per_scene": {sc: book.eff("rung2id − rung2 @50k (R1)", sc, "psnr_gtmean") for sc in scenes}}
+    dec.append(f"- **R1** (primary): Δ50 = rung2id − rung2 at 50k, pooled bm PSNR (four decision scenes) {fx(e, 3)}, "
+               f"against Δ10 = {fx(d10, 3)} (logged +{DELTA10:.3f}) -> **{r1}** (predicted: closes; closes needs "
+               f"|Δ50| ≤ 2× noise and < {DELTA10 / 2:.2f} dB)."
+               + (" C1 failed, so R1 is not read (plan 3.4)." if c1 == "FAIL" else ""))
+
+    # ---- R1b (exploratory): the effect at the 10k checkpoint inside the 50k runs
+    ids = np.array([np.mean([step_value(runs["rung2id@50k"][(sc, s)], 10_000, "psnr_gtmean") for sc in dscenes]) for s in seeds])
+    cdf = np.array([np.mean([step_value(runs["rung2@50k"][(sc, s)], 10_000, "psnr_gtmean") for sc in dscenes]) for s in seeds])
+    e1b = effect(ids, cdf)
+    book.numbers["R1b"] = {"delta_10k_in_50k": e1b, "delta10": d10["diff"]}
+    dec.append(f"- **R1b** (exploratory): rung2id − rung2 at step 10k inside the 50k runs, pooled bm PSNR "
+               + (f"{fx(e1b, 3)}, next to Δ10 {d10['diff']:+.3f} (predicted: smaller than Δ10; "
+                  f"{'it is' if e1b['diff'] < d10['diff'] else 'it is not'})." if np.isfinite(e1b["diff"]) else
+                  "pending (render_3d.py --score at step 9999 not run yet)."))
+
+    # ---- R2 (exploratory): the H1 rule at 50k
+    r2 = {}
+    for v in ("rung2", "rung2id"):
+        rows, n, per = h1_rule(book, f"{v} − detach @50k (R2)")
+        r2[v] = {"n_pass": n, "per_scene": per, "n_pass_10k": chk[f"h1_10k_{v}"]}
+        book.tables[f"R2: H1 rule (plan 6.5) for {v} − detach at 50k"] = rows
+        dec.append(f"- **R2** (exploratory): {v} − detach at 50k meets {n} of 12 checks "
+                   f"(10k: {chk[f'h1_10k_{v}']} of 12); {'; '.join(f'{k}: {x}' for k, x in per.items())}.")
+    book.numbers["R2"] = r2
+
+    # ---- R3 (reported only): the budget effect per arm, and the learning curve
+    book.diff_rows("R3: 50k − 10k per arm, paired by seed across roots (reported only)",
+                   [(f"{v}: 50k − 10k", f"{v}@50k", f"{v}@10k") for v in LONG_ARMS], VAL + EXTRA)
+    lc = []
+    for v in LONG_ARMS:
+        for g in [*scenes, P] + (["pooled"] if "shrub" in scenes else []):
+            row = {"arm": v, "scene": g}
+            for st in LONG_EVAL:
+                for key, lab in (("psnr_gtmean", "bm"), ("stats:psnr", "raw")):
+                    x = [np.mean([step_value(runs[f"{v}@50k"][(sc, s)], st, key) for sc in book.G[g]]) for s in seeds]
+                    row[f"{lab} {st // 1000}k"] = stat(x, 2)
+                    book.numbers.setdefault("R3_curve", {}).setdefault(v, {}).setdefault(g, {})[f"{lab}_{st}"] = x
+            row["bm 10k run"] = stat(book.vals(f"{v}@10k", "psnr_gtmean", g), 2)
+            lc.append(row)
+    book.tables["R3: learning curve inside the 50k runs (bm: render_3d.py --score, last step the re-score; "
+                "raw: the training eval), and the 10k run's bm"] = lc
+    fr = []
+    for v in ("rung2id", "rung2"):
+        for sc in scenes:
+            row = {"arm": v, "scene": sc}
+            for tag in ("50k", "10k"):
+                F = np.array([np.asarray(runs[f"{v}@{tag}"][(sc, s)]["state"]["F_grid"])[Z_LEVELS] * 255 for s in seeds])
+                row[f"F@{tag}, b = {Z_LEVELS}"] = "[" + ", ".join(f"{m:.2f}" for m in F.mean(0)) + "]"
+                book.numbers.setdefault("R3_F", {}).setdefault(v, {}).setdefault(sc, {})[tag] = F.tolist()
+            fr.append(row)
+    book.tables["R3: F on the 255-bin grid at b (x = b/254), ×255, mean over seeds, at both lengths"] = fr
+    return book, dec
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", required=True, choices=["h3", "noprior", "h1", "init", "lum", "rung3", "rung3b"])
+    ap.add_argument("--mode", required=True, choices=["h3", "noprior", "h1", "init", "lum", "rung3", "rung3b",
+                                                      "long50k", "mix"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
-    ap.add_argument("--scenes", nargs="+", default=SCENES, choices=SCENES)
+    ap.add_argument("--scenes", nargs="+", default=None, choices=SCENES,
+                    help="default: all five (long50k: the four decision scenes; add shrub once tier 3 is in)")
     ap.add_argument("--selftest", action="store_true", help="read the arm under test from its reference arm's runs")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--a", help="h1: arm A's variant")
@@ -1379,14 +1720,16 @@ def main():
         if not any(p.name.startswith("smoke") for p in out.resolve().parents):
             raise SystemExit("--selftest writes only into a results/**/smoke*/ folder")
     else:
-        out = a.out or DEFAULT_OUT[a.mode]
+        out = a.out or {**DEFAULT_OUT, "long50k": LONG50K / "summary", "mix": RUNG2 / "summary_e7"}[a.mode]
     out = guard_out(out)
     a.out_dir = out  # M6, M6b: mode_rung3 and mode_rung3b write figures there
     t0 = time.time()
-    scenes = [s for s in SCENES if s in a.scenes]
+    wanted = a.scenes or (H1_SCENES if a.mode == "long50k" else SCENES)
+    scenes = [s for s in SCENES if s in wanted]
     seeds = sorted(set(a.seeds))
     book, dec = {"h1": mode_h1, "noprior": mode_noprior, "init": mode_init, "h3": mode_h3,
-                 "lum": mode_lum, "rung3": mode_rung3, "rung3b": mode_rung3b}[a.mode](a, (scenes, seeds))
+                 "lum": mode_lum, "rung3": mode_rung3, "rung3b": mode_rung3b,
+                 "long50k": mode_long50k, "mix": mode_mix}[a.mode](a, (scenes, seeds))
 
     out.mkdir(parents=True, exist_ok=True)
     meta = {"date": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), "mode": a.mode,
@@ -1407,13 +1750,20 @@ def main():
                "rung3": "M6 (H4): Rung 3, rung3 − rung2id on LOM, the varying set and over_exp (exploratory)",
                "rung3b": "M6b (H4b, H4c): Rung 3b, the 2×2 {tied, free curves} × {zone, anchored targets} on LOM and "
                          "the varying set, over_exp exploratory",
+               "long50k": "E8: the 50k-step run, rung2id, rung2 and detach at 50k against their 10k partners (LOM)",
+               "mix": "E7: the fixed colour half-blend, rung2idmix − rung2id on LOM and the varying set",
                "h1": f"H1 rule: {a.a} − {a.b}, LOM {a.exp_name} (M5 E3/E6){' — ' + a.title if a.title else ''}"}[a.mode]
     prereg = {"lum": "docs/RESEARCH_LOG.md (2026-11-25, \"E5 plan approved\"), E5_luminance_plan.md section 4",
               "rung3": "docs/RESEARCH_LOG.md (2026-11-26, \"M6 step 1\"; the 4.3 predictions 2026-11-27, \"M6 step 3, "
                        "test 5\"), M6_rung3_plan.md section 4",
               "rung3b": "docs/RESEARCH_LOG.md (2026-12-02, \"M6b step 1\"; the 4.4 predictions 2026-12-02, \"M6b step "
                         "3\"), M6b_rung3b_plan.md section 4; the interaction's noise is sqrt(half the sum of the four "
-                        "arms' seed variances)"}.get(a.mode, "docs/RESEARCH_LOG.md (2026-11-24), M5_plan.md 3.1–3.6")
+                        "arms' seed variances)",
+              "mix": "docs/RESEARCH_LOG.md (2026-12-03, \"E7/E8/E9/V1 step 1\"; the preview's predictions logged "
+                     "2026-12-03), E7_E8_V1_plan.md 4.4",
+              "long50k": "docs/RESEARCH_LOG.md (2026-12-03, \"E7/E8/E9/V1 step 1\"), E7_E8_V1_plan.md 3.4; pooled_no_shrub "
+                         "(the four decision scenes) decides; the in-run 10k/25k bm values come from render_3d.py --score"
+              }.get(a.mode, "docs/RESEARCH_LOG.md (2026-11-24), M5_plan.md 3.1–3.6")
     md = [f"# {heading}\n",
           ("**SELFTEST:** the arm under test is read from its reference arm's runs; every effect must be 0. " if a.selftest
            else "") +
