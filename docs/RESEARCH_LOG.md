@@ -2276,3 +2276,28 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - The E7 batch (Bart's OK).
   - V1c (`--v1c buu chair sofa bike shrub`).
   - E9 and E8 tier 3 overnight (Bart's OK).
+
+### 2026-12-04: E8 tiers 1–2 results (50k steps): C0 and C1 pass; R1 "closes" as predicted; one `detach` run diverged (NaN)
+
+- **Rung / type:** Rung 2 (pre-freeze extras, E8) · experiment. Readings as pre-registered 2026-12-03 ("E7/E8/E9/V1 step 1"; plan 3.4). No default or verdict changes.
+- **Runs** (`results/long50k/runs.csv`): all 36 ok, no retries; tier 1 ended 21:06 on 3 Dec, tier 2 at 03:33 on 4 Dec, re-score done 03:34 (about 13.5 h against the 15.5 h estimate). Minutes per run: `rung2id`/`rung2` 15.4–21.1, `detach` 29.2–36.2. The stay-awake helper held throughout.
+- **Analysis:** `render_3d.py --score_root ../results/long50k --steps 9999 24999` (72 checkpoints), then `rung2_ablation.py --mode long50k` → `results/long50k/summary/` (`tables.md`, `numbers.json`). All numbers below are *measured*; pooled = the four decision scenes, seeds 0–2.
+- **C0: pass,** 36 of 36: every step-1 snapshot equals its 10k partner's, max |Δ| 0 on every key (`detach` included).
+- **C1: pass.** Seed-0 F gap at 10k: buu 0.0045, chair 0.0045, sofa 0.0052, bike 0.0073, against A1's 0.0043, 0.0044, 0.0053, 0.0071 (|d| ≤ 0.0002). Seeds 1–2 and 25k/50k match to ≤ 0.0004.
+- **R1 (primary): closes** (predicted: closes). Δ50 = `rung2id` − `rung2` = −0.064 dB (−0.7×) pooled bm PSNR, against Δ10 = +0.540 (+6.2×). By scene: buu +0.01, chair +0.02, sofa −0.30 (−1.6×), bike +0.02.
+- **R1b: −0.189 dB (−1.3×)** at step 10k inside the 50k runs. Smaller than Δ10, as predicted; its sign is opposite to Δ10, but not beyond 2× noise.
+- **Divergence (measured; not foreseen by the pre-registration):** `buu_detach_seed0` hit NaN at about step 30,162. In `loss_log.csv` the last finite row is 30,100.
+  - From 30,200 on, the enhanced-branch, histogram and curve losses are NaN. The low branch stays finite but jumps from 0.005 to 0.28.
+  - At 50k the pseudo-targets are NaN, the enhanced render is black (mean 0.0001 of 255), and PSNR is 5.57 with SSIM 0.002. The low render still fits its input at about 20.5 dB. At 25k the run was fine (bm 26.39).
+  - So the official curve networks' branch broke, not the geometry (*inferred*).
+  - None of the other 35 logs contains a NaN, so all 24 Rung 2 runs are clean.
+- **R2 (exploratory), as computed:** `rung2` − `detach` at 50k meets 11/12 (10k: 11/12); `rung2id` − `detach` meets 11/12 (10k: 12/12). Bike bm PSNR fails in both: −0.09 dB (−9.1×) and −0.07 dB (−4.3×).
+  - buu's "meets" is vacuous: the diverged seed inflates `detach`'s buu sd to 11.9 dB. The pooled rows against `detach` at 50k are not interpretable for the same reason.
+- **R3 (reported), pooled bm PSNR, 10k run → 50k run:**
+  - `rung2`: +0.44 dB (+5.9×), 24.48 → 24.93. `rung2id`: −0.16 (−1.6×), 25.02 → 24.86.
+  - Inside the 50k runs (10k / 25k / 50k): `rung2id` 24.43 / 24.73 / 24.86; `rung2` 24.62 / 24.85 / 24.93.
+  - At 50k the two arms' F agree to ≤ 0.5/255 at bins 1–64 (for example b = 1, buu: 50.75 against 51.19). `rung2id`'s pseudo bm drops 0.58 dB as its F moves to the cdf curve.
+  - SSIM is lower at 50k in every arm (pooled −0.0206 for `rung2id`, −0.0088 for `rung2`), while LPIPS improves.
+- **Takeaway (*inferred*):** the identity init's 10k gain is a budget effect. With 50k steps both inits reach the same F and the same quality, consistent with A1 ("early stopping of F"). R1b and the in-run curve suggest the 10k run's advantage also needs the schedule to anneal at 10k. H1, H1b and every default stand.
+- **Reproduce:** commit `0182f97`. Runs from the frozen copy `examples_e8/` (tier-1 commands in the 2026-12-03 launch entry); analysis from `examples/` with the two commands above.
+- **Next:** Bart decides how R2 reports the diverged run (open: the pre-registration did not cover a diverged run). E7 batch (Bart's OK); V1c; E9 and E8 tier 3 (shrub, 3 more `detach` runs) overnight.
