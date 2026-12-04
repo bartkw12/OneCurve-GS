@@ -33,6 +33,8 @@ FINISHED = [RESULTS / p for p in (
     "oracle/summary",
     # M6b results (since 2026-12-02): --mode rung3b, and the two exploratory --mode h1 outputs
     "rung3b/summary", "rung3b/summary_h1", "overexp/summary_m6b",
+    # E7: the preview holding plan 4.3's pre-registered predictions (logged 2026-12-03 with its sha256)
+    "rung2/preview_e7",
 )]
 
 
