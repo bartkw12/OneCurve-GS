@@ -2301,3 +2301,28 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Takeaway (*inferred*):** the identity init's 10k gain is a budget effect. With 50k steps both inits reach the same F and the same quality, consistent with A1 ("early stopping of F"). R1b and the in-run curve suggest the 10k run's advantage also needs the schedule to anneal at 10k. H1, H1b and every default stand.
 - **Reproduce:** commit `0182f97`. Runs from the frozen copy `examples_e8/` (tier-1 commands in the 2026-12-03 launch entry); analysis from `examples/` with the two commands above.
 - **Next:** Bart decides how R2 reports the diverged run (open: the pre-registration did not cover a diverged run). E7 batch (Bart's OK); V1c; E9 and E8 tier 3 (shrub, 3 more `detach` runs) overnight.
+
+### 2026-12-04: E8 R2-PH (post hoc: R2 with the diverged run left out); E7 batch launched
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · decision, analysis and experiment launch.
+- **Decision (Bart, 2026-12-04):** R2 reports the pre-registered numbers as computed, says that buu's "meets" is vacuous, and adds a sensitivity labelled post hoc, R2-PH. The diverged run is not re-run: a replacement would be a selected sample, and `detach` is not bit-deterministic.
+- **R2-PH rule** (fixed before computing; it does not look at validation numbers): a run counts as diverged if `diagnostics/loss_log.csv` has a non-finite total at any logged step. Diverged runs are left out; `effect()` drops their seed pairs, and their seed leaves the pooled comparison.
+- **Code:** `rung2_ablation.py` adds `first_nonfinite_step` and `r2_posthoc`, and `value()` returns NaN for a run flagged `posthoc_excluded` (set only on copies inside `r2_posthoc`). Every pre-registered number is unchanged. `--mode long50k --selftest` (`results/rung2/smoke_m5/ablation_long50k_selftest/`): R2-PH equals R2 on all 144 compared fields (max |d| 0), and all 210 R3 effects are 0.
+- **Results** (`results/long50k/summary/`, re-run 13:46; *measured*):
+  - **Diverged:** `detach`@50k 1 of 12 (buu seed 0, first non-finite logged step 30,200). `rung2`@50k and `rung2id`@50k 0 of 12 each. All three 10k partner arms 0 of 12.
+  - **Checks met:** `rung2` − `detach` at 50k 11 of 12, `rung2id` − `detach` 11 of 12. Bike's bm PSNR fails in both, as in R2.
+
+  | R2-PH at 50k | bm PSNR | raw PSNR | SSIM | LPIPS | n |
+  |---|---|---|---|---|---|
+  | buu, `rung2` − `detach` | +0.51 (+2.3×) * | +0.48 (+3.6×) * | +0.0024 (+1.5×) | −0.0361 (−9.1×) * | 2 |
+  | buu, `rung2id` − `detach` | +0.54 (+2.4×) * | +0.45 (+2.6×) * | +0.0027 (+1.4×) | −0.0334 (−20.7×) * | 2 |
+  | pooled, `rung2` − `detach` | +0.29 (+1.6×) | +0.95 (+7.0×) * | +0.0084 (+3.4×) * | −0.0205 (−8.0×) * | 2 |
+  | pooled, `rung2id` − `detach` | +0.20 (+0.9×) | +0.93 (+7.8×) * | +0.0128 (+5.3×) * | −0.0178 (−18.1×) * | 2 |
+
+- **Takeaway:** with the diverged run left out, Rung 2 is level with `detach` on pooled bm PSNR at 50k and better on raw PSNR, SSIM and LPIPS beyond 2×. buu turns positive on 2 seeds. Two-seed noise is itself uncertain, so these are reported, not read as verdicts (*inferred*). The divergence is a finding in itself: 1 of 12 official-network runs against 0 of 24 Rung 2 runs at 50k, too few runs for a rate.
+- **Repo:** `.gitignore` line 28 (`Luminance-GS/results/long50k/`) keeps E8's summary, `runs.csv` and per-run tables out of git. The generic results rules (lines 15–25, and `*.pt`) already exclude the checkpoints, renders and videos. Without line 28, about 6 MB in 857 CSV/JSON files would be committed. Bart's call.
+- **E7 launched 13:44** (plan 4.5): `run_rung0.py --root ../results/rung2 --variants rung2idmix --seeds 0 1 2`, then the same with `--data_root ../data/LOM_vexp --root ../results/vexp`, then both re-scores (`--ref_root ../results/rung0`). The launcher logs to `results/rung2/batch_console_e7.log`, with the stay-awake helper watching it.
+  - Pre-flight: commit `205235c`, clean `examples/` at launch; GPU idle; 3.8 TB free; dry runs list 15 + 15 runs; smokes in `smoke_e7/`.
+  - Estimate: about 2.2 h (median 3.9–4.4 min per run for `rung2id` and `rung2idlum`), finishing about 16:00.
+- **Reproduce:** commit `205235c` plus the uncommitted `rung2_ablation.py` change; `python rung2_ablation.py --mode long50k` from `examples/`.
+- **Next:** after E7, `rung2_ablation.py --mode mix` and the H1 run (plan 4.5), logged; then V1a again with `rung2idmix`, and V1c. Then E9 and E8 tier 3 overnight (Bart's OK); R2-PH is recomputed with shrub after tier 3.
