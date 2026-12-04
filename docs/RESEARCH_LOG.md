@@ -2155,3 +2155,124 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart commits `run_rung0.py` and `.gitignore`, so the copy matches a commit.
   - Then Bart launches tiers 1–2 with `/run-batch` from `examples_e8/` (about 15.5 h, *inferred*), with the stay-awake helper and a re-score between the tiers.
   - Step 3 (CPU) starts while they run.
+
+### 2026-12-03: E8 tiers 1–2 launched (50k steps, from `examples_e8/`); C0 passes on the first run
+
+- **Rung / type:** Rung 2 (pre-freeze extra E8) · experiment (batch). Started by Claude at 14:05 on Bart's explicit request ("Please start the batch for me"), after the run-batch pre-flight.
+- **Readings:** pre-registered in "E7/E8/E9/V1 step 1" (2026-12-03); plan `E7_E8_V1_plan.md` section 3.4.
+- **Pre-flight:**
+  - HEAD `1b79f95`, clean apart from `.vscode/`. Bart committed step 2 (`da9ae28`, `45c935c`, `1b79f95`), so the copy now matches a commit.
+  - All 30 `.py` files in `examples_e8/` match `SHA256SUMS_e8.txt` and `examples/` at HEAD.
+  - Data: buu, chair, sofa and bike complete in `data/LOM_full/`. GPU: no training process. Disk: 3.8 TB free. No `STOP` file.
+  - Dry runs from the copy: 24 runs in tier 1 and 12 in tier 2, none already done, with the flags of the step-2 smoke.
+- **Launch:**
+  - A detached PowerShell launcher (PID 44864; scratchpad `e8_batch.ps1`) runs tier 1, then a re-score, then tier 2 (skipped if `results/long50k/STOP` exists), then a re-score.
+  - Console: `results/long50k/batch_console_e8.log`.
+  - Stay-awake: the helper (scratchpad `stay_awake.ps1`, PID 48620; `SetThreadExecutionState` ES_CONTINUOUS | ES_SYSTEM_REQUIRED, renewed every minute, cleared when the launcher exits). No power setting was changed. Log: `results/long50k/batch_console_e8_stayawake.log`.
+- **Reproduce:** branch `main`, commit `1b79f95`. From `examples_e8/`:
+  - `python run_rung0.py --root ../results/long50k --variants rung2id rung2 --scenes buu chair sofa bike --seeds 0 1 2 --max_steps 50000 --extra_eval_steps 10000 25000`;
+  - `python rescore_runs.py --root ../results/long50k --ref_root ../results/rung0`;
+  - the same runner command with `--variants detach`, then the same re-score.
+- **Results:**
+  - **C0 on the first run** (*measured*): `results/long50k/buu_rung2id_seed0/diagnostics/curves_step00001.npz` equals `results/rung2/buu_rung2id_seed0`'s exactly. Every numeric field has max |Δ| 0 (F knots and heights, `curve_global`, the 22 composed curves, s, s_init); the view names are equal; `alpha` and `beta` are NaN in both (unused by Rung 2).
+  - **Speed:** at 80 s the first run was at step 4069 (46.6 it/s; `results/long50k/logs/buu_rung2id_seed0.log`).
+  - Everything else is pending.
+- **Takeaway:** E8 runs as specified. The 50k runs begin from exactly the state of their 10k partners.
+- **Next:**
+  - The batch should finish around 05:30–06:00 Fri 4 Dec: about 15.5 h of training (*inferred*, plan section 1.4) plus two re-scores.
+  - Check the first run's minutes against the estimate (within 1.3×).
+  - Step 3 (CPU, in `examples/`, which the batch does not import) runs meanwhile.
+  - After the batch: C0 on every run, C1, R1 and R1b, logged.
+
+### 2026-12-03: E7/E8/E9/V1 step 3, part 1: E9's ±2 set built; `render_3d.py --score`; `--mode long50k`; E7's code, tests, smokes and preview (predictions logged here, before the E7 batch)
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · code, setup and E7's pre-registered preview predictions. Done during E8 tiers 1–2, in `examples/` (E8 runs from `examples_e8/`).
+- **E8 test 3 (timing):** the first run, `buu_rung2id_seed0`, took 18.68 min (`results/long50k/runs.csv`) against the 19-min estimate. Within 1.3×, so the end time stands.
+- **E9's ±2-stop set** (plan 5.3, test 1):
+  - **Dry run:** 160 views. u_k(±2) = 2·u_k(±1) exactly for every view (max |Δ| 0, from `draw_gains` and M1's `gains.json`).
+  - **Build:** `build_vexp.py --u_max 2.0 --dst ../data/LOM_vexp2 --manifest_dir ../results/vexp2/dataset --verify`. All five scenes built, then verify failed on chair: brightness ratio 0.101 stops from 2^u, against the hard-coded 0.1.
+  - **Cause** (*measured*): the JPEG round trip, not 8-bit rounding. The rounding-only error is at most 0.03 stops in the views checked. The JPEG step moves a view's mean by −0.28 to +0.15 levels on the ±2 set (−0.24 to +0.18 on M1's ±1 set). The darkest views (32 below 5 levels mean; chair's at 3.2–3.7) turn that into about 0.1 stops.
+  - **Fix:** `build_vexp.py` gains `--ratio_tol` (default 0.1, M1's value). The ±2 set was re-verified with `--verify_only --ratio_tol 0.15`, which passed:
+    - loader OK and validation images identical;
+    - ratios within 0.015–0.101 stops;
+    - the s_k initialisation tracks u with slope −0.98 to −1.04 (r −0.987 to −0.998).
+  - **Effect on the readings:** E9's s_k recovery (5.4) compares against the nominal u_k. The darkest views carry up to about 0.1 stops of JPEG offset; stated in E9's results.
+  - **M1's manifest:** `results/vexp/dataset/` is byte-identical before and after (9 files, sha256).
+- **`render_3d.py`** (new; plan 2.3; standalone, does not import the trainer):
+  - `--score` / `--score_root` write `<root>/ckpt_scores/<run>/val_step<k>.{json,csv}`, next to the run, never inside it (guarded; protected folders refused).
+  - **Test 1 (PNG):** `val_0000_enh.png` reproduced with max |Δ| 0 levels on `rung2/buu_rung2id_seed0`, `rung0/bike_detach_seed0`, `rung0/chair_baseline_seed0` and the E8 smoke.
+  - **Test 2 (re-score):** `--score` on each run's last checkpoint equals `rescore/val_summary.json` with |Δ psnr| = |Δ bm| = 0. Checked on the E8 smoke's `ckpt_599` (deferred from step 2), `rung2id` 10k and `detach` 10k.
+  - **Intermediate checkpoints** (smoke 199 and 399): equal the training eval to 1e-6 in psnr, ssim and lpips.
+  - P1/P2 videos and the scatter: not written yet.
+- **`rung2_ablation.py --mode long50k`** → `results/long50k/summary/`:
+  - Arms read at their own `max_steps`; the root is added to `guard_out`; `--scenes` defaults to the four decision scenes.
+  - Readings: C0, C1, R1 (five outcomes), R1b (from `ckpt_scores`), R2, R3 (learning curve, F at b = 1–64).
+  - Built-in check: the 10k partners must reproduce Δ10 = +0.540 (got +0.5402) and the 10k H1 counts (11 and 12 of 12, reproduced).
+  - **Selftest passes:** all 210 finite 50k − 10k effects are exactly 0, R1 = Δ10 exactly, and C0 passes.
+  - C1 *fails* on the 10k data (gaps 0.031–0.051 against A1's 0.004–0.007), as it should: it catches a 10k schedule.
+- **E7 code** (plan 4.2–4.3): `rung2.py` (`"mix"` in `COLORS`, `MIX = 0.5`, `_map`, `clipped_share` = either half clips), `simple_trainer_ours.py` (`"mix"` in `rung2_color`; `projected` per channel for mix), `run_rung0.py` (variant `rung2idmix`, `NOT_IN_RUNG0`), `rung2_ablation.py` (`EXPECTED_ALL["rung2idmix"]`, `--mode mix` → `results/rung2/summary_e7/`).
+  - **Test 1 (unit tests):** `test_rung2.py` 18/18; new: test 17 (mix = ½(rgb + lum), max |Δ| 0) and test 18 (gradients, d/ds_k = half sum). `test_rung3.py` 16/16.
+  - **Test 2 (regression):** a 300-step `rung2id` smoke on the varying set (`results/vexp/smoke_e7/`) equals M6b's (`results/vexp/smoke_m6b/`) exactly, max |Δ| 0 over 22 curve keys at steps 1, 150 and 300 and over `rung2_state.json`.
+  - **Test 3 (smokes):** `rung2idmix` on LOM and the varying set (buu, seed 0). F, s and γ are bit-identical to the `rung2id` smoke beside each. Each re-score equals its training eval.
+  - **Test 4 (`--mode mix --selftest`):** all 182 effects exactly 0; F/s check 0.
+- **E7 preview (test 5):** `e7_preview.py` → `results/rung2/preview_e7/`, now protected (`protected.FINISHED`, rule 6, the `ask` list).
+  - **Built-in check passes:** the rgb arm reproduces `rung2id`'s re-scored pseudo bm PSNR and the luminance arm reproduces `rung2idlum`'s, within 7.6e-6 dB in all 30 runs.
+  - **`numbers.json` sha256 `5e8777c96af81f19979d5b9368a451e6599fa5012a8ac4be825477c2af41ecc4`**; `--mode mix` refuses any other.
+  - **Gate:** does not fire.
+  - **Predictions** (pseudo-target, mean over views, then seeds; decide nothing):
+
+    | set / scene | mix − rgb, pseudo bm (dB) | sign | sat ratio rgb / mix / lum | mix between |
+    |---|---|---|---|---|
+    | LOM buu | −0.041 | − | 0.873 / 1.084 / 1.271 | yes |
+    | LOM chair | +0.812 | + | 0.465 / 0.626 / 0.770 | yes |
+    | LOM sofa | +0.236 | + | 0.861 / 1.110 / 1.339 | yes |
+    | LOM bike | +0.685 | + | 0.626 / 0.842 / 1.036 | yes |
+    | varying buu | −0.610 | − | 0.920 / 1.122 / 1.301 | yes |
+    | varying chair | +0.626 | + | 0.499 / 0.656 / 0.797 | yes |
+    | varying sofa | −0.561 | − | 0.940 / 1.179 / 1.398 | yes |
+    | varying bike | +0.593 | + | 0.664 / 0.870 / 1.056 | yes |
+
+- **Reproduce:** branch `main`, commit `1b79f95` plus the uncommitted changes listed above. From `examples/`:
+  - `python test_rung2.py`; `python test_rung3.py`; `python e7_preview.py`;
+  - `python rung2_ablation.py --mode long50k --selftest`; `python rung2_ablation.py --mode mix --selftest`;
+  - `python render_3d.py --check_png <runs>`; `python render_3d.py --score <run> --steps 199 599`.
+- **Takeaway:**
+  - E7 is ready to launch (all five tests pass; the gate does not fire). *Inferred* from the preview: E7 most likely reads "mixed", with gains in chair and bike and losses in buu and varying sofa.
+  - E9's dataset is ready; its smoke follows.
+  - E8's analysis is ready, pending the runs and the `--score` pass.
+- **Next:** V1a (`final_figures.py`) and `render_3d.py`'s P1/P2 videos; E9's smoke (300 steps; GPU overlap allowed). Then Bart's OK for the E7 batch (about 2.1 h, *inferred*) after E8, or E7 first on Friday.
+
+### 2026-12-03: E7/E8/E9/V1 step 3, part 2: E9's smoke and dry run; V1a figures; V1c code tested
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · code and setup, during E8 tiers 1–2. Nothing decided.
+- **E9** (plan 5.3, tests 2 and 3):
+  - **Smoke:** `rung2id`, 300 steps on `LOM_vexp2` buu, seed 0 (`results/vexp2/smoke_e9/`).
+    - It ran and was re-scored.
+    - Its measured s_init tracks the ±2 gains: slope −1.02 on u, r −0.987 (`exposure_init.json` against `results/vexp2/dataset/gains.json`).
+  - **Dry run:** `run_rung0.py --data_root ../data/LOM_vexp2 --root ../results/vexp2 --variants detach rung2 rung2id --seeds 0 1 2` lists 45 runs, none done.
+  - Test 4 (`--mode dose --selftest`) is written during E9's run, as planned.
+- **V1a:** `final_figures.py` → `results/final_figures/v1a/`.
+  - **PNG check passes** on 147 panels: 5 scenes × 21 test views × 7 models. Max |PSNR(PNG vs loaded GT) − `psnr_png`| = 1.5e-6 dB against a 0.01 dB tolerance (`png_check.csv`).
+  - **Output:** 26 figures. Five main figures (input | official | detach | rung2 | rung2id | GT, as rendered and brightness-matched, labelled with the re-score's psnr and psnr_gtmean). Twenty-one appendix figures, one per test view, with `rung2idlum`, `rung3` and `rung3b` added.
+  - Re-run after E7 so `rung2idmix` joins the appendix.
+- **V1c:** `render_3d.py --v1c`.
+  - P1, P2, the three panels, 2×2 comparison videos and keyframe PNGs, as plan 2.3 specifies.
+  - **Rule added (the plan said only "per scene"):** the dark-display gain and the depth range come from `rung2id`'s P1, so every model of a scene shares them.
+  - **Test on buu `rung2id`:**
+    - P1 has 288 frames through 25 cameras. The azimuth span is 44°, matching step 0. The largest keyframe step is 1.40 units, 0.22 of the median camera radius.
+    - P2 runs from −36° to +38° and stays coherent near the captured arc. Beyond it, holes and floaters appear, as intended and labelled.
+    - The dark-display gain is ×6.28. About 25 s for both paths.
+  - The full V1c set runs after E7 (about 15 min of GPU, *inferred*). The Gaussian-centre scatter (CPU) is not written yet.
+- **Docs:**
+  - CLAUDE.md: repo map (`render_3d.py`, `final_figures.py`, `e7_preview.py`, the two new modes, `--ratio_tol`) and the `--rung2_color mix` flag.
+  - `docs/curve_estimation.md`: the mix mode.
+- **E8 progress:** run 1 ok (18.68 min); run 2 on schedule at 14:36.
+- **Reproduce:** commit `1b79f95` plus the uncommitted changes. From `examples/`:
+  - `python final_figures.py`;
+  - `python render_3d.py --v1c buu --models rung2id --out ../results/final_figures/smoke_v1c` (deleted after viewing);
+  - the E9 commands above.
+- **Next:**
+  - After E8: `render_3d.py --score_root ../results/long50k --steps 9999 24999`, then `rung2_ablation.py --mode long50k`. C0 on every run, C1, R1 and R1b, logged.
+  - The E7 batch (Bart's OK).
+  - V1c (`--v1c buu chair sofa bike shrub`).
+  - E9 and E8 tier 3 overnight (Bart's OK).
