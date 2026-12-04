@@ -33,6 +33,8 @@ Conventions
   HE-CDF target is built on (losses.py), and scales each channel by L_k(Y) / max(Y, 1e-6), clipped to [0, 1] per
   channel: hue and saturation are kept where nothing clips, and a grey pixel gets the rgb value. Only the
   pseudo-target changes; F, s_k, the curve loss and its gradients do not.
+  E7 (Implementation_guides/E7_E8_V1_plan.md section 4): "mix" is MIX * rgb + (1 - MIX) * luminance with MIX = 0.5,
+  fixed before any run (not a flag, not tuned). A grey pixel gets the rgb value (the two modes agree there).
 """
 
 import math
@@ -51,8 +53,9 @@ F_INITS = ("cdf", "identity")
 ATTACH = ("none", "s", "all")
 ALIGNS = ("shift", "none")
 PRIORS = ("F", "composed", "none")
-COLORS = ("rgb", "luminance")  # E5: how map_pixels applies L_k to a pixel
+COLORS = ("rgb", "luminance", "mix")  # E5: how map_pixels applies L_k to a pixel; E7 adds "mix"
 LUM_EPS = 1e-6            # luminance mode: floor on the grey level Y in the ratio L_k(Y) / Y
+MIX = 0.5                 # E7: the rgb share of the mix mode (fixed 2026-12-01, D2; never tuned)
 PRIOR_WEIGHT = 0.5        # the official HistogramPriorLoss: total = w cdf + lambda smooth + 0.5 pseudo
 PRIOR_TARGET_WEIGHT = 0.01  # pseudo = mse(p, curve) + 0.01 mse(p, target)
 GAMMA_X_FLOOR = 1e-3      # losses.gamma_curve clamps x to [1e-3, 1] before the power
@@ -218,7 +221,8 @@ class ExposureCurve(torch.nn.Module):
               d L / d s_k = F'(y) y ln 2 (0 where 2^{s_k} x >= 1);
         all:  gradient to theta and s.
         color (E5): "rgb" (default), L_k on each channel; "luminance", each channel x_c scaled by
-        L_k(Y) / max(Y, 1e-6) with Y the channel mean, then clipped to [0, 1] (see the module docstring)."""
+        L_k(Y) / max(Y, 1e-6) with Y the channel mean, then clipped to [0, 1] (see the module docstring);
+        "mix" (E7), MIX * rgb + (1 - MIX) * luminance."""
         if attach not in ATTACH:
             raise ValueError(f"unknown attach {attach!r}; expected one of {ATTACH}")
         if color not in COLORS:
@@ -230,6 +234,8 @@ class ExposureCurve(torch.nn.Module):
         return self._map(pixels, k, h if attach == "all" else h.detach(), color)
 
     def _map(self, pixels: Tensor, k: Index, h: Tensor, color: str = "rgb") -> Tensor:
+        if color == "mix":
+            return MIX * self._map(pixels, k, h, "rgb") + (1.0 - MIX) * self._map(pixels, k, h, "luminance")
         if color == "rgb":
             y = torch.clamp(self.gain(k).view(-1, 1, 1, 1) * pixels, max=1.0)
             return interp(y, self.knots, h)
@@ -240,15 +246,18 @@ class ExposureCurve(torch.nn.Module):
     @torch.no_grad()
     def clipped_share(self, pixels: Tensor, k: Index, color: str = "rgb") -> float:
         """Share of the channel values of pixels [B, H, W, 3] that exceed 1 before the clamp in map_pixels, i.e. that
-        the pseudo-target clips: rgb, 2^{s_k} x_c > 1 (F(1) = 1); luminance, x_c L_k(Y) / max(Y, 1e-6) > 1."""
+        the pseudo-target clips: rgb, 2^{s_k} x_c > 1 (F(1) = 1); luminance, x_c L_k(Y) / max(Y, 1e-6) > 1;
+        mix (E7), either half clips."""
         if color not in COLORS:
             raise ValueError(f"unknown colour mode {color!r}; expected one of {COLORS}")
         g = self.gain(k).view(-1, 1, 1, 1)
+        clip_rgb = g * pixels > 1.0
         if color == "rgb":
-            return float((g * pixels > 1.0).float().mean())
+            return float(clip_rgb.float().mean())
         Y = pixels.mean(dim=-1, keepdim=True)
         FY = self.F(torch.clamp(g * Y, max=1.0))
-        return float((pixels * (FY / torch.clamp(Y, min=LUM_EPS)) > 1.0).float().mean())
+        clip_lum = pixels * (FY / torch.clamp(Y, min=LUM_EPS)) > 1.0
+        return float((clip_lum | clip_rgb if color == "mix" else clip_lum).float().mean())
 
     @torch.no_grad()
     def project_gauge(self):
