@@ -238,6 +238,8 @@ def load_all(arms, scenes, seeds):
 
 # ------------------------------------------------------------------ per-run values and effects
 def value(r, key):
+    if r.get("posthoc_excluded"):  # E8 R2-PH only: a diverged run, set on copies; its seed pairs drop out of effect()
+        return float("nan")
     if key in ("psnr_gtmean", "psnr", "ssim", "lpips", "sat_ratio", "ang_err_deg", "hue_err_sat_deg"):
         return fnum(r["val"][key])
     if key == "pseudo_bm":
@@ -1546,6 +1548,66 @@ def r1_reading(e):
     return "shrinks" if d < half else "persists"
 
 
+def first_nonfinite_step(r):
+    """E8 R2-PH: the first logged step whose total training loss is non-finite (diagnostics/loss_log.csv), else None.
+
+    The divergence rule was fixed on 2026-12-04 before the sensitivity was computed, and does not look at the run's
+    validation numbers. Returns "no loss_log" if the file is missing (then the run is not excluded)."""
+    p = r["dir"] / "diagnostics" / "loss_log.csv"
+    if not p.exists():
+        return "no loss_log"
+    with open(p, newline="") as f:
+        for row in csv.DictReader(f):
+            if not np.isfinite(float(row["total"])):
+                return int(row["step"])
+    return None
+
+
+def r2_posthoc(book, runs, names, scenes, seeds, dec):
+    """E8 R2-PH (post hoc, Bart's option 1, 2026-12-04; not pre-registered): count the diverged runs per arm, then
+    repeat R2 with the diverged runs left out. effect() drops every seed pair with a NaN, so a diverged run removes
+    its own scene-seed pair, and its seed from the pooled comparisons (n is reported)."""
+    bad, div_rows = {}, []
+    for an in names:
+        which = []
+        for (sc, s), r in sorted(runs[an].items()):
+            st = first_nonfinite_step(r)
+            if isinstance(st, int):
+                bad[(an, sc, s)] = st
+                which.append(f"{sc} seed {s} (first non-finite logged step {st})")
+            elif st is not None:
+                which.append(f"{sc} seed {s}: {st}")
+        div_rows.append({"arm": an, "runs": len(runs[an]), "diverged": sum(1 for k in bad if k[0] == an),
+                         "which": "; ".join(which) or "none"})
+    book.tables["R2-PH (post hoc): runs whose training loss became non-finite (diagnostics/loss_log.csv)"] = div_rows
+    runs_ph = {an: {(sc, s): ({**r, "posthoc_excluded": True} if (an, sc, s) in bad else r)
+                    for (sc, s), r in rr.items()} for an, rr in runs.items()}
+    ph = Book(runs_ph, scenes, seeds)
+    labels = {v: f"{v} − detach @50k (R2-PH, diverged runs left out)" for v in ("rung2", "rung2id")}
+    ph.diff_rows("x", [(labels[v], f"{v}@50k", "detach@50k") for v in labels], VAL)
+    book.tables["R2-PH (post hoc): paired by seed at 50k with the diverged runs left out (n = seed pairs left)"] = [
+        {**row, "n (bm PSNR)": ph.eff(row["comparison"], row["scene"], "psnr_gtmean")["n"]} for row in ph.tables["x"]]
+    book.effects += ph.effects
+    book.numbers["effects"].update(ph.numbers["effects"])
+    out = {"diverged": [{"arm": an, "scene": sc, "seed": s, "first_nonfinite_step": st}
+                        for (an, sc, s), st in sorted(bad.items())], "rule": "non-finite total in loss_log.csv"}
+    counts = "; ".join(f"{x['arm']} {x['diverged']} of {x['runs']}" for x in div_rows)
+    dec.append("- **R2-PH** (post hoc, added 2026-12-04, not pre-registered): a run counts as diverged if its training "
+               f"loss is non-finite at any logged step. Diverged: {counts}.")
+    for v, lab in labels.items():
+        rows, n, per = h1_rule(ph, lab)
+        book.tables[f"R2-PH (post hoc): H1 rule for {v} − detach at 50k, diverged runs left out"] = rows
+        e = ph.eff(lab, "pooled_no_shrub", "psnr_gtmean")
+        short = {sc: ph.eff(lab, sc, "psnr_gtmean")["n"] for sc in H1_SCENES if sc in scenes}
+        short = {sc: k for sc, k in short.items() if k < len(seeds)}
+        out[v] = {"n_pass": n, "per_scene": per, "pooled_bm": e, "short_scenes": short}
+        dec.append(f"  - {v} − detach at 50k, diverged runs left out: meets {n} of 12 checks; "
+                   f"{'; '.join(f'{k}: {x}' for k, x in per.items())}; pooled bm PSNR {fx(e, 3)} on {e['n']} seeds"
+                   + (f"; scenes on fewer seeds: {', '.join(f'{sc} (n = {k})' for sc, k in short.items())}" if short
+                      else "") + ".")
+    book.numbers["R2_posthoc"] = out
+
+
 def mode_long50k(a, book_args):
     scenes, seeds = book_args
     arms = []
@@ -1662,6 +1724,7 @@ def mode_long50k(a, book_args):
         dec.append(f"- **R2** (exploratory): {v} − detach at 50k meets {n} of 12 checks "
                    f"(10k: {chk[f'h1_10k_{v}']} of 12); {'; '.join(f'{k}: {x}' for k, x in per.items())}.")
     book.numbers["R2"] = r2
+    r2_posthoc(book, runs, names, scenes, seeds, dec)  # R2-PH: post hoc (2026-12-04), reported next to R2
 
     # ---- R3 (reported only): the budget effect per arm, and the learning curve
     book.diff_rows("R3: 50k − 10k per arm, paired by seed across roots (reported only)",
