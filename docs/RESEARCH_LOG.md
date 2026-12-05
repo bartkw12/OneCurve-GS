@@ -2355,3 +2355,39 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Takeaway (*inferred*):** the half-blend keeps most of the luminance mode's hue fix without its buu and sofa losses. It also gains bm PSNR and LPIPS on both sets; the LOM gain (+0.65 dB) is about the size of H1b's head start at 10k (Δ10 +0.54). Its one cost is pooled SSIM, which comes from shrub. Unlike E5's "fixes at a cost", this is the most positive colour result so far, but it stays exploratory: the blend weight 0.5 was fixed, not tuned.
 - **Reproduce:** commit `205235c` (the batch's code; `rung2_ablation.py` has an uncommitted R2-PH change that `--mode mix` does not use). Commands as above, from `examples/`.
 - **Next:** V1a re-run (adds `rung2idmix` to the appendix); V1c; E9 and E8 tier 3 overnight (Bart's OK); `E7_results.md` on Sat; protect `summary_e7/` and `summary_e7_h1/` then.
+
+### 2026-12-04: V1a with `rung2idmix`; V1c rendered; `.gitignore` fixed for `long50k/`; overnight batch (E9, then E8 tier 3) launched
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · figures, repo setup and experiment launch. Nothing decided.
+- **V1a re-run** (`python final_figures.py`): `rung2idmix` joins the appendix (8 models). PNG check passes on 168 panels (max |d| 1.5e-6 dB); 26 figures in `results/final_figures/v1a/`.
+- **V1c** (`python render_3d.py --v1c buu chair sofa bike shrub`, exit 0, about 6 min of GPU):
+  - **Output:** 38 videos in `results/final_figures/videos/<scene>/` (git-ignored). 38 keyframe sheets and `paths.json` in `results/final_figures/v1c/`. Console in `results/final_figures/v1c_console.log`.
+  - **Videos:**
+    - per scene, the four main models on P1 (dark ×gain | enhanced | depth);
+    - `<scene>_compare_P1.mp4` (2×2 enhanced: official, detach, rung2, rung2id);
+    - `<scene>_rung2id_P2.mp4` (beyond the captured views);
+    - for buu and bike, also `rung2idlum`, `rung3`, `rung3b` and `rung2idmix` on P1.
+  - **Measured per scene:**
+
+    | scene | P1 frames | cameras | azimuth span | max keyframe step (× scale) | P2 range | dark gain |
+    |---|---|---|---|---|---|---|
+    | buu | 288 | 25 | 44° | 0.22 | −36° to +38° | ×6.28 |
+    | chair | 282 | 48 | 50° | 0.19 | −43° to +37° | ×11.19 |
+    | sofa | 288 | 33 | 42° | 0.15 | −39° to +33° | ×8.36 |
+    | bike | 312 | 40 | 37° | 0.23 | −31° to +36° | ×22.22 |
+    | shrub | 306 | 35 | 59° | 0.28 | −41° to +48° | ×15.62 |
+
+  - Checked by eye on `buu_compare_P1_keyframes.png`: the four models are aligned frame by frame, and the path is smooth. The last keyframe shows edge floaters where coverage ends.
+- **`.gitignore`:** removed `Luminance-GS/results/long50k/` (Bart's OK; the earlier advice to ignore it was wrong). The generic results rules already exclude checkpoints, renders, videos, logs, `.npz` and `.pt`. Git now sees 857 files in `long50k/` (cfg, stats, diagnostics and re-score CSV/JSON, `ckpt_scores/`, `summary/`, `runs.csv`), none of them heavy.
+- **Overnight launch 16:56** (scratchpad launcher; console `results/vexp2/batch_console_e9_e8t3.log`, stay-awake helper watching):
+  1. E9: `run_rung0.py --data_root ../data/LOM_vexp2 --root ../results/vexp2 --variants detach rung2 rung2id --seeds 0 1 2` from `examples/`, then `rescore_runs.py --root ../results/vexp2 --ref_root ../results/rung0`.
+  2. E8 tier 3, unless `results/long50k/STOP` exists: `run_rung0.py --root ../results/long50k --variants rung2id rung2 detach --scenes shrub --seeds 0 1 2 --max_steps 50000 --extra_eval_steps 10000 25000` from `examples_e8/`, then its re-score.
+  3. `render_3d.py --score_root ../results/long50k --steps 9999 24999` from `examples/`.
+  - **Pre-flight:**
+    - All 30 `.py` files in `examples_e8/` match `SHA256SUMS_e8.txt`, with no extra files.
+    - The dry runs list 45 runs (E9) and 9 runs (tier 3), none done.
+    - No STOP files.
+    - shrub's 10k partners have step-1 snapshots, so C0 can check them.
+    - The batch's code is at commit `205235c`; the uncommitted change is in `rung2_ablation.py`, which the batch does not import.
+  - **Estimate (*inferred* from medians):** E9 about 4.1 h. Tier 3 about 5.0 h: shrub's 10k/bike ratio applied to the 50k bike runs gives about 29 min for `rung2id` and `rung2`, and 42 min for `detach`. Finish about 02:30–03:00 on 5 Dec.
+- **Next:** write `--mode dose` and its selftest during E9. In the morning: `--mode dose`; `--mode long50k --scenes buu chair sofa bike shrub` (C0 for shrub, R2/R2-PH/R3 with shrub); results docs.
