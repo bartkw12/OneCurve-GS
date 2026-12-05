@@ -2391,3 +2391,36 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
     - The batch's code is at commit `205235c`; the uncommitted change is in `rung2_ablation.py`, which the batch does not import.
   - **Estimate (*inferred* from medians):** E9 about 4.1 h. Tier 3 about 5.0 h: shrub's 10k/bike ratio applied to the 50k bike runs gives about 29 min for `rung2id` and `rung2`, and 42 min for `detach`. Finish about 02:30–03:00 on 5 Dec.
 - **Next:** write `--mode dose` and its selftest during E9. In the morning: `--mode dose`; `--mode long50k --scenes buu chair sofa bike shrub` (C0 for shrub, R2/R2-PH/R3 with shrub); results docs.
+
+### 2026-12-05: E9 results (H2 dose-response at ±2 stops): "grows", as predicted; H2 replicates at ±2. E8 tier 3 (shrub) in: C0 passes, R1/R2 unchanged
+
+- **Rung / type:** Rung 2 (pre-freeze extras, E9 and E8 tier 3) · experiment and analysis code. Readings as pre-registered 2026-12-03 ("E7/E8/E9/V1 step 1"; plan 5.4 and 3.4). No default or verdict changes.
+- **Overnight batch** (console `results/vexp2/batch_console_e9_e8t3.log`): every step exited 0, launcher done 02:54.
+  - **E9:** 45/45 ok, 16:56–21:02 (mean minutes: `detach` 7.2, `rung2` 4.6, `rung2id` 4.6); re-score done 21:08.
+  - **Tier 3:** 9/9 ok, 21:08–02:52. `rung2id` and `rung2` took 34.1–34.4 min, `detach` 45.4–46.5 min. That is 5.7 h, against the 5.0 h estimate. Re-score and `render_3d.py --score` (steps 9999 and 24999) followed.
+  - **Divergence:** no new run has a non-finite training loss. The only one is still `long50k/buu_detach_seed0` (step 30200).
+- **Code:** `rung2_ablation.py --mode dose` → `results/vexp2/summary/` (tables, numbers, three figures).
+  - `check_run` reads the data root from a set map (`lom`, `vexp`, `vexp2`); `as_selftest` takes an optional set; `guard_out` allows `results/vexp2/summary*`.
+  - **Selftest** (the ±2 arms read from the ±1 runs and gains): I, every ±2 − ±1 effect and the mechanism are exactly 0. 5/5 checks pass.
+  - **Built-in checks** (real run, 3/3 pass): u_k(±2) = 2·u_k(±1) for every view (max |Δ| 0). The ±1 pairs reproduce M3's `rung2` − `detach` (+2.087747) and M5's `rung2id` − `detach` (+2.685998) within 1e-9.
+- **E9 results** (pooled bm PSNR, five scenes, mean ± seed sd; source `results/vexp2/summary/`):
+
+  | arm | LOM | ±1 | ±2 |
+  |---|---|---|---|
+  | `detach` | 23.25 ± 0.07 | 21.03 ± 0.72 | 18.52 ± 0.35 |
+  | `rung2` | 23.23 ± 0.07 | 23.11 ± 0.11 | 22.59 ± 0.45 |
+  | `rung2id` | 23.67 ± 0.07 | 23.71 ± 0.14 | 23.28 ± 0.20 |
+
+  - **Primary:** I = (`rung2` − `detach`)@±2 − (`rung2` − `detach`)@±1 = **+1.98 dB (+3.0×, noise 0.655) → "grows"** (predicted: grows). Per seed +1.80, +2.81, +1.34. Without shrub: +2.44 (+3.0×), also grows. Raw PSNR I: +1.42 (+1.7×), not real. SSIM +0.0283 (+2.3×); LPIPS −0.0580 (−2.6×).
+  - **Per scene, I on bm PSNR:** buu +3.33 (+2.8×), sofa +4.35 (+2.6×), chair +1.53 (+1.9×), bike +0.55 (+0.8×), shrub +0.16 (+1.3×). Driven by buu and sofa, where `detach` collapses at ±2 (sofa 23.84 → 17.81). Raw-PSNR I is negative in bike (−2.85×) and shrub (−4.8×).
+  - **H2 at ±2: replicates.** `rung2` − `detach` is +4.07 dB (+10.1×) with LPIPS −0.0887 (−4.9×); without shrub, +4.63 (+9.1×).
+  - **Reported:** `rung2id` − `detach` at ±2 is +4.75 (+16.5×); I[`rung2id`] = +2.07 (+3.5×). Over the whole range, `rung2` loses 0.64 dB from LOM to ±2 and `detach` loses 4.73 dB (unpaired cell means).
+  - **Mechanism (pooled):** at ±2, s_k slope on u_k is −1.002 (`rung2`) and −1.007 (`rung2id`), r −0.995. Paired RMSE is 0.035 and 0.021 stops against the nominal u_k, and 0.031 and 0.010 against the measured log2 ratio. The paired pseudo leak is 0.013 and 0.010, against `detach` 0.483 (±1: 0.012, 0.009, 0.512).
+- **E8 with shrub** (`--mode long50k --scenes buu chair sofa bike shrub --out ../results/long50k/summary_5scenes`, a new folder so that the logged four-scene `summary/` stays):
+  - **Unchanged:** C0 passes on all 45 runs (shrub included); C1 passes; R1 −0.064 → closes; R1b −0.189; R2 11/12 for both arms.
+  - **R2-PH, five-scene pooled, 2 seeds:** `rung2` − `detach` +0.288 (+1.6×); `rung2id` − `detach` +0.200 (+0.9×); both 11/12.
+  - **R3, shrub 50k − 10k:** bm −0.52 (`rung2id`), −0.50 (`rung2`), −0.72 (`detach`), each beyond 2×, with about 270k–304k more Gaussians.
+  - **R3, five-scene pooled:** `rung2` +0.26 (+4.2×), `rung2id` −0.23 (−3.0×), `detach` −1.39 (−0.8×, includes the diverged run).
+- **Reproduce:** branch `main`, commit `05b5fae` plus the uncommitted `rung2_ablation.py` (`--mode dose`). From `examples/`: `python rung2_ablation.py --mode dose --selftest`; `python rung2_ablation.py --mode dose`; `python rung2_ablation.py --mode long50k --scenes buu chair sofa bike shrub --out ../results/long50k/summary_5scenes`.
+- **Takeaway:** E9 is a new positive result. Doubling the exposure spread roughly doubles Rung 2's advantage over `detach` (+2.09 → +4.07 dB), and s_k keeps tracking the gains within about 0.03 stops. *Inferred:* `detach`'s per-view curves pass about half the exposure into the pseudo-targets (leak 0.48–0.51), so its loss grows with the spread. Caveats (plan 5.5): one draw of synthetic gains, near-black darkest views at ±2, and raw PSNR does not show the interaction.
+- **Next:** `E9_results.md`, `E8_results.md`, `E7_results.md`. Then protect `results/vexp2/summary/`, `results/long50k/summary/` and `summary_5scenes/`, `summary_e7/` and `summary_e7_h1/` (rule 6, `protected.FINISHED`, the `ask` list). Update CLAUDE.md, then send Wei an update.
