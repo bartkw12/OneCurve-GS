@@ -1,0 +1,23 @@
+{
+ "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\long50k\\bike_detach_seed0",
+ "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\long50k\\bike_detach_seed0\\ckpts\\ckpt_9999.pt",
+ "step": 9999,
+ "max_steps": 50000,
+ "n_views": 4,
+ "psnr": 15.597411155700684,
+ "ssim": 0.7459044009447098,
+ "lpips": 0.29815247654914856,
+ "psnr_gtmean": 21.33629322052002,
+ "psnr_png": 15.676589555543453,
+ "psnr_gtmean_png": 21.327459987499306,
+ "mean_render": 0.6244940906763077,
+ "mean_gt": 0.488936610519886,
+ "ang_err_deg": 2.485817790031433,
+ "ang_err_p95_deg": 15.354172706604004,
+ "sat_ratio": 0.4905254766345024,
+ "hue_err_sat_deg": 28.943299770355225,
+ "hue_px_frac": 0.09107118286192417,
+ "hue_excluded_frac": 0.14620418846607208,
+ "seconds": 2.550278902053833,
+ "script_sha256_16": "f2bbd14825c9b5c8"
+}

@@ -1,0 +1,406 @@
+{
+ "buu": {
+  "P1": {
+   "n_cameras": 25,
+   "order": [
+    "15.JPG",
+    "14.JPG",
+    "16.JPG",
+    "25.JPG",
+    "13.JPG",
+    "24.JPG",
+    "8.JPG",
+    "5.JPG",
+    "6.JPG",
+    "7.JPG",
+    "1.JPG",
+    "4.JPG",
+    "3.JPG",
+    "2.JPG",
+    "18.JPG",
+    "19.JPG",
+    "17.JPG",
+    "9.JPG",
+    "10.JPG",
+    "11.JPG",
+    "20.JPG",
+    "12.JPG",
+    "23.JPG",
+    "21.JPG",
+    "22.JPG"
+   ],
+   "n_frames": 288,
+   "max_keyframe_step": 1.3998976703897805,
+   "max_step_over_scale": 0.2155233202052633,
+   "azimuth_span_deg": 43.78161550191325
+  },
+  "P2": {
+   "n_frames": 240,
+   "radius": 6.494563821850745,
+   "height": 0.11913148672419183,
+   "focus": [
+    -0.2471787390975252,
+    1.057264465476876,
+    -0.13877606247008717
+   ],
+   "azimuth_deg": [
+    -35.80319776743118,
+    37.978417734482065
+   ],
+   "captured_azimuth_deg": [
+    -20.803197767431183,
+    22.97841773448207
+   ]
+  },
+  "display": {
+   "dark_gain": 6.277396475554879,
+   "depth_lo": 4.650277519226075,
+   "depth_hi": 7.684445762634274
+  },
+  "videos": [
+   "buu_official_P1.mp4 (288 frames)",
+   "buu_detach_P1.mp4 (288 frames)",
+   "buu_rung2_P1.mp4 (288 frames)",
+   "buu_rung2id_P1.mp4 (288 frames)",
+   "buu_rung2id_P2.mp4 (240 frames)",
+   "buu_rung2idlum_P1.mp4 (288 frames)",
+   "buu_rung3_P1.mp4 (288 frames)",
+   "buu_rung3b_P1.mp4 (288 frames)",
+   "buu_rung2idmix_P1.mp4 (288 frames)",
+   "buu_compare_P1.mp4 (288 frames)"
+  ],
+  "seconds": 89
+ },
+ "chair": {
+  "P1": {
+   "n_cameras": 48,
+   "order": [
+    "35.JPG",
+    "34.JPG",
+    "33.JPG",
+    "32.JPG",
+    "31.JPG",
+    "30.JPG",
+    "29.JPG",
+    "47.JPG",
+    "48.JPG",
+    "28.JPG",
+    "27.JPG",
+    "8.JPG",
+    "11.JPG",
+    "10.JPG",
+    "9.JPG",
+    "7.JPG",
+    "19.JPG",
+    "20.JPG",
+    "13.JPG",
+    "1.JPG",
+    "23.JPG",
+    "4.JPG",
+    "6.JPG",
+    "3.JPG",
+    "12.JPG",
+    "2.JPG",
+    "14.JPG",
+    "5.JPG",
+    "16.JPG",
+    "15.JPG",
+    "18.JPG",
+    "24.JPG",
+    "22.JPG",
+    "17.JPG",
+    "21.JPG",
+    "46.JPG",
+    "25.JPG",
+    "26.JPG",
+    "36.JPG",
+    "37.JPG",
+    "38.JPG",
+    "45.JPG",
+    "41.JPG",
+    "40.JPG",
+    "39.JPG",
+    "44.JPG",
+    "43.JPG",
+    "42.JPG"
+   ],
+   "n_frames": 282,
+   "max_keyframe_step": 1.7722018141054647,
+   "max_step_over_scale": 0.19425034241810396,
+   "azimuth_span_deg": 49.95677222741583
+  },
+  "P2": {
+   "n_frames": 240,
+   "radius": 9.093383795966023,
+   "height": 0.6238359496187899,
+   "focus": [
+    0.0877252475972865,
+    -0.3338811415800902,
+    0.6243661127937269
+   ],
+   "azimuth_deg": [
+    -43.1789924951122,
+    36.77777973230363
+   ],
+   "captured_azimuth_deg": [
+    -28.178992495112198,
+    21.77777973230363
+   ]
+  },
+  "display": {
+   "dark_gain": 11.192546408051419,
+   "depth_lo": 6.128156471252441,
+   "depth_hi": 9.797506046295167
+  },
+  "videos": [
+   "chair_official_P1.mp4 (282 frames)",
+   "chair_detach_P1.mp4 (282 frames)",
+   "chair_rung2_P1.mp4 (282 frames)",
+   "chair_rung2id_P1.mp4 (282 frames)",
+   "chair_rung2id_P2.mp4 (240 frames)",
+   "chair_compare_P1.mp4 (282 frames)"
+  ],
+  "seconds": 47
+ },
+ "sofa": {
+  "P1": {
+   "n_cameras": 33,
+   "order": [
+    "16.JPG",
+    "15.JPG",
+    "14.JPG",
+    "13.JPG",
+    "12.JPG",
+    "10.JPG",
+    "8.JPG",
+    "9.JPG",
+    "11.JPG",
+    "6.JPG",
+    "7.JPG",
+    "5.JPG",
+    "2.JPG",
+    "4.JPG",
+    "3.JPG",
+    "33.JPG",
+    "1.JPG",
+    "32.JPG",
+    "31.JPG",
+    "26.JPG",
+    "25.JPG",
+    "24.JPG",
+    "23.JPG",
+    "22.JPG",
+    "18.JPG",
+    "19.JPG",
+    "30.JPG",
+    "29.JPG",
+    "28.JPG",
+    "27.JPG",
+    "20.JPG",
+    "21.JPG",
+    "17.JPG"
+   ],
+   "n_frames": 288,
+   "max_keyframe_step": 0.7377751048322643,
+   "max_step_over_scale": 0.14523691241854683,
+   "azimuth_span_deg": 42.26176139450196
+  },
+  "P2": {
+   "n_frames": 240,
+   "radius": 5.014138466543832,
+   "height": 0.8435323267338157,
+   "focus": [
+    1.0539662960299996,
+    -0.36384694206397894,
+    -0.6268958655142214
+   ],
+   "azimuth_deg": [
+    -39.21741507072039,
+    33.04434632378156
+   ],
+   "captured_azimuth_deg": [
+    -24.217415070720396,
+    18.044346323781564
+   ]
+  },
+  "display": {
+   "dark_gain": 8.360948664045182,
+   "depth_lo": 0.34684389889240264,
+   "depth_hi": 5.776039962768555
+  },
+  "videos": [
+   "sofa_official_P1.mp4 (288 frames)",
+   "sofa_detach_P1.mp4 (288 frames)",
+   "sofa_rung2_P1.mp4 (288 frames)",
+   "sofa_rung2id_P1.mp4 (288 frames)",
+   "sofa_rung2id_P2.mp4 (240 frames)",
+   "sofa_compare_P1.mp4 (288 frames)"
+  ],
+  "seconds": 47
+ },
+ "bike": {
+  "P1": {
+   "n_cameras": 40,
+   "order": [
+    "31.JPG",
+    "30.JPG",
+    "36.JPG",
+    "20.JPG",
+    "3.JPG",
+    "5.JPG",
+    "4.JPG",
+    "6.JPG",
+    "37.JPG",
+    "38.JPG",
+    "34.JPG",
+    "39.JPG",
+    "35.JPG",
+    "32.JPG",
+    "33.JPG",
+    "22.JPG",
+    "21.JPG",
+    "23.JPG",
+    "2.JPG",
+    "7.JPG",
+    "19.JPG",
+    "25.JPG",
+    "24.JPG",
+    "26.JPG",
+    "8.JPG",
+    "1.JPG",
+    "18.JPG",
+    "40.JPG",
+    "27.JPG",
+    "15.JPG",
+    "17.JPG",
+    "16.JPG",
+    "14.JPG",
+    "28.JPG",
+    "9.JPG",
+    "13.JPG",
+    "29.JPG",
+    "11.JPG",
+    "10.JPG",
+    "12.JPG"
+   ],
+   "n_frames": 312,
+   "max_keyframe_step": 1.9089100288031648,
+   "max_step_over_scale": 0.2305392039221929,
+   "azimuth_span_deg": 37.17908751487789
+  },
+  "P2": {
+   "n_frames": 240,
+   "radius": 8.251851438600141,
+   "height": 0.5470902536776697,
+   "focus": [
+    0.834012376096462,
+    1.5840098180014515,
+    0.7051912596609431
+   ],
+   "azimuth_deg": [
+    -30.831503963397054,
+    36.34758355148083
+   ],
+   "captured_azimuth_deg": [
+    -15.831503963397058,
+    21.34758355148083
+   ]
+  },
+  "display": {
+   "dark_gain": 22.215727907389564,
+   "depth_lo": 5.343745212554931,
+   "depth_hi": 9.877396240234376
+  },
+  "videos": [
+   "bike_official_P1.mp4 (312 frames)",
+   "bike_detach_P1.mp4 (312 frames)",
+   "bike_rung2_P1.mp4 (312 frames)",
+   "bike_rung2id_P1.mp4 (312 frames)",
+   "bike_rung2id_P2.mp4 (240 frames)",
+   "bike_rung2idlum_P1.mp4 (312 frames)",
+   "bike_rung3_P1.mp4 (312 frames)",
+   "bike_rung3b_P1.mp4 (312 frames)",
+   "bike_rung2idmix_P1.mp4 (312 frames)",
+   "bike_compare_P1.mp4 (312 frames)"
+  ],
+  "seconds": 101
+ },
+ "shrub": {
+  "P1": {
+   "n_cameras": 35,
+   "order": [
+    "31.JPG",
+    "12.JPG",
+    "32.JPG",
+    "13.JPG",
+    "23.JPG",
+    "24.JPG",
+    "33.JPG",
+    "15.JPG",
+    "16.JPG",
+    "17.JPG",
+    "18.JPG",
+    "25.JPG",
+    "14.JPG",
+    "20.JPG",
+    "27.JPG",
+    "28.JPG",
+    "19.JPG",
+    "34.JPG",
+    "1.JPG",
+    "4.JPG",
+    "5.JPG",
+    "3.JPG",
+    "2.JPG",
+    "6.JPG",
+    "7.JPG",
+    "29.JPG",
+    "35.JPG",
+    "30.JPG",
+    "21.JPG",
+    "26.JPG",
+    "8.JPG",
+    "22.JPG",
+    "9.JPG",
+    "10.JPG",
+    "11.JPG"
+   ],
+   "n_frames": 306,
+   "max_keyframe_step": 1.695740463493108,
+   "max_step_over_scale": 0.2786019916122597,
+   "azimuth_span_deg": 59.08180500109836
+  },
+  "P2": {
+   "n_frames": 240,
+   "radius": 6.0865933044394795,
+   "height": -0.010225404479623279,
+   "focus": [
+    0.0479959017046358,
+    -0.5223359391667151,
+    1.1000095804786836
+   ],
+   "azimuth_deg": [
+    -41.28629220212262,
+    47.79551279897575
+   ],
+   "captured_azimuth_deg": [
+    -26.286292202122617,
+    32.79551279897574
+   ]
+  },
+  "display": {
+   "dark_gain": 15.624833729095776,
+   "depth_lo": 4.403198347091675,
+   "depth_hi": 8.824860725402832
+  },
+  "videos": [
+   "shrub_official_P1.mp4 (306 frames)",
+   "shrub_detach_P1.mp4 (306 frames)",
+   "shrub_rung2_P1.mp4 (306 frames)",
+   "shrub_rung2id_P1.mp4 (306 frames)",
+   "shrub_rung2id_P2.mp4 (240 frames)",
+   "shrub_compare_P1.mp4 (306 frames)"
+  ],
+  "seconds": 66
+ }
+}

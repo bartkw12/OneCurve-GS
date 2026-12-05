@@ -1,0 +1,5 @@
+﻿[render_3d] buu: P1 288 frames (25 cameras, azimuth span 44°, max keyframe step 1.40 = 0.22 of the scale); P2 -36° to 38°; gain ×6.28; 10 videos (89 s)
+[render_3d] chair: P1 282 frames (48 cameras, azimuth span 50°, max keyframe step 1.77 = 0.19 of the scale); P2 -43° to 37°; gain ×11.19; 6 videos (47 s)
+[render_3d] sofa: P1 288 frames (33 cameras, azimuth span 42°, max keyframe step 0.74 = 0.15 of the scale); P2 -39° to 33°; gain ×8.36; 6 videos (47 s)
+[render_3d] bike: P1 312 frames (40 cameras, azimuth span 37°, max keyframe step 1.91 = 0.23 of the scale); P2 -31° to 36°; gain ×22.22; 10 videos (101 s)
+[render_3d] shrub: P1 306 frames (35 cameras, azimuth span 59°, max keyframe step 1.70 = 0.28 of the scale); P2 -41° to 48°; gain ×15.62; 6 videos (66 s)

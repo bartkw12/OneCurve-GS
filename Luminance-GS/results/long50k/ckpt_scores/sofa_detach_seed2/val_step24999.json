@@ -1,0 +1,23 @@
+{
+ "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\long50k\\sofa_detach_seed2",
+ "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\long50k\\sofa_detach_seed2\\ckpts\\ckpt_24999.pt",
+ "step": 24999,
+ "max_steps": 50000,
+ "n_views": 4,
+ "psnr": 22.29351234436035,
+ "ssim": 0.899869292974472,
+ "lpips": 0.2484351098537445,
+ "psnr_gtmean": 27.254528045654297,
+ "psnr_png": 22.46138125824822,
+ "psnr_gtmean_png": 27.257545207685116,
+ "mean_render": 0.5946332961320877,
+ "mean_gt": 0.536262109875679,
+ "ang_err_deg": 2.583101451396942,
+ "ang_err_p95_deg": 9.608536005020142,
+ "sat_ratio": 0.9354192912578583,
+ "hue_err_sat_deg": 11.990757942199707,
+ "hue_px_frac": 0.19383687525987625,
+ "hue_excluded_frac": 0.015817120671272278,
+ "seconds": 0.1045832633972168,
+ "script_sha256_16": "f2bbd14825c9b5c8"
+}
