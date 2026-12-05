@@ -27,6 +27,11 @@ scenes per seed, checked against pooled without shrub; shrub never decides):
              the interaction (four-arm noise); bike's hue and the 4.4 check on L_a (refused unless
              results/rung3b/preview/numbers.json has the sha256 logged before the batch); L_z checked against M6's
              summary; curves, beta, split, contrast, curve losses, figures                  -> results/rung3b/summary/
+    dose     E9 (E7_E8_V1_plan.md 5.4; readings logged 2026-12-03, "E7/E8/E9/V1 step 1"): detach, rung2 and rung2id on
+             LOM (results/rung0, rung2), ±1 (results/vexp) and ±2 stops (results/vexp2). Primary: I = (rung2 −
+             detach)@±2 − (rung2 − detach)@±1, pooled bm PSNR, four-arm noise (grows / shrinks / no change); H2's rule
+             at ±2; s_k against the ±2 gains, leak, dark fit; rung2id and the three-point curve reported; the ±1
+             effects checked against M3's and M5's R4_factorial.csv; figures              -> results/vexp2/summary/
 
 Every run must exist, have an ok row in its root's runs.csv, be re-scored against results/rung0/<scene>_baseline_seed0,
 and match its variant's flags, data set, exp_name, seed and step count; otherwise the script stops before any table.
@@ -59,6 +64,8 @@ Run from Luminance-GS/examples:
         --out ../results/overexp/summary_m6b                                               (M6b, over_exp)
     python rung2_ablation.py --mode <mode> --selftest [...]
     (--mode rung3b --selftest reads rung3b and rung3bt from rung2id's runs: L_a, A, rung3b - rung2id = 0, R' = 1)
+    python rung2_ablation.py --mode dose                                                   (E9)
+    (--mode dose --selftest reads the ±2 arms from the ±1 runs, with the ±1 gains: I and every ±2 - ±1 value = 0)
 """
 
 import argparse
@@ -143,15 +150,27 @@ LONG_EVAL = [10_000, 25_000, 50_000]  # the in-run evals, checkpoints and curve 
 # E7 (E7_E8_V1_plan.md 4.4; readings in the log, 2026-12-03 "E7/E8/E9/V1 step 1"; preview predictions logged 2026-12-03)
 PREVIEW_E7 = RUNG2 / "preview_e7" / "numbers.json"
 PREVIEW_E7_SHA256 = "5e8777c96af81f19979d5b9368a451e6599fa5012a8ac4be825477c2af41ecc4"  # as logged before the batch
+# E9 (E7_E8_V1_plan.md 5.4; readings in the log, 2026-12-03 "E7/E8/E9/V1 step 1")
+VEXP2 = RESULTS / "vexp2"
+VEXP2_DATA = EXAMPLES.parent / "data" / "LOM_vexp2"
+SET_DATA = {"lom": LOM_DATA, "vexp": VEXP_DATA, "vexp2": VEXP2_DATA}
+DOSE_ARMS = ("detach", "rung2", "rung2id")
+DOSE_LOM_ROOT = {"detach": RUNG0, "rung2": RUNG2, "rung2id": RUNG2}
+DOSE_SETS = (("LOM", "lom", 0), ("±1", "vexp", 1), ("±2", "vexp2", 2))  # label, set, spread in stops
+# built-in check: the ±1 runs loaded here reproduce the shared-column effects of M3 and M5 (protected; read only)
+DOSE_REF = {"rung2": (RUNG2 / "summary" / "R4_factorial.csv", "rung2 − detach (shared column)"),
+            "rung2id": (RUNG2 / "summary_rung2id" / "R4_factorial.csv", "rung2id − detach (shared column)")}
+DOSE_REF_TOL = 1e-9
 
 
 # ------------------------------------------------------------------ output guard
 def guard_out(out: Path) -> Path:
-    """Never a finished folder (rule 6, protected.py); otherwise only results/{rung2,h1b,overexp,rung3,rung3b,long50k}/summary*/
-    or a git-ignored results/**/smoke*/ folder."""
+    """Never a finished folder (rule 6, protected.py); otherwise only
+    results/{rung2,h1b,overexp,rung3,rung3b,long50k,vexp2}/summary*/ or a git-ignored results/**/smoke*/ folder."""
     out = refuse_finished(out, "rung2_ablation")
     in_smoke = any(p.name.startswith("smoke") and RESULTS.resolve() in p.parents for p in out.parents)
-    roots = {RUNG2.resolve(), H1B.resolve(), OVEREXP.resolve(), RUNG3.resolve(), RUNG3B.resolve(), LONG50K.resolve()}
+    roots = {RUNG2.resolve(), H1B.resolve(), OVEREXP.resolve(), RUNG3.resolve(), RUNG3B.resolve(), LONG50K.resolve(),
+             VEXP2.resolve()}
     if not (in_smoke or (out.parent in roots and out.name.startswith("summary"))):
         raise SystemExit(f"[rung2_ablation] refusing to write to {out}")
     return out
@@ -167,11 +186,13 @@ def arm(name, variant, roots, set_="lom", exp_name="low", ref=None, steps=STEPS)
 
 
 def as_selftest(a):
-    """--selftest: read this arm from its reference arm's runs (same label, so every effect against the reference is 0)."""
+    """--selftest: read this arm from its reference arm's runs (same label, so every effect against the reference is 0).
+    `ref` = (variant, roots) or, E9, (variant, roots, set): the ±2 arms read the ±1 runs, which use the ±1 data."""
     if a["ref"] is None:
         return a
-    v, roots = a["ref"]
-    return {**a, "variant": v, "expect": v, "roots": [Path(r).resolve() for r in roots], "steps": STEPS}
+    v, roots, *set_ = a["ref"]
+    return {**a, "variant": v, "expect": v, "roots": [Path(r).resolve() for r in roots], "steps": STEPS,
+            **({"set": set_[0]} if set_ else {})}
 
 
 _OK = {}
@@ -207,7 +228,7 @@ def load_arm(a, scenes, seeds, problems):
 def check_run(r, a, sc, s, problems):
     """M2 plan 6.1 plus M5 3.6: data set, flags, exp_name, seed, steps, reference depth, rescore = training eval."""
     c, tag = r["cfg"], f"{r['dir'].parent.name}/{r['dir'].name}"
-    want = ((VEXP_DATA if a["set"] == "vexp" else LOM_DATA) / sc).resolve()
+    want = (SET_DATA[a["set"]] / sc).resolve()
     if as_path(c["data_dir"]) != want:
         problems.append(f"{tag}: data_dir {c['data_dir']} is not {want}")
     if c.get("exp_name", "low") != a["exp_name"]:
@@ -1755,11 +1776,288 @@ def mode_long50k(a, book_args):
     return book, dec
 
 
+# ------------------------------------------------------------------ E9
+def dose_interaction(book, v, k, g, hi="±2", lo="±1"):
+    """E9's I = (v − detach)@hi − (v − detach)@lo, per seed, mean over seeds; noise = sqrt(half the sum of the four arms'
+    seed variances), as H4c's interaction (pre-registered 2026-12-03, "E7/E8/E9/V1 step 1")."""
+    x = {(st, w): book.vals(f"{st} {w}", k, g) for st in (hi, lo) for w in (v, "detach")}
+    d = (x[(hi, v)] - x[(hi, "detach")]) - (x[(lo, v)] - x[(lo, "detach")])
+    noise = float(np.sqrt(0.5 * sum(np.var(y, ddof=1) for y in x.values())))
+    m = float(d.mean())
+    return {"diff": m, "diff_sd": float(d.std(ddof=1)), "noise": noise,
+            "x_noise": m / noise if noise > 0 else float("nan"), "real": bool(noise > 0 and abs(m) > REAL * noise),
+            "n": int(len(d)), "per_seed": d.tolist()}
+
+
+def dose_gains(path):
+    rows = json.loads(Path(path).read_text())["rows"]
+    return ({sc: {r["view"]: r["u"] for r in rows if r["scene"] == sc} for sc in SCENES},
+            {sc: {r["view"]: r["log2_ratio"] for r in rows if r["scene"] == sc} for sc in SCENES})
+
+
+def mode_dose(a, book_args):
+    """E9 (E7_E8_V1_plan.md 5.4): detach, rung2 and rung2id on LOM, ±1 (results/vexp) and ±2 (results/vexp2); the
+    dose-response I for rung2 (primary) and rung2id (reported), H2's rule at ±2, the mechanism (s_k against the
+    gains, leak, dark fit), the three-point curve. --selftest reads the ±2 arms from the ±1 runs (I = 0 exactly)."""
+    scenes, seeds = book_args
+    arms = []
+    for v in DOSE_ARMS:
+        arms += [arm(f"LOM {v}", v, [DOSE_LOM_ROOT[v]], "lom"), arm(f"±1 {v}", v, [VEXP], "vexp"),
+                 arm(f"±2 {v}", v, [VEXP2], "vexp2", ref=(v, [VEXP], "vexp"))]
+    if a.selftest:
+        arms = [as_selftest(x) for x in arms]
+    runs = load_all(arms, *book_args)
+    book = Book(runs, *book_args)
+    g1 = dose_gains(DATASET / "gains.json")
+    g2 = g1 if a.selftest else dose_gains(VEXP2 / "dataset" / "gains.json")
+    gains = {"±1": g1, "±2": g2}
+    checks = []
+
+    # check: every view's u_k at ±2 is exactly twice its ±1 value (both manifests; plan 5.2)
+    if not a.selftest:
+        du = max(abs(g2[0][sc][n] - 2 * g1[0][sc][n]) for sc in scenes for n in g1[0][sc])
+        same = all(set(g1[0][sc]) == set(g2[0][sc]) for sc in scenes)
+        checks.append({"check": "u_k(±2) = 2·u_k(±1), every view (gains.json of both sets)", "value": f"{du:.1e}",
+                       "tolerance": "1e-12, same views", "result": "pass" if du <= 1e-12 and same else "FAIL"})
+
+    keys = VAL + ["pseudo_bm", "dark_fit", "num_GS", "params", "minutes"]
+    book.cell_rows("Validation and extras per arm and set", [x["name"] for x in arms], keys)
+    pairs = [(f"{st}: {v} − detach", f"{st} {v}", f"{st} detach") for st, _, _ in DOSE_SETS for v in ("rung2", "rung2id")]
+    pairs += [(f"{st}: rung2id − rung2", f"{st} rung2id", f"{st} rung2") for st, _, _ in DOSE_SETS]
+    book.diff_rows("Simple effects per set, paired by seed (×noise, * = real above 2×)", pairs, keys)
+    book.diff_rows("Each arm across sets (±2 − ±1, ±1 − LOM), paired by seed",
+                   [(f"{v}: ±2 − ±1", f"±2 {v}", f"±1 {v}") for v in DOSE_ARMS] +
+                   [(f"{v}: ±1 − LOM", f"±1 {v}", f"LOM {v}") for v in DOSE_ARMS], VAL)
+
+    # check: the ±1 shared-column effects reproduce M3's and M5's (same runs, same pairing)
+    for v, (path, lab) in DOSE_REF.items():
+        with open(path, newline="", encoding="utf-8") as f:
+            ref = next(float(r["mean"]) for r in csv.DictReader(f)
+                       if r["scene"] == "pooled" and r["metric"] == "psnr_gtmean" and r["effect"] == lab)
+        got = book.eff(f"±1: {v} − detach", "pooled", "psnr_gtmean")["diff"]
+        checks.append({"check": f"±1 {v} − detach, pooled bm PSNR, equals {path.parent.name}/{path.name}",
+                       "value": f"{got:.6f} vs {ref:.6f}", "tolerance": f"{DOSE_REF_TOL:g}",
+                       "result": "pass" if abs(got - ref) <= DOSE_REF_TOL else "FAIL"})
+
+    # the dose-response interactions: primary (rung2, ±2 vs ±1); reported (rung2id; and LOM -> ±1 for context)
+    irows, inum = [], {}
+    for v in ("rung2", "rung2id"):
+        for hi, lo in (("±2", "±1"), ("±1", "LOM"), ("±2", "LOM")):
+            lab = f"I[{v}]: ({v} − detach)@{hi} − ({v} − detach)@{lo}"
+            for g in book.G:
+                row = {"scene": g, "interaction": lab}
+                for k in VAL:
+                    e = dose_interaction(book, v, k, g, hi, lo)
+                    row[NAME[k]] = fx(e, ND[k])
+                    inum.setdefault(lab, {}).setdefault(g, {})[k] = e
+                    book.effects.append({"scene": g, "comparison": lab, "metric": k,
+                                         **{x: y for x, y in e.items() if x != "per_seed"}})
+                irows.append(row)
+    book.numbers["interactions"] = inum
+    book.tables["Dose-response interactions, noise = sqrt(½ Σ of the four arms' seed variances) (×noise, * = real "
+                "above 2×)"] = irows
+
+    # mechanism: s_k against the gains (Rung 2 arms), leak (all arms; paired with the same arm's LOM run), dark fit
+    mech = {}
+    for st in ("±1", "±2"):
+        u_by, ue_by = gains[st]
+        for v in DOSE_ARMS:
+            for sc in scenes:
+                for s in seeds:
+                    rv, rl = runs[f"{st} {v}"][(sc, s)], runs[f"LOM {v}"][(sc, s)]
+                    lk = leak_stats(rv, rl, u_by[sc])
+                    m = {k: lk[k] for k in ("pseudo_leak", "pseudo_leak_paired", "render_leak_paired")}
+                    if rv["state"] is not None:
+                        names = rv["state"]["view_names"]
+                        assert names == rl["state"]["view_names"], f"{st} {v} {sc} seed {s}: view order differs from LOM"
+                        u = np.array([u_by[sc][n] for n in names])
+                        ue = np.array([ue_by[sc][n] for n in names])
+                        rec = recovery_stats(np.array(rv["state"]["s_final"]), np.array(rl["state"]["s_final"]), u, ue)
+                        m.update({k: rec[k] for k in ("slope", "r", "slope_paired", "rmse_paired", "rmse_paired_ueff")})
+                    mech[(st, v, sc, s)] = m
+    mkeys = {"pseudo_leak": 3, "pseudo_leak_paired": 3, "render_leak_paired": 3, "slope": 3, "r": 3,
+             "slope_paired": 3, "rmse_paired": 3, "rmse_paired_ueff": 3}
+    mrows = []
+    for g in book.G:
+        for st in ("±1", "±2"):
+            for v in DOSE_ARMS:
+                row = {"scene": g, "set": st, "arm": v}
+                for k, nd in mkeys.items():
+                    x = np.array([np.mean([mech[(st, v, sc, s)].get(k, np.nan) for sc in book.G[g]]) for s in seeds])
+                    row[k] = stat(x, nd)
+                    book.numbers.setdefault("mechanism", {}).setdefault(g, {}).setdefault(st, {}).setdefault(v, {})[k] = \
+                        x.tolist()
+                mrows.append(row)
+    book.tables["Mechanism: leak = slope of log2 mean brightness on u_k (pseudo-targets; paired = against the same arm's "
+                "LOM run; 0 = compensated, 1 = passes through); s_k slope on u_k (ideal −1), r, paired slope, paired "
+                "RMSE (stops) against the nominal u_k and the measured log2 ratio (ueff)"] = mrows
+    lrows = []
+    for st in ("±1", "±2"):
+        for v in ("rung2", "rung2id"):
+            for g in ("pooled", "pooled_no_shrub"):
+                xa = np.array(book.numbers["mechanism"][g][st][v]["pseudo_leak_paired"])
+                xb = np.array(book.numbers["mechanism"][g][st]["detach"]["pseudo_leak_paired"])
+                e = effect(xa, xb)
+                lrows.append({"set": st, "comparison": f"{v} − detach", "scene": g, "paired pseudo leak": fx(e, 3)})
+                book.numbers.setdefault("leak_effects", {}).setdefault(st, {}).setdefault(v, {})[g] = e
+    book.tables["Paired pseudo-target leak, Rung 2 arm − detach (M3's mechanism reading, here reported)"] = lrows
+
+    # three-point curve (pooled and per scene), for the figure and the report
+    curve = {g: {v: {st: book.vals(f"{st} {v}", "psnr_gtmean", g).tolist() for st, _, _ in DOSE_SETS} for v in DOSE_ARMS}
+             for g in book.G}
+    book.numbers["three_point_bm"] = curve
+
+    # selftest checks: the ±2 arms are the ±1 runs, so every ±2 − ±1 quantity is exactly 0
+    if a.selftest:
+        zi = max(abs(e["diff"]) for lab, gg in inum.items() if "@±2 − " in lab and "@±1" in lab
+                 for d in gg.values() for e in d.values())
+        zd = max(abs(book.eff(f"{v}: ±2 − ±1", g, k)["diff"]) for v in DOSE_ARMS for g in book.G for k in VAL)
+        zm = max(float(np.max(np.abs(np.nan_to_num(np.array(book.numbers["mechanism"][g]["±2"][v][k]) -
+                                                   np.array(book.numbers["mechanism"][g]["±1"][v][k])))))
+                 for g in book.G for v in DOSE_ARMS for k in mkeys)
+        for name, z in (("I(±2 vs ±1), every arm, scene and metric", zi), ("±2 − ±1 per arm", zd),
+                        ("mechanism ±2 − ±1", zm)):
+            checks.append({"check": f"selftest: {name}", "value": f"{z:.1e}", "tolerance": "0 exactly",
+                           "result": "pass" if z == 0 else "FAIL"})
+    book.tables["Built-in checks"] = checks
+    book.numbers["checks"] = checks
+
+    # readings (plan 5.4)
+    dec = []
+    lab = "I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1"
+    verdicts = {}
+    for g in ("pooled", "pooled_no_shrub"):
+        e = inum[lab][g]["psnr_gtmean"]
+        verdicts[g] = "grows" if e["x_noise"] > REAL else "shrinks" if e["x_noise"] < -REAL else "no change"
+    ps = ", ".join(f"{x:+.2f}" for x in inum[lab]["pooled"]["psnr_gtmean"]["per_seed"])
+    dec.append(f"- **Primary (dose-response), pooled:** I = {fx(inum[lab]['pooled']['psnr_gtmean'], 2)} dB bm PSNR "
+               f"(per seed {ps}; noise {inum[lab]['pooled']['psnr_gtmean']['noise']:.3f}) -> **{verdicts['pooled']}** "
+               f"(grows: I > 2× noise; shrinks: I < −2× noise; else no change). Predicted: grows. Pooled without shrub: "
+               f"{fx(inum[lab]['pooled_no_shrub']['psnr_gtmean'], 2)} -> {verdicts['pooled_no_shrub']}"
+               f"{'' if verdicts['pooled'] == verdicts['pooled_no_shrub'] else ' (**differs from pooled**)'}.")
+    rep = {}
+    for g in ("pooled", "pooled_no_shrub"):
+        bm, lp = book.eff("±2: rung2 − detach", g, "psnr_gtmean"), book.eff("±2: rung2 − detach", g, "lpips")
+        rep[g] = "replicates" if (bm["real"] and bm["diff"] > 0 and not lp["x_noise"] > REAL) else "does not"
+        dec.append(f"- **H2 replicated at ±2 (shared column), {g}:** rung2 − detach bm PSNR {fx(bm, 2)}, LPIPS "
+                   f"{fx(lp, 4)} -> **{rep[g]}** (bm real and positive, LPIPS not worse beyond 2×).")
+    li = "I[rung2id]: (rung2id − detach)@±2 − (rung2id − detach)@±1"
+    dec.append(f"- **Reported, rung2id (H2b):** ±2 rung2id − detach bm PSNR {fx(book.eff('±2: rung2id − detach', 'pooled', 'psnr_gtmean'), 2)}; "
+               f"I[rung2id] {fx(inum[li]['pooled']['psnr_gtmean'], 2)}.")
+    dec.append(f"- **Reported, LOM -> ±1 (context):** I[rung2](±1 vs LOM) "
+               f"{fx(inum['I[rung2]: (rung2 − detach)@±1 − (rung2 − detach)@LOM']['pooled']['psnr_gtmean'], 2)}; "
+               f"I[rung2](±2 vs LOM) {fx(inum['I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@LOM']['pooled']['psnr_gtmean'], 2)}.")
+    mp = book.numbers["mechanism"]["pooled"]
+    dec.append("- **Mechanism (pooled, mean over seeds):** " + "; ".join(
+        f"{st} {v}: s_k slope {np.mean(mp[st][v]['slope']):.3f}, paired RMSE {np.mean(mp[st][v]['rmse_paired']):.3f} stops, "
+        f"paired leak {np.mean(mp[st][v]['pseudo_leak_paired']):.3f}" for st in ("±1", "±2") for v in ("rung2", "rung2id"))
+        + "; detach paired leak " + ", ".join(f"{st} {np.mean(mp[st]['detach']['pseudo_leak_paired']):.3f}"
+                                              for st in ("±1", "±2")) + ".")
+    bad = [c["check"] for c in checks if c["result"] != "pass"]
+    dec.append(f"- **Built-in checks:** {'all pass' if not bad else 'FAIL: ' + '; '.join(bad)} ({len(checks)}).")
+    book.numbers["verdicts"] = {"dose_response": verdicts, "h2_replication": rep}
+    if not a.selftest:
+        figures_dose(a, book, runs, scenes, seeds, gains)
+    return book, dec
+
+
+def figures_dose(a, book, runs, scenes, seeds, gains):
+    """The three-point curve (pooled; per scene) and the s_k recovery at ±2. Arms keep one colour, marker and dash each:
+    detach orange squares (dotted), rung2 blue diamonds (dashed), rung2id green circles (solid)."""
+    import matplotlib.pyplot as plt
+    from rung0_analyze import INK2, MUTED, SERIES, SURFACE, savefig
+    sty = {"detach": (SERIES[1], "s", ":"), "rung2": (SERIES[0], "D", "--"), "rung2id": (SERIES[2], "o", "-")}
+    figs = a.out_dir / "figures"
+    figs.mkdir(parents=True, exist_ok=True)
+    xs = [x for _, _, x in DOSE_SETS]
+    xl = [f"{lab}\n({x} stop{'s' if x != 1 else ''})" if x else "LOM\n(0)" for lab, _, x in DOSE_SETS]
+    curve = book.numbers["three_point_bm"]
+
+    # 1. pooled bm PSNR per arm, and the advantage over detach (2x noise bars), against the spread
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.2))
+    ax = axes[0]
+    for v in DOSE_ARMS:
+        c, mk, ls = sty[v]
+        m = [np.mean(curve["pooled"][v][st]) for st, _, _ in DOSE_SETS]
+        sd = [np.std(curve["pooled"][v][st], ddof=1) for st, _, _ in DOSE_SETS]
+        ax.errorbar(xs, m, yerr=sd, color=c, marker=mk, ls=ls, lw=2, ms=8, capsize=3, mec=SURFACE, mew=1, label=v)
+        ax.annotate(v, (xs[-1], m[-1]), xytext=(8, 0), textcoords="offset points", va="center", color=INK2)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(xl)
+    ax.set_xlim(-0.3, 2.6)
+    ax.set_ylabel("bm PSNR (dB), pooled, mean ± seed sd")
+    ax.set_title("Validation bm PSNR against the exposure spread", loc="left")
+    ax.legend(loc="lower left", frameon=False)
+    ax = axes[1]
+    ax.axhline(0, color=MUTED, lw=1)
+    for v in ("rung2", "rung2id"):
+        c, mk, ls = sty[v]
+        e = [book.eff(f"{st}: {v} − detach", "pooled", "psnr_gtmean") for st, _, _ in DOSE_SETS]
+        ax.errorbar(xs, [x["diff"] for x in e], yerr=[REAL * x["noise"] for x in e], color=c, marker=mk, ls=ls, lw=2,
+                    ms=8, capsize=3, mec=SURFACE, mew=1, label=f"{v} − detach")
+        ax.annotate(f"{v} − detach", (xs[-1], e[-1]["diff"]), xytext=(8, 0), textcoords="offset points", va="center",
+                    color=INK2)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(xl)
+    ax.set_xlim(-0.3, 2.9)
+    ax.set_ylabel("Δ bm PSNR (dB), pooled")
+    ax.set_title("Advantage over detach (paired; bars ±2× noise)", loc="left")
+    ax.legend(loc="upper left", frameon=False)
+    fig.tight_layout()
+    savefig(fig, "dose_response_pooled", figs)
+
+    # 2. per scene (small multiples, shared spread axis; each panel its own y range)
+    gs = list(scenes) + ["pooled"]
+    fig, axes = plt.subplots(1, len(gs), figsize=(2.9 * len(gs), 3.4), squeeze=False)
+    for j, g in enumerate(gs):
+        ax = axes[0, j]
+        for v in DOSE_ARMS:
+            c, mk, ls = sty[v]
+            m = [np.mean(curve[g][v][st]) for st, _, _ in DOSE_SETS]
+            sd = [np.std(curve[g][v][st], ddof=1) for st, _, _ in DOSE_SETS]
+            ax.errorbar(xs, m, yerr=sd, color=c, marker=mk, ls=ls, lw=1.6, ms=6, capsize=2, mec=SURFACE, mew=1, label=v)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([lab for lab, _, _ in DOSE_SETS])
+        ax.set_title(g, loc="left")
+        if j == 0:
+            ax.set_ylabel("bm PSNR (dB)")
+    h, lb = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lb, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), frameon=False)
+    fig.tight_layout()
+    savefig(fig, "dose_response_per_scene", figs)
+
+    # 3. s_k recovery at ±1 and ±2 (seed 0): s(varying) − s(LOM) for the same view against u_k; ideal slope −1
+    fig, axes = plt.subplots(2, len(scenes), figsize=(2.9 * len(scenes), 5.8), squeeze=False)
+    for i, st in enumerate(("±1", "±2")):
+        u_by = gains[st][0]
+        for j, sc in enumerate(scenes):
+            ax = axes[i, j]
+            umax = max(abs(x) for x in u_by[sc].values())
+            ax.plot([-umax, umax], [umax, -umax], color=MUTED, lw=1, ls=":", label="ideal (−u_k)")
+            for v in ("rung2", "rung2id"):
+                rv, rl = runs[f"{st} {v}"][(sc, seeds[0])], runs[f"LOM {v}"][(sc, seeds[0])]
+                names = rv["state"]["view_names"]
+                u = np.array([u_by[sc][n] for n in names])
+                d = np.array(rv["state"]["s_final"]) - np.array(rl["state"]["s_final"])
+                c, mk, _ = sty[v]
+                ax.plot(u, d - d.mean() - (-u).mean(), ls="none", marker=mk, ms=5, color=c, mec=SURFACE, mew=0.6,
+                        label=f"{v}")
+            ax.set_title(f"{sc}, {st}", loc="left")
+            if i == 1:
+                ax.set_xlabel("applied gain u_k (stops)")
+            if j == 0:
+                ax.set_ylabel("s(varying) − s(LOM), centred")
+    h, lb = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lb, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), frameon=False)
+    fig.tight_layout()
+    savefig(fig, "s_recovery_seed0", figs)
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", required=True, choices=["h3", "noprior", "h1", "init", "lum", "rung3", "rung3b",
-                                                      "long50k", "mix"])
+                                                      "long50k", "mix", "dose"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--scenes", nargs="+", default=None, choices=SCENES,
                     help="default: all five (long50k: the four decision scenes; add shrub once tier 3 is in)")
@@ -1783,7 +2081,8 @@ def main():
         if not any(p.name.startswith("smoke") for p in out.resolve().parents):
             raise SystemExit("--selftest writes only into a results/**/smoke*/ folder")
     else:
-        out = a.out or {**DEFAULT_OUT, "long50k": LONG50K / "summary", "mix": RUNG2 / "summary_e7"}[a.mode]
+        out = a.out or {**DEFAULT_OUT, "long50k": LONG50K / "summary", "mix": RUNG2 / "summary_e7",
+                        "dose": VEXP2 / "summary"}[a.mode]
     out = guard_out(out)
     a.out_dir = out  # M6, M6b: mode_rung3 and mode_rung3b write figures there
     t0 = time.time()
@@ -1792,7 +2091,7 @@ def main():
     seeds = sorted(set(a.seeds))
     book, dec = {"h1": mode_h1, "noprior": mode_noprior, "init": mode_init, "h3": mode_h3,
                  "lum": mode_lum, "rung3": mode_rung3, "rung3b": mode_rung3b,
-                 "long50k": mode_long50k, "mix": mode_mix}[a.mode](a, (scenes, seeds))
+                 "long50k": mode_long50k, "mix": mode_mix, "dose": mode_dose}[a.mode](a, (scenes, seeds))
 
     out.mkdir(parents=True, exist_ok=True)
     meta = {"date": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), "mode": a.mode,
@@ -1815,6 +2114,7 @@ def main():
                          "the varying set, over_exp exploratory",
                "long50k": "E8: the 50k-step run, rung2id, rung2 and detach at 50k against their 10k partners (LOM)",
                "mix": "E7: the fixed colour half-blend, rung2idmix − rung2id on LOM and the varying set",
+               "dose": "E9: the H2 dose-response, detach, rung2 and rung2id on LOM, ±1 and ±2 stops",
                "h1": f"H1 rule: {a.a} − {a.b}, LOM {a.exp_name} (M5 E3/E6){' — ' + a.title if a.title else ''}"}[a.mode]
     prereg = {"lum": "docs/RESEARCH_LOG.md (2026-11-25, \"E5 plan approved\"), E5_luminance_plan.md section 4",
               "rung3": "docs/RESEARCH_LOG.md (2026-11-26, \"M6 step 1\"; the 4.3 predictions 2026-11-27, \"M6 step 3, "
@@ -1824,6 +2124,8 @@ def main():
                         "arms' seed variances)",
               "mix": "docs/RESEARCH_LOG.md (2026-12-03, \"E7/E8/E9/V1 step 1\"; the preview's predictions logged "
                      "2026-12-03), E7_E8_V1_plan.md 4.4",
+              "dose": "docs/RESEARCH_LOG.md (2026-12-03, \"E7/E8/E9/V1 step 1\"), E7_E8_V1_plan.md 5.4; the "
+                      "interaction's noise is sqrt(half the sum of the four arms' seed variances)",
               "long50k": "docs/RESEARCH_LOG.md (2026-12-03, \"E7/E8/E9/V1 step 1\"), E7_E8_V1_plan.md 3.4; pooled_no_shrub "
                          "(the four decision scenes) decides; the in-run 10k/25k bm values come from render_3d.py --score"
               }.get(a.mode, "docs/RESEARCH_LOG.md (2026-11-24), M5_plan.md 3.1–3.6")
