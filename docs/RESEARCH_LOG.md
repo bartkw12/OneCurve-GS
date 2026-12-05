@@ -2424,3 +2424,13 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Reproduce:** branch `main`, commit `05b5fae` plus the uncommitted `rung2_ablation.py` (`--mode dose`). From `examples/`: `python rung2_ablation.py --mode dose --selftest`; `python rung2_ablation.py --mode dose`; `python rung2_ablation.py --mode long50k --scenes buu chair sofa bike shrub --out ../results/long50k/summary_5scenes`.
 - **Takeaway:** E9 is a new positive result. Doubling the exposure spread roughly doubles Rung 2's advantage over `detach` (+2.09 → +4.07 dB), and s_k keeps tracking the gains within about 0.03 stops. *Inferred:* `detach`'s per-view curves pass about half the exposure into the pseudo-targets (leak 0.48–0.51), so its loss grows with the spread. Caveats (plan 5.5): one draw of synthetic gains, near-black darkest views at ±2, and raw PSNR does not show the interaction.
 - **Next:** `E9_results.md`, `E8_results.md`, `E7_results.md`. Then protect `results/vexp2/summary/`, `results/long50k/summary/` and `summary_5scenes/`, `summary_e7/` and `summary_e7_h1/` (rule 6, `protected.FINISHED`, the `ask` list). Update CLAUDE.md, then send Wei an update.
+
+### 2026-12-05: results docs for E9, E8 and E7
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · reports. No new run or analysis. Every number is copied from the summaries named in each doc (`results/vexp2/summary/`, `results/long50k/summary/` and `summary_5scenes/`, `results/rung2/summary_e7/` and `summary_e7_h1/`) or from this log's entries of 2026-12-04 and 2026-12-05.
+- **Written** (in `Luminance-GS/Implementation_guides/`, the M6b format: verdicts at a glance, scope, sections per reading, can/cannot show, "What the final report says"):
+  - `E9_results.md`: dose-response "grows" (+1.98 dB, +3.0×); H2 replicates at ±2 (+4.07 dB, +10.1×); mechanism, three-point curve, `rung2id`. States that the raw-PSNR interaction is not real (+1.42, +1.7×).
+  - `E8_results.md`: C0/C1 pass; R1 "closes" (−0.064 dB); R1b; R2 with the vacuous buu row; R2-PH (post hoc); R3 per arm and shrub.
+  - `E7_results.md`: "mixed" (help on both sets, pooled-SSIM harm from shrub; the four-scene check would read "improves"); bike's hue "fixes"; mechanism "as predicted"; preview 6 of 8; context against `rung2idlum` and `detach`.
+- **Checked while writing:** C0 is max |Δ| 0 for shrub's nine runs too (`summary_5scenes/tables.md`). `sat_ratio` is mean render saturation over mean GT saturation (`diagnostics.color_metrics`).
+- **Next:** Bart reviews the three docs. Then protect them with their outputs (rule 6, `protected.FINISHED`, the `ask` list); CLAUDE.md (goal lines, Rung 2 row, docs index); Wei update.
