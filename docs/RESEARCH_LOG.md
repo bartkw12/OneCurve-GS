@@ -2481,3 +2481,29 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Docs:** CLAUDE.md (V1 goal line, Rung 2 row, repo map, rule 6, docs index). `E7_E8_V1_plan.md` status: done except V1d.
 - **Reproduce:** branch `main`, commit `76e6b81` plus the uncommitted changes listed above. From `examples/`: `python render_3d.py --scatter buu chair sofa bike shrub` (now refused by default; `--out` takes a new root).
 - **Next:** V1d (the interactive viewer, with Bart). Then this plan is closed. Freeze Mon 7 Dec; then M7 (final tables and figures) and the report (18 Dec).
+
+### 2026-12-06: V1d done (the interactive viewer on bike `rung2id`); the E7/E8/E9/V1 plan is closed
+
+- **Rung / type:** Rung 2 (pre-freeze extras, V1d) · setup. No training, no code change. Nothing decided.
+- **Why:** plan 2.4, an optional interactive look at one finished model. Bart chose bike `rung2id`.
+- **What was done:** the trainer's `--ckpt` path with its built-in viewer (viser, nerfview 0.0.2). It loads the checkpoint's splats, runs `eval` and `render_traj` into a scratch folder, then serves on port 8080 until stopped.
+  - **Checked before launch (read-only):**
+    - nerfview's status starts at "training", not "preparing", so it renders although the `--ckpt` path never calls `update()` or `complete()`;
+    - the run's rendering settings are all defaults, so the default curve flags render the same splats;
+    - the GPU was idle, the port was free, and `results/smoke_viewer/` is git-ignored (`.gitignore:15`).
+  - **Stopped after Bart's look:** port 8080 is free and no Python process is left on the GPU. The run folder was only read.
+- **Reproduce:** branch `main`, commit `6eae86b` (no code changes). From `examples/`: `python simple_trainer_ours.py --data_dir ../data/LOM_full/bike --exp_name low --ckpt ../results/rung2/bike_rung2id_seed0/ckpts/ckpt_9999.pt --result_dir ../results/smoke_viewer/bike_rung2id --no-disable-viewer`, then http://localhost:8080.
+- **Results:**
+  - *Measured:* the viewer's eval equals the run's `stats/val_step9999.json` exactly (difference 0): PSNR 16.2316, SSIM 0.7892, LPIPS 0.2996, 188,160 Gaussians. The viewer serves the model the tables score. It was ready in under a minute.
+  - *Seen by eye* (Bart's three screenshots):
+    - near the captured views, the bike, its colour checker and the wall render sharply;
+    - zoomed out, the reconstruction is a bounded patch, black beyond, with spiky edges;
+    - far off the captured arc, needle-like floaters and a smeared rear wheel appear, as P2 showed.
+  - The viewer's render function leaves out Gaussians under 3 px (`radius_clip=3.0`) and streams JPEG, so it gives a look, not a figure.
+- **Kept:** nothing. The scratch folder (20 files, 2.5 MB: eval renders, stats and the old zigzag `traj_9999.mp4`) is git-ignored. No screenshot is in the repo.
+- **Docs:**
+  - `V1_figures.md`: V1d row, section and Reproduce line. The file is protected; edited at Bart's request.
+  - CLAUDE.md: V1 goal line and Rung 2 row.
+  - `E7_E8_V1_plan.md` status: closed.
+- **Takeaway:** V1 is complete, and the plan (E7, E8, E9, V1) is closed. V1a and V1c remain the figure sources.
+- **Next:** freeze Mon 7 Dec; then M7 (final tables and figures) and the report (18 Dec).
