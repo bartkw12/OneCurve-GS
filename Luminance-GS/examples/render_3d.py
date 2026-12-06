@@ -26,6 +26,14 @@ Modes (run from Luminance-GS/examples):
         focus_point_fn. One dark-display gain and one depth range per scene, from rung2id's P1 (fixed rule).
         Videos -> results/final_figures/videos/<scene>/ (git-ignored); keyframe PNGs and paths.json ->
         results/final_figures/v1c/.
+    --scatter SCENE [SCENE ...]
+        Plan 2.3's static 3D figure, on the CPU: rung2id's Gaussian centres (seed 0, last checkpoint) with opacity
+        above 0.5, coloured by their enhanced base colour (the SH DC term, max(C0 sh0 + 0.5, 0) clipped to 1, as the
+        rasteriser maps it), with the training and test cameras drawn as frusta. Plotted in camera_frame's basis
+        (x towards the mean camera, z = world up), cropped to the 1st-99th percentile box of the opaque centres
+        (extended to hold every camera), at most 60k points drawn at random (seed 0). Two fixed views per scene
+        (oblique: elevation 20, azimuth 45 degrees; top: elevation 89, azimuth 0) and a five-scene sheet.
+        -> results/final_figures/v1c/<scene>_rung2id_gaussians.png, gaussians_all_scenes.png, gaussians.json.
 
 Writes only under results/ and outside every run folder; refuses protected.py folders. Reads run folders only.
 """
@@ -361,8 +369,7 @@ def mode_v1c(scenes, out_root: Path, only=None):
     of the enhanced renders), rung2id on P2 in every scene, the appendix models on P1 for bike and buu. Seed 0, last
     checkpoint. Videos -> <out>/videos/ (git-ignored); keyframe PNGs and paths.json -> <out>/v1c/."""
     from final_figures import APPENDIX, MAIN, run_dir
-    out_root = guard_out(out_root)
-    vid, still = out_root / "videos", out_root / "v1c"
+    vid, still = guard_out(out_root / "videos"), guard_out(out_root / "v1c")   # the folders written, not only the root
     still.mkdir(parents=True, exist_ok=True)
     log = {}
     for sc in scenes:
@@ -423,10 +430,136 @@ def mode_v1c(scenes, out_root: Path, only=None):
     (still / "paths.json").write_text(json.dumps(log, indent=1))
 
 
+# ------------------------------------------------------------------ V1c: the Gaussian-centre scatter (CPU)
+SH_C0 = 0.28209479177387814        # utils.rgb_to_sh; the rasteriser adds 0.5 and clamps at 0 (rendering_double.py)
+SCATTER_OPACITY = 0.5              # plan 2.3: opacity above 0.5
+SCATTER_PCT = (1.0, 99.0)          # plot box per axis, from the opaque centres (then extended to hold every camera)
+SCATTER_MAX_POINTS = 60000         # drawn at random beyond this (seed 0)
+SCATTER_VIEWS = (("oblique", 20.0, 45.0), ("top", 89.0, 0.0))   # (name, elevation, azimuth) in degrees, fixed
+FRUSTUM_DEPTH = 0.12               # frustum length, as a fraction of the median camera distance to the centre
+SCATTER_PANEL = "#262624"          # display only: a dark panel, so the scenes' light colours read (black ones fade)
+
+
+def gaussian_cloud(run: Run):
+    """Opaque Gaussian centres and base colours in camera_frame's basis (x = e1, y = e2, z = up, origin = the scene
+    centre), the cameras' positions and rotations in that basis, and the counts."""
+    s = run.splats
+    means = s["means3d"].cpu().numpy().astype(np.float64)
+    op = torch.sigmoid(s["opacities"]).cpu().numpy()
+    rgb = np.clip(np.maximum(SH_C0 * s["sh0"][:, 0, :].cpu().numpy() + 0.5, 0.0), 0.0, 1.0)
+    poses, centre, up, e1, e2, _, _ = camera_frame(run)
+    R = np.stack([e1, e2, up])                                  # world -> frame (rows)
+    pts = (means - centre) @ R.T
+    cam_t = (poses[:, :3, 3] - centre) @ R.T
+    cam_R = np.einsum("ij,njk->nik", R, poses[:, :3, :3])
+    keep = op > SCATTER_OPACITY
+    lo, hi = np.percentile(pts[keep], SCATTER_PCT, axis=0)
+    lo, hi = np.minimum(lo, cam_t.min(0)), np.maximum(hi, cam_t.max(0))
+    inside = keep & np.all((pts >= lo) & (pts <= hi), axis=1)
+    idx = np.flatnonzero(inside)
+    if len(idx) > SCATTER_MAX_POINTS:
+        idx = np.sort(np.random.default_rng(0).choice(idx, SCATTER_MAX_POINTS, replace=False))
+    # check: every camera looks towards the scene centre (OpenCV: +z forward), so the frusta are drawn the right way
+    cos = np.einsum("nk,nk->n", cam_R[:, :, 2], -cam_t / np.linalg.norm(cam_t, axis=1, keepdims=True))
+    info = {"n_gaussians": int(len(means)), "n_opaque": int(keep.sum()), "n_opaque_in_box": int(inside.sum()),
+            "n_drawn": int(len(idx)), "box_lo": lo.tolist(), "box_hi": hi.tolist(),
+            "min_cos_view_to_centre": float(cos.min()), "check_cameras_face_centre": bool(cos.min() > 0)}
+    return pts[idx], rgb[idx], cam_t, cam_R, info
+
+
+def frustum_segments(run: Run, cam_t, cam_R, ids, depth):
+    """Line segments [M, 2, 3] of each camera's frustum (apex and the image corners at `depth`), from its K and size."""
+    segs = []
+    for i in ids:
+        cid = run.parser.camera_ids[i]
+        K, (W, H) = run.parser.Ks_dict[cid], run.parser.imsize_dict[cid]
+        cs = [np.array([(u - K[0, 2]) / K[0, 0], (v - K[1, 2]) / K[1, 1], 1.0]) * depth
+              for u, v in ((0, 0), (W, 0), (W, H), (0, H))]
+        cw = [cam_t[i] + cam_R[i] @ c for c in cs]
+        segs += [(cam_t[i], c) for c in cw] + [(cw[j], cw[(j + 1) % 4]) for j in range(4)]
+    return np.asarray(segs)
+
+
+def draw_scatter(ax, run, pts, rgb, cam_t, cam_R, view, box):
+    from mpl_toolkits.mplot3d.art3d import Line3DCollection
+    from rung0_analyze import SERIES
+    p = run.parser
+    depth = FRUSTUM_DEPTH * float(np.median(np.linalg.norm(cam_t, axis=1)))
+    train, test = range(p.lentrain), range(p.lentrain, p.lentrain + p.lenval)
+    ax.computed_zorder = False   # fixed drawing order: points, training cameras, test cameras on top
+    ax.scatter(pts[:, 0], pts[:, 1], pts[:, 2], c=rgb, s=2.0, linewidths=0, depthshade=False, rasterized=True,
+               zorder=1)
+    for z, (ids, col) in enumerate(((train, SERIES[0]), (test, SERIES[1])), start=2):
+        ax.add_collection3d(Line3DCollection(frustum_segments(run, cam_t, cam_R, ids, depth), colors=col,
+                                             linewidths=1.3, zorder=z))
+    lo, hi = box
+    ax.set_xlim(lo[0], hi[0]), ax.set_ylim(lo[1], hi[1]), ax.set_zlim(lo[2], hi[2])
+    ax.set_box_aspect(tuple(hi - lo), zoom=1.05)
+    ax.view_init(elev=view[1], azim=view[2])
+    ax.set_axis_off()
+    ax.set_facecolor(SCATTER_PANEL)
+
+
+def mode_scatter(scenes, out_root: Path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from final_figures import MAIN, run_dir
+    from rung0_analyze import INK2, SERIES, savefig  # noqa: F401  (also sets the project's rcParams)
+    still = guard_out(out_root / "v1c")   # the folder written, not only the root
+    still.mkdir(parents=True, exist_ok=True)
+    log, clouds = {}, {}
+    for sc in scenes:
+        run = Run(run_dir(sc, "rung2id", MAIN), device="cpu")
+        run.load(run.last_step)
+        pts, rgb, cam_t, cam_R, info = gaussian_cloud(run)
+        box = (np.array(info["box_lo"]), np.array(info["box_hi"]))
+        info.update(run=str(run.dir), ckpt=str(run.ckpt), n_train=run.parser.lentrain, n_test=run.parser.lenval)
+        log[sc], clouds[sc] = info, (run, pts, rgb, cam_t, cam_R, box)
+        fig = plt.figure(figsize=(12, 5.6))
+        fig.subplots_adjust(left=0.01, right=0.99, wspace=0.03)
+        for j, view in enumerate(SCATTER_VIEWS):
+            ax = fig.add_subplot(1, 2, j + 1, projection="3d")
+            draw_scatter(ax, run, pts, rgb, cam_t, cam_R, view, box)
+            ax.set_title(f"{view[0]} view", color=INK2)
+        fig.legend(handles=[Line2D([], [], color=SERIES[0], lw=1.5, label=f"training cameras ({info['n_train']})"),
+                            Line2D([], [], color=SERIES[1], lw=1.5, label=f"test cameras ({info['n_test']})")],
+                   loc="lower center", ncol=2, frameon=False)
+        fig.suptitle(f"{sc}: rung2id (seed 0) Gaussian centres with opacity > {SCATTER_OPACITY}, coloured by their "
+                     f"enhanced base colour\n{info['n_drawn']:,} drawn of {info['n_opaque']:,} opaque "
+                     f"({info['n_gaussians']:,} in all)", fontsize=11)
+        savefig(fig, f"{sc}_rung2id_gaussians", still)
+        print(f"[render_3d] {sc}: {info['n_gaussians']:,} Gaussians, {info['n_opaque']:,} opaque, "
+              f"{info['n_opaque_in_box']:,} in the box, {info['n_drawn']:,} drawn; cameras face the centre: "
+              f"{'PASS' if info['check_cameras_face_centre'] else 'FAIL'} (min cos {info['min_cos_view_to_centre']:.2f})",
+              flush=True)
+    if len(scenes) > 1:
+        cols = 3
+        rows = -(-len(scenes) // cols)
+        fig = plt.figure(figsize=(4.6 * cols, 4.2 * rows))
+        for k, sc in enumerate(scenes):
+            run, pts, rgb, cam_t, cam_R, box = clouds[sc]
+            ax = fig.add_subplot(rows, cols, k + 1, projection="3d")
+            draw_scatter(ax, run, pts, rgb, cam_t, cam_R, SCATTER_VIEWS[0], box)
+            ax.set_title(sc, color=INK2)
+        fig.legend(handles=[Line2D([], [], color=SERIES[0], lw=1.5, label="training cameras"),
+                            Line2D([], [], color=SERIES[1], lw=1.5, label="test cameras")],
+                   loc="lower right", bbox_to_anchor=(0.95, 0.2), frameon=False)
+        fig.suptitle(f"rung2id (seed 0): Gaussian centres with opacity > {SCATTER_OPACITY} (oblique view)", fontsize=12)
+        savefig(fig, "gaussians_all_scenes", still)
+    rules = {"opacity_above": SCATTER_OPACITY, "box_percentiles": SCATTER_PCT, "max_points": SCATTER_MAX_POINTS,
+             "views": SCATTER_VIEWS, "frustum_depth": FRUSTUM_DEPTH, "colour": "clip(max(C0*sh0 + 0.5, 0), 0, 1)",
+             "script_sha256_16": __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:16]}
+    (still / "gaussians.json").write_text(json.dumps({"rules": rules, "scenes": log}, indent=1))
+    return sum(not v["check_cameras_face_centre"] for v in log.values())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--v1c", nargs="+", metavar="SCENE", help="plan 2.3's fixed renders for these scenes")
+    g.add_argument("--scatter", nargs="+", metavar="SCENE", help="plan 2.3's Gaussian-centre scatter (CPU)")
     g.add_argument("--score", nargs="+", type=Path, metavar="RUN")
     g.add_argument("--check_png", nargs="+", type=Path, metavar="RUN")
     g.add_argument("--score_root", type=Path, metavar="ROOT",
@@ -438,6 +571,8 @@ def main():
     a = ap.parse_args()
     if a.v1c:
         mode_v1c(a.v1c, a.out or RESULTS / "final_figures", a.models)
+    elif a.scatter:
+        sys.exit(1 if mode_scatter(a.scatter, a.out or RESULTS / "final_figures") else 0)
     elif a.score_root:
         root = a.score_root.resolve()
         out_root = a.out or root / "ckpt_scores"
