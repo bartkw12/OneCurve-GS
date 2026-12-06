@@ -1,7 +1,7 @@
 """CLAUDE.md rule 6 in code: the finished output folders that no script may write into (added 2026-11-26, M6 step 1).
 
-Stdlib only. The analysis and replay scripts import it (rung2_analyze, rung2_ablation, rung2_replay, rung2_preview,
-rung2_headstart); the trainer never does. Keep FINISHED, CLAUDE.md rule 6 and the `ask` list in .claude/settings.json
+Stdlib only. The analysis, replay and figure scripts import it (rung2_analyze, rung2_ablation, rung2_replay,
+rung2_preview, rung2_headstart, oracle_budget, e7_preview, render_3d, final_figures); the trainer never does. Keep FINISHED, CLAUDE.md rule 6 and the `ask` list in .claude/settings.json
 in step. The older scripts rung0_analyze, rung05_analyze and vexp_analyze do not use it.
 """
 
@@ -35,6 +35,11 @@ FINISHED = [RESULTS / p for p in (
     "rung3b/summary", "rung3b/summary_h1", "overexp/summary_m6b",
     # E7: the preview holding plan 4.3's pre-registered predictions (logged 2026-12-03 with its sha256)
     "rung2/preview_e7",
+    # pre-freeze extras' results (since 2026-12-05): E9 --mode dose; E8 --mode long50k (four decision scenes as
+    # logged, and with shrub) and render_3d.py --score's in-run 10k/25k scores; E7 --mode mix and its --mode h1
+    "vexp2/summary",
+    "long50k/summary", "long50k/summary_5scenes", "long50k/ckpt_scores",
+    "rung2/summary_e7", "rung2/summary_e7_h1",
 )]
 
 
