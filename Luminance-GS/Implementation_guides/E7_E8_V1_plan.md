@@ -2,7 +2,7 @@
 
 Written on the evening of Tue 1 Dec 2026 in the project thread, for Claude Code on Bart's PC. Bart asked for the coordinator's ideas 2, 3 and 4 after M6 and A2. **Revised on Thu 3 Dec by Claude Code at step 0.** It was checked against the code and the local files (log entry "E7/E8/V1/E9 step 0"), and section 1.5 lists what changed. M6b (Rung 3b) finished on 2 Dec, so this plan no longer shares the GPU. It follows `M6_results.md` (with the A2 addendum), `M6b_results.md` and A3 (`results/oracle/summary/`).
 
-**Status: done 2026-12-06, except V1d (optional, next).** Step 1 (2026-12-03): decisions taken and readings pre-registered (log, "E7/E8/E9/V1 step 1"; commit `1c95b00`). Sections 3.4, 4.4 and 5.4 hold the pre-registered readings (rule 4). The results are in `E8_results.md`, `E9_results.md`, `E7_results.md` and `V1_figures.md`; the sections below are the plan as pre-registered and are not updated with results.
+**Status: done 2026-12-06, V1d included; the plan is closed.** Step 1 (2026-12-03): decisions taken and readings pre-registered (log, "E7/E8/E9/V1 step 1"; commit `1c95b00`). Sections 3.4, 4.4 and 5.4 hold the pre-registered readings (rule 4). The results are in `E8_results.md`, `E9_results.md`, `E7_results.md` and `V1_figures.md`; the sections below are the plan as pre-registered and are not updated with results.
 - **Decided:**
   - D1: freeze on Mon 7 Dec;
   - D2: E7, the fixed 50/50 blend (Bart, 2026-12-01, evening);
