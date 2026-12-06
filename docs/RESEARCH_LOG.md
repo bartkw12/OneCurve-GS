@@ -2434,3 +2434,28 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `E7_results.md`: "mixed" (help on both sets, pooled-SSIM harm from shrub; the four-scene check would read "improves"); bike's hue "fixes"; mechanism "as predicted"; preview 6 of 8; context against `rung2idlum` and `detach`.
 - **Checked while writing:** C0 is max |Δ| 0 for shrub's nine runs too (`summary_5scenes/tables.md`). `sat_ratio` is mean render saturation over mean GT saturation (`diagnostics.color_metrics`).
 - **Next:** Bart reviews the three docs. Then protect them with their outputs (rule 6, `protected.FINISHED`, the `ask` list); CLAUDE.md (goal lines, Rung 2 row, docs index); Wei update.
+
+### 2026-12-05: E7–E9 outputs protected; CLAUDE.md updated; correction to R2-PH's five-scene values
+
+- **Rung / type:** Rung 2 (pre-freeze extras) · setup and correction. No run, no new analysis.
+- **Protected** after Bart committed the docs (`ac95f92`):
+  - **Result folders** (rule 6, `protected.FINISHED`, the `ask` list): `results/vexp2/summary/` (E9); `results/long50k/summary/`, `summary_5scenes/` and `ckpt_scores/` (E8); `results/rung2/summary_e7/` and `summary_e7_h1/` (E7).
+  - **Docs** (rule 6 and the `ask` list): `E9_results.md`, `E8_results.md`, `E7_results.md`.
+  - **Not protected:** `results/final_figures/` (V1 may still change for the report); `results/vexp2/dataset/` (like M1's `vexp/dataset/`).
+- **Checked:**
+  - `python protected.py` lists the six new folders, all existing.
+  - `.claude/settings.json` parses (74 ask rules).
+  - Each command that wrote these folders now refuses before writing (exit 1): `rung2_ablation.py --mode dose`, `--mode long50k`, `--mode long50k --scenes buu chair sofa bike shrub --out ../results/long50k/summary_5scenes`, `--mode mix`; and `render_3d.guard_out` on `long50k/ckpt_scores/<run>`.
+- **Correction (rule 4), found while writing CLAUDE.md:**
+  - **The error:** the entry "2026-12-05: E9 results … E8 tier 3 (shrub) in" gives "R2-PH, five-scene pooled, 2 seeds: `rung2` − `detach` +0.288 (+1.6×); `rung2id` − `detach` +0.200 (+0.9×)". Those are the four-scene (`pooled_no_shrub`) values.
+  - **The five-scene values** (`results/long50k/summary_5scenes/tables.md`, R2-PH table, row "pooled"): bm PSNR +0.30 (+2.1×) for `rung2` − `detach` and +0.23 (+1.4×) for `rung2id` − `detach`, on 2 seeds. Shrub adds +0.38 dB bm in both arms but is worse on SSIM (−0.0061, −0.0068) and LPIPS (+0.077).
+  - **Effect on the reading:** none. Shrub never decides, and the four-scene R2-PH reading stands.
+  - `E8_results.md` section 5 repeated the mislabel. That one line was corrected in place, with a dated note, as the doc was being protected. Every other five-scene number in that entry and the doc (C0, R3) matches `summary_5scenes/`.
+- **CLAUDE.md:**
+  - goal list: the E8, E9, E7 and V1 results;
+  - Rung 2 row: pre-freeze extras done;
+  - repo map: `--mode dose`, `summary_5scenes/`, `ckpt_scores/`, `summary_e7*/`;
+  - rule 6: the new folders and docs. Its list of scripts that import `protected.py` now also names `oracle_budget`, `e7_preview`, `render_3d` and `final_figures` (the doc lagged the code; rule 8). `protected.py`'s docstring has the same list;
+  - docs index: a row for the three results docs.
+- **Reproduce:** branch `main`, commit `ac95f92` plus the uncommitted edits to `CLAUDE.md`, `.claude/settings.json`, `examples/protected.py`, `E8_results.md` and this log. Check with `python protected.py` from `examples/`.
+- **Next:** Wei update (a draft in `wei_drafts/` on request). Freeze Mon 7 Dec. Optional before then: V1d and the Gaussian-centre figure.
