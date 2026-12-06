@@ -2459,3 +2459,25 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - docs index: a row for the three results docs.
 - **Reproduce:** branch `main`, commit `ac95f92` plus the uncommitted edits to `CLAUDE.md`, `.claude/settings.json`, `examples/protected.py`, `E8_results.md` and this log. Check with `python protected.py` from `examples/`.
 - **Next:** Wei update (a draft in `wei_drafts/` on request). Freeze Mon 7 Dec. Optional before then: V1d and the Gaussian-centre figure.
+
+### 2026-12-06: V1 finished except V1d: the Gaussian-centre scatter, `V1_figures.md`, V1's outputs protected
+
+- **Rung / type:** Rung 2 (pre-freeze extras, V1) · figures, code (no training code) and setup. Nothing decided.
+- **Wei update** drafted: `wei_drafts/wei_update_2026-12-06.md` (git-ignored; covers M6b, A3, E9, E8, E7 and V1). Bart sends it.
+- **Correction to the previous entry:** it called the Gaussian-centre figure optional. Plan 2.3 lists it as part of V1c, so it was made now.
+- **Scatter** (`render_3d.py --scatter`, a new CPU mode; plan 2.3):
+  - **Rules, fixed in code before the first figure:** `rung2id` (the P2 model), seed 0, last checkpoint. Opacity > 0.5. Colour clip(max(C0·sh0 + 0.5, 0), 0, 1), the rasteriser's DC mapping. Plot box = the 1st–99th percentile of the opaque centres, extended to every camera. At most 60k points (seed 0). Views oblique (20°, 45°) and top (89°). Training and test cameras drawn as frusta from each camera's K and size.
+  - **Display only, changed after the first buu smoke** (git-ignored `smoke_scatter/`, deleted): point size 0.35 → 2; a dark panel (light colours vanished on white); a fixed drawing order, so test frusta are on top; the zoom.
+  - **Output:** `results/final_figures/v1c/`: five `<scene>_rung2id_gaussians.png`, `gaussians_all_scenes.png`, `gaussians.json`.
+  - **Gaussians / opacity > 0.5 / drawn:** buu 83,748 / 10,521 (12.6%) / 10,094; chair 48,133 / 4,976 (10.3%) / 4,736; sofa 38,393 / 6,601 (17.2%) / 6,323; bike 188,160 / 26,557 (14.1%) / 25,306; shrub 888,772 / 142,536 (16.0%) / 60,000 (subsampled).
+  - **Check:** every camera faces the scene centre in all five scenes (min cos 0.96–0.98). The existing modes still work: `--check_png` on `rung2/bike_rung2id_seed0` gives max |Δ| 0 levels.
+- **V1c test 3** (sha256 of the source runs before and after) was not run on 12-04 as specified, and cannot be run after the fact. The weaker check, run now: of 1,732 files under `stats/`, `rescore/`, `diagnostics/` and `renders/` in the 40 source runs (5 scenes × 8 models, seed 0), none was modified after 2026-12-04 16:38, the earliest current V1 output. The latest is 15:57, from E7's re-score.
+- **`V1_figures.md`** (new, the plan's step-6 note): files, fixed choices, checks, the limits captions should carry, and suggested report figures.
+- **Protected:** `results/final_figures/v1a/`, `v1c/` and `videos/` (`protected.FINISHED`, rule 6, the `ask` list); `v1c_console.log` and `V1_figures.md` (rule 6, the `ask` list).
+  - These are the subfolders, not the folder: `final_figures.py` writes only under `results/final_figures/`, so protecting the folder would lock it out.
+  - **Code fix found this way:** `render_3d.py --v1c` and `--scatter` checked only the `--out` root, then wrote into `<root>/v1c/` and `<root>/videos/`. They now check each folder they write.
+  - **Tested:** the default `--scatter`, `--v1c` and `final_figures.py` refuse (exit 1, the rule-6 message). `--scatter buu --out ../results/final_figures/smoke_guard` writes (deleted after).
+  - The figures were made with `render_3d.py` sha256 prefix `b8f25163cd8eaecb` (recorded in `gaussians.json`). The guard fix came after and changed no plotting code (now `a40e37e165bd34a7`).
+- **Docs:** CLAUDE.md (V1 goal line, Rung 2 row, repo map, rule 6, docs index). `E7_E8_V1_plan.md` status: done except V1d.
+- **Reproduce:** branch `main`, commit `76e6b81` plus the uncommitted changes listed above. From `examples/`: `python render_3d.py --scatter buu chair sofa bike shrub` (now refused by default; `--out` takes a new root).
+- **Next:** V1d (the interactive viewer, with Bart). Then this plan is closed. Freeze Mon 7 Dec; then M7 (final tables and figures) and the report (18 Dec).
