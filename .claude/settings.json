@@ -75,7 +75,12 @@
       "Edit(/Luminance-GS/results/rung2/summary_e7_h1/**)",
       "Edit(/Luminance-GS/Implementation_guides/E9_results.md)",
       "Edit(/Luminance-GS/Implementation_guides/E8_results.md)",
-      "Edit(/Luminance-GS/Implementation_guides/E7_results.md)"
+      "Edit(/Luminance-GS/Implementation_guides/E7_results.md)",
+      "Edit(/Luminance-GS/results/final_figures/v1a/**)",
+      "Edit(/Luminance-GS/results/final_figures/v1c/**)",
+      "Edit(/Luminance-GS/results/final_figures/videos/**)",
+      "Edit(/Luminance-GS/results/final_figures/v1c_console.log)",
+      "Edit(/Luminance-GS/Implementation_guides/V1_figures.md)"
     ]
   },
   "hooks": {
