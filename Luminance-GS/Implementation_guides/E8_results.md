@@ -135,7 +135,7 @@ Written 2026-12-05 by Claude Code for Bart, and as source material for the final
 | pooled, `rung2id` − `detach` | +0.20 (+0.9×) | +0.93 (+7.8×) * | +0.0128 (+5.3×) * | −0.0178 (−18.1×) * | 2 |
 
 - **Both arms meet 11 of 12**, bike's bm PSNR failing as in R2.
-- **With shrub (five-scene pool, 2 seeds):** `rung2` − `detach` +0.288 dB (+1.6×), `rung2id` − `detach` +0.200 (+0.9×).
+- **With shrub (five-scene pool, 2 seeds; `summary_5scenes/tables.md`, R2-PH, row "pooled"):** `rung2` − `detach` +0.30 dB (+2.1×) *, `rung2id` − `detach` +0.23 (+1.4×). Shrub adds +0.38 dB in both arms but is worse on SSIM and LPIPS. Shrub never decides; the four-scene rows above are the reading. *(Corrected 2026-12-05: this line first gave the four-scene values, +0.288 and +0.200, as the five-scene ones; log, "E7–E9 outputs protected".)*
 - **Reading** (*inferred*): at 50k, Rung 2 is level with `detach` on pooled bm PSNR and better on raw PSNR, SSIM and LPIPS. With two seeds the noise estimate is itself uncertain, so these are reported, not verdicts.
 
 ## 6. R3: what 5× the budget does to each arm (reported)
