@@ -2628,3 +2628,27 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - The anchor's clipping costs shrub 1.6 dB. Unanchored, Q1 would be +1.11.
 - **Protected:** `results/enhfit/summary/` and `results/enhfit/targets/` (`protected.FINISHED`, rule 6, the `ask` list; `protected.py` is now `656d3f2e9292fbf7`, as the step-0 entry said it would change). CLAUDE.md: the goal list, the repo map, rule 6 and the docs index.
 - **Next:** E10 checks (passthrough smoke, then a 300-step smoke per arm with its re-score), then Bart launches the 60 runs with `/run-batch` (about 4.5 h).
+
+### 2026-12-06: E10 built and checked (wrapper, runner, analysis); ready to launch
+
+- **Rung / type:** Rung 2 (post hoc, future work) · code and setup. Smokes only; no E10 run yet.
+- **What was done** (plan section 7; new files only):
+  - **`e10_train.py`:** a `Runner` subclass whose `rung2_forward` swaps in the fixed target.
+    - *Found while testing:* the official trainer parses `sys.argv` with `tyro` when it is imported (`simple_trainer_ours.py:243`). So the wrapper hands it only the trainer's own arguments; the trainer is unchanged.
+  - **`e10_runs.py`:** the batch, with a re-score through the wrapper after each run.
+  - **`e10_analyze.py`:** the 7.4 readings, with checks 4–7 built in.
+- **Checks:**
+  - **Main code:** byte-identical to the step-0 sha256 (10/10).
+  - **Passthrough** (check 2, corrected in the plan; the first text asked for bit-for-bit stats and checkpoints, which GPU nondeterminism rules out):
+    - The curve side is identical across two plain-trainer smokes and the passthrough smoke: `rung2_state.json`, the curve-loss columns and the pseudo-target columns.
+    - The 3DGS side diverges from step 1 in all three. Validation ΔPSNR / ΔSSIM / ΔLPIPS: passthrough − plain −0.0008 / −0.0001 / +0.0002; plain − plain2 −0.0004 / −0.0001 / +0.0002.
+  - **Smoke per arm** (buu, seed 0, 300 steps; git-ignored `results/enhfit/smoke_e10/`):
+    - All four arms train and re-score (about 0.3 min plus 7 s each).
+    - Re-scored and in-run pseudo-targets against A4: max |Δ| 5.7e-6 dB. Provenance passes.
+    - Validation bm at 300 steps: `enhfit` 17.72, `enhraw` 17.58, `r2idfix` 17.23, `enhfitrgb` 17.65 (smoke only).
+  - **`e10_analyze.py --selftest`:** every effect 0. The exploratory H1 rule reads 12/12 for `rung2id` − `detach`, the known H1b result.
+  - **Dry run:** 60 runs (5 scenes × 4 arms × seeds 0–2) in `results/enhfit/`.
+- **Reproduce:** branch `main`, commit `6abc55c`, plus uncommitted changes:
+  - new files: `enhancer_fit.py` `f3925e7fa2f0f91c`, `e10_train.py` `472655fdb50f2dbe`, `e10_runs.py` `b86382f44f08865d`, `e10_analyze.py` `422c1f7006a0af5d`, and the plan;
+  - modified: `protected.py`, `.claude/settings.json`.
+- **Next:** Bart launches `python e10_runs.py --variants enhfit enhraw r2idfix enhfitrgb` from `examples/` (about 4.5 h; `rung2id` runs average 4.5 min). Then `python e10_analyze.py` → `results/enhfit/summary_e10/`.
