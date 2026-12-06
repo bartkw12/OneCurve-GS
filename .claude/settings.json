@@ -66,7 +66,16 @@
       "Edit(/Luminance-GS/results/rung3b/summary_h1/**)",
       "Edit(/Luminance-GS/results/overexp/summary_m6b/**)",
       "Edit(/Luminance-GS/Implementation_guides/M6b_results.md)",
-      "Edit(/Luminance-GS/results/rung2/preview_e7/**)"
+      "Edit(/Luminance-GS/results/rung2/preview_e7/**)",
+      "Edit(/Luminance-GS/results/vexp2/summary/**)",
+      "Edit(/Luminance-GS/results/long50k/summary/**)",
+      "Edit(/Luminance-GS/results/long50k/summary_5scenes/**)",
+      "Edit(/Luminance-GS/results/long50k/ckpt_scores/**)",
+      "Edit(/Luminance-GS/results/rung2/summary_e7/**)",
+      "Edit(/Luminance-GS/results/rung2/summary_e7_h1/**)",
+      "Edit(/Luminance-GS/Implementation_guides/E9_results.md)",
+      "Edit(/Luminance-GS/Implementation_guides/E8_results.md)",
+      "Edit(/Luminance-GS/Implementation_guides/E7_results.md)"
     ]
   },
   "hooks": {
