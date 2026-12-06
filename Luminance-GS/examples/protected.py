@@ -1,7 +1,8 @@
 """CLAUDE.md rule 6 in code: the finished output folders that no script may write into (added 2026-11-26, M6 step 1).
 
 Stdlib only. The analysis, replay and figure scripts import it (rung2_analyze, rung2_ablation, rung2_replay,
-rung2_preview, rung2_headstart, oracle_budget, e7_preview, render_3d, final_figures); the trainer never does. Keep FINISHED, CLAUDE.md rule 6 and the `ask` list in .claude/settings.json
+rung2_preview, rung2_headstart, oracle_budget, e7_preview, render_3d, final_figures, enhancer_fit, e10_runs); the
+trainer never does. Keep FINISHED, CLAUDE.md rule 6 and the `ask` list in .claude/settings.json
 in step. The older scripts rung0_analyze, rung05_analyze and vexp_analyze do not use it.
 """
 
@@ -43,6 +44,9 @@ FINISHED = [RESULTS / p for p in (
     # V1's figures and videos (since 2026-12-06). The subfolders, not results/final_figures/ itself, so that
     # final_figures.py (which writes only under results/final_figures/) can still make new figures in a new subfolder
     "final_figures/v1a", "final_figures/v1c", "final_figures/videos",
+    # A4 (since 2026-12-06): enhancer_fit.py's summary, and E10's fixed targets (E10's runs depend on them). The
+    # subfolders, not results/enhfit/ itself, where E10's runs and summary go
+    "enhfit/summary", "enhfit/targets",
 )]
 
 
