@@ -17,7 +17,7 @@ Written 2026-12-06 by Claude Code for Bart, and as source material for the final
 | **V1c videos** | 38 fly-throughs: dark render × gain, enhanced render and depth, on P1 (through the captured views) and P2 (beyond them) | `videos/<scene>/` (local only); 38 keyframe sheets and `paths.json` in `v1c/` | Test 1: the first test view is reproduced to 0 levels. Test 2: `--score` equals the re-score exactly |
 | **V1c scatter** | Gaussian centres with the training and test cameras: 5 per-scene figures and a five-scene sheet | `v1c/*_gaussians.png`, `v1c/gaussians.json` | Every camera faces the scene centre (min cos 0.96–0.98) |
 | V1b | Comparison videos from the old fly-throughs | not made | Fallback only; V1c worked |
-| V1d | Interactive viewer | pending | Optional; next, with Bart |
+| **V1d** | Interactive viewer (the trainer's own, viser and nerfview) on bike `rung2id`, 2026-12-06 | nothing kept (scratch `results/smoke_viewer/`, git-ignored) | The viewer's eval equals the run's `val_step9999.json` exactly; looked at by Bart in the browser |
 
 ## Fixed choices (plan section 2)
 
@@ -89,6 +89,19 @@ Written 2026-12-06 by Claude Code for Bart, and as source material for the final
 - **What it shows:** the reconstruction is a 3D structure in front of a forward-facing arc of cameras. Bike's frame and wheels are the clearest example.
 - **Measured:** only 10–17% of `rung2id`'s Gaussians have opacity above 0.5. Shrub has 4.7× as many Gaussians as bike.
 
+## V1d: the interactive viewer (2026-12-06, plan 2.4)
+
+- **Command** (from `examples/`; the plan's, unchanged): `python simple_trainer_ours.py --data_dir ../data/LOM_full/bike --exp_name low --ckpt ../results/rung2/bike_rung2id_seed0/ckpts/ckpt_9999.pt --result_dir ../results/smoke_viewer/bike_rung2id --no-disable-viewer`, then http://localhost:8080.
+- **What it does:** `--ckpt` loads the checkpoint's splats, runs `eval` and `render_traj` into the scratch folder, then serves the viewer until stopped. It shows only the enhanced branch.
+- **Why the default flags are enough:** rendering needs only the splats, and the run's rendering settings are all defaults. nerfview 0.0.2's status starts at "training", not "preparing", so it draws even though the `--ckpt` path never calls `update()` or `complete()`.
+- **Check (measured):** the viewer's eval equals the run's `stats/val_step9999.json` exactly: PSNR 16.2316, SSIM 0.7892, LPIPS 0.2996, 188,160 Gaussians. So the viewer serves the model the tables score.
+- **Seen by eye** (Bart's three screenshots):
+  - near the captured views, the bike, its colour checker and the wall render sharply;
+  - zoomed out, the reconstruction is a bounded patch with black beyond and spiky edges;
+  - far off the captured arc, needle-like floaters and a smeared rear wheel appear, the same limit P2 shows.
+- **Not a figure source:** the viewer's render function leaves out Gaussians under 3 px (`radius_clip=3.0`) and streams JPEG. Its Stats and Training panels mean nothing here, because nothing trains. V1a and V1c remain the report's figures.
+- **Kept:** nothing. The scratch folder (eval renders, stats and the old fly-through `traj_9999.mp4`) is git-ignored.
+
 ## Checks on the source runs
 
 - **The scripts only read run folders.**
@@ -118,7 +131,8 @@ Written 2026-12-06 by Claude Code for Bart, and as source material for the final
 From `Luminance-GS/examples/`, with the `luminancegs` env's Python:
 - `python final_figures.py` (V1a, CPU);
 - `python render_3d.py --v1c buu chair sofa bike shrub` (about 6 min of GPU);
-- `python render_3d.py --scatter buu chair sofa bike shrub` (CPU).
+- `python render_3d.py --scatter buu chair sofa bike shrub` (CPU);
+- V1d: the command in its section above (GPU, under a minute before the viewer is ready; scratch output only; stop the server when done).
 - **Since `v1a/`, `v1c/` and `videos/` are protected,** each command now refuses its default output. To redo a figure, give `--out` a new folder:
   - for `final_figures.py`, a new subfolder of `results/final_figures/` (the only root it allows);
   - for `render_3d.py`, any new root under `results/` (it writes `<root>/v1c/` and `<root>/videos/`).
