@@ -1,0 +1,137 @@
+{
+ "rules": {
+  "opacity_above": 0.5,
+  "box_percentiles": [
+   1.0,
+   99.0
+  ],
+  "max_points": 60000,
+  "views": [
+   [
+    "oblique",
+    20.0,
+    45.0
+   ],
+   [
+    "top",
+    89.0,
+    0.0
+   ]
+  ],
+  "frustum_depth": 0.12,
+  "colour": "clip(max(C0*sh0 + 0.5, 0), 0, 1)",
+  "script_sha256_16": "b8f25163cd8eaecb"
+ },
+ "scenes": {
+  "buu": {
+   "n_gaussians": 83748,
+   "n_opaque": 10521,
+   "n_opaque_in_box": 10094,
+   "n_drawn": 10094,
+   "box_lo": [
+    -2.663622169214852,
+    -2.749992416297722,
+    -1.6055597311478187
+   ],
+   "box_hi": [
+    6.809393582312066,
+    4.8423532312878255,
+    1.6339373482702966
+   ],
+   "min_cos_view_to_centre": 0.9814347106818282,
+   "check_cameras_face_centre": true,
+   "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\buu_rung2id_seed0",
+   "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\buu_rung2id_seed0\\ckpts\\ckpt_9999.pt",
+   "n_train": 22,
+   "n_test": 3
+  },
+  "chair": {
+   "n_gaussians": 48133,
+   "n_opaque": 4976,
+   "n_opaque_in_box": 4736,
+   "n_drawn": 4736,
+   "box_lo": [
+    -2.289583824303566,
+    -5.717086716861649,
+    -4.555384817166742
+   ],
+   "box_hi": [
+    9.660356934767268,
+    5.127433130389324,
+    4.981902390079468
+   ],
+   "min_cos_view_to_centre": 0.9842707028480017,
+   "check_cameras_face_centre": true,
+   "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\chair_rung2id_seed0",
+   "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\chair_rung2id_seed0\\ckpts\\ckpt_9999.pt",
+   "n_train": 43,
+   "n_test": 5
+  },
+  "sofa": {
+   "n_gaussians": 38393,
+   "n_opaque": 6601,
+   "n_opaque_in_box": 6323,
+   "n_drawn": 6323,
+   "box_lo": [
+    -2.034963245833584,
+    -3.4169227239879354,
+    -1.3383404735916038
+   ],
+   "box_hi": [
+    5.236570439398038,
+    3.6072157823968722,
+    3.727272857568524
+   ],
+   "min_cos_view_to_centre": 0.964405580233264,
+   "check_cameras_face_centre": true,
+   "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\sofa_rung2id_seed0",
+   "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\sofa_rung2id_seed0\\ckpts\\ckpt_9999.pt",
+   "n_train": 29,
+   "n_test": 4
+  },
+  "bike": {
+   "n_gaussians": 188160,
+   "n_opaque": 26557,
+   "n_opaque_in_box": 25306,
+   "n_drawn": 25306,
+   "box_lo": [
+    -2.578085777159839,
+    -6.64647746768886,
+    -3.9907428837193337
+   ],
+   "box_hi": [
+    9.114865533608802,
+    5.998284587467416,
+    5.293951032923033
+   ],
+   "min_cos_view_to_centre": 0.9789172908073087,
+   "check_cameras_face_centre": true,
+   "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\bike_rung2id_seed0",
+   "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\bike_rung2id_seed0\\ckpts\\ckpt_9999.pt",
+   "n_train": 36,
+   "n_test": 4
+  },
+  "shrub": {
+   "n_gaussians": 888772,
+   "n_opaque": 142536,
+   "n_opaque_in_box": 135519,
+   "n_drawn": 60000,
+   "box_lo": [
+    -2.2452562235247218,
+    -4.743799809345049,
+    -3.091559580329907
+   ],
+   "box_hi": [
+    6.730835061636871,
+    5.692492247001332,
+    3.5818233103048565
+   ],
+   "min_cos_view_to_centre": 0.9703787858240868,
+   "check_cameras_face_centre": true,
+   "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\shrub_rung2id_seed0",
+   "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung2\\shrub_rung2id_seed0\\ckpts\\ckpt_9999.pt",
+   "n_train": 30,
+   "n_test": 5
+  }
+ }
+}
