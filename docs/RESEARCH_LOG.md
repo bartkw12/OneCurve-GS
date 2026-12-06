@@ -2507,3 +2507,124 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `E7_E8_V1_plan.md` status: closed.
 - **Takeaway:** V1 is complete, and the plan (E7, E8, E9, V1) is closed. V1a and V1c remain the figure sources.
 - **Next:** freeze Mon 7 Dec; then M7 (final tables and figures) and the report (18 Dec).
+
+### 2026-12-06: A4/E10 step 0 and predictions (pre-registered before any A4 or E10 code or run)
+
+- **Rung / type:** Rung 2 (post hoc, future work) · decision and setup. Exploratory: decides nothing about H1–H4 and changes no default.
+- **Why:** A3 found that the HE + γ target costs 2.29 dB pooled bm PSNR (O-R2 − `rung2id`), and that LOM's 2D outputs already beat our pseudo-targets as they are: Zero-DCE 25.18 and MBLLEN 25.30, against 24.31 (`results/oracle/summary/tables.md`).
+  - A4 (CPU) asks whether that lead survives fitting through one shared curve plus exposures.
+  - E10 (GPU, gated on A4) asks whether the renders follow.
+  - Plan: `Implementation_guides/A4_enhancer_target_plan.md` (sha256 prefix `53d723c2651dc3f3`). Bart chose "A4 plus the overnight GPU pilot" at 15:14 and approved the readings at 17:14.
+- **Step 0** (the plan checked against the code, read-only; plan section 9). Nine findings were folded in; the main ones:
+  - **Brightness:** Zero-DCE's output is too dark, not too bright as the first draft said. Training-view means are 0.17–0.38, against the GT's 0.36–0.54.
+  - **O-WB:** `oracle_budget.fit_class` and `optimise` cannot fit an O-WB subclass as they are, so A4 gets its own subclass and fit loop.
+  - **Target files:** float32 `.npy` targets would be committed (about 1.1 GB), so they become per-level lookup tables plus `raw.npz`.
+  - **Re-score:** `rescore_runs.py` would score the unused curve, so E10 becomes a wrapper with its own runner and re-score.
+  - **Readings:** Q2a is not a consistency test, so it was relabelled, and a drift index and `rel_l1_pseudo` were added. Q1's "ceiling" was not strict.
+- **Decisions (Bart, 2026-12-06):**
+  1. **Anchor:** T_a = T^γ per scene and enhancer, with mean(T_a) = m, where m is the mean of `rung2id`'s final pseudo-targets (seeds 0–2). No GT is used.
+  2. E10 is built from new files only; the main code stays byte-identical.
+  3. A control arm, `r2idfix`: `rung2id`'s final 10k target of the same seed, frozen from step 0.
+  4. The drift index and the targets' inconsistency are reported.
+- **Anchor values** (*measured*). m comes from `results/rung2/<scene>_rung2id_seed{0,1,2}/rescore/pseudo_targets.csv`. γ is a preview from the raw files before undistortion; A4 computes the exact values.
+
+  | | buu | chair | sofa | bike | shrub |
+  |---|---|---|---|---|---|
+  | m | 0.566 | 0.596 | 0.587 | 0.610 | 0.580 |
+  | γ Zero-DCE | 0.57 | 0.41 | 0.50 | 0.30 | 0.26 |
+  | γ SCI | 9.00 | 0.83 | 4.42 | 0.37 | 0.35 |
+  | γ MBLLEN | 0.96 | 0.76 | 0.96 | 0.45 | 0.59 |
+- **A4 readings.** Score: bm PSNR of the pseudo-targets against the training-view GT, on anchored Zero-DCE; d = 0.5 dB; pooled over five scenes, checked without shrub; shrub never decides.
+  - **Q1:** O-R2(T_a) − actual. ≥ +d reads "beats", ≤ −d reads "worse", else "level". **Guess: beats.**
+  - **Q2a** (net projection): O-R2(T_a) − raw T_a. **Guess: level.**
+  - **Q2b** (drift): O-R2(T_a) − O-view(T_a). **Guess: level.**
+  - **Q3:** O-RGB(T_a) − O-R2(T_a) ≥ +d in chair reads "carries". **Guess: carries.**
+  - Q4 (the white-balance share in chair and buu; "n/a" if the denominator is below 0.1 dB) and Q5 (gray-world on `rung2id`) are reported only.
+  - Also reported: D(T_a) against D(GT) (1.00–1.05 from A3's fits), γ, and the unanchored raw and O-R2 scores.
+- **Gate:** `enhraw`, `enhfit` and `r2idfix` run only if Q1 reads "beats" and every A4 check passes. `enhfitrgb` also needs Q3 to read "carries". Otherwise no E10 run.
+- **E10 readings.** E7's verdict form, on LOM, paired by seed, real beyond 2× noise. Help: pooled bm PSNR up or LPIPS down. Harm: any decision scene's bm PSNR below −2× noise, or pooled bm PSNR, SSIM or LPIPS worse.
+  - **R0** `r2idfix` − `rung2id`. **Guess: no effect.**
+  - **R1** `enhfit` − `rung2id`. **Guess: improves.**
+  - **R1b** `enhfit` − `r2idfix`. **Guess: improves.**
+  - **R2** `enhfit` − `enhraw`. **Guess: improves.**
+  - **R3** `enhfitrgb` − `enhfit`. **Guess: mixed.**
+  - Reported: per-arm `rel_l1_pseudo` against the GT's and `rung2id`'s; render brightness against m; the H1 rule for `enhfit` − `detach`.
+- **Main code sha256** (16-character prefixes; checked unchanged after the analysis):
+  - `simple_trainer_ours.py` `02fab0a518bb355d`, `diagnostics.py` `c5932f9af6d0f78e`, `rung2.py` `4cca4ca091e19d59`, `rung3.py` `d8d973674f20d78e`;
+  - `run_rung0.py` `fd73b56ab1e3c81d`, `rescore_runs.py` `6fe42aea5183b435`, `rung2_ablation.py` `4aea715aa5778417`, `rung2_analyze.py` `a9abb6fca70e814d`;
+  - `rung2_preview.py` `160c4a67e8c2909b`, `oracle_budget.py` `da444d1cc746d463`;
+  - `protected.py` `9712e92dc71daafd`. This one will gain new folders as outputs finish.
+- **Reproduce:** branch `main`, commit `1d16a0a`, `examples/` clean. The plan is a new, uncommitted file. The γ preview was a read-only bisection on the raw enhancer files, with no GT.
+- **Next:** A4 (`examples/enhancer_fit.py`): code, buu smoke, checks, the full run, readings, gate.
+
+### 2026-12-06: A4: anchor made linear (after the buu smoke, before the full run)
+
+- **Rung / type:** Rung 2 (post hoc, future work) · decision and code. This entry corrects the anchor rule in "A4/E10 step 0 and predictions" (same day). The readings, the gate and E10 are otherwise unchanged.
+- **Why:** the first buu smoke passed every reproduction check, but the power anchor T^γ flattened Zero-DCE's contrast.
+  - **The smoke:** `python enhancer_fit.py --scenes buu --out ../results/enhfit/smoke_a4` (git-ignored).
+  - **Checks, max |Δ|:** 0.0000 dB for the GT fits against A3, the raw enhancers against A3, and `rung2id` against its re-score and A3. m against the CSVs: 2.9e-8. Anchor: 3.9e-6. Targets' round trip: 0.0000 dB.
+  - **The cost in buu (γ 0.573):** raw Zero-DCE fell from 26.97 to 20.93 dB bm. O-R2 reached 20.93, against 27.96 unanchored and `rung2id`'s 27.57.
+  - **Independent check** (same loaders, `diagnostics.psnr_gt_mean`): γ 1.0 gives 26.97, γ 0.8 gives 24.20, γ 0.573 gives 20.93. A linear gain of ×1.48 to the same mean gives 26.97, with nothing clipped.
+  - **Preview of the clipped share under a linear anchor** (raw files, no GT; buu / chair / sofa / bike / shrub):
+    - Zero-DCE 0.000 / 0.002 / 0.000 / 0.042 / 0.169;
+    - SCI 0 / 0 / 0 / 0.061 / 0.198;
+    - MBLLEN 0 / 0.003 / 0 / 0.037 / 0.030.
+- **Decision (Bart, 2026-12-06, asked with these numbers):** T_a = min(1, a·T), with one gain a per scene and enhancer such that mean(T_a) = m. a is exact with clipping, from the 8-bit level histogram, and uses no GT.
+  - *Disclosed:* buu's bm numbers under both anchors were seen before the decision. The linear anchor clips nothing in buu, so buu's Q1 equals its unanchored value, +0.39 dB. No other scene's GT-based number was computed.
+- **Code fixes from the same smoke** (plan section 9, finding 11):
+  - A failed check now blocks only the readings it touches; the gate still needs every check. The first code had marked every reading "not testable" because one reported fit (MBLLEN, anchored O-R2) missed convergence (6.6e-6 against 1e-6).
+  - `polish`: a fit that misses convergence gets up to 3 more L-BFGS passes. Converged fits, such as every GT fit, are untouched.
+- **Second smoke** (`--out ../results/enhfit/smoke_a4_linear`, git-ignored, 137 s): every check passes, with one extra L-BFGS pass (MBLLEN).
+  - buu, Zero-DCE: gain 1.483, nothing clipped. bm: raw 26.97, O-R2 27.96, O-view 27.96, O-WB 27.77, O-RGB 27.79; actual 27.57.
+  - The five target files are written: tables of 68 KB each, `raw.npz` 7.1 MB.
+- **Also seen in buu:** gray-world on `rung2id` costs 7.22 dB (Q5, reported). buu's GT is warm (training-view channel means R 0.587, G 0.501, B 0.381), and the gains were 0.859 / 0.963 / 1.253.
+- **E10 code written, not run:** `e10_train.py` (the wrapper) and `e10_runs.py` (batch and re-score). Nothing runs before the gate.
+- **Plan updated:** sections 1.1, 1.5, 2, 3, 4, 7.1 and 7.5, findings 10 and 11, and the status line (sha256 prefix `adc142a6e94e0484`).
+- **Reproduce:** branch `main`, commit `1d16a0a`, plus new uncommitted files:
+  - `enhancer_fit.py` `f3925e7fa2f0f91c`, `e10_train.py` `f58add4d0bb4c7ba`, `e10_runs.py` `b86382f44f08865d`;
+  - main code unchanged (`oracle_budget.py` `da444d1cc746d463`, `simple_trainer_ours.py` `02fab0a518bb355d`).
+- **Next:** the full A4 run (`python enhancer_fit.py`; about 12–15 min of CPU), then the readings and the gate.
+
+### 2026-12-06: A4 results (2D-enhancer targets through the shared curve); the E10 gate opens
+
+- **Rung / type:** Rung 2 (post hoc, future work) · analysis (CPU). It decides nothing; it gates E10. Readings as logged in "A4/E10 step 0 and predictions", with the anchor of "A4: anchor made linear".
+- **What was done:** `enhancer_fit.py`, all five scenes, 816 s on 4 threads. Every built-in check passes:
+  - the GT fits against A3, raw T against A3, and `rung2id` against its re-score and A3: max |Δ| 0.0000 dB in every scene;
+  - m against the CSVs: at most 3.6e-8; anchor at most 2.4e-6; shapes, nesting and convergence all pass;
+  - 9 extra L-BFGS passes in all; the targets' round trip 0.0000 dB;
+  - `oracle_budget.py` unchanged.
+- **Reproduce:** branch `main`, commit `1d16a0a`, plus the uncommitted new files (`enhancer_fit.py` `f3925e7fa2f0f91c`). From `examples/`: `python enhancer_fit.py`.
+  - Outputs: `results/enhfit/summary/` (`tables.md`, `numbers.json`, `per_view.csv`, `figures/enhfit_bm_psnr.png`) and `results/enhfit/targets/` (`manifest.json`; per scene `fit.npy`, `fitrgb.npy`, `r2idfix_seed{0,1,2}.npy` and the git-ignored `raw.npz`).
+- **Anchor:** Zero-DCE's gain is 1.483 / 2.003 / 1.645 / 3.127 / 3.714 (buu / chair / sofa / bike / shrub), clipping 0 / 0.14 / 0 / 4.4 / 21.7% of channel values. m: 0.566 / 0.596 / 0.587 / 0.610 / 0.580.
+- **Results** (bm PSNR of the pseudo-targets against the training-view GT, anchored Zero-DCE; source `results/enhfit/summary/tables.md`):
+
+  | scene | actual | raw T_a | O-R2 | O-view | O-WB | O-RGB | O-R2(T) unanchored | O-R2(GT) |
+  |---|---|---|---|---|---|---|---|---|
+  | buu | 27.57 | 26.97 | 27.96 | 27.96 | 27.77 | 27.79 | 27.96 | 30.66 |
+  | chair | 23.76 | 25.63 | 24.60 | 24.61 | 25.92 | 25.81 | 24.60 | 25.35 |
+  | sofa | 29.65 | 29.39 | 31.12 | 31.07 | 30.60 | 30.48 | 31.12 | 31.82 |
+  | bike | 22.83 | 23.05 | 22.39 | 22.40 | 22.43 | 22.42 | 22.80 | 24.11 |
+  | shrub | 17.73 | 19.03 | 19.07 | 19.07 | 19.19 | 19.19 | 20.63 | 21.03 |
+  | pooled | 24.31 | 24.81 | 25.03 | 25.02 | 25.18 | 25.14 | 25.42 | 26.59 |
+- **Readings** (d = 0.5 dB):
+  - **Q1** O-R2(T_a) − actual: +0.72 pooled, +0.56 without shrub → **beats**, as guessed. Per scene: buu +0.39, chair +0.84, sofa +1.47, bike −0.44, shrub +1.34.
+  - **Q2a** O-R2(T_a) − raw T_a: +0.21 → **level**, as guessed. Per scene +1.00, −1.03, +1.72, −0.66, +0.03.
+  - **Q2b** O-R2(T_a) − O-view(T_a): +0.01 → **level**, as guessed.
+  - **Q3** O-RGB(T_a) − O-R2(T_a) in chair: +1.22 → **carries**, as guessed.
+  - **Q4** (reported): chair 1.09, since O-WB adds +1.33 against O-RGB's +1.22. buu n/a.
+  - **Q5** (reported), gray-world on `rung2id`: buu −7.22, chair −3.33, sofa −1.82, bike −0.32, shrub −2.99; pooled −3.14.
+- **Also reported:**
+  - **Drift index D:** Zero-DCE 1.000–1.027, against the GT's 1.002–1.049. SCI 1.000–1.041; MBLLEN 1.004–1.116.
+  - **Anchored − unanchored, O-R2:** bike −0.41, shrub −1.57, 0.00 elsewhere; pooled −0.40, −0.10 without shrub.
+  - **SCI:** Q1 −4.00 (worse), Q3 chair −1.19 (does not).
+  - **MBLLEN:** Q1 +0.53 (beats), Q3 chair +0.84 (carries).
+- **Gate:** **open**, for `enhraw`, `enhfit`, `r2idfix` and `enhfitrgb`.
+- **Takeaway** (*inferred*):
+  - Zero-DCE fitted through one shared curve plus per-view exposures makes better pseudo-targets than our HE + γ target, by +0.72 dB pooled. The margin is thin without shrub (+0.56), and bike goes the other way.
+  - The shared model removes no useful per-view information: Q2b is level, and D is close to the GT's. But LOM's exposures vary little, so this is a weak test of the consistency claim.
+  - Against the raw outputs the fit is level overall, with large swings by scene.
+  - Chair's colour gain is white balance.
+  - Gray-world is wrong for LOM's GT in every scene.
+  - The anchor's clipping costs shrub 1.6 dB. Unanchored, Q1 would be +1.11.
+- **Protected:** `results/enhfit/summary/` and `results/enhfit/targets/` (`protected.FINISHED`, rule 6, the `ask` list; `protected.py` is now `656d3f2e9292fbf7`, as the step-0 entry said it would change). CLAUDE.md: the goal list, the repo map, rule 6 and the docs index.
+- **Next:** E10 checks (passthrough smoke, then a 300-step smoke per arm with its re-score), then Bart launches the 60 runs with `/run-batch` (about 4.5 h).
