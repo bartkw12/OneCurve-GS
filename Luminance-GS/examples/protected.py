@@ -40,6 +40,9 @@ FINISHED = [RESULTS / p for p in (
     "vexp2/summary",
     "long50k/summary", "long50k/summary_5scenes", "long50k/ckpt_scores",
     "rung2/summary_e7", "rung2/summary_e7_h1",
+    # V1's figures and videos (since 2026-12-06). The subfolders, not results/final_figures/ itself, so that
+    # final_figures.py (which writes only under results/final_figures/) can still make new figures in a new subfolder
+    "final_figures/v1a", "final_figures/v1c", "final_figures/videos",
 )]
 
 
