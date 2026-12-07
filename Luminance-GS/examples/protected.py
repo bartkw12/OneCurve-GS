@@ -47,6 +47,8 @@ FINISHED = [RESULTS / p for p in (
     # A4 (since 2026-12-06): enhancer_fit.py's summary, and E10's fixed targets (E10's runs depend on them). The
     # subfolders, not results/enhfit/ itself, where E10's runs and summary go
     "enhfit/summary", "enhfit/targets",
+    # E10's results (since 2026-12-07): e10_analyze.py's summary (E10's runs stay in results/enhfit/)
+    "enhfit/summary_e10",
 )]
 
 
