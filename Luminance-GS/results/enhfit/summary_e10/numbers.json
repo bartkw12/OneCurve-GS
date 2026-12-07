@@ -1,0 +1,1335 @@
+{
+ "readings": {
+  "R0": {
+   "comparison": "r2idfix \u2212 rung2id",
+   "what": "frozen against evolving, our own target (reported; guess no effect)",
+   "verdict": "hurts",
+   "verdict_no_shrub": "mixed",
+   "help": false,
+   "harm": [
+    "bike bm PSNR -0.05 (-4.1\u00d7)"
+   ]
+  },
+  "R1": {
+   "comparison": "enhfit \u2212 rung2id",
+   "what": "idea 1 in renders (guess improves)",
+   "verdict": "mixed",
+   "verdict_no_shrub": "mixed",
+   "help": true,
+   "harm": [
+    "pooled SSIM -0.0032"
+   ]
+  },
+  "R1b": {
+   "comparison": "enhfit \u2212 r2idfix",
+   "what": "idea 1, both targets fixed (guess improves)",
+   "verdict": "mixed",
+   "verdict_no_shrub": "mixed",
+   "help": true,
+   "harm": [
+    "pooled SSIM -0.0040"
+   ]
+  },
+  "R2": {
+   "comparison": "enhfit \u2212 enhraw",
+   "what": "the shared-curve projection in renders (guess improves)",
+   "verdict": "hurts",
+   "verdict_no_shrub": "hurts",
+   "help": false,
+   "harm": [
+    "chair bm PSNR -1.11 (-2.7\u00d7)",
+    "bike bm PSNR -0.74 (-9.4\u00d7)"
+   ]
+  },
+  "R3": {
+   "comparison": "enhfitrgb \u2212 enhfit",
+   "what": "idea 2 in renders (guess mixed)",
+   "verdict": "no effect",
+   "verdict_no_shrub": "no effect",
+   "help": false,
+   "harm": []
+  }
+ },
+ "effects": {
+  "R0": {
+   "buu": {
+    "psnr_gtmean": {
+     "diff": 0.040607664320203206,
+     "diff_sd": 0.0923678192235101,
+     "noise": 0.17129150704479523,
+     "x_noise": 0.23706758741741765,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.07070308261447522,
+     "diff_sd": 0.15948326198269877,
+     "noise": 0.3037080941326954,
+     "x_noise": 0.23279946758213102,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0012340148289998372,
+     "diff_sd": 0.0011840287334958794,
+     "noise": 0.0022078169137370687,
+     "x_noise": 0.5589298738141641,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.003461725182003439,
+     "diff_sd": 0.0038707388409971147,
+     "noise": 0.002612016196684044,
+     "x_noise": 1.3253077015364991,
+     "real": false
+    }
+   },
+   "chair": {
+    "psnr_gtmean": {
+     "diff": -0.07068227132161435,
+     "diff_sd": 0.47442617146052246,
+     "noise": 0.27932339680740853,
+     "x_noise": -0.2530481589780654,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.04032071431477865,
+     "diff_sd": 0.13945674853409953,
+     "noise": 0.2136681897575959,
+     "x_noise": -0.18870714616210318,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.0005478938420613311,
+     "diff_sd": 0.0007431146636532676,
+     "noise": 0.0010916288883428826,
+     "x_noise": -0.501904857879903,
+     "real": false
+    },
+    "lpips": {
+     "diff": -0.007548775275548314,
+     "diff_sd": 0.004423240165107714,
+     "noise": 0.0030293550051218275,
+     "x_noise": -2.491875419944298,
+     "real": true
+    }
+   },
+   "sofa": {
+    "psnr_gtmean": {
+     "diff": 0.3485836982727051,
+     "diff_sd": 0.5069163658372835,
+     "noise": 0.29451726053515986,
+     "x_noise": 1.1835764655670857,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.12620878219604492,
+     "diff_sd": 0.248015059030356,
+     "noise": 0.15209222055971905,
+     "x_noise": 0.8298174734485451,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0015512903531392415,
+     "diff_sd": 0.005111140919456087,
+     "noise": 0.002724104950703221,
+     "x_noise": 0.5694679100886989,
+     "real": false
+    },
+    "lpips": {
+     "diff": -0.007113749782244365,
+     "diff_sd": 0.00727547312023157,
+     "noise": 0.005697114748822628,
+     "x_noise": -1.2486583289751185,
+     "real": false
+    }
+   },
+   "bike": {
+    "psnr_gtmean": {
+     "diff": -0.049161434173583984,
+     "diff_sd": 0.0185179299179373,
+     "noise": 0.011982651684596113,
+     "x_noise": -4.102717450827831,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.018537044525146484,
+     "diff_sd": 0.02201623043452626,
+     "noise": 0.02063506326981127,
+     "x_noise": -0.8983274867039468,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0031024813652038574,
+     "diff_sd": 0.0013993187935193506,
+     "noise": 0.001443823831513138,
+     "x_noise": 2.1487949550967267,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.005695795019467671,
+     "diff_sd": 0.0072322341018936625,
+     "noise": 0.004317721492918928,
+     "x_noise": -1.3191668403830092,
+     "real": false
+    }
+   },
+   "shrub": {
+    "psnr_gtmean": {
+     "diff": -0.05082397460937571,
+     "diff_sd": 0.026472566656561038,
+     "noise": 0.02158432915923659,
+     "x_noise": -2.354670105076052,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.04529158274332682,
+     "diff_sd": 0.010671336030294607,
+     "noise": 0.027662076219549643,
+     "x_noise": -1.6373168226366848,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.000991680224736539,
+     "diff_sd": 0.0007310874466714806,
+     "noise": 0.0012870216783949636,
+     "x_noise": -0.770523326361726,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.0022800823052724164,
+     "diff_sd": 0.001094400954338924,
+     "noise": 0.0012649089180212206,
+     "x_noise": 1.802566392558365,
+     "real": false
+    }
+   },
+   "pooled": {
+    "psnr_gtmean": {
+     "diff": 0.043704736497666374,
+     "diff_sd": 0.09857771015683364,
+     "noise": 0.054004088462798666,
+     "x_noise": 0.8092856993183559,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.018552504645454587,
+     "diff_sd": 0.05746814616746025,
+     "noise": 0.109936962503708,
+     "x_noise": 0.16875584173820374,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.000869642496109028,
+     "diff_sd": 0.0004947672109137357,
+     "noise": 0.00037602189434619827,
+     "x_noise": 2.3127443087352777,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.0029233025179968655,
+     "diff_sd": 0.0005222841555298085,
+     "noise": 0.0016757906322374522,
+     "x_noise": -1.744431829227845,
+     "real": false
+    }
+   },
+   "pooled_no_shrub": {
+    "psnr_gtmean": {
+     "diff": 0.06733691427442778,
+     "diff_sd": 0.12886651156062012,
+     "noise": 0.06928578168441582,
+     "x_noise": 0.9718720441249437,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.03451352649264905,
+     "diff_sd": 0.07426822729252709,
+     "noise": 0.1442897007535919,
+     "x_noise": 0.23919605011579373,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0013349731763203643,
+     "diff_sd": 0.0008010608217723658,
+     "noise": 0.0005561735158559413,
+     "x_noise": 2.400281815407668,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.004224148723814214,
+     "diff_sd": 0.0009061549988927722,
+     "noise": 0.0018496257481911617,
+     "x_noise": -2.2837856403897994,
+     "real": true
+    }
+   }
+  },
+  "R1": {
+   "buu": {
+    "psnr_gtmean": {
+     "diff": 1.0172146691216366,
+     "diff_sd": 0.2406116032020885,
+     "noise": 0.29447325037481736,
+     "x_noise": 3.4543533846516956,
+     "real": true
+    },
+    "psnr": {
+     "diff": 0.5858857896592878,
+     "diff_sd": 0.3299087905452366,
+     "noise": 0.25996590621246196,
+     "x_noise": 2.2537024111941117,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.009157869550916872,
+     "diff_sd": 0.0020907551082292868,
+     "noise": 0.001974500251778826,
+     "x_noise": 4.638069578703043,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.004887511332829793,
+     "diff_sd": 0.005377557947535445,
+     "noise": 0.002826606179561047,
+     "x_noise": -1.729109406245192,
+     "real": false
+    }
+   },
+   "chair": {
+    "psnr_gtmean": {
+     "diff": 1.0401214599609372,
+     "diff_sd": 0.39556078130970845,
+     "noise": 0.2015724895015108,
+     "x_noise": 5.160036781473305,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.9110815684000654,
+     "diff_sd": 0.3798690443674981,
+     "noise": 0.2141436536246207,
+     "x_noise": -4.254534528476523,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.009144202868143733,
+     "diff_sd": 0.0021472996771530178,
+     "noise": 0.0012648301934443888,
+     "x_noise": 7.229589327909872,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.01442857682704927,
+     "diff_sd": 0.004816855932230953,
+     "noise": 0.0034332977480856647,
+     "x_noise": -4.202541662777236,
+     "real": true
+    }
+   },
+   "sofa": {
+    "psnr_gtmean": {
+     "diff": 1.5637850761413574,
+     "diff_sd": 0.7661883453048643,
+     "noise": 0.5704394976108128,
+     "x_noise": 2.741368861537465,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.17238092422485352,
+     "diff_sd": 0.37081121872659734,
+     "noise": 0.24444250823953387,
+     "x_noise": -0.7052002757880972,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0038354694843292236,
+     "diff_sd": 0.0012203436660535394,
+     "noise": 0.003666855475788994,
+     "x_noise": 1.0459832708579684,
+     "real": false
+    },
+    "lpips": {
+     "diff": -0.020191068450609844,
+     "diff_sd": 0.0030879149371003324,
+     "noise": 0.004882920130420743,
+     "x_noise": -4.135039671203891,
+     "real": true
+    }
+   },
+   "bike": {
+    "psnr_gtmean": {
+     "diff": 0.02056010564168294,
+     "diff_sd": 0.016227781004213175,
+     "noise": 0.010530055178173412,
+     "x_noise": 1.952516420265272,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.4098474184672038,
+     "diff_sd": 0.09180226755145166,
+     "noise": 0.05184468238196934,
+     "x_noise": -7.905293265134197,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.03110004961490631,
+     "diff_sd": 0.005804448594367527,
+     "noise": 0.0031918022439925385,
+     "x_noise": -9.743726972258816,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.023450334866841633,
+     "diff_sd": 0.01411873517877012,
+     "noise": 0.007410267923601472,
+     "x_noise": -3.1645731448053382,
+     "real": true
+    }
+   },
+   "shrub": {
+    "psnr_gtmean": {
+     "diff": 1.4342732747395825,
+     "diff_sd": 0.03277494979837379,
+     "noise": 0.02479754466375546,
+     "x_noise": 57.83932619893381,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.12542966206868478,
+     "diff_sd": 0.022717380591007707,
+     "noise": 0.020274766181370498,
+     "x_noise": -6.186491175613952,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.0068805932998657155,
+     "diff_sd": 0.0005716292157962511,
+     "noise": 0.0008328931923707578,
+     "x_noise": -8.261075204949996,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.09436622957388559,
+     "diff_sd": 0.0012163796238005493,
+     "noise": 0.0009535244024613248,
+     "x_noise": -98.96572057337895,
+     "real": true
+    }
+   },
+   "pooled": {
+    "psnr_gtmean": {
+     "diff": 1.0151909171210391,
+     "diff_sd": 0.13527054671491864,
+     "noise": 0.07596520000671608,
+     "x_noise": 13.363894481042452,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.20657075670030287,
+     "diff_sd": 0.19513079844957035,
+     "noise": 0.10213411777885621,
+     "x_noise": -2.0225440939096955,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.0031686202022764842,
+     "diff_sd": 0.0011348268417012118,
+     "noise": 0.0009234782302056173,
+     "x_noise": -3.4311801823102797,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.03146474421024323,
+     "diff_sd": 0.004803751804081227,
+     "noise": 0.0029038586365422348,
+     "x_noise": -10.835494474245422,
+     "real": true
+    }
+   },
+   "pooled_no_shrub": {
+    "psnr_gtmean": {
+     "diff": 0.9104203277164041,
+     "diff_sd": 0.1650794723934364,
+     "noise": 0.0939279971558941,
+     "x_noise": 9.692747160416527,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.2268560303582087,
+     "diff_sd": 0.2490141197150681,
+     "noise": 0.13090921401685393,
+     "x_noise": -1.732926380025489,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.002240626927879149,
+     "diff_sd": 0.0015004795327083268,
+     "noise": 0.0010822888635972493,
+     "x_noise": -2.0702670084138926,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.015739372869332625,
+     "diff_sd": 0.005712670347288719,
+     "noise": 0.0035425710268547927,
+     "x_noise": -4.442923726869223,
+     "real": true
+    }
+   }
+  },
+  "R1b": {
+   "buu": {
+    "psnr_gtmean": {
+     "diff": 0.9766070048014335,
+     "diff_sd": 0.23042093253099738,
+     "noise": 0.2779593088288333,
+     "x_noise": 3.5134891107490334,
+     "real": true
+    },
+    "psnr": {
+     "diff": 0.5151827070448126,
+     "diff_sd": 0.18764250169784236,
+     "noise": 0.1614633328592177,
+     "x_noise": 3.1907102245561108,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.007923854721917034,
+     "diff_sd": 0.0009128617131241616,
+     "noise": 0.001215689012116971,
+     "x_noise": 6.517994851428843,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.008349236514833233,
+     "diff_sd": 0.0019878111425701097,
+     "noise": 0.0014718289429090457,
+     "x_noise": -5.672694884183419,
+     "real": true
+    }
+   },
+   "chair": {
+    "psnr_gtmean": {
+     "diff": 1.1108037312825516,
+     "diff_sd": 0.35273882460188827,
+     "noise": 0.2669222822994473,
+     "x_noise": 4.161524926706546,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.8707608540852867,
+     "diff_sd": 0.2608573507895857,
+     "noise": 0.13628531155469975,
+     "x_noise": -6.3892494660790815,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.009692096710205064,
+     "diff_sd": 0.002138438391192875,
+     "noise": 0.0011152162764414585,
+     "x_noise": 8.690777667926042,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.0068798015515009565,
+     "diff_sd": 0.008881149498734805,
+     "noise": 0.004455960230008166,
+     "x_noise": -1.543954882085729,
+     "real": false
+    }
+   },
+   "sofa": {
+    "psnr_gtmean": {
+     "diff": 1.2152013778686523,
+     "diff_sd": 0.7718217050149045,
+     "noise": 0.5024048140955856,
+     "x_noise": 2.4187693743664105,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.29858970642089844,
+     "diff_sd": 0.48459105272701114,
+     "noise": 0.2794219388362953,
+     "x_noise": -1.0685979335210072,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.002284179131189982,
+     "diff_sd": 0.005483121603839626,
+     "noise": 0.0031069404688241972,
+     "x_noise": 0.7351859986085977,
+     "real": false
+    },
+    "lpips": {
+     "diff": -0.013077318668365479,
+     "diff_sd": 0.0075578458081587,
+     "noise": 0.004731349684222647,
+     "x_noise": -2.7639721308221294,
+     "real": true
+    }
+   },
+   "bike": {
+    "psnr_gtmean": {
+     "diff": 0.06972153981526692,
+     "diff_sd": 0.01378153795530544,
+     "noise": 0.01585905428140757,
+     "x_noise": 4.396323928155367,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.3913103739420573,
+     "diff_sd": 0.07074250155974805,
+     "noise": 0.049799169922641745,
+     "x_noise": -7.857769005987863,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.03420253098011017,
+     "diff_sd": 0.004812009439954199,
+     "noise": 0.003108972443029171,
+     "x_noise": -11.00123323923243,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.017754539847373962,
+     "diff_sd": 0.007942111917703642,
+     "noise": 0.006188853936286265,
+     "x_noise": -2.868792837923704,
+     "real": true
+    }
+   },
+   "shrub": {
+    "psnr_gtmean": {
+     "diff": 1.4850972493489583,
+     "diff_sd": 0.059234569641828994,
+     "noise": 0.03123858372107181,
+     "x_noise": 47.54047951115,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.08013807932535795,
+     "diff_sd": 0.02070224907551708,
+     "noise": 0.020823090800300422,
+     "x_noise": -3.848519900042974,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.005888913075129176,
+     "diff_sd": 0.0010789451816886828,
+     "noise": 0.0011000492473387615,
+     "x_noise": -5.353317671345743,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.09664631187915801,
+     "diff_sd": 0.0009862126902776816,
+     "noise": 0.0008566224727395122,
+     "x_noise": -112.82252678951946,
+     "real": true
+    }
+   },
+   "pooled": {
+    "psnr_gtmean": {
+     "diff": 0.9714861806233728,
+     "diff_sd": 0.06171080656841693,
+     "noise": 0.06041032106314774,
+     "x_noise": 16.081460312185147,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.22512326134575744,
+     "diff_sd": 0.18078854483253096,
+     "noise": 0.09086082107800837,
+     "x_noise": -2.47767143940377,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.0040382626983855125,
+     "diff_sd": 0.001625717006236653,
+     "noise": 0.0009640585757744264,
+     "x_noise": -4.1888146631978085,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.02854144169224636,
+     "diff_sd": 0.005079225770291187,
+     "noise": 0.002891603463440563,
+     "x_noise": -9.870454940694545,
+     "real": true
+    }
+   },
+   "pooled_no_shrub": {
+    "psnr_gtmean": {
+     "diff": 0.8430834134419763,
+     "diff_sd": 0.08115608321373266,
+     "noise": 0.07446543142789959,
+     "x_noise": 11.321809291580932,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.2613695568508578,
+     "diff_sd": 0.23097814469253572,
+     "noise": 0.11659343429954089,
+     "x_noise": -2.2417176269066035,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.003575600104199513,
+     "diff_sd": 0.002286329845373371,
+     "noise": 0.001215751050664908,
+     "x_noise": -2.941062730107432,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.011515224145518413,
+     "diff_sd": 0.006308397020930559,
+     "noise": 0.0035630536234520327,
+     "x_noise": -3.2318413817084206,
+     "real": true
+    }
+   }
+  },
+  "R2": {
+   "buu": {
+    "psnr_gtmean": {
+     "diff": 0.4996384514702707,
+     "diff_sd": 0.6256966859418202,
+     "noise": 0.35455089844950805,
+     "x_noise": 1.409215020058466,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.09263102213541667,
+     "diff_sd": 0.2895098559265975,
+     "noise": 0.18011966328339804,
+     "x_noise": 0.5142749017339221,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.00552670160929362,
+     "diff_sd": 0.0014754134226887547,
+     "noise": 0.000991084733034862,
+     "x_noise": 5.576416854258228,
+     "real": true
+    },
+    "lpips": {
+     "diff": 0.011071637272834778,
+     "diff_sd": 0.0032146336734083735,
+     "noise": 0.0017373601386368295,
+     "x_noise": 6.372678310394427,
+     "real": true
+    }
+   },
+   "chair": {
+    "psnr_gtmean": {
+     "diff": -1.109059270222982,
+     "diff_sd": 0.6559983011210369,
+     "noise": 0.4069461258517452,
+     "x_noise": -2.7253220998275927,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.38776143391926965,
+     "diff_sd": 0.2223892322355415,
+     "noise": 0.1579077745918254,
+     "x_noise": -2.455619648377613,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.006857105096181204,
+     "diff_sd": 0.0022101381125413672,
+     "noise": 0.001284737802676144,
+     "x_noise": 5.33735761639275,
+     "real": true
+    },
+    "lpips": {
+     "diff": 0.02398849725723266,
+     "diff_sd": 0.004836113874353552,
+     "noise": 0.0034499749516371642,
+     "x_noise": 6.95323809404734,
+     "real": true
+    }
+   },
+   "sofa": {
+    "psnr_gtmean": {
+     "diff": 1.065577507019043,
+     "diff_sd": 0.38142250609229666,
+     "noise": 0.5833729257502998,
+     "x_noise": 1.8265803227816242,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.30811309814453125,
+     "diff_sd": 0.2479016751249722,
+     "noise": 0.24805302140549657,
+     "x_noise": 1.2421259632264403,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.01068916916847229,
+     "diff_sd": 0.0037710642579704677,
+     "noise": 0.0038406582200143226,
+     "x_noise": 2.783160738638292,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.005140564093987147,
+     "diff_sd": 0.007042896009793533,
+     "noise": 0.003936300900165147,
+     "x_noise": -1.3059377888950197,
+     "real": false
+    }
+   },
+   "bike": {
+    "psnr_gtmean": {
+     "diff": -0.738038698832194,
+     "diff_sd": 0.09477988835381333,
+     "noise": 0.07818071993679292,
+     "x_noise": -9.44016247776791,
+     "real": true
+    },
+    "psnr": {
+     "diff": -0.18244028091430664,
+     "diff_sd": 0.03176784381896227,
+     "noise": 0.08622065837280649,
+     "x_noise": -2.115969471323908,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.001976157228151957,
+     "diff_sd": 0.0025746277890504165,
+     "noise": 0.0033821616870327214,
+     "x_noise": 0.5842882189011203,
+     "real": false
+    },
+    "lpips": {
+     "diff": -0.008803054690361023,
+     "diff_sd": 0.00948963557739896,
+     "noise": 0.006252680779671361,
+     "x_noise": -1.4078848737938783,
+     "real": false
+    }
+   },
+   "shrub": {
+    "psnr_gtmean": {
+     "diff": 0.0012716929117845648,
+     "diff_sd": 0.042439768579716104,
+     "noise": 0.02575883787849436,
+     "x_noise": 0.04936918807374772,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.053098615010579074,
+     "diff_sd": 0.014767892949819684,
+     "noise": 0.016498958848300025,
+     "x_noise": 3.2183009545508448,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.003049522638320923,
+     "diff_sd": 0.0005470553944042778,
+     "noise": 0.0007540918892360673,
+     "x_noise": -4.043966898265198,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.003027792771657304,
+     "diff_sd": 0.0013611122291416564,
+     "noise": 0.0008736475138683143,
+     "x_noise": -3.465691510127374,
+     "real": true
+    }
+   },
+   "pooled": {
+    "psnr_gtmean": {
+     "diff": -0.05612206353081698,
+     "diff_sd": 0.19317983821982687,
+     "noise": 0.18796862359762495,
+     "x_noise": -0.29857144483302,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.023271795908610688,
+     "diff_sd": 0.0438005468569944,
+     "noise": 0.09749654409127939,
+     "x_noise": -0.23869354678687776,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0043999220927556,
+     "diff_sd": 0.0016924444729346567,
+     "noise": 0.001009299888218893,
+     "x_noise": 4.359380342863331,
+     "real": true
+    },
+    "lpips": {
+     "diff": 0.0036177445948123907,
+     "diff_sd": 0.004594534603621404,
+     "noise": 0.0027362186586160227,
+     "x_noise": 1.3221694046345855,
+     "real": false
+    }
+   },
+   "pooled_no_shrub": {
+    "psnr_gtmean": {
+     "diff": -0.0704705026414653,
+     "diff_sd": 0.25029342399767224,
+     "noise": 0.23426811748414922,
+     "x_noise": -0.300811324213733,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.042364398638408574,
+     "diff_sd": 0.057345634734112416,
+     "noise": 0.12040611841456723,
+     "x_noise": -0.35184589617401996,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.0062622832755247675,
+     "diff_sd": 0.002247059621943476,
+     "noise": 0.001289824859232532,
+     "x_noise": 4.855142332464373,
+     "real": true
+    },
+    "lpips": {
+     "diff": 0.005279128936429817,
+     "diff_sd": 0.005472271718852294,
+     "noise": 0.0033693269976724444,
+     "x_noise": 1.566820002949158,
+     "real": false
+    }
+   }
+  },
+  "R3": {
+   "buu": {
+    "psnr_gtmean": {
+     "diff": -0.10851203070746607,
+     "diff_sd": 0.18667337833398173,
+     "noise": 0.2963744019917565,
+     "x_noise": -0.36613158888966485,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.06716707017686711,
+     "diff_sd": 0.3324988817522047,
+     "noise": 0.2102958981417894,
+     "x_noise": 0.3193931539814464,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.00042734543482462567,
+     "diff_sd": 0.0006417081217824376,
+     "noise": 0.0010670994724852043,
+     "x_noise": -0.4004738506986292,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.005438006586498688,
+     "diff_sd": 0.008008982509472656,
+     "noise": 0.005312396189655728,
+     "x_noise": 1.023644772031037,
+     "real": false
+    }
+   },
+   "chair": {
+    "psnr_gtmean": {
+     "diff": 1.026327133178711,
+     "diff_sd": 0.5851534559692774,
+     "noise": 0.31207245550875595,
+     "x_noise": 3.2887462993346905,
+     "real": true
+    },
+    "psnr": {
+     "diff": 0.35621884663899667,
+     "diff_sd": 0.14198809292383768,
+     "noise": 0.09762700473009643,
+     "x_noise": 3.6487736935473305,
+     "real": true
+    },
+    "ssim": {
+     "diff": 0.0020747462908426626,
+     "diff_sd": 0.0011644957951999148,
+     "noise": 0.0009221686213113587,
+     "x_noise": 2.2498556586021055,
+     "real": true
+    },
+    "lpips": {
+     "diff": -0.020566447575887038,
+     "diff_sd": 0.0038092362856592555,
+     "noise": 0.006650131350696642,
+     "x_noise": -3.09263779785832,
+     "real": true
+    }
+   },
+   "sofa": {
+    "psnr_gtmean": {
+     "diff": -0.7737917900085449,
+     "diff_sd": 0.6392498542735181,
+     "noise": 0.9762932019405004,
+     "x_noise": -0.7925813561648698,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.009480794270833334,
+     "diff_sd": 0.06026132626003167,
+     "noise": 0.3524672309701737,
+     "x_noise": -0.026898370792476912,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.0002783834934234619,
+     "diff_sd": 0.002077081209013537,
+     "noise": 0.00417004559294825,
+     "x_noise": -0.06675790161484611,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.017950704942146938,
+     "diff_sd": 0.021025223124133675,
+     "noise": 0.014607609020389432,
+     "x_noise": 1.2288598987754384,
+     "real": false
+    }
+   },
+   "bike": {
+    "psnr_gtmean": {
+     "diff": -0.059356371561686196,
+     "diff_sd": 0.04096430599806536,
+     "noise": 0.03859754134265823,
+     "x_noise": -1.5378277863539767,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.026006062825520832,
+     "diff_sd": 0.0017879638797714712,
+     "noise": 0.0696933205818314,
+     "x_noise": -0.37315000359303363,
+     "real": false
+    },
+    "ssim": {
+     "diff": -0.0007547785838445028,
+     "diff_sd": 0.002877156522958197,
+     "noise": 0.0052600009687665365,
+     "x_noise": -0.14349400091869136,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.009137670199076334,
+     "diff_sd": 0.009561756632139533,
+     "noise": 0.006781233887991131,
+     "x_noise": 1.3474937378665275,
+     "real": false
+    }
+   },
+   "shrub": {
+    "psnr_gtmean": {
+     "diff": 0.03665491739908807,
+     "diff_sd": 0.04079706034828818,
+     "noise": 0.026372067739289337,
+     "x_noise": 1.389914426182034,
+     "real": false
+    },
+    "psnr": {
+     "diff": -0.03379433949788435,
+     "diff_sd": 0.011191375125080743,
+     "noise": 0.01509030356499894,
+     "x_noise": -2.239473801989531,
+     "real": true
+    },
+    "ssim": {
+     "diff": -0.00014976064364113917,
+     "diff_sd": 0.0003606935331591959,
+     "noise": 0.0007010071059135369,
+     "x_noise": -0.21363641306599088,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.008796035250027959,
+     "diff_sd": 0.00032298520428925584,
+     "noise": 0.0002177977109094567,
+     "x_noise": 40.386261238919374,
+     "real": true
+    }
+   },
+   "pooled": {
+    "psnr_gtmean": {
+     "diff": 0.02426437166001823,
+     "diff_sd": 0.22925643748225502,
+     "noise": 0.19758646409800612,
+     "x_noise": 0.12280381538678027,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.07082094404432482,
+     "diff_sd": 0.06856254956583005,
+     "noise": 0.11655905626194164,
+     "x_noise": 0.6075970955458823,
+     "real": false
+    },
+    "ssim": {
+     "diff": 9.28956270218606e-05,
+     "diff_sd": 0.00023460989515738828,
+     "noise": 0.0012493041984096827,
+     "x_noise": 0.07435789228925449,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.004151193880372578,
+     "diff_sd": 0.004467697361547796,
+     "noise": 0.003577908095150599,
+     "x_noise": 1.160229321149695,
+     "real": false
+    }
+   },
+   "pooled_no_shrub": {
+    "psnr_gtmean": {
+     "diff": 0.021166735225252847,
+     "diff_sd": 0.2962108945652024,
+     "noise": 0.2464638614095334,
+     "x_noise": 0.08588169926495398,
+     "real": false
+    },
+    "psnr": {
+     "diff": 0.09697476492987771,
+     "diff_sd": 0.08577304153741244,
+     "noise": 0.14347487653986082,
+     "x_noise": 0.6759006682465117,
+     "real": false
+    },
+    "ssim": {
+     "diff": 0.00015355969468751804,
+     "diff_sd": 0.000379276749439877,
+     "noise": 0.001481742986271929,
+     "x_noise": 0.1036345007941457,
+     "real": false
+    },
+    "lpips": {
+     "diff": 0.0029899835379587256,
+     "diff_sd": 0.005575095081886084,
+     "noise": 0.004460728224359221,
+     "x_noise": 0.6702904520456934,
+     "real": false
+    }
+   }
+  }
+ },
+ "checks": {
+  "main_code_unchanged": {
+   "simple_trainer_ours.py": true,
+   "diagnostics.py": true,
+   "rung2.py": true,
+   "rung3.py": true,
+   "run_rung0.py": true,
+   "rescore_runs.py": true,
+   "rung2_ablation.py": true,
+   "rung2_analyze.py": true,
+   "rung2_preview.py": true,
+   "oracle_budget.py": true
+  },
+  "cfg_ok": {
+   "buu_enhraw_seed0": true,
+   "buu_enhraw_seed1": true,
+   "buu_enhraw_seed2": true,
+   "chair_enhraw_seed0": true,
+   "chair_enhraw_seed1": true,
+   "chair_enhraw_seed2": true,
+   "sofa_enhraw_seed0": true,
+   "sofa_enhraw_seed1": true,
+   "sofa_enhraw_seed2": true,
+   "bike_enhraw_seed0": true,
+   "bike_enhraw_seed1": true,
+   "bike_enhraw_seed2": true,
+   "shrub_enhraw_seed0": true,
+   "shrub_enhraw_seed1": true,
+   "shrub_enhraw_seed2": true,
+   "buu_enhfit_seed0": true,
+   "buu_enhfit_seed1": true,
+   "buu_enhfit_seed2": true,
+   "chair_enhfit_seed0": true,
+   "chair_enhfit_seed1": true,
+   "chair_enhfit_seed2": true,
+   "sofa_enhfit_seed0": true,
+   "sofa_enhfit_seed1": true,
+   "sofa_enhfit_seed2": true,
+   "bike_enhfit_seed0": true,
+   "bike_enhfit_seed1": true,
+   "bike_enhfit_seed2": true,
+   "shrub_enhfit_seed0": true,
+   "shrub_enhfit_seed1": true,
+   "shrub_enhfit_seed2": true,
+   "buu_r2idfix_seed0": true,
+   "buu_r2idfix_seed1": true,
+   "buu_r2idfix_seed2": true,
+   "chair_r2idfix_seed0": true,
+   "chair_r2idfix_seed1": true,
+   "chair_r2idfix_seed2": true,
+   "sofa_r2idfix_seed0": true,
+   "sofa_r2idfix_seed1": true,
+   "sofa_r2idfix_seed2": true,
+   "bike_r2idfix_seed0": true,
+   "bike_r2idfix_seed1": true,
+   "bike_r2idfix_seed2": true,
+   "shrub_r2idfix_seed0": true,
+   "shrub_r2idfix_seed1": true,
+   "shrub_r2idfix_seed2": true,
+   "buu_enhfitrgb_seed0": true,
+   "buu_enhfitrgb_seed1": true,
+   "buu_enhfitrgb_seed2": true,
+   "chair_enhfitrgb_seed0": true,
+   "chair_enhfitrgb_seed1": true,
+   "chair_enhfitrgb_seed2": true,
+   "sofa_enhfitrgb_seed0": true,
+   "sofa_enhfitrgb_seed1": true,
+   "sofa_enhfitrgb_seed2": true,
+   "bike_enhfitrgb_seed0": true,
+   "bike_enhfitrgb_seed1": true,
+   "bike_enhfitrgb_seed2": true,
+   "shrub_enhfitrgb_seed0": true,
+   "shrub_enhfitrgb_seed1": true,
+   "shrub_enhfitrgb_seed2": true
+  },
+  "provenance_ok": {
+   "buu_enhraw_seed0": true,
+   "buu_enhraw_seed1": true,
+   "buu_enhraw_seed2": true,
+   "chair_enhraw_seed0": true,
+   "chair_enhraw_seed1": true,
+   "chair_enhraw_seed2": true,
+   "sofa_enhraw_seed0": true,
+   "sofa_enhraw_seed1": true,
+   "sofa_enhraw_seed2": true,
+   "bike_enhraw_seed0": true,
+   "bike_enhraw_seed1": true,
+   "bike_enhraw_seed2": true,
+   "shrub_enhraw_seed0": true,
+   "shrub_enhraw_seed1": true,
+   "shrub_enhraw_seed2": true,
+   "buu_enhfit_seed0": true,
+   "buu_enhfit_seed1": true,
+   "buu_enhfit_seed2": true,
+   "chair_enhfit_seed0": true,
+   "chair_enhfit_seed1": true,
+   "chair_enhfit_seed2": true,
+   "sofa_enhfit_seed0": true,
+   "sofa_enhfit_seed1": true,
+   "sofa_enhfit_seed2": true,
+   "bike_enhfit_seed0": true,
+   "bike_enhfit_seed1": true,
+   "bike_enhfit_seed2": true,
+   "shrub_enhfit_seed0": true,
+   "shrub_enhfit_seed1": true,
+   "shrub_enhfit_seed2": true,
+   "buu_r2idfix_seed0": true,
+   "buu_r2idfix_seed1": true,
+   "buu_r2idfix_seed2": true,
+   "chair_r2idfix_seed0": true,
+   "chair_r2idfix_seed1": true,
+   "chair_r2idfix_seed2": true,
+   "sofa_r2idfix_seed0": true,
+   "sofa_r2idfix_seed1": true,
+   "sofa_r2idfix_seed2": true,
+   "bike_r2idfix_seed0": true,
+   "bike_r2idfix_seed1": true,
+   "bike_r2idfix_seed2": true,
+   "shrub_r2idfix_seed0": true,
+   "shrub_r2idfix_seed1": true,
+   "shrub_r2idfix_seed2": true,
+   "buu_enhfitrgb_seed0": true,
+   "buu_enhfitrgb_seed1": true,
+   "buu_enhfitrgb_seed2": true,
+   "chair_enhfitrgb_seed0": true,
+   "chair_enhfitrgb_seed1": true,
+   "chair_enhfitrgb_seed2": true,
+   "sofa_enhfitrgb_seed0": true,
+   "sofa_enhfitrgb_seed1": true,
+   "sofa_enhfitrgb_seed2": true,
+   "bike_enhfitrgb_seed0": true,
+   "bike_enhfitrgb_seed1": true,
+   "bike_enhfitrgb_seed2": true,
+   "shrub_enhfitrgb_seed0": true,
+   "shrub_enhfitrgb_seed1": true,
+   "shrub_enhfitrgb_seed2": true
+  },
+  "target_max_gap_db": {
+   "buu_enhraw_seed0": 3.814697265625e-06,
+   "buu_enhraw_seed1": 3.814697265625e-06,
+   "buu_enhraw_seed2": 3.814697265625e-06,
+   "chair_enhraw_seed0": 3.814697265625e-06,
+   "chair_enhraw_seed1": 3.814697265625e-06,
+   "chair_enhraw_seed2": 3.814697265625e-06,
+   "sofa_enhraw_seed0": 3.814697265625e-06,
+   "sofa_enhraw_seed1": 3.814697265625e-06,
+   "sofa_enhraw_seed2": 3.814697265625e-06,
+   "bike_enhraw_seed0": 3.814697265625e-06,
+   "bike_enhraw_seed1": 3.814697265625e-06,
+   "bike_enhraw_seed2": 3.814697265625e-06,
+   "shrub_enhraw_seed0": 1.9073486328125e-06,
+   "shrub_enhraw_seed1": 1.9073486328125e-06,
+   "shrub_enhraw_seed2": 1.9073486328125e-06,
+   "buu_enhfit_seed0": 5.7220458984375e-06,
+   "buu_enhfit_seed1": 5.7220458984375e-06,
+   "buu_enhfit_seed2": 5.7220458984375e-06,
+   "chair_enhfit_seed0": 3.814697265625e-06,
+   "chair_enhfit_seed1": 3.814697265625e-06,
+   "chair_enhfit_seed2": 3.814697265625e-06,
+   "sofa_enhfit_seed0": 5.7220458984375e-06,
+   "sofa_enhfit_seed1": 5.7220458984375e-06,
+   "sofa_enhfit_seed2": 5.7220458984375e-06,
+   "bike_enhfit_seed0": 3.814697265625e-06,
+   "bike_enhfit_seed1": 3.814697265625e-06,
+   "bike_enhfit_seed2": 3.814697265625e-06,
+   "shrub_enhfit_seed0": 1.9073486328125e-06,
+   "shrub_enhfit_seed1": 1.9073486328125e-06,
+   "shrub_enhfit_seed2": 1.9073486328125e-06,
+   "buu_r2idfix_seed0": 3.814697265625e-06,
+   "buu_r2idfix_seed1": 3.814697265625e-06,
+   "buu_r2idfix_seed2": 5.7220458984375e-06,
+   "chair_r2idfix_seed0": 3.814697265625e-06,
+   "chair_r2idfix_seed1": 5.7220458984375e-06,
+   "chair_r2idfix_seed2": 3.814697265625e-06,
+   "sofa_r2idfix_seed0": 5.7220458984375e-06,
+   "sofa_r2idfix_seed1": 5.7220458984375e-06,
+   "sofa_r2idfix_seed2": 5.7220458984375e-06,
+   "bike_r2idfix_seed0": 1.9073486328125e-06,
+   "bike_r2idfix_seed1": 1.9073486328125e-06,
+   "bike_r2idfix_seed2": 3.814697265625e-06,
+   "shrub_r2idfix_seed0": 3.814697265625e-06,
+   "shrub_r2idfix_seed1": 1.9073486328125e-06,
+   "shrub_r2idfix_seed2": 3.814697265625e-06,
+   "buu_enhfitrgb_seed0": 3.814697265625e-06,
+   "buu_enhfitrgb_seed1": 3.814697265625e-06,
+   "buu_enhfitrgb_seed2": 3.814697265625e-06,
+   "chair_enhfitrgb_seed0": 3.814697265625e-06,
+   "chair_enhfitrgb_seed1": 3.814697265625e-06,
+   "chair_enhfitrgb_seed2": 3.814697265625e-06,
+   "sofa_enhfitrgb_seed0": 5.7220458984375e-06,
+   "sofa_enhfitrgb_seed1": 5.7220458984375e-06,
+   "sofa_enhfitrgb_seed2": 5.7220458984375e-06,
+   "bike_enhfitrgb_seed0": 3.814697265625e-06,
+   "bike_enhfitrgb_seed1": 3.814697265625e-06,
+   "bike_enhfitrgb_seed2": 3.814697265625e-06,
+   "shrub_enhfitrgb_seed0": 1.9073486328125e-06,
+   "shrub_enhfitrgb_seed1": 1.9073486328125e-06,
+   "shrub_enhfitrgb_seed2": 1.9073486328125e-06
+  },
+  "fixed_target_rel_l1_spread": {
+   "buu_enhraw": 0.0,
+   "chair_enhraw": 0.0,
+   "sofa_enhraw": 0.0,
+   "bike_enhraw": 0.0,
+   "shrub_enhraw": 0.0,
+   "buu_enhfit": 0.0,
+   "chair_enhfit": 0.0,
+   "sofa_enhfit": 0.0,
+   "bike_enhfit": 0.0,
+   "shrub_enhfit": 0.0,
+   "buu_enhfitrgb": 0.0,
+   "chair_enhfitrgb": 0.0,
+   "sofa_enhfitrgb": 0.0,
+   "bike_enhfitrgb": 0.0,
+   "shrub_enhfitrgb": 0.0
+  }
+ },
+ "checks_pass": true,
+ "h1_pass": 12,
+ "selftest": false
+}

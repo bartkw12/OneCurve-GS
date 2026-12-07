@@ -1,0 +1,21 @@
+{
+ "psnr": 19.44212417602539,
+ "ssim": 0.8805492877960205,
+ "lpips": 0.24712975323200226,
+ "psnr_gtmean": 25.31247024536133,
+ "psnr_png": 19.55924171069753,
+ "psnr_gtmean_png": 25.276641253013818,
+ "mean_render": 0.6029474616050721,
+ "mean_gt": 0.5218276500701904,
+ "ang_err_deg": 4.495465707778931,
+ "ang_err_p95_deg": 11.529085159301758,
+ "sat_ratio": 0.6210820317268372,
+ "hue_err_sat_deg": 12.277754402160644,
+ "hue_px_frac": 0.6762401819229126,
+ "hue_excluded_frac": 0.0008402943611145019,
+ "n_views": 5,
+ "run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\enhfit\\chair_enhfitrgb_seed2",
+ "ckpt": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\enhfit\\chair_enhfitrgb_seed2\\ckpts\\ckpt_9999.pt",
+ "ref_depth_run": "I:\\Python\\Research\\3DGS\\Luminance-GS\\Luminance-GS\\Luminance-GS\\results\\rung0\\chair_baseline_seed0",
+ "seconds": 3.157491445541382
+}
