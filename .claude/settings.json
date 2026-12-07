@@ -82,7 +82,9 @@
       "Edit(/Luminance-GS/results/final_figures/v1c_console.log)",
       "Edit(/Luminance-GS/Implementation_guides/V1_figures.md)",
       "Edit(/Luminance-GS/results/enhfit/summary/**)",
-      "Edit(/Luminance-GS/results/enhfit/targets/**)"
+      "Edit(/Luminance-GS/results/enhfit/targets/**)",
+      "Edit(/Luminance-GS/results/enhfit/summary_e10/**)",
+      "Edit(/Luminance-GS/Implementation_guides/E10_results.md)"
     ]
   },
   "hooks": {
