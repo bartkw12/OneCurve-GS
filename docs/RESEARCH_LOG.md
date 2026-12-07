@@ -2652,3 +2652,35 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - new files: `enhancer_fit.py` `f3925e7fa2f0f91c`, `e10_train.py` `472655fdb50f2dbe`, `e10_runs.py` `b86382f44f08865d`, `e10_analyze.py` `422c1f7006a0af5d`, and the plan;
   - modified: `protected.py`, `.claude/settings.json`.
 - **Next:** Bart launches `python e10_runs.py --variants enhfit enhraw r2idfix enhfitrgb` from `examples/` (about 4.5 h; `rung2id` runs average 4.5 min). Then `python e10_analyze.py` → `results/enhfit/summary_e10/`.
+
+### 2026-12-07: E10 results (Zero-DCE targets trained into 3DGS); A4/E10 done
+
+- **Rung / type:** Rung 2 (post hoc, future work) · experiment. It decides nothing, and no default changes. Readings and guesses as logged in "A4/E10 step 0 and predictions" (2026-12-06).
+- **What was done:** 60 runs (5 scenes × `enhfit`, `enhraw`, `r2idfix`, `enhfitrgb` × seeds 0–2), 10k steps, LOM. The `rung2id` reference was read from `results/rung2/`.
+  - All runs `ok`, 3.28–6.59 min each (254 min in all), 2026-12-06 18:34–22:56. Each was re-scored through the wrapper. No traceback or NaN in the 120 logs.
+- **Checks (plan 7.3): all pass.**
+  - Main code sha256 unchanged (10 of 10, as in the step-0 entry).
+  - Re-scored targets against A4: max |Δ| 5.7e-6 dB (60 of 60). Provenance and config: 60 of 60. Fixed-target `rel_l1_pseudo` spread across seeds: 0.0.
+  - Mean render within 0.01 of m in every arm.
+- **Reproduce:** branch `main`, commit `43b8b0e` (`examples/` clean during the batch). From `examples/`: `python e10_runs.py --variants enhfit enhraw r2idfix enhfitrgb`, then `python e10_analyze.py` (`422c1f7006a0af5d`).
+- **Results** (pooled over five scenes, paired by seed; `results/enhfit/summary_e10/tables.md`):
+
+  | Reading | bm PSNR | raw PSNR | SSIM | LPIPS | Verdict (guess) |
+  |---|---|---|---|---|---|
+  | R0 `r2idfix` − `rung2id` | +0.04 (+0.8×) | +0.02 (+0.2×) | +0.0009 (+2.3×) * | −0.0029 (−1.7×) | **hurts**: bike −0.05 dB, −4.1× (no effect) |
+  | R1 `enhfit` − `rung2id` | +1.02 (+13.4×) * | −0.21 (−2.0×) * | −0.0032 (−3.4×) * | −0.0315 (−10.8×) * | **mixed** (improves) |
+  | R1b `enhfit` − `r2idfix` | +0.97 (+16.1×) * | −0.23 (−2.5×) * | −0.0040 (−4.2×) * | −0.0285 (−9.9×) * | **mixed** (improves) |
+  | R2 `enhfit` − `enhraw` | −0.06 (−0.3×) | −0.02 (−0.2×) | +0.0044 (+4.4×) * | +0.0036 (+1.3×) | **hurts**: chair −1.11, bike −0.74 (improves) |
+  | R3 `enhfitrgb` − `enhfit` | +0.02 (+0.1×) | +0.07 (+0.6×) | +0.0001 (+0.1×) | +0.0042 (+1.2×) | **no effect**; chair +1.03 * (mixed) |
+
+  - **Pooled validation bm PSNR:** `rung2id` 23.67, `r2idfix` 23.71, `enhraw` 24.74, `enhfit` 24.68, `enhfitrgb` 24.71.
+  - **R1 by seed:** +1.03 / +1.14 / +0.87. R1's SSIM harm comes from bike (−0.031, −9.7×). Its raw-PSNR loss (chair −0.91, bike −0.41) is already in A4's targets.
+  - **Bike's hue:** 33.6° (`rung2id`) → 8.1° (`enhfit`), 9.3° (`enhraw`), 9.1° (`enhfitrgb`). `r2idfix` 36.0°.
+  - **Exploratory:** the H1 rule for `enhfit` − `detach` meets 12 of 12.
+- **Takeaway** (*inferred* where marked):
+  - A better 2D target, anchored without the GT, lifts the renders by about 1 dB pooled bm on every seed. The gain is the target's content, not freezing it (R1b, R0).
+  - On LOM, fitting it through one shared curve plus exposures keeps the gain (54–75 parameters) but is level with the raw output pooled and loses chair (white balance) and bike. *Inferred:* multi-view training already averages out the raw target's per-view errors (validation − pseudo bm: `enhraw` −0.08, `enhfit` −0.35).
+  - The same per-channel application with Zero-DCE's curve shape does not flip bike's hue. *Inferred:* E5's flip needs our target's curve shape as well.
+  - LOM barely varies exposure (D 1.000–1.027), so the shared curve's consistency case is untested. None of the five guesses matched exactly.
+- **Protected:** `results/enhfit/summary_e10/` and `Implementation_guides/E10_results.md` (`protected.FINISHED`, rule 6, the `ask` list; `protected.py` is now `48e15b16b3af23f3`). CLAUDE.md: the goal list, rule 6 and the docs index. The plan's status line is updated.
+- **Next:** none before the freeze (today). The report's future-work section uses `E10_results.md` section 6. The follow-up is Zero-DCE on the varying-exposure set, `enhraw` against `enhfit`.
