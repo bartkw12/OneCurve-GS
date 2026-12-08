@@ -2684,3 +2684,32 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - LOM barely varies exposure (D 1.000–1.027), so the shared curve's consistency case is untested. None of the five guesses matched exactly.
 - **Protected:** `results/enhfit/summary_e10/` and `Implementation_guides/E10_results.md` (`protected.FINISHED`, rule 6, the `ask` list; `protected.py` is now `48e15b16b3af23f3`). CLAUDE.md: the goal list, rule 6 and the docs index. The plan's status line is updated.
 - **Next:** none before the freeze (today). The report's future-work section uses `E10_results.md` section 6. The follow-up is Zero-DCE on the varying-exposure set, `enhraw` against `enhfit`.
+
+### 2026-12-07: A4+ step 1: readings and guesses (LOM's untested enhancers through A4)
+
+- **Rung / type:** Rung 2 (post hoc, future work) · decision. Logged before any code or run. It decides nothing, changes no default and starts no GPU run.
+- **Why:** Bart asked whether the enhancer's age (Zero-DCE, 2020) limited E10, and whether a 2025/2026 enhancer would do better. Step 1 of the plan discussed today is the free test of that question on files already on disk.
+  - LOM ships outputs from six enhancers; A4 fitted three. This step fits the other three through A4's pipeline, unchanged: IAT (BMVC 2022), LLVE (CVPR 2021, trained for temporal consistency) and RetinexNet (BMVC 2018).
+  - Bart deferred steps 2–6 (a new model in a separate env, E10 arms, the varying-exposure arm) to a later time.
+- **What will be done:** a new file, `examples/enhancer_fit_more.py`.
+  - It imports `enhancer_fit.py` (`f3925e7fa2f0f91c`) and `oracle_budget.py` (`da444d1cc746d463`) unchanged, checks both sha256 before and after, and calls `enhancer_fit.scene_a4` with the enhancer list set to Zero-DCE plus the three, and with no targets folder.
+  - Output: `results/enhfit/summary_more/`. It writes nothing in `targets/`, `summary/` or `summary_e10/`, and no main file changes.
+  - SCI and MBLLEN are read from A4's summary, not refitted. The `enh_SCI_fake` (chair only) and `enh_MBLLEN_fake` (sofa only) folders are not complete enhancer sets and are left out.
+- **Readings** (A4's form: the anchor T_a = min(1, aT) with mean m; ±0.5 dB pooled bm PSNR; decision scenes buu, chair, sofa, bike; shrub reported):
+  - Q1, Q2a, Q2b, Q3 and Q4 per new enhancer, as in A4 plan section 3.
+  - **S1 (new):** O-R2(T_a, e) − O-R2(T_a, Zero-DCE), pooled. "Beats Zero-DCE" at ≥ +0.5, "worse" at ≤ −0.5, otherwise "level". This would be the gate for a later E10 arm (plan step 4); no run follows now.
+  - **S2 (descriptive):** the six enhancers' pooled Q1 against publication year. No test, since there are six points.
+  - **S3 (reported):** the drift index D for each enhancer.
+- **Checks:**
+  - A4's built-in checks in every scene. The raw-T check against A3 now also covers the three new enhancers, which A3 scored raw.
+  - C-rep: the GT fits, `actual`, gray-world and every Zero-DCE score equal A4's summary within 0.01 dB in every scene.
+  - Both imported files unchanged. If a check fails, the readings are reported as not testable.
+- **Guesses** (made after seeing A3's raw, unanchored scores of these outputs, before any fit). Pooled raw bm: IAT 21.79, LLVE 20.83, RetinexNet 18.54, against Zero-DCE 25.18 and `actual` 24.31.
+  - Q1: all three **worse** (about IAT −2.0, LLVE −3.0, RetinexNet −5.5 dB).
+  - S1: all three **worse** than Zero-DCE.
+  - Q2a: IAT level, LLVE level, RetinexNet beats (the fit drops its artefacts). Q2b: level for all three.
+  - Q3: does not, for all three (low confidence).
+  - S2: no monotone relation with year. MBLLEN (2018) and Zero-DCE (2020) stay best; SCI, IAT (2022) and LLVE (2021) fall below them.
+  - S3: LLVE has the smallest D of the six in at least 3 of the 5 scenes (low confidence).
+- **Caveat for any reading:** the outputs come from whatever checkpoints LOM's authors used. A score reflects that checkpoint on LOM, not the method at its best, and LOM's newest enhancer is from 2022.
+- **Reproduce:** branch `main`, commit `4193c63`. CPU only, about 20 min (A4 took 816 s for the GT plus three enhancers).
