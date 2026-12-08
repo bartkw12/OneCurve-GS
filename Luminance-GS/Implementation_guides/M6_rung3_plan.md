@@ -2,7 +2,8 @@
 
 Written on the evening of 2026-11-25 in the project thread, for Claude Code on Bart's PC, after Bart's decisions of 2026-11-25 (log: "Decisions after M5") and E5's result (log: "E5 results"; `E5_results.md`). It continues `M5_plan.md` section 8 and `E5_luminance_plan.md`.
 
-**Status: design settled and readings pre-registered (2026-11-26; log: "M6 step 1").**
+**Status: done 2026-11-28. H4 hurts; results in `M6_results.md`, with A2 in its addendum.** The design was settled and the readings pre-registered on 2026-11-26 (log: "M6 step 1").
+- **Follow-up:** M6b (Rung 3b, `M6b_rung3b_plan.md`; results in `M6b_results.md`, 2026-12-02) tested this plan's post hoc explanation with anchored zone targets and a tied-curve control. H4c was **explained**: M6's loss comes from how the zone targets allocate brightness, not from locality as such.
 - Step 0 checked this plan against the code; the corrections are applied below (log: "M6 step 0").
 - Bart decided D5 and D6 at step 0: harm signal 3 is judged on the decision scenes at +20% (section 4.1), and the zone weights are fixed at each view's initial exposure s_init (section 2.1).
 - On 2026-11-26 Bart also chose D1–D4 as recommended and approved section 4 as written.
