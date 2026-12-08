@@ -1,0 +1,31 @@
+﻿[enhancer_fit] buu Zero-DCE: gain 1.483, clipped 0.0000; bm raw 26.97, O-R2 27.96, O-view 27.96, O-WB 27.77, O-RGB 27.79
+[enhancer_fit] buu IAT: gain 1.999, clipped 0.2240; bm raw 17.76, O-R2 18.29, O-view 18.30, O-WB 18.08, O-RGB 18.10
+[enhancer_fit] buu LLVE: gain 1.200, clipped 0.0000; bm raw 21.16, O-R2 21.07, O-view 21.07, O-WB 21.11, O-RGB 21.13
+[enhancer_fit] buu RetinexNet: gain 1.248, clipped 0.0001; bm raw 16.80, O-R2 20.16, O-view 20.35, O-WB 18.37, O-RGB 18.76
+[enhancer_fit] buu: 22 views, 165 s; m 0.5660; actual 27.57; GT O-R2 30.66
+[enhancer_fit] chair Zero-DCE: gain 2.003, clipped 0.0014; bm raw 25.63, O-R2 24.60, O-view 24.61, O-WB 25.92, O-RGB 25.81
+[enhancer_fit] chair IAT: gain 1.373, clipped 0.0031; bm raw 23.40, O-R2 24.03, O-view 23.93, O-WB 23.57, O-RGB 23.60
+[enhancer_fit] chair LLVE: gain 1.534, clipped 0.0000; bm raw 21.00, O-R2 20.87, O-view 20.86, O-WB 20.92, O-RGB 20.94
+[enhancer_fit] chair RetinexNet: gain 1.291, clipped 0.0000; bm raw 18.05, O-R2 18.13, O-view 18.13, O-WB 18.41, O-RGB 18.40
+[enhancer_fit] chair: 43 views, 208 s; m 0.5961; actual 23.76; GT O-R2 25.35
+[enhancer_fit] sofa Zero-DCE: gain 1.645, clipped 0.0000; bm raw 29.39, O-R2 31.12, O-view 31.07, O-WB 30.60, O-RGB 30.48
+[enhancer_fit] sofa IAT: gain 1.463, clipped 0.0338; bm raw 24.46, O-R2 26.36, O-view 24.72, O-WB 26.38, O-RGB 25.98
+[enhancer_fit] sofa LLVE: gain 1.314, clipped 0.0000; bm raw 22.88, O-R2 22.98, O-view 22.98, O-WB 22.98, O-RGB 22.97
+[enhancer_fit] sofa RetinexNet: gain 1.264, clipped 0.0000; bm raw 22.16, O-R2 25.43, O-view 24.69, O-WB 24.91, O-RGB 24.22
+[enhancer_fit] sofa: 29 views, 185 s; m 0.5874; actual 29.65; GT O-R2 31.82
+[enhancer_fit] bike Zero-DCE: gain 3.127, clipped 0.0437; bm raw 23.05, O-R2 22.39, O-view 22.40, O-WB 22.43, O-RGB 22.42
+[enhancer_fit] bike IAT: gain 2.155, clipped 0.0674; bm raw 22.19, O-R2 22.80, O-view 22.49, O-WB 22.83, O-RGB 22.79
+[enhancer_fit] bike LLVE: gain 1.934, clipped 0.0141; bm raw 21.73, O-R2 21.45, O-view 21.45, O-WB 21.49, O-RGB 21.49
+[enhancer_fit] bike RetinexNet: gain 1.400, clipped 0.0001; bm raw 19.16, O-R2 19.27, O-view 19.27, O-WB 19.31, O-RGB 19.28
+[enhancer_fit] bike: 36 views, 211 s; m 0.6103; actual 22.83; GT O-R2 24.11
+[enhancer_fit] shrub Zero-DCE: gain 3.714, clipped 0.2173; bm raw 19.03, O-R2 19.07, O-view 19.07, O-WB 19.19, O-RGB 19.19
+[enhancer_fit] shrub IAT: gain 2.641, clipped 0.1013; bm raw 19.85, O-R2 19.17, O-view 19.30, O-WB 19.27, O-RGB 19.25
+[enhancer_fit] shrub LLVE: gain 1.824, clipped 0.0063; bm raw 17.20, O-R2 17.06, O-view 17.06, O-WB 17.17, O-RGB 17.18
+[enhancer_fit] shrub RetinexNet: gain 1.916, clipped 0.0257; bm raw 16.43, O-R2 17.89, O-view 17.89, O-WB 17.42, O-RGB 17.65
+[enhancer_fit] shrub: 30 views, 186 s; m 0.5797; actual 17.73; GT O-R2 21.03
+- **Checks:** all pass; `enhancer_fit.py` and `oracle_budget.py` unchanged; C-rep (Zero-DCE, the GT fits, actual and gray-world against A4's summary) max Δ 0.0000 dB.
+- **IAT** (BMVC 2022): Q1 -2.18 (without shrub -3.08) -> **worse**; Q2a +0.60 -> **beats**; Q2b +0.38 -> **level**; Q3 chair -0.43 -> **does not**; Q4 chair n/a, buu n/a; S1 vs Zero-DCE -2.90 (without shrub -3.65) -> **worse**.
+- **LLVE** (CVPR 2021): Q1 -3.62 (without shrub -4.36) -> **worse**; Q2a -0.11 -> **level**; Q2b +0.00 -> **level**; Q3 chair +0.07 -> **does not**; Q4 chair n/a, buu n/a; S1 vs Zero-DCE -4.34 (without shrub -4.92) -> **worse**.
+- **RetinexNet** (BMVC 2018): Q1 -4.13 (without shrub -5.20) -> **worse**; Q2a +1.66 -> **beats**; Q2b +0.11 -> **level**; Q3 chair +0.27 -> **does not**; Q4 chair 1.04, buu n/a; S1 vs Zero-DCE -4.85 (without shrub -5.77) -> **worse**.
+- **Nothing is decided by these:** exploratory, post hoc; H1–H4, A4 and E10 keep their verdicts.
+[enhancer_fit_more] wrote I:\Python\Research\3DGS\Luminance-GS\Luminance-GS\Luminance-GS\results\enhfit\summary_more in 956 s
