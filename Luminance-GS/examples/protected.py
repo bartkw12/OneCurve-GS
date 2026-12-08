@@ -1,7 +1,8 @@
 """CLAUDE.md rule 6 in code: the finished output folders that no script may write into (added 2026-11-26, M6 step 1).
 
 Stdlib only. The analysis, replay and figure scripts import it (rung2_analyze, rung2_ablation, rung2_replay,
-rung2_preview, rung2_headstart, oracle_budget, e7_preview, render_3d, final_figures, enhancer_fit, e10_runs); the
+rung2_preview, rung2_headstart, oracle_budget, e7_preview, render_3d, final_figures, enhancer_fit, e10_runs,
+enhancer_fit_more); the
 trainer never does. Keep FINISHED, CLAUDE.md rule 6 and the `ask` list in .claude/settings.json
 in step. The older scripts rung0_analyze, rung05_analyze and vexp_analyze do not use it.
 """
@@ -49,6 +50,8 @@ FINISHED = [RESULTS / p for p in (
     "enhfit/summary", "enhfit/targets",
     # E10's results (since 2026-12-07): e10_analyze.py's summary (E10's runs stay in results/enhfit/)
     "enhfit/summary_e10",
+    # A4+ step 1 (since 2026-12-07): enhancer_fit_more.py's summary (LOM's IAT, LLVE and RetinexNet through A4)
+    "enhfit/summary_more",
 )]
 
 
