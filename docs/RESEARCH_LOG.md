@@ -2713,3 +2713,38 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - S3: LLVE has the smallest D of the six in at least 3 of the 5 scenes (low confidence).
 - **Caveat for any reading:** the outputs come from whatever checkpoints LOM's authors used. A score reflects that checkpoint on LOM, not the method at its best, and LOM's newest enhancer is from 2022.
 - **Reproduce:** branch `main`, commit `4193c63`. CPU only, about 20 min (A4 took 816 s for the GT plus three enhancers).
+
+### 2026-12-07: A4+ step 1 results: the enhancer's age does not predict target quality on LOM
+
+- **Rung / type:** Rung 2 (post hoc, future work) · experiment, CPU only. Readings and guesses as logged in "A4+ step 1: readings and guesses" (committed as `aa85a25` before the full run). It decides nothing and changes no default; H1–H4, A4 and E10 keep their verdicts.
+- **What was done:** `enhancer_fit_more.py` (new, `9e16586d04bfcf9f`) on the five LOM scenes, 956 s.
+  - It fitted IAT, LLVE and RetinexNet, with Zero-DCE refitted as the reproduction check.
+  - A smoke run on buu (`results/enhfit/smoke_more/`, git-ignored) came first.
+- **Checks: all pass.**
+  - C-rep: the 13 Zero-DCE, GT, `actual` and gray-world scores per scene equal A4's summary, max Δ 0.0000 dB; gain and m identical.
+  - GT fits and raw T against A3: 0.0000 dB. Every fit converged, and the nesting holds.
+  - 15 main, A4 and E10 files are unchanged after the run (sha256), `enhancer_fit.py` and `oracle_budget.py` among them.
+- **Reproduce:** from `examples/`, `python enhancer_fit_more.py` → `results/enhfit/summary_more/` (`tables.md`, `numbers.json`, `per_view.csv`; console in `results/enhfit/summary_more_console.log`).
+- **Results** (pooled pseudo-target bm PSNR over five scenes; `actual` = `rung2id` 24.31; source `results/enhfit/summary_more/tables.md`, S2):
+
+  | Enhancer (year, training) | raw T | O-R2(T_a) | Q1 vs `actual` | S1 vs Zero-DCE | Q2a fit − raw | Q2b R2 − view |
+  |---|---|---|---|---|---|---|
+  | MBLLEN (2018, paired synthetic; A4) | 25.30 | 24.84 | +0.53 | −0.19 | −0.28 | +0.07 |
+  | RetinexNet (2018, paired LOL) | 18.54 | 20.18 | −4.13 **worse** | −4.85 **worse** | +1.66 **beats** | +0.11 level |
+  | Zero-DCE (2020, zero-reference) | 25.18 | 25.03 | +0.72 | 0 | +0.21 | +0.01 |
+  | LLVE (2021, paired + temporal) | 20.83 | 20.69 | −3.62 **worse** | −4.34 **worse** | −0.11 level | +0.00 level |
+  | IAT (2022, paired) | 21.79 | 22.13 | −2.18 **worse** | −2.90 **worse** | +0.60 **beats** | +0.38 level |
+  | SCI (2022, unsupervised; A4) | 20.09 | 20.31 | −4.00 | −4.72 | +0.40 | +0.01 |
+
+  - Q3 (chair O-RGB − O-R2): does not, for all three (IAT −0.43, LLVE +0.07, RetinexNet +0.27). RetinexNet's Q4 in chair is 1.04.
+  - Per scene, IAT is close to `actual` only in chair (+0.27) and bike (−0.03), and it beats `actual` in shrub (+1.45). It loses buu by −9.28; its anchor clips 22% of values there.
+- **Guesses:** Q1 all worse ✓ (IAT −2.18 against the guessed −2.0; LLVE −3.62 against −3.0; RetinexNet −4.13 against −5.5); S1 all worse ✓; Q2a ✗ for IAT (guessed level, read beats; LLVE and RetinexNet ✓); Q2b ✓; Q3 ✓; S2 ✓; S3 ✗ (LLVE has the smallest D in no scene; its D is 1.000–1.033).
+- **Post hoc, descriptive (not pre-registered):** IAT's outputs vary across views beyond one curve plus exposure (D 3.18 sofa, 1.64 chair, 1.32 bike).
+  - The five cells with the largest D of all 30 (enhancer × scene; D 1.12–3.18: IAT in sofa, chair and bike, RetinexNet and MBLLEN in sofa) are exactly the five where the shared curve scores above per-view curves against the GT (Q2b +0.11 to +1.64).
+  - In the other 25 cells, Q2b averages −0.01 (−0.18 to +0.05). Spearman(D, Q2b) is +0.54 (n = 30, not independent).
+- **Takeaway** (*inferred*):
+  - On LOM, publication year does not predict how good a target an enhancer makes. The three 2021–2022 outputs score 2.9–4.7 dB below Zero-DCE through our curve.
+  - A one-view contact sheet (scratchpad, not kept) shows why: IAT's outputs have a warm cast and are dark, LLVE's are hazy, RetinexNet's carry artefacts. Each score reflects the checkpoint LOM's authors ran on these photos, not the method at its best.
+  - The post hoc pattern is the shared curve's consistency case in miniature: where a 2D enhancer is inconsistent across views, one curve plus exposures is closer to the GT than per-view curves.
+  - This supports making the varying-exposure arm (step 6) the test of a modern enhancer, rather than LOM alone.
+- **Next:** protect `results/enhfit/summary_more/` (rule 6, `protected.FINISHED`, the `ask` list). Steps 2–6 (a 2025/2026 model in a separate env; E10 arms; the varying-exposure arm) are deferred by Bart to a later time.
