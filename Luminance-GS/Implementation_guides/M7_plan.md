@@ -24,7 +24,12 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - Checks: coverage (360 runs), 2,404 cross-summary comparisons with max |Δ| 0, the source map, the selftest, and a byte-identical rerun.
   - **Two changes from the plan:**
     - F_params shows only the four core models, LOM next to ±1 (a first version with every `rung2id`-base variant was unreadable);
-    - the folder is protected after Bart's review, not at once.
+    - the folder is protected after Bart's review, not at once. Bart reviewed it, and it has been protected since 2026-12-09.
+- **Step 5 done (2026-12-09; log "M7 step 5"):** `examples/report_figures.py`.
+  - The proposed set is F01–F21, 21 figures with 3 PDFs. Each copy's sha256 equals its source's.
+  - The index is `results/final_figures/report_figures.md`, with each figure's source, what it shows, its caption limits and its results doc, plus the A-list (25 appendix figures).
+  - **Change from the plan:** the copies go to the git-ignored `results/final_figures/report/`. That is 12 MB, plus 29 MB for the appendix, of files already tracked at their sources. Only the index is tracked.
+  - Bart's pipeline explainers are listed, not copied: the report's method figure comes from step 7a's diagram.
 
 ## 1. What M7 is
 
