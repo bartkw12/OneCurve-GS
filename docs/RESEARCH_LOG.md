@@ -2870,3 +2870,79 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - **Bart:** push `final_archive` and `v2.0` (not on `origin` yet); commit the explainer-doc deletion; record the OBS clip.
   - Then step 4.
+
+### 2026-12-09: M7 step 6 (part): the viewer clip converted for the README; the licence approach agreed
+
+- **Rung / type:** M7 · setup and decision. No run, and no change under `examples/`.
+- **Why:** the README's "explore it interactively" section needs Bart's OBS recording of the web viewer (V1d's command, bike `rung2id` seed 0) in a form GitHub shows inline.
+- **What was done:**
+  - **Source:** `archive/media/2026-12-09 13-55-46.mkv` (git-ignored; sha256 starts `2b3c5f591385ebaa`).
+    - 23.57 s, 1920×1080 at 60 fps, H.264.
+    - Its audio track is silent (−91 dB) and was dropped.
+    - Content: a wide view, an orbit and a push-in to the colour checker.
+  - **Edit:** cropped to the left 1576 px, which removes the viser control panel ("Step: 0", "Pause", "Max Img Res"; at x ≥ 1583, y ≤ 325), then sped up 2×. Nothing else was changed. The cursor and the axis gizmo stay.
+  - **GIF rejected:** at 2× the GIF was 20–30 MB at 720–800 px (12–15 fps), and still 10.9 MB at 640 px and 10 fps. GitHub's limit is 10 MB, and the plan's target was 8 MB.
+  - **Animated WebP instead:** GitHub has supported it since 2025-08-28 (changelog).
+  - **Outputs:**
+    - `docs/assets/viewer_bike.webp`: 960×658, 15 fps, 11.8 s, loops; libwebp q82; 4.43 MB.
+    - `docs/assets/viewer_bike.mp4`: 1280×878, 30 fps, H.264 CRF 24, faststart, no audio; 2.51 MB.
+  - **Checked by eye:** four frames from the WebP.
+  - **Commands, from the repo root:**
+    - `ffmpeg -i <mkv> -an -vf "crop=1576:1080:0:0,setpts=PTS/2,fps=15,scale=960:-2:flags=lanczos" -c:v libwebp_anim -quality 82 -compression_level 6 -loop 0 docs/assets/viewer_bike.webp`
+    - for the MP4, the same with `fps=30,scale=1280:-2:flags=lanczos,format=yuv420p` and `-c:v libx264 -preset slow -crf 24 -movflags +faststart`.
+  - **Licence (Bart agreed to the 2026-12-09 proposal):** step 7a adds:
+    - a root `LICENSE` (Apache-2.0);
+    - a root `NOTICE` naming upstream Luminance-GS (and gsplat) and the 2 modified upstream files;
+    - a one-line "modified" comment at the top of `simple_trainer_ours.py` and `losses.py`. It changes no behaviour, and `v2.0` keeps the frozen bytes;
+    - in the README: "built on the official Luminance-GS code", citations for Luminance-GS, Aleth-NeRF/LOM, gsplat and 3DGS, and LOM's official download link. Our code is also Apache-2.0.
+- **Reproduce:** branch `main`, commit `21fbeac` plus the uncommitted changes in this and the previous entry; ffmpeg 8.1.1.
+- **Takeaway:** the clip is a demo, not a figure. Its caption says so: the viewer drops Gaussians under 3 px and streams JPEG, at quality 40 while moving. It is a screen capture played at 2×.
+- **Next:**
+  - Check after the push that the WebP animates on GitHub. If it does not, fall back to linking the MP4.
+  - Step 4.
+
+### 2026-12-09: M7 step 4: the final tables, the 42-reading scorecard and three figures (`final_tables.py`); every check passes
+
+- **Rung / type:** M7 · analysis. CPU only, about 5 s. Read-only on every run and summary. No run, and no change to existing code.
+- **Why:** plan 7.4, step 4. The report and the README need one checked source for every final number.
+- **What was done:**
+  - **Script:** a new file, `examples/final_tables.py` (sha256 starts `85565325f78add67`).
+    - It imports `rung2_ablation`, `rung2_analyze`, `vexp_analyze`, `rung0_analyze` and `protected` unchanged, and reuses `load_arm` and `check_run` for the run checks.
+    - It writes only `results/final_tables/`, a new folder.
+  - **Tables**, each as `.md`, `.csv` (UTF-8 BOM), `.html` and `.tex` (booktabs), and all of them together in `tables.md` and `tables.html`:
+    - **T1:** official, `detach`, `rung2`, `rung2id` × LOM, ±1, ±2, `over_exp`; seeds 0–2; pooled, pooled without shrub, and per scene. The ±2 official cells read "not run".
+    - **T2:** 42 readings: 16 confirmatory, 23 pre-registered exploratory, 3 post hoc. Each through an explicit source map.
+    - **T3:** T3a (`rung2` base), T3b (`rung2id` base), T3c (E8 at 50k).
+    - **T4:** T4a (A3), T4b (A4 and A4+), T4c (E10), T4d (bike's hue).
+    - **The experiment index.**
+  - **Also written:** `readme_blocks.md` (3 marker blocks: scorecard, headline, index), `numbers.json`, `cross_checks.csv` and `inputs_sha256.csv`.
+  - **Figures** (`figures/`, PNG at 300 dpi and PDF; the dataviz skill's reference palette, slots 1–2):
+    - F_score: a forest plot of ×noise for the 27 readings that have a seed-noise test;
+    - F_hue: bike's hue error for 9 models;
+    - F_params: bm PSNR against curve parameters, the four core models, LOM next to ±1.
+    - The palette validator was not run: Node is not installed. Slots 1–2 are the palette's documented validated pair.
+- **Checks (measured):**
+  1. **Coverage:** 360 runs loaded and checked (flags, data, exp_name, seed, steps, reference depth). That is 225 in T1's 15 cells, 120 in 8 extra arms and 15 `enhfit`.
+  2. **Cross-summary:** 2,404 comparisons (diff and noise per scene and pooled, plus per-seed values) against 19 protected summaries. Max |Δ| = 0 exactly.
+  3. **Source map:** each of the 42 readings' headline numbers, printed as its summary prints it, is found in that summary's decision text. Each verdict is found in its summary (old H3: in `Rung0.5_results.md`) and in CLAUDE.md.
+  4. **`--selftest`:** moving one per-run value by 1e-6 puts 64 of the 2,404 comparisons above 1e-9, so check 2 fails, as designed.
+  5. **`--check_readme`:** fails for now (0 of 3 blocks), because the README gets its blocks in step 7a.
+  - **Rerun:** a second identical run is byte-identical (60 files; `run_info.json` holds the date).
+- **Results** (source `results/final_tables/tables.md`):
+  - **Index:** 675 runs, 94.66 GPU-h as logged, every `runs.csv` row assigned to exactly one experiment. The two sleep-interrupted runs (673 and 108 min) are left out of the per-experiment GPU-h.
+  - **Logged predictions:** 15 of 22 matched.
+    - Matched: E9 I, H4c, E8 R1 and R1b, the three mechanism checks, A3 P1–P3, A4 Q1–Q3 (4 readings), A4+ S1.
+    - Not matched: A3 P4 and P5, and all five E10 guesses.
+  - **F_params (pooled bm PSNR, LOM → ±1):**
+    - `rung2id` 23.67 → 23.71, `rung2` 23.23 → 23.11;
+    - official 22.00 → 19.31, `detach` 23.25 → 21.03;
+    - curve parameters 55–76 against 255,343–255,448.
+- **Discrepancy (rule 8):**
+  - The `rung2id` head start (`summary_headstart_seeds012`) is +0.4349 dB, which its `tables.md` prints as +0.435. The 2026-11-16 entry and CLAUDE.md wrote "+0.44", which is the printed value rounded a second time; at two decimals it is +0.43.
+  - CLAUDE.md now reads "+0.435". The old entry stays as written (rule 4).
+- **Caveat for F_score's caption:** H1's dot is bike's check. E10 R0 and R2 read "hurts" from per-scene harm signals (bike; chair and bike), while their plotted pooled effect is within noise.
+- **Reproduce:** branch `main`, commit `21fbeac` plus the uncommitted M7 changes. From `examples/`: `python final_tables.py`, then `--selftest` and `--check_readme`.
+- **Takeaway:** every final number now has one source that has been checked against the protected summaries.
+- **Next:**
+  - Bart reviews the tables, especially T2's claim wording. Then `results/final_tables/` is protected: rule 6, the `ask` list and `protected.FINISHED`.
+  - Step 5: the report figure set.
