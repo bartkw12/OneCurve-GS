@@ -52,3 +52,7 @@ wei_drafts/
 # M7 (2026-12-08): local archive of deprecated files and raw media. The tracked originals stay in
 # branch final_archive and tag v2.0.
 archive/
+
+# M7 step 5 (2026-12-09): local copies of the report figures (report_figures.py), for Word. Every source is tracked
+# where it was made, and the tracked index is results/final_figures/report_figures.md.
+Luminance-GS/results/final_figures/report/
