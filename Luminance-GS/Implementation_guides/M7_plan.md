@@ -12,6 +12,13 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - the 9 reproduction JSONs restored to `results/reproduction/`;
   - the deprecated files moved to `archive/`.
 - **Correction to the review:** two CUDA toolkits are present (the env's 11.7, and a system 11.3). Which one built gsplat was not recorded.
+- **2026-12-09 (Bart; log "Project named OneCurve-GS"):**
+  - The project is named **OneCurve-GS**. The README title block is the animated logo (`docs/assets/brand/`), followed by the hero before/after GIF.
+  - The pipeline figures (finding 9) arrived as standalone explainers frozen at M3, now in `docs/explainers/`. They are not README figures.
+  - Step 7a adds new README figures:
+    - a method diagram;
+    - a data-driven "many curves → one curve" figure, drawn from the runs' saved `curves_step10000.npz`.
+  - LOM's terms were checked (log): none are stated beyond a citation request.
 
 ## 1. What M7 is
 
