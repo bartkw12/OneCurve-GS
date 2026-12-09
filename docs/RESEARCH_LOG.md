@@ -3000,3 +3000,31 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Bart sends the Wei update (after adding the repo link) and starts writing sections 3–5.
   - Alongside the writing: step 6 (the rendered hero GIF), 7b (portability and a fresh-clone test), then 7a (README and docs) and 8 (Release and backup).
+
+### 2026-12-09: M7 step 6: the README's hero media (`readme_media.py`)
+
+- **Rung / type:** M7 · setup (figures). About 1 min of GPU, rendering only. No training, and no change to existing code.
+- **Why:** plan 7.4, step 6. The README opens with the logo and then a rendered before/after clip. The comparison and viewer clips sit lower down.
+- **What was done:** a new file, `examples/readme_media.py` (sha256 starts `54efce2b6e98f283`). It imports `render_3d.py` and `final_figures.py` unchanged; their sha256 are checked before and after, and both are unchanged.
+  - **`--hero`:** bike `rung2id`, seed 0, `ckpt_9999.pt` (sha256 starts `ae7f0ea5f9430617`).
+    - **Path:** V1's P1 path, 312 frames through the 40 captured cameras, 37° of azimuth. *Checked:* the camera order equals `v1c/paths.json`.
+    - **Each frame:** the model's dark render at ×1, with no display gain, next to its enhanced render, exactly as `eval()` renders.
+      - Mean brightness over the path: dark 0.027, enhanced 0.602. At ×1 the bike is faint but visible.
+      - The dark side is labelled "low light, as captured (×1)". It is the model's dark branch, which fits the photos, not the photos themselves; the README caption must say so.
+    - **Two layouts:**
+      - side by side, with a header: `docs/assets/hero_bike_side.webp`, 960 px, 2.45 MB;
+      - a divider that sweeps across and back once, with labels that follow it: `hero_bike_wipe.webp`, 499 px native (not upscaled), 1.55 MB.
+      - Each also as an H.264 MP4 (0.68 and 0.46 MB).
+      - The 30 fps masters are in the git-ignored `results/final_figures/readme/*.mp4`.
+  - **`--compare`:** V1's `bike_compare_P1.mp4` (local) → `compare_bike.webp`, 720 px, 5.68 MB, plus a 1.42 MB MP4.
+    - The official model's red front wheel (its colour flip) is visible next to the other three models.
+  - **`--viewer`:** the 2026-12-09 OBS clip, with the commands logged then. It reproduces `viewer_bike.webp` and `.mp4` byte for byte (sha256 equal).
+  - **Format:** animated WebP at 15 fps (q82) for the page, and MP4 as the fallback. The viewer clip showed that GIFs of this content are 2–7× too large.
+  - `results/final_figures/readme/manifest.json` records every input's and output's sha256 and the settings, with no local paths (checked).
+- **Checked by eye:** keyframe sheets of both hero layouts and one comparison frame.
+  - First wipe version: the right-hand label sat over the dark side when the divider moved far right. Fixed: the labels now follow the divider and drop out when there is no room.
+- **Reproduce:** from `examples/`: `python readme_media.py --hero --compare --viewer "../../archive/media/2026-12-09 13-55-46.mkv"` (ffmpeg 8.1.1 on PATH).
+- **Takeaway:** all four README clips come from one script, from recorded inputs, and are hash-checked. Total size: 14.1 MB as WebP; 12.6 MB if the README uses only the side-by-side hero.
+- **Next:**
+  - Step 7a writes the README, choosing the hero layout (recommended: side by side). After Bart pushes, check that the WebPs animate on GitHub.
+  - Step 7b: portability.
