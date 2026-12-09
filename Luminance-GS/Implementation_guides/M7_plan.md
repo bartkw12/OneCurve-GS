@@ -30,6 +30,10 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - The index is `results/final_figures/report_figures.md`, with each figure's source, what it shows, its caption limits and its results doc, plus the A-list (25 appendix figures).
   - **Change from the plan:** the copies go to the git-ignored `results/final_figures/report/`. That is 12 MB, plus 29 MB for the appendix, of files already tracked at their sources. Only the index is tracked.
   - Bart's pipeline explainers are listed, not copied: the report's method figure comes from step 7a's diagram.
+- **Step 9 done (2026-12-09; log "M7 step 9"):**
+  - `wei_drafts/wei_update_2026-12-09.md` (local; Bart sends it);
+  - `docs/report_outline.md`;
+  - `report/references.bib` (25 entries, to be checked in Zotero).
 
 ## 1. What M7 is
 
