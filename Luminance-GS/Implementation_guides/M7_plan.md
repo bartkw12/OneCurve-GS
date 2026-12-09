@@ -2,6 +2,17 @@
 
 Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his PC. Draft for Bart's review: not in the repo, nothing changed yet. Audited against `main` at commit `4193c63` (2026-12-07 11:05), the latest push. Anything only on Bart's PC (uncommitted files, `wei_drafts/`, checkpoints, videos, data) was not visible to the audit.
 
+**Status (2026-12-08): reviewed against the code in Claude Code and revised; Bart approved the revised plan the same day.**
+- Section 7 holds the review (14 findings) and the revised steps 0–9. Where they differ from sections 3–6, section 7 wins. Sections 1–6 are the 7 Dec draft, with the corrections marked inline.
+- Bart's additions: an archive branch, a gitignored `archive/` folder, a research-grade README with a hero GIF and a viewer clip, an account of how Claude Code was used, and a GitHub Release of the 20 seed-0 checkpoints.
+- **Steps 0–3 done (2026-12-08; log "Experiments frozen" and "M7 steps 2–3"):**
+  - branch `final_archive` and annotated tag `v2.0` at `ca1bd09` (`c91a8e1` plus this draft), with `main` never left;
+  - the freeze record;
+  - `environment/`;
+  - the 9 reproduction JSONs restored to `results/reproduction/`;
+  - the deprecated files moved to `archive/`.
+- **Correction to the review:** two CUDA toolkits are present (the env's 11.7, and a system 11.3). Which one built gsplat was not recorded.
+
 ## 1. What M7 is
 
 - **Definition** (proposal deck, slide 24, and `M5_plan.md` section 8): "**Experiments freeze**: final tables and figures; report writing follows." Nothing new is run after the freeze.
@@ -51,11 +62,20 @@ Rules for all steps: no training and no new experiment; nothing written into a p
 
 ### Step 3: final tables (`examples/final_tables.py`, new, CPU)
 - **Reads** per-run `rescore/val_summary.json` and `stats/val_step9999.json`, each root's `runs.csv`, and the summaries' `numbers.json`. It imports `protected.py` and refuses to write anywhere but `results/final_tables/`.
+  - *Corrected 2026-12-08 (finding 4):* `stats/val_step9999.json` is the 10k in-run eval, and E8's runs end at 49,999. Metrics come from `rescore/val_summary.json` (the final checkpoint, `ckpt_49999` for E8), and `num_GS` from the last `stats/val_step*.json`.
 - **Writes** each table as Markdown, CSV (pastes into Word) and LaTeX (booktabs):
   - **T1, main results:** official, `detach`, `rung2`, `rung2id` on LOM, the ±1 and ±2 varying sets and `over_exp`. Raw PSNR, bm PSNR, SSIM, LPIPS (mean ± sd over seeds; per scene and pooled), curve parameters and minutes per run.
   - **T2, scorecard:** H1, H1b, H1-over, H2 (and its ±2 replication), H2b(a) and (b), H3, H4, H4b, H4c, E7, E8 R1, E9 I, old H3. Each with its effect, ×noise, verdict, the logged prediction and whether it matched. Exploratory rows labelled.
   - **T3, ablations on the `rung2id` base:** no prior, attached s_k, luminance (E5), mix (E7), Rung 3, Rung 3b (the 2×2), 50k steps (E8).
   - **T4, future work:** A3's oracle budget, A4's Q1–Q3 and E10's R0–R3.
+  - *Corrected 2026-12-08:*
+    - **T1** uses seeds 0–2 for every model (`rung2id`'s seeds 3–5 appear only in T2's H1b row), and its official ±2 cells read "not run": E9 ran no `baseline` (findings 5 and 6).
+    - **T2** also holds E5's adoption rule, A3's P1–P5, A4's Q1–Q3, E10's R0–R3 and A4+'s S1, in three classes: confirmatory, pre-registered exploratory, post hoc (finding 7). Since `decisions` in `numbers.json` are free text, T2 reads each effect through an explicit source map and checks each verdict by string match (finding 8).
+    - **T3** is split by base, since `rung2noprior` (E4) and `rung2att` (E2/H3) ran with `rung2_F_init: cdf` (finding 3):
+      - T3a, on `rung2`: no prior, attached s_k;
+      - T3b, on `rung2id`: luminance (E5), mix (E7), Rung 3, and M6b's 2×2;
+      - T3c, budget: 50k steps (E8, with R2-PH).
+    - **T4** adds A4+ step 1 (IAT, LLVE, RetinexNet; `results/enhfit/summary_more/`) and bike's hue (finding 1).
 - **Built-in checks** (the script stops if one fails):
   - every cell equals the value in the summary that first reported it (a tolerance of 1e-9 in the stored numbers);
   - where the same cell appears in several summaries (for example `rung2id` on LOM in `summary_headstart_seeds012`, `summary_e5`, `summary_e7` and `summary_e10`), all copies agree;
@@ -103,3 +123,108 @@ Rules for all steps: no training and no new experiment; nothing written into a p
 | Fri 18 Dec | Submit |
 
 This leaves about seven days for writing. If M7 runs late, drop in this order: the optional items, the outline (write straight from the results docs), the README rewrite down to a short project section at the top.
+
+## 7. Review against the code, and the revised steps (2026-12-08)
+
+The review was read-only, in Claude Code on Bart's PC. Bart approved the revised steps the same day. Every number below is *measured*.
+
+### 7.1 Decisions (Bart, 2026-12-08)
+
+- **Report:** drafted in Word, finished in LaTeX. Each table therefore comes as HTML (open it in a browser and paste into Word; pandoc is not installed) and as LaTeX (booktabs), plus Markdown and CSV. This answers section 5, decision 1.
+- **README hero:**
+  - At the top, a new rendered before/after GIF: bike `rung2id`, the dark render at its true brightness next to the enhanced render, on V1's camera path.
+  - Lower down, Bart's OBS recording of the interactive web viewer.
+- **`archive/`** (gitignored, local): deprecated files only, namely the explainer doc and the 13 early folders at the `results/` root. `Implementation_guides/` and every summary stay on `main`. This replaces section 5's decisions 3 and 4.
+- **Visibility:** the repo goes public. A GitHub Release carries the 20 seed-0 checkpoints of the four main models.
+- **Pipeline figures:** Bart supplies the two diagrams; they are not on this PC.
+- **T1's columns:** the four core models; `rung2idmix` and `enhfit` go in T3 and T4. This answers section 5, decision 2.
+
+### 7.2 What holds
+
+- 675 rows in the 10 roots' `runs.csv`, all `ok`, 94.66 GPU-hours.
+- The 9 seed-42 reproduction runs and 4 smoke folders at the `results/` root. Their `stats/val_step9999.json` match `average_results.md` to 4 decimals.
+- 58 analysis figures, and all 12 figure paths in step 4.
+- `requirements.txt` pins neither torch nor gsplat.
+- CLAUDE.md still says "Core, in progress" and "pending Wei", and `docs/experiment_protocol.md` stops at 25 Nov.
+
+### 7.3 Findings
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | The audit commit `4193c63` is 7 commits behind `c91a8e1`. A4+ step 1 (7 Dec, CPU, `results/enhfit/summary_more/`) is missing everywhere | Add A4+ to the freeze entry, T2, T4 and the outline |
+| 2 | `M6_rung3_plan.md`'s status line was already fixed in `c91a8e1` | Drop it from item 7 |
+| 3 | T3's base is wrong for 2 rows: `rung2noprior` (E4) and `rung2att` (E2/H3) ran with `rung2_F_init: cdf` (their `cfg.json`) | Split T3 by base (`rung2` and `rung2id`) |
+| 4 | `stats/val_step9999.json` is the 10k in-run eval. E8's runs end at 49,999, and their re-score used `ckpt_49999` | Metrics from `rescore/val_summary.json`; `num_GS` from the last `stats/val_step*.json` |
+| 5 | ±2 (E9) has no `baseline` runs | T1's official ±2 cells read "not run" |
+| 6 | `rung2id` on LOM exists for seeds 0–5 (`rung2/` 0–2, `h1b/` 3–5) | T1 uses seeds 0–2; seeds 3–5 only in T2's H1b row |
+| 7 | The scorecard leaves out pre-registered readings: E5's adoption rule, A3's P1–P5, A4's Q1–Q3, E10's R0–R3, A4+'s S1 | Add them, in three classes: confirmatory, pre-registered exploratory, post hoc |
+| 8 | In `numbers.json`, `decisions` holds free Markdown strings; only `effects` is structured (`diff`, `noise`, `x_noise`, `real`, `n`) | An explicit source map for T2; verdicts checked by string match |
+| 9 | The pipeline PNGs are not on this PC (searched the research folder, Documents, Downloads, Desktop, OneDrive) | Bart adds them to `docs/assets/` |
+| 10 | `results/reproduction/average_results.md` says the per-run JSONs are "in this folder", but only 4 files are there | Copy the 9 JSONs in under the names it gives; log the discrepancy (rule 8) |
+| 11 | `wei_update_2026-12-07.md` already covers A4 and E10 | The next update covers A4+, the freeze and the report plan |
+| 12 | Every run's `cfg.json` stores absolute paths (`data_dir`, and `ref_depth_run` in the re-score). `vexp_analyze.as_path` compares them with the clone's own paths, so on another machine every run fails the analysis scripts' config checks, and `render_3d.py`/`final_figures.py` cannot find the data | Step 7b: fall back to this clone's `Luminance-GS/data|results` when a recorded path is missing. On this PC the behaviour is unchanged |
+| 13 | 41 folders hold `tables.md` and `numbers.json` (33 summaries, 8 previews or replays), not "about 30" | Cosmetic |
+| 14 | The figure set has no H1 figure, no H2 2×2 or leak figure, no Rung 0.5 factorial, and no bike-hue figure | Added in step 5 |
+
+### 7.4 Revised steps
+
+Section 4's rules hold for every step: no training and no new experiment; nothing written into a protected folder; a log entry per step; Bart commits and pushes.
+
+0. **Archive branch and tag (done 2026-12-08):**
+   - Created `final_archive` and `v2.0` at `ca1bd09`, without a checkout. They mirror the `archive` branch and `v1.0` tag at `970b1b1` (the pre-research reproduction).
+   - Bart pushes both. Optional: lock the branch on GitHub.
+1. **Freeze record:**
+   - A log entry "Experiments frozen", with the verdict list, A4+ step 1 as the last item, and A4+ steps 2–6 deferred.
+   - `.gitignore` gains `archive/` and `.vscode/`.
+   - This section added.
+2. **Environment capture → `environment/`:**
+   - `luminancegs_windows.yml` (`conda env export --no-builds`, `prefix:` line removed);
+   - `pip_freeze_windows.txt` (the local gsplat path replaced by the v1.0.0 tag);
+   - `system.md` (OS, GPU, driver, Python, torch with its CUDA and cuDNN, nvcc, gsplat, nerfview, viser, numpy, ffmpeg).
+3. **Archive folder and reproduction fix:**
+   - Copy the 9 reproduction JSONs into `results/reproduction/`.
+   - Move the explainer doc and the 13 early folders (and the ignored `smoke_viewer/`) to `archive/`, with a local `archive/README.md`.
+   - Update the pointers in CLAUDE.md and `docs/curve_estimation.md`. Old log entries and plans keep theirs (rule 4); they resolve in `final_archive`.
+4. **Final tables** (`examples/final_tables.py`): as in section 4, step 3, with the corrections marked there.
+   - **Outputs:** Markdown, CSV, HTML and LaTeX per table, plus README blocks.
+   - **Checks:** coverage (15 of 15 runs per T1 cell); cross-summary agreement (≤ 1e-9); the T2 source map and verdict strings; a `--selftest` that must fail; and `--check_readme`.
+   - **Figures:** F-score (forest plot), F-hue (bike's hue per variant) and F-params (parameters against bm PSNR).
+   - Protected when done.
+5. **Report figure set** (`examples/report_figures.py`, copies plus `figures.md` with sha256 and caption limits): section 4, step 4's list, plus:
+   - `rung2/summary/figures/fig1_H1_lom.png` and `summary_rung2id/figures/fig1_H1_lom.png`;
+   - `rung2/summary/figures/fig2_2x2_interaction.png` and `fig3_leak.png`;
+   - `rung0/summary_rung05/figures/factorial_effects.png`;
+   - `bike_compare_P1_keyframes.png`;
+   - step 4's three figures.
+6. **Hero media:**
+   - **Rendered GIF** (`examples/readme_media.py`; imports `render_3d.py` unchanged, with sha256 checked before and after; about 2 min of GPU): bike `rung2id` seed 0 on P1, dark ×1 next to the enhanced render → `docs/assets/hero_bike.gif` (about 8 MB at most).
+   - **Comparison GIF:** `docs/assets/compare_bike.gif`, from V1's `bike_compare_P1.mp4`.
+   - **Viewer clip:** Bart records it with OBS (V1d's command), and it becomes `docs/assets/viewer_bike.gif`.
+7. **README and docs:**
+   - **7a:** the README, in the Papers with Code template's structure: hero, TL;DR, findings, method, results, the interactive viewer, quick start, reproduce every experiment, repo map, research practice, how AI was used, limitations, citation, licence. Alongside it:
+     - `docs/upstream_README.md`, `CITATION.cff` and a root `LICENSE` (a copy of Apache-2.0, for Bart to confirm);
+     - `docs/ai_assisted_workflow.md`, `Implementation_guides/README.md` (an index) and `results/README.md`;
+     - `A3_results.md` and `A4plus_results.md`;
+     - CLAUDE.md, `experiment_protocol.md` and A4 plan status fixes.
+   - **7b:** the portability fix of finding 12, through a new `examples/paths.py`, verified by a fresh-clone test.
+8. **Release and backup:**
+   - Release `v2.0`, which Bart publishes after checking LOM's terms: the 20 seed-0 `ckpt_9999.pt` (1.31 GB, at most 232 MB each; they hold only `step` and the splats), with `SHA256SUMS.txt` and `examples/download_pretrained.py`.
+   - External backup: data 0.3 GB; MP4s 2.4 GB; the final checkpoint per run 53.8 GB (105.8 GB for all); `examples_e8/`, `wei_drafts/` and `archive/`. Each copy has a sha256 manifest.
+9. **Wei update and report outline:**
+   - A Wei update (A4+, the freeze, the report plan, the repo link).
+   - `docs/report_outline.md` (section → claims → source doc, table, figure), including an AI-use statement that matches the README and ECE 701's policy.
+   - Optional: `report/references.bib`.
+
+### 7.5 Revised schedule (Eastern time)
+
+| When | What |
+|---|---|
+| Tue 8 Dec, evening | Steps 0–3 |
+| Wed 9 Dec | Steps 4 and 5 |
+| Thu 10 Dec | Step 9 in the morning, then writing starts; steps 6 and 7b alongside |
+| Fri 11 Dec | Steps 7a and 8 alongside the writing |
+| Sat 12 – Wed 16 Dec | Writing in Word; Bart publishes the `v2.0` Release |
+| Thu 17 Dec | LaTeX (tables `\input` from the `.tex` files, figures as PDF), proofread, export the PDF |
+| Fri 18 Dec | Submit; tag `v3.0` on the final commit, with a Release carrying the PDF |
+
+If late, drop in this order: `compare_bike.gif`, the A3/A4+ results docs, `references.bib`, the long AI doc (the README section stays), the fresh-clone test (7b's fix stays).
