@@ -52,6 +52,8 @@ FINISHED = [RESULTS / p for p in (
     "enhfit/summary_e10",
     # A4+ step 1 (since 2026-12-07): enhancer_fit_more.py's summary (LOM's IAT, LLVE and RetinexNet through A4)
     "enhfit/summary_more",
+    # M7 step 4 (since 2026-12-09): final_tables.py's tables, scorecard, README blocks and figures
+    "final_tables",
 )]
 
 
