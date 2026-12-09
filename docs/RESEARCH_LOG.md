@@ -2748,3 +2748,94 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - The post hoc pattern is the shared curve's consistency case in miniature: where a 2D enhancer is inconsistent across views, one curve plus exposures is closer to the GT than per-view curves.
   - This supports making the varying-exposure arm (step 6) the test of a modern enhancer, rather than LOM alone.
 - **Next:** protect `results/enhfit/summary_more/` (rule 6, `protected.FINISHED`, the `ask` list). Steps 2–6 (a 2025/2026 model in a separate env; E10 arms; the varying-exposure arm) are deferred by Bart to a later time.
+
+### 2026-12-08: Experiments frozen (M7 steps 0–1): branch `final_archive` and tag `v2.0`; the M7 plan checked against the code
+
+- **Rung / type:** M7 · decision and setup. Nothing new was run. From here, M7 adds tables, figures and docs only.
+- **Why:** the experiments froze on 7 Dec; the last GPU batch, E10, ended on 2026-12-06 at 22:56, and the last research item, A4+ step 1 (7 Dec), ran on the CPU. The report (due 18 Dec) and the repo, which goes public, need one state they can cite. Bart also asked for an archive branch of the repo as it stood before M7's clean-up.
+- **What was done:**
+  - **The plan review.** Bart's M7 plan (Claude Desktop, 7 Dec; committed by Bart as `ca1bd09`) was checked read-only against the code, with 14 findings, among them:
+    - T3's base was wrong for `rung2noprior` and `rung2att` (both `rung2_F_init: cdf`).
+    - E8's metrics must come from the re-score at `ckpt_49999`, not from `val_step9999.json`.
+    - A4+ step 1 was missing.
+    - Every `cfg.json` records absolute paths, so the analysis scripts' config checks fail on any other machine.
+  - **Approval.** Bart approved the revised plan (`M7_plan.md`: status line and section 7). His decisions:
+    - the report is written in Word, then LaTeX;
+    - the README opens with a rendered before/after GIF, with his OBS viewer clip lower down;
+    - a git-ignored `archive/` holds deprecated files only;
+    - the repo goes public, with a Release of the 20 seed-0 checkpoints;
+    - he supplies the pipeline figures.
+  - **Branch and tag.** Branch `final_archive` and annotated tag `v2.0` were created at `ca1bd09` without a checkout. `ca1bd09` is `c91a8e1`, the last research commit, plus the M7 draft. They mirror branch `archive` and tag `v1.0` at `970b1b1` (the pre-research reproduction). `.gitignore` gains `archive/` and `.vscode/`.
+- **Reproduce:**
+  - Branch `main`, commit `ca1bd09` (clean apart from the untracked `.vscode/`).
+  - `git branch final_archive ca1bd09`, then `git tag -a v2.0 ca1bd09`.
+  - Counts recomputed with a stdlib script over `Luminance-GS/results/*/runs.csv`.
+- **Results (the freeze record, measured 2026-12-08):** 675 runs in 10 roots, all `ok`, 94.66 GPU-hours, plus the 9 seed-42 reproduction runs (2026-10-17 entry).
+
+  | Root | Runs | GPU-h | Root | Runs | GPU-h |
+  |---|---|---|---|---|---|
+  | `rung0` | 60 | 22.31 | `rung2` | 90 | 6.61 |
+  | `vexp` | 195 | 20.64 | `enhfit` | 60 | 4.23 |
+  | `long50k` | 45 | 19.14 | `vexp2` | 45 | 4.09 |
+  | `overexp` | 105 | 11.18 | `h1b` | 30 | 2.85 |
+  | `rung3b` | 30 | 2.38 | `rung3` | 15 | 1.21 |
+
+  **Verdicts at the freeze** (CLAUDE.md's goal list at `ca1bd09`):
+
+  | Reading | Verdict |
+  |---|---|
+  | H1 | not supported (bike) |
+  | H1b | supported |
+  | H1-over | not supported |
+  | H2 | supported; replicated at ±2 |
+  | H2b(a), H2b(b) | confirmed, supported |
+  | H3 (restated) | no effect |
+  | H4 | hurts |
+  | H4b | mixed |
+  | H4c | explained |
+  | E5 | fixes at a cost |
+  | E7 | mixed |
+  | E8 R1 | closes |
+  | E9 | grows |
+  | old H3 | not supported |
+  | Future work, A4 Q1 | beats |
+  | Future work, E10 | R1 and R1b mixed; R0 and R2 hurt; R3 no effect |
+
+  Deferred by Bart: A4+ steps 2–6.
+- **Takeaway:** the report cites `v2.0` for every run and summary. The final tables and figures M7 builds will be in the commit to be tagged `v3.0` at submission.
+- **Next:** Bart pushes the branch and tag (`git push -u origin final_archive`, `git push origin v2.0`). Steps 2–3 are in the next entry.
+
+### 2026-12-08: M7 steps 2–3: environment recorded; the reproduction JSONs restored (a doc discrepancy); deprecated files archived
+
+- **Rung / type:** M7 · setup. No run, and no change under `examples/`.
+- **Why:**
+  - The repo goes public and must say what it ran on. The 2026-09-16 entry left the PyTorch and CUDA versions "pending".
+  - `results/reproduction/average_results.md` names per-run files that were not in its folder (rule 8).
+  - The `results/` root held 13 pre-research folders.
+- **What was done:**
+  - **Environment, in `environment/`:**
+    - `luminancegs_windows.yml`: `conda env export --no-builds`, with the `prefix:` line removed;
+    - `pip_freeze_windows.txt`: `pip list --format=freeze`;
+    - `system.md`.
+    - Neither export contains a user name, a drive path or a `file:///` URL (checked).
+  - **Discrepancy (rule 8):** `average_results.md` says every run's raw `val_step9999.json` is in its folder, but only 4 other files were there; the 9 files sat in `results/<scene>_low{,_run2,_run3}/stats/`.
+    - They were copied to `results/reproduction/run{1,2,3}_<scene>_val_step9999.json` (sha256 equal).
+    - The doc's tables were recomputed from the copies: every cell matches, including the 3-scene mean (20.73 / 0.8851 / 0.2565).
+    - A dated note was added to the doc's Notes.
+  - **Archived** to the git-ignored `archive/` (this PC only, with a local `archive/README.md`): 341 files, 271 MB on disk. The tracked originals stay in `final_archive` and `v2.0`.
+    - `docs/Luminance_GS_Research_Project_Explained.md`;
+    - the 13 early folders at the `results/` root: 9 reproduction runs and 4 smoke tests, 300 tracked files;
+    - the git-ignored V1d scratch folder `results/smoke_viewer/`.
+  - **Pointers:** updated in CLAUDE.md's docs index and in `docs/curve_estimation.md`. Older log entries and plans keep theirs (rule 4).
+  - **Protected folders:** none changed (`git status` checked against `protected.FINISHED`).
+- **Reproduce:** branch `main`, commit `ca1bd09` plus the uncommitted M7 changes above.
+- **Results** (measured 2026-12-08; source `environment/system.md`):
+  - Windows 10 Pro 10.0.19045; RTX 3080 Ti 12 GB, driver 621.24.
+  - Python 3.9.25; PyTorch 1.13.1 with CUDA 11.7 and cuDNN 8.5.0; numpy 1.24.3.
+  - gsplat 1.0.0, built on 2026-09-16 from a clone at tag `v1.0.0`; nerfview 0.0.2; viser 0.2.1.
+  - These settle the 2026-09-16 entry's "pending".
+  - Two CUDA toolkits are present: the env's nvcc 11.7.64, and a system 11.3 that `CUDA_PATH` points to. Which one compiled gsplat was not recorded. The M7 review had assumed 11.3.
+- **Takeaway:**
+  - The `results/` root now holds only the 10 experiment roots plus `final_figures/`, `oracle/` and `reproduction/`.
+  - The reproduction table is now backed by files in its own folder.
+- **Next:** step 4, `final_tables.py` (Wed 9 Dec).
