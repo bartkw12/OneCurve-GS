@@ -1,0 +1,71 @@
+{
+ "hero": {
+  "run": "Luminance-GS/results/rung2/bike_rung2id_seed0",
+  "ckpt": "ckpt_9999.pt",
+  "ckpt_sha256": "ae7f0ea5f94306175eb1df36945c53799af13c75391b7a674abb4619c0e6d37d",
+  "P1": {
+   "n_frames": 312,
+   "n_cameras": 40,
+   "azimuth_span_deg": 37.17908751487789
+  },
+  "mean_enhanced": 0.6021298537725857,
+  "mean_dark_x1": 0.02711660901665478,
+  "frames": 312,
+  "masters": {
+   "side": "hero_bike_side.mp4",
+   "wipe": "hero_bike_wipe.mp4"
+  },
+  "seconds": 118.6,
+  "outputs": {
+   "docs/assets/hero_bike_side.webp": {
+    "bytes": 2566492,
+    "sha256": "e68825fd92f2d533efea0514f82469b6a87a0c988e1a18b54505766fb4d4b921"
+   },
+   "docs/assets/hero_bike_side.mp4": {
+    "bytes": 709393,
+    "sha256": "5cb29ba9d5b7934673d8322cea43e6b247e3ce0b00361ab99075ef6bad643aab"
+   },
+   "docs/assets/hero_bike_wipe.webp": {
+    "bytes": 1630164,
+    "sha256": "e73e9a646c7fcea1fbc550a1dd867eac5d4c8aeb472c8e642d8807d3323b478d"
+   },
+   "docs/assets/hero_bike_wipe.mp4": {
+    "bytes": 484157,
+    "sha256": "9188f6bc56920232c88d685b860efae268e779bd6864698cb48fad3fda0a1532"
+   }
+  }
+ },
+ "imports_unchanged": {
+  "render_3d.py": "a40e37e165bd34a7",
+  "final_figures.py": "4f71b9e889a2f522"
+ },
+ "script_sha256_16": "54efce2b6e98f283",
+ "compare": {
+  "source": "Luminance-GS/results/final_figures/videos/bike/bike_compare_P1.mp4",
+  "source_sha256": "699c0bb4e41163240e5869856534dc2eb30e011b61acbf97a9bf32325166f0bf",
+  "outputs": {
+   "docs/assets/compare_bike.webp": {
+    "bytes": 5958732,
+    "sha256": "8b59633071bada5a1d2a91cc79ccd5cf7e4b99bbcecab1c2e2bf85752550feb5"
+   },
+   "docs/assets/compare_bike.mp4": {
+    "bytes": 1488557,
+    "sha256": "bcdbe96cbc9ab0ac601e1a5537632090e5f74ba0f8b86ae5f58609a0347fdfcf"
+   }
+  }
+ },
+ "viewer": {
+  "source": "2026-12-09 13-55-46.mkv",
+  "source_sha256": "2b3c5f591385ebaa1f8367a7c04094974a25727529c8b0399a9afe2e91b832cd",
+  "outputs": {
+   "docs/assets/viewer_bike.webp": {
+    "bytes": 4643548,
+    "sha256": "b8eabe01988ebda4d3e8e4eba8c37f6eaff2cd5e0dabf129977edcb5bf5bee58"
+   },
+   "docs/assets/viewer_bike.mp4": {
+    "bytes": 2628586,
+    "sha256": "3626ef5fab98b03786b3392567d16781ea6e5d242ddfff20cd136c37bdedc685"
+   }
+  }
+ }
+}
