@@ -2977,3 +2977,26 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Step 9 (Thu): the Wei update and `docs/report_outline.md`. Writing starts.
   - Alongside the writing: step 6 (the rendered hero GIF; the viewer clip is done) and 7b (portability).
+
+### 2026-12-09: M7 step 9: the Wei update, the report outline and the reference list
+
+- **Rung / type:** M7 · setup (writing). No run, and no change under `examples/`.
+- **Why:** plan 7.4, step 9. Writing starts on Thu 10 Dec. Wei has not yet seen the freeze, A4+ step 1 or the report plan.
+- **What was done:**
+  - **`wei_drafts/wei_update_2026-12-09.md`** (local, git-ignored; Bart sends it).
+    - It covers the freeze, A4+ step 1, the final tables (2,404 exact cross-checks; 15 of 22 logged predictions matched), the name OneCurve-GS, the plan to make the repo public, and the report outline and timeline.
+    - It does not repeat the 6–7 Dec emails. It says the outline follows the proposals made there.
+    - Two questions: whether Wei or Prof. Chen want a draft (by Mon 14 Dec), and whether the repo may go public before the report is marked.
+    - The repo link is left as a placeholder for Bart.
+  - **`docs/report_outline.md`:** sections 0–9 plus the AI-use statement and appendices A–G. For each section it gives the claims, the numbers (copied from T1, T2 and the results docs), the tables and figures (T1–T4, F01–F21), the source docs and a page budget, plus a writing schedule from Thu 10 to Fri 18 Dec.
+    - **Ground rules for the text:** H1 stays "not supported" and H1b is reported beside it; the three result classes are named; raw and bm PSNR go side by side.
+    - **A draft AI-use statement**, to be checked against ECE 701's policy with Prof. Chen. Its one external claim, ChatGPT's compact-curve idea, was checked against the log (2026-10-17).
+  - **`report/references.bib`:** 25 entries.
+    - The 3 upstream entries are copied verbatim from the upstream README.
+    - The other 22 were written from memory, with uncertain fields left out and "and others" for uncertain author lists. A header comment says to check every entry in Zotero.
+    - The arXiv identifiers of the related works come from the upstream README.
+- **Reproduce:** nothing to run. The numbers trace to `results/final_tables/` and the results docs, as the outline lists them.
+- **Takeaway:** writing can start from M7's outputs alone, which is plan section 1's "done when", first half.
+- **Next:**
+  - Bart sends the Wei update (after adding the repo link) and starts writing sections 3–5.
+  - Alongside the writing: step 6 (the rendered hero GIF), 7b (portability and a fresh-clone test), then 7a (README and docs) and 8 (Release and backup).
