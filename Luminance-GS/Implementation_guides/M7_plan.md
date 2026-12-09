@@ -19,6 +19,12 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
     - a method diagram;
     - a data-driven "many curves → one curve" figure, drawn from the runs' saved `curves_step10000.npz`.
   - LOM's terms were checked (log): none are stated beyond a citation request.
+- **Step 4 done (2026-12-09; log "M7 step 4"):** `examples/final_tables.py` → `results/final_tables/`.
+  - Tables and figures: T1, T2 (42 readings), T3a–c, T4a–d, the index, README blocks, F_score, F_hue and F_params.
+  - Checks: coverage (360 runs), 2,404 cross-summary comparisons with max |Δ| 0, the source map, the selftest, and a byte-identical rerun.
+  - **Two changes from the plan:**
+    - F_params shows only the four core models, LOM next to ±1 (a first version with every `rung2id`-base variant was unreadable);
+    - the folder is protected after Bart's review, not at once.
 
 ## 1. What M7 is
 
