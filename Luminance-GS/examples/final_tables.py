@@ -24,7 +24,8 @@ Checks (the script exits non-zero if one fails, before writing anything):
     5  --check_readme (read-only): the README's marker blocks equal results/final_tables/readme_blocks.md.
 
 Run from Luminance-GS/examples:
-    python final_tables.py                 # build, check, write results/final_tables/
+    python final_tables.py                 # build, check, write results/final_tables/ (protected since 2026-12-09:
+                                           # it now refuses; rebuild with --out ../results/final_tables_check)
     python final_tables.py --selftest      # nothing is written
     python final_tables.py --check_readme  # nothing is written
 """
@@ -1142,7 +1143,7 @@ def make_figures(out, t2data, t4data, runs):
 
 
 # ------------------------------------------------------------------ main
-def run(selftest=False):
+def run(selftest=False, out_dir=OUT):
     t0 = time.time()
     problems = []
     runs = load_t1(problems)
@@ -1174,7 +1175,9 @@ def run(selftest=False):
     print(f"[final_tables] check 3: {len(t2rows)} readings, every number and verdict found; index {n_runs} runs, "
           f"{gpu_h:.2f} GPU-h as logged")
 
-    out = refuse_finished(OUT, "final_tables")
+    out = refuse_finished(out_dir, "final_tables")
+    if not (out.parent == RESULTS.resolve() and out.name.startswith("final_tables")):
+        raise SystemExit(f"[final_tables] refusing to write to {out}: only results/final_tables*/")
     out.mkdir(parents=True, exist_ok=True)
     src_t1 = "per-run rescore/val_summary.json (seeds 0–2), via rung2_ablation.load_arm; checked against the summaries"
     tables = [
@@ -1248,10 +1251,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--check_readme", action="store_true")
+    ap.add_argument("--out", type=Path, default=OUT,
+                    help="output folder (default results/final_tables/, protected since 2026-12-09, so a rebuild "
+                         "goes to a new results/final_tables_*/ folder, e.g. to compare it with the protected one)")
     a = ap.parse_args()
     if a.check_readme:
         return 0 if check_readme() else 1
-    return run(selftest=a.selftest)
+    return run(selftest=a.selftest, out_dir=a.out)
 
 
 if __name__ == "__main__":
