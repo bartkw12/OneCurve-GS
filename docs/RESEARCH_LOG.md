@@ -2839,3 +2839,34 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - The `results/` root now holds only the 10 experiment roots plus `final_figures/`, `oracle/` and `reproduction/`.
   - The reproduction table is now backed by files in its own folder.
 - **Next:** step 4, `final_tables.py` (Wed 9 Dec).
+
+### 2026-12-09: Project named OneCurve-GS; brand and explainer files placed; LOM's terms checked
+
+- **Rung / type:** M7 · decision and setup. No run, and no change under `examples/`.
+- **Why:** Bart renamed the project for the public repo and the report, because it is a new method, not Luminance-GS. He supplied a logo set and his two pipeline explainers. The Release (step 8) needed LOM's terms checked.
+- **What was done:**
+  - **Decision (Bart):** the project is **OneCurve-GS**.
+    - "Luminance-GS" now names only the upstream method, its code and the official baseline.
+    - The code folder `Luminance-GS/` keeps its name: frozen `cfg.json` paths, `protected.py`, this log and the plans all use it.
+  - **Brand files:** the 8 `onecurve-gs_*` files moved from `Luminance-GS/pics/` (commit `b8dfe79`) to `docs/assets/brand/`.
+    - **Added `onecurve-gs_light_animated.svg`:** the dark animated SVG with the three colour swaps that turn the dark static logo into the light one: wordmark `#ff9a3d`→`#e8731f`, `#f2f5fb`→`#14213d`, tagline `#a7b2c8`→`#55617a`.
+      - *Checked:* the same swaps turn the dark static file into the light one exactly.
+      - Its ids were renamed (`ad_`→`al_`). The C2PA block was left out, because its signed hash would no longer match.
+      - Rendered headless at two times: it animates and reads on white.
+    - **Content Credentials:** the supplied files carry Anthropic's C2PA ("Claude provided this file at the request of a user"), with no personal data. Kept.
+  - **Explainers:** `pipeline_{before_official,after_rung2}_explained.{png,pdf}` moved from `OneDrive_1_12-9-2026/` to `docs/explainers/`.
+    - Made with matplotlib on 2026-11-23. Metadata checked: no personal data.
+    - Its README marks them frozen at M3.
+    - Bart's call: they stand alone and are not README figures.
+  - **LOM's terms (read on the web 2026-12-09):**
+    - **Aleth-NeRF:** the code is Apache-2.0, "Copyright 2024 Ziteng Cui". For LOM, the README and the project page state no terms, only "if you use our dataset or our code & paper help you, please consider cite our AAAI version".
+    - **Luminance-GS:** the Apache-2.0 text is at `Luminance-GS/LICENSE`, with the copyright line unfilled. There is no NOTICE and no dataset terms.
+    - **This repo:** `git diff --stat --diff-filter=M upstream/main` shows 2 upstream files modified (`simple_trainer_ours.py`, `losses.py`); the rest of our code is new files. `data/` is git-ignored, so no raw LOM image is redistributed. Derived renders and figures are.
+  - **Viewer, read for the OBS clip:** nerfview 0.0.2 streams JPEG at quality 40, at reduced resolution, while the camera moves. When still, it streams quality 70 at up to "Max Img Res" (default 2048) (`_renderer.py`).
+- **Reproduce:** branch `main`, commit `21fbeac` plus the uncommitted changes above.
+- **Takeaway:**
+  - **Proposed** (Bart to confirm): keep Apache-2.0 (a root `LICENSE` copy, plus a `NOTICE` naming the upstream code and the 2 modified files), cite Luminance-GS and Aleth-NeRF, and link LOM's official download without redistributing it.
+  - *Inferred, not legal advice:* with no stated dataset terms, publishing the checkpoints and renders with these citations follows common practice.
+- **Next:**
+  - **Bart:** push `final_archive` and `v2.0` (not on `origin` yet); commit the explainer-doc deletion; record the OBS clip.
+  - Then step 4.
