@@ -56,3 +56,5 @@ archive/
 # M7 step 5 (2026-12-09): local copies of the report figures (report_figures.py), for Word. Every source is tracked
 # where it was made, and the tracked index is results/final_figures/report_figures.md.
 Luminance-GS/results/final_figures/report/
+# M7 step 6: the README media's 30 fps masters (readme_media.py); the web encodes are in docs/assets/
+Luminance-GS/results/final_figures/readme/*.mp4
