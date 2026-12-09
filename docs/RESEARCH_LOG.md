@@ -3028,3 +3028,55 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Step 7a writes the README, choosing the hero layout (recommended: side by side). After Bart pushes, check that the WebPs animate on GitHub.
   - Step 7b: portability.
+
+### 2026-12-09: M7 step 7b: the repository runs from a fresh clone (`paths.py`); behaviour unchanged on this PC
+
+- **Rung / type:** M7 · code (portability). Bart approved the step, which edits frozen analysis scripts. Nothing is retrained, and no result changes. Before this step the code had no `paths.py`; the results were made by the code at `v2.0`.
+- **Why:** M7 review finding 12. All 683 `cfg.json` files (`data_dir`, …) and 675 re-score summaries (`ref_depth_run`) store absolute Windows paths from this PC (`I:\Python\…\Luminance-GS\data\…`). The analysis scripts compare them with the running copy's own paths, and `render_3d`/`final_figures` open the data through them. On Linux, a backslash path is not even split into parts.
+- **What was done:**
+  - **`examples/paths.py`** (new, stdlib only).
+    - `portable(p)` maps the part after the last `Luminance-GS/data/` or `Luminance-GS/results/` (either slash) onto the running clone. Any other path is resolved as before.
+    - **Change from the plan:** it maps always, not only when the recorded path is missing. A clone on this PC would otherwise read back into the original repo.
+  - **One-line uses:**
+    - `vexp_analyze.as_path` (which serves `rung2_analyze`, `rung2_ablation` and `final_tables`);
+    - `render_3d.Run`, `final_figures.load_parser`, `e7_preview` and `rescore_runs` (`--data_dir`);
+    - `e10_runs` (scene name, `--data_dir`, `--pseudo_target_dir`);
+    - `e10_analyze` (the targets check) and `rung2_headstart` (the reference check).
+    - The last two were not in the plan; they read the same recorded paths.
+  - **Found during the clone test:** `core.autocrlf=true` here, and git stores text with LF.
+    - The three pinned preview hashes in `rung2_ablation` (M6, M6b, E7) are of the Windows CRLF bytes, so a Linux or macOS clone would refuse those modes.
+    - Fix: `paths.sha256_matches()` accepts the logged hash with line endings as read, or normalised to LF or CRLF. Any other change fails (tested: raw ✓, LF ✓, one byte changed ✗, for all three).
+    - `load_preview_predictions` uses it, and returns the logged hash.
+  - **sha256, before → after (first 16 hex digits):**
+    - `vexp_analyze` 05f38b0146ecb761 → 2c8d06bd83593d9b;
+    - `render_3d` a40e37e165bd34a7 → 110920a4e1aefce5;
+    - `final_figures` 4f71b9e889a2f522 → d072a5717effda40;
+    - `e7_preview` 9b79973447f40db9 → 725b35a0fd519942;
+    - `rescore_runs` 6fe42aea5183b435 → 4e6da75eb4dfe244;
+    - `e10_runs` b86382f44f08865d → 137812eadf885f6c;
+    - `e10_analyze` 422c1f7006a0af5d → 380af0a47f0515ce;
+    - `rung2_headstart` 26038f2ae38fb8c8 → 33a6287d35692895;
+    - `rung2_ablation` (HEAD) 4aea715aa5778417 → 8f27f5728b3b5e84;
+    - `paths.py` (new) f439d3d34e7c82a8.
+- **Checks (measured):**
+  - **On this PC:**
+    - `portable()` equals the old `as_path()` for all 4,189 recorded paths (`cfg.json`, re-score `cfg.json`, `val_summary.json`; 0 differ).
+    - Of the 743 path strings passed to the trainer, 742 are unchanged. One run's relative `../data/LOM_full/buu` is now passed as the same folder's absolute path.
+    - `final_tables.py --out` rebuilt all 60 files byte-identical to the protected `results/final_tables/`, with all checks passing.
+    - `rung2_ablation` modes `h3`, `rung3b` and `mix` (smoke folders) equal their protected summaries in every key but `meta`.
+    - `render_3d --check_png` passes on bike `rung2id` and buu official (0 levels).
+  - **In a fresh clone** (`git clone` into the scratchpad, HEAD `0f890e7`, plus the edited files):
+    - **Control, without the fix:** `final_tables` check 1 fails on every run ("data_dir … is not <clone>/…"). This reproduces finding 12.
+    - **With the fix:**
+      - `final_tables` passes, with 2,404 comparisons at max |Δ| 0. 59 of 60 files are byte-identical; `numbers.json` differs only in the recorded script hash, because the clone checks out with CRLF and the content is identical after normalisation.
+      - `h3` equals the protected summary.
+      - `rung3b`, with the clone's preview converted to LF as a Linux checkout would give it, passes its hash check and equals the protected summary, apart from `meta` and `lz_check.source` (the absolute path it read, now the clone's).
+      - A 300-step `rung2id` smoke on buu (`--curve_model rung2 --rung2_F_init identity`, data copied into the clone) trained and evaluated in 36 s.
+    - The clone and the smoke folders were deleted afterwards.
+  - **My slip:** I deleted the first clone before seeing which `rung3b` key differed. I re-cloned to find it (`lz_check.source`), rather than assume an untracked `.npz` cause, which was wrong.
+- **What a clone still cannot do:** anything that needs untracked files. That means the checkpoints (the Release, step 8), the `diagnostics/*.npz` curves and the renders, and the dataset (download it).
+- **Reproduce:** branch `main`, HEAD `0f890e7` plus the uncommitted changes above.
+- **Takeaway:** the repository's analysis runs from any clone, and on this PC it behaves exactly as before.
+- **Next:**
+  - Step 7a: the README and docs. The README says the results come from `v2.0`, and that `main` adds this path layer.
+  - Step 8: the Release.
