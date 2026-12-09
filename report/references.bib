@@ -1,0 +1,206 @@
+% references.bib for the OneCurve-GS report (M7 step 9, 2026-12-09). Imports into Zotero (for Word) and serves the
+% LaTeX version.
+%
+% CHECK EVERY ENTRY BEFORE USE (Zotero "Add item by identifier", or the publisher's page): author lists, venues,
+% years, volumes and pages.
+% - The first three entries are copied verbatim from the upstream Luminance-GS README (docs/upstream_README.md).
+% - The rest were written from memory. Fields that were not certain are left out rather than guessed, and
+%   "and others" stands where the full author list was not certain.
+% - The arXiv identifiers of the related 3DGS-in-the-dark works come from the upstream README's links.
+
+% ---------------------------------------------------------------- upstream method and dataset (from the upstream README)
+@inproceedings{cui_luminance_gs,
+  title     = {Luminance-GS: Adapting 3D Gaussian Splatting to Challenging Lighting Conditions with View-Adaptive Curve Adjustment},
+  author    = {Cui, Ziteng and Chu, Xuangeng and Harada, Tatsuya},
+  booktitle = {CVPR},
+  year      = {2025}
+}
+
+@misc{cui_luminance_gs_plus_plus,
+  title         = {Unifying Color and Lightness Correction with View-Adaptive Curve Adjustment for Robust 3D Novel View Synthesis},
+  author        = {Ziteng Cui and Shuhong Liu and Xiaoyu Dong and Xuangeng Chu and Lin Gu and Ming-Hsuan Yang and Tatsuya Harada},
+  year          = {2026},
+  eprint        = {2602.18322},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2602.18322}
+}
+
+@inproceedings{cui_aleth_nerf,
+  title     = {Aleth-NeRF: Illumination Adaptive NeRF with Concealing Field Assumption},
+  author    = {Cui, Ziteng and Gu, Lin and Sun, Xiao and Ma, Xianzheng and Qiao, Yu and Harada, Tatsuya},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2024}
+}
+
+% ---------------------------------------------------------------- radiance fields and Gaussian splatting
+@article{kerbl2023gaussians,
+  title   = {{3D} {G}aussian Splatting for Real-Time Radiance Field Rendering},
+  author  = {Kerbl, Bernhard and Kopanas, Georgios and Leimk{\"u}hler, Thomas and Drettakis, George},
+  journal = {ACM Transactions on Graphics},
+  volume  = {42},
+  number  = {4},
+  year    = {2023}
+}
+
+@misc{ye2024gsplat,
+  title         = {gsplat: An Open-Source Library for {G}aussian Splatting},
+  author        = {Ye, Vickie and Li, Ruilong and Kerr, Justin and Turkulainen, Matias and Yi, Brent and Pan, Zhuoyang and Seiskari, Otto and Ye, Jianbo and Hu, Jeffrey and Tancik, Matthew and Kanazawa, Angjoo},
+  year          = {2024},
+  eprint        = {2409.06765},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{mildenhall2020nerf,
+  title     = {{NeRF}: Representing Scenes as Neural Radiance Fields for View Synthesis},
+  author    = {Mildenhall, Ben and Srinivasan, Pratul P. and Tancik, Matthew and Barron, Jonathan T. and Ramamoorthi, Ravi and Ng, Ren},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2020}
+}
+
+@inproceedings{martinbrualla2021nerfw,
+  title     = {{NeRF} in the Wild: Neural Radiance Fields for Unconstrained Photo Collections},
+  author    = {Martin-Brualla, Ricardo and Radwan, Noha and Sajjadi, Mehdi S. M. and Barron, Jonathan T. and Dosovitskiy, Alexey and Duckworth, Daniel},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2021}
+}
+
+@inproceedings{mildenhall2022rawnerf,
+  title     = {{NeRF} in the Dark: High Dynamic Range View Synthesis from Noisy Raw Images},
+  author    = {Mildenhall, Ben and Hedman, Peter and Martin-Brualla, Ricardo and Srinivasan, Pratul P. and Barron, Jonathan T.},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022}
+}
+
+@inproceedings{schoenberger2016sfm,
+  title     = {Structure-from-Motion Revisited},
+  author    = {Sch{\"o}nberger, Johannes L. and Frahm, Jan-Michael},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016}
+}
+
+% ---------------------------------------------------------------- 3DGS / NeRF in the dark (arXiv ids from the upstream README)
+@misc{gaussian_in_the_dark,
+  title         = {Gaussian in the Dark: Real-Time View Synthesis From Inconsistent Dark Images Using {G}aussian Splatting},
+  author        = {Ye, Sheng and others},
+  year          = {2024},
+  eprint        = {2408.09130},
+  archivePrefix = {arXiv},
+  note          = {Pacific Graphics 2024}
+}
+
+@misc{lita_gs,
+  title         = {{LITA-GS}: Illumination-Agnostic Novel View Synthesis via Reference-Free {3D} {G}aussian Splatting and Physical Priors},
+  author        = {Zhou, Han and others},
+  year          = {2025},
+  eprint        = {2504.00219},
+  archivePrefix = {arXiv},
+  note          = {CVPR 2025}
+}
+
+@misc{le3d,
+  title = {Lighting Every Darkness with {3DGS}: Fast Training and Real-Time Rendering for {HDR} View Synthesis},
+  author = {Jin, Xin and others},
+  year  = {2024},
+  note  = {NeurIPS 2024}
+}
+
+% ---------------------------------------------------------------- 2D low-light enhancement (LOM ships these outputs)
+@inproceedings{guo2020zerodce,
+  title     = {Zero-Reference Deep Curve Estimation for Low-Light Image Enhancement},
+  author    = {Guo, Chunle and Li, Chongyi and Guo, Jichang and Loy, Chen Change and Hou, Junhui and Kwong, Sam and Cong, Runmin},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2020}
+}
+
+@inproceedings{ma2022sci,
+  title     = {Toward Fast, Flexible, and Robust Low-Light Image Enhancement},
+  author    = {Ma, Long and Ma, Tengyu and Liu, Risheng and Fan, Xin and Luo, Zhongxuan},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022}
+}
+
+@inproceedings{lv2018mbllen,
+  title     = {{MBLLEN}: Low-Light Image/Video Enhancement Using {CNN}s},
+  author    = {Lv, Feifan and Lu, Feng and Wu, Jianhua and Lim, Chongsoon},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2018}
+}
+
+@inproceedings{wei2018retinexnet,
+  title     = {Deep Retinex Decomposition for Low-Light Enhancement},
+  author    = {Wei, Chen and Wang, Wenjing and Yang, Wenhan and Liu, Jiaying},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2018}
+}
+
+@inproceedings{cui2022iat,
+  title     = {You Only Need 90K Parameters to Adapt Light: A Light Weight Transformer for Image Enhancement and Exposure Correction},
+  author    = {Cui, Ziteng and others},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2022}
+}
+
+@inproceedings{zhang2021llve,
+  title     = {Learning Temporal Consistency for Low Light Video Enhancement from Single Images},
+  author    = {Zhang, Fan and others},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2021}
+}
+
+@book{gonzalez2018dip,
+  title     = {Digital Image Processing},
+  author    = {Gonzalez, Rafael C. and Woods, Richard E.},
+  edition   = {4th},
+  publisher = {Pearson},
+  year      = {2018}
+}
+
+@article{pizer1987ahe,
+  title   = {Adaptive Histogram Equalization and Its Variations},
+  author  = {Pizer, Stephen M. and others},
+  journal = {Computer Vision, Graphics, and Image Processing},
+  year    = {1987}
+}
+
+% ---------------------------------------------------------------- camera response and exposure
+@inproceedings{debevec1997hdr,
+  title     = {Recovering High Dynamic Range Radiance Maps from Photographs},
+  author    = {Debevec, Paul E. and Malik, Jitendra},
+  booktitle = {Proceedings of SIGGRAPH},
+  year      = {1997}
+}
+
+@inproceedings{grossberg2003space,
+  title     = {What is the Space of Camera Response Functions?},
+  author    = {Grossberg, Michael D. and Nayar, Shree K.},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2003}
+}
+
+% ---------------------------------------------------------------- metrics
+@article{wang2004ssim,
+  title   = {Image Quality Assessment: From Error Visibility to Structural Similarity},
+  author  = {Wang, Zhou and Bovik, Alan C. and Sheikh, Hamid R. and Simoncelli, Eero P.},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {13},
+  number  = {4},
+  year    = {2004}
+}
+
+@inproceedings{zhang2018lpips,
+  title     = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},
+  author    = {Zhang, Richard and Isola, Phillip and Efros, Alexei A. and Shechtman, Eli and Wang, Oliver},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018}
+}
+
+% ---------------------------------------------------------------- research practice
+@article{nosek2018preregistration,
+  title   = {The Preregistration Revolution},
+  author  = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {115},
+  number  = {11},
+  year    = {2018}
+}
