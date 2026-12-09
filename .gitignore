@@ -45,3 +45,10 @@ ECE701_Research_Proposal_Bart_Kowal.pdf
 
 # Draft emails to Wei (local only, never committed)
 wei_drafts/
+
+# Editor settings (personal)
+.vscode/
+
+# M7 (2026-12-08): local archive of deprecated files and raw media. The tracked originals stay in
+# branch final_archive and tag v2.0.
+archive/
