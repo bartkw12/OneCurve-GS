@@ -34,6 +34,13 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - `wei_drafts/wei_update_2026-12-09.md` (local; Bart sends it);
   - `docs/report_outline.md`;
   - `report/references.bib` (25 entries, to be checked in Zotero).
+- **Step 6 done (2026-12-09; log "M7 step 6"):** `examples/readme_media.py`.
+  - **Hero:** two layouts in `docs/assets/`, `hero_bike_side` (960 px, 2.45 MB) and `hero_bike_wipe` (499 px, 1.55 MB). The README picks one.
+  - **Also:** `compare_bike` (720 px, 5.68 MB) and `viewer_bike` (4.43 MB), each also as MP4.
+  - **Changes from the plan:**
+    - animated WebP instead of GIF: at this content, GIF was 2–7× too large;
+    - both hero layouts are kept;
+    - the dark side is the model's dark render at ×1, labelled "as captured", with no gain.
 
 ## 1. What M7 is
 
