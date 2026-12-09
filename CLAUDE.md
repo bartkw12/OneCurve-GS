@@ -53,7 +53,7 @@ Update this table whenever a rung changes status.
 - The experiments are frozen at tag `v2.0` and branch `final_archive` (`ca1bd09`). M7 runs no training and no new experiment.
 - It adds the final tables (`final_tables.py` → `results/final_tables/`), the report figure set, the README media, the README and docs, a Release of the 20 seed-0 checkpoints, and a backup.
 - Deprecated files are in the local, git-ignored `archive/`.
-- Status: steps 0–3 done 2026-12-08. Step 4 (final tables) done 2026-12-09: `final_tables.py` → `results/final_tables/`, all checks pass (log "M7 step 4"). Bart reviewed the tables, and the folder has been protected since 2026-12-09. Step 5 (report figure set) done 2026-12-09: `report_figures.py` → the tracked index `results/final_figures/report_figures.md` (F01–F21 and an A-list), with local copies in the git-ignored `results/final_figures/report/`. Steps 6–9 open.
+- Status: steps 0–3 done 2026-12-08. Step 4 (final tables) done 2026-12-09: `final_tables.py` → `results/final_tables/`, all checks pass (log "M7 step 4"). Bart reviewed the tables, and the folder has been protected since 2026-12-09. Step 5 (report figure set) done 2026-12-09: `report_figures.py` → the tracked index `results/final_figures/report_figures.md` (F01–F21 and an A-list), with local copies in the git-ignored `results/final_figures/report/`. Step 9 (Wei update, report outline, `report/references.bib`) done 2026-12-09. Steps 6, 7a, 7b and 8 open; the viewer clip of step 6 is done.
 - 2026-12-09 decisions:
   - the project name (above);
   - the README opens with the animated logo (`onecurve-gs_{dark,light}_animated.svg` in a `<picture>`);
@@ -134,6 +134,7 @@ Read these only when the task needs them. Do not load them all up front.
 | `Luminance-GS/Implementation_guides/A3_oracle_budget_plan.md` | You need A3's design or predictions; its numbers are in `results/oracle/summary/` and the log ("A3 results"). |
 | `Luminance-GS/Implementation_guides/A4_enhancer_target_plan.md` | You need the future-work pilot: A4's design, anchor and readings, or E10's wrapper, arms, checks and readings. A4's numbers are in `results/enhfit/summary/` and the log ("A4 results"). |
 | `Luminance-GS/Implementation_guides/E10_results.md` | You need E10's numbers (the Zero-DCE targets trained into 3DGS: R0–R3, bike's hue, the targets' inconsistency) with A4's in brief, or their future-work wording for the report. |
+| `docs/report_outline.md` | Writing the final report: each section's claims, numbers, sources, tables and figures, the draft AI-use statement and the writing schedule. `report/references.bib` holds the references (check each in Zotero). |
 | `Luminance-GS/results/final_figures/report_figures.md` | Choosing or captioning a report figure: the proposed set F01–F21, what each shows, and the limits its caption must state. |
 | `Luminance-GS/results/final_tables/tables.md` | You need any final number: the main results (T1), the scorecard of every reading (T2), the ablations (T3), future work and bike's hue (T4), or runs and GPU-hours per experiment. `.html` and `.tex` versions sit beside it. |
 | `Luminance-GS/Implementation_guides/M7_plan.md` | Working on M7: the freeze record, final tables and scorecard, report figures, README and its media, Release, backup. Section 7 is the approved plan, with the review's 14 findings. |
