@@ -2946,3 +2946,34 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Bart reviews the tables, especially T2's claim wording. Then `results/final_tables/` is protected: rule 6, the `ask` list and `protected.FINISHED`.
   - Step 5: the report figure set.
+
+### 2026-12-09: `results/final_tables/` protected; M7 step 5: the proposed report figure set (`report_figures.py`)
+
+- **Rung / type:** M7 · decision and setup. CPU only. No run, and no change to any figure.
+- **Protection (Bart: "Tables look good, protect the folder"):**
+  - **`--out` added first:** `final_tables.py` gained `--out`, which takes only a new `results/final_tables*/` folder, so a later check (such as 7b's fresh clone) can rebuild into a new folder. Its script sha256 is now `ee75aa92f39b81e9`.
+    - The rebuild into `results/final_tables/` changed only `numbers.json` (the recorded script hash) and `run_info.json`. Every table and figure is byte-identical, and the checks pass as before (2,404 comparisons, max |Δ| 0).
+  - **Then protected:** `final_tables` added to `protected.FINISHED`, to the `ask` list in `.claude/settings.json` and to CLAUDE.md rule 6.
+    - *Checked:* `python final_tables.py` now refuses its default folder (exit 1, nothing written), and `settings.json` parses.
+- **Step 5 (plan 7.4):** a new file, `examples/report_figures.py` (sha256 starts `71e49aa332bc89ac`). It copies the proposed figures; nothing is re-rendered.
+  - **21 figures, F01–F21:**
+    - motivation (Rung 0 curves, the Rung 0.5 factorial);
+    - H1 (`fig1_H1_lom`, cdf and identity);
+    - H2 (the 2×2, the leak, E9's dose response, s_k recovery);
+    - the learned curves;
+    - Rung 3 (M6b's 2×2, the lit/shadow ratio);
+    - qualitative (V1a bike and buu, the Gaussian scatter, two P1 keyframe sheets);
+    - future work (A3, A4);
+    - step 4's F_score, F_hue and F_params, each also as PDF.
+  - **Appendix:** 25 figures, listed (A01–A25), and copied only with `--appendix`.
+  - **Where:** copies in `results/final_figures/report/` with a contact sheet; the tracked index in `results/final_figures/report_figures.md`.
+  - **Checks (measured):** every source exists; no output is in a protected folder; every copy's sha256 equals its source's; the index's 64 relative links all resolve.
+  - **Descriptions:** each "what it shows" was written from the figure (looked at on a contact sheet) and its results doc. The caption limits for V1 come from `V1_figures.md`.
+  - **Changes from the plan:**
+    - the copies are git-ignored, since the sources are tracked and the set weighs 12 MB (41 MB with the appendix). `.gitignore` gains `Luminance-GS/results/final_figures/report/`;
+    - Bart's pipeline explainers are listed, not copied. The method figure comes from step 7a's diagram.
+- **Reproduce:** branch `main`, commit `4ab9ce8` plus Bart's step-4 commit and the uncommitted changes above. From `examples/`: `python report_figures.py [--appendix]`.
+- **Takeaway:** the report has one numbered figure set, each figure with its source, hash and caption limits. The suggested body and appendix split is in the index; the choice is Bart's.
+- **Next:**
+  - Step 9 (Thu): the Wei update and `docs/report_outline.md`. Writing starts.
+  - Alongside the writing: step 6 (the rendered hero GIF; the viewer clip is done) and 7b (portability).
