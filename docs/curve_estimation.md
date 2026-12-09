@@ -1,6 +1,6 @@
 # How the curve, pseudo-target and losses work in this repo
 
-Reference for any change to the tone curve, the pseudo-target, the colour basis, the losses or the optimisers. It describes what the **code** does, which differs from the paper in places (see `repo_vs_paper.md`). The long version with diagrams and a worked example is sections 6.1 to 6.7 of `Luminance_GS_Research_Project_Explained.md`.
+Reference for any change to the tone curve, the pseudo-target, the colour basis, the losses or the optimisers. It describes what the **code** does, which differs from the paper in places (see `repo_vs_paper.md`). The long version with diagrams and a worked example is sections 6.1 to 6.7 of `Luminance_GS_Research_Project_Explained.md`. That explainer was archived on 2026-12-08 (M7): it is at `docs/` in branch `final_archive` (tag `v2.0`).
 
 Paths are relative to `Luminance-GS/examples/`. Line numbers are for `simple_trainer_ours.py` on `main` with the M2 part C changes (2026-11-13) and will drift, so search by function name first.
 
