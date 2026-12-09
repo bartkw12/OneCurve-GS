@@ -1,4 +1,10 @@
-# Luminance-GS extension: ECE 701 research project
+# OneCurve-GS (extends Luminance-GS): ECE 701 research project
+
+**Project name: OneCurve-GS** (Bart, 2026-12-09; log "Project named OneCurve-GS").
+- Use the name in the README, the report, the Release and the Wei updates.
+- Say "Luminance-GS" only for the upstream method, its code, and the "official" baseline.
+- The code folder stays `Luminance-GS/`: frozen `cfg.json` files, `protected.py`, the log and the plans all name its paths.
+- Brand files are in `docs/assets/brand/`.
 
 Bart's ECE 701 project (MEng Computer Engineering, McMaster), supervised by Prof. Chen with PhD mentor Wei. Direction approved by Prof. Chen and Wei on 6 Nov 2026. **Experiments freeze on 7 Dec 2026** (moved from 5 Dec by Bart on 2026-12-01, for M6b; log "M6b step 0"). **The report is due as a PDF on 18 Dec 2026**: format is flexible but should be as detailed as possible. Send Wei results as they come in.
 
@@ -48,6 +54,10 @@ Update this table whenever a rung changes status.
 - It adds the final tables (`final_tables.py` → `results/final_tables/`), the report figure set, the README media, the README and docs, a Release of the 20 seed-0 checkpoints, and a backup.
 - Deprecated files are in the local, git-ignored `archive/`.
 - Status: steps 0–3 done 2026-12-08.
+- 2026-12-09 decisions:
+  - the project name (above);
+  - the README opens with the animated logo (`onecurve-gs_{dark,light}_animated.svg` in a `<picture>`);
+  - Bart's pipeline figures are standalone explainers in `docs/explainers/` (frozen at M3), not README figures. The README gets new figures in step 7a.
 
 ## Repo map
 
@@ -68,6 +78,9 @@ Update this table whenever a rung changes status.
 - `Luminance-GS/results/`: `reproduction/` (seed-42 reproduction), `rung0/` (all Rung 0 and 0.5 runs, `summary/`, `summary_rung05/`), `vexp/` (M1: `dataset/` manifest, then runs and `summary/`; M2/M3 add `detachexp`, `rung2`, `rung2exp`), `rung2/` (the Rung 2 preview, then M3's `rung2` runs on LOM; M5 adds `rung2att`, `rung2noprior`, `replay_long/`), `h1b/` (M5 E3: `detach` and `rung2id` on LOM, seeds 3–5), `overexp/` (M5 E6: every `--exp_name over_exp` run, and the curve-only `preview/`; the runner accepts `over_exp` only inside this root). E5 adds `rung2idlum` runs to `rung2/`, `vexp/` and `overexp/`. M6 adds `rung3/` (the `rung3` runs on LOM, `preview/`, `summary/`, `summary_h1/`, `replay_long/`); its varying-set and `over_exp` runs go to `vexp/` and `overexp/` (`overexp/summary_m6/`). M6b adds `rung3b/` (the `rung3b` and `rung3bt` runs on LOM, `preview/`, `summary/`, `summary_h1/`); its varying-set and `over_exp` runs go to `vexp/` and `overexp/` (`overexp/summary_m6b/`). A3 adds `oracle/summary/`. The pre-freeze extras (`E7_E8_V1_plan.md`) add `long50k/` (E8's 50k runs, run from the frozen copy `examples_e8/`, git-ignored; `ckpt_scores/`, the in-run 10k and 25k scores; `summary/` and `summary_5scenes/`), `vexp2/` (E9: `dataset/` manifest, runs, `summary/`) and `final_figures/` (V1: `v1a/`, `v1c/`; videos in its git-ignored `videos/`); E7's runs go to `rung2/` and `vexp/`, and its summaries to `rung2/summary_e7/` and `summary_e7_h1/`. The future-work pilot adds `enhfit/` (A4's `summary/` and `targets/`, then E10's runs and `summary_e10/`, and A4+ step 1's `summary_more/`).
 - `Luminance-GS/Implementation_guides/`: rung plans (`Rung*_diagnostics_plan.md`, `M1_vexp_plan.md`, `M2_rung2_plan.md`), reports (`Rung*_results.md`, `M1_vexp_results.md`) and `Rung0.5_interpretation.md` (the agreed Rung 2 direction).
 - `docs/`: research log and reference docs (index below).
+  - `docs/assets/brand/`: the OneCurve-GS logo set, static and animated, light and dark, plus the icon and the 1280×640 social card. The `*_light_animated.svg` is the dark animated logo with the light logo's three colour swaps.
+  - `docs/explainers/`: Bart's before/after pipeline explainers (PNG and PDF, 2026-11-23, frozen at M3).
+  - `Luminance-GS/pics/` keeps only upstream's logo.
 
 ## Environment and how to run
 
