@@ -41,6 +41,13 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
     - animated WebP instead of GIF: at this content, GIF was 2–7× too large;
     - both hero layouts are kept;
     - the dark side is the model's dark render at ×1, labelled "as captured", with no gain.
+- **Step 7b done (2026-12-09; log "M7 step 7b"):** `examples/paths.py`, plus one-line uses in 9 scripts (finding 12).
+  - **Changes from the plan:**
+    - recorded paths are always mapped onto the running clone, not only when missing. A clone on this PC would otherwise read back into the original repo;
+    - `rung2_headstart`, `e10_analyze` and `rung2_ablation` (its pinned preview hashes against CRLF/LF checkouts) were also covered.
+  - **Verified:**
+    - on this PC: 0 of 4,189 recorded paths map differently; the final tables rebuild byte-identical; the H3, M6b and E7 summaries rebuild equal; `render_3d --check_png` passes;
+    - in a fresh clone: without the fix, check 1 fails, which reproduces finding 12; with it, the tables and summaries rebuild equal, the M6b mode passes with an LF-only preview, and a 300-step `rung2id` smoke trains.
 
 ## 1. What M7 is
 
