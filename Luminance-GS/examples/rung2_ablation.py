@@ -84,6 +84,7 @@ sys.path.insert(0, str(EXAMPLES))
 from build_vexp import slope_r  # noqa: E402,F401
 from rung0_analyze import SCENES, TIMING_EXCLUDE, md_table, run_name  # noqa: E402
 from protected import refuse_finished  # noqa: E402
+from paths import sha256_matches  # noqa: E402  (M7 7b)
 from rung2_analyze import (CFG_DEFAULTS, DATASET, EXPECTED, H1_SCENES, LOM_DATA, ND, NAME, REAL,  # noqa: E402
                            REF_SEED, REF_VARIANT, RESULTS, RUNG0, RUNG2, RUNG2_FLAGS, VAL, VEXP, VEXP_DATA,
                            dark_fit, fnum, leak_stats, load_run, stat)
@@ -812,10 +813,10 @@ def load_preview_predictions(path=PREVIEW_M6, sha256=PREVIEW_M6_SHA256, plan="pl
     if not path.exists():
         raise SystemExit(f"[rung2_ablation] {path} is missing: the pre-registered predictions ({plan}) are needed")
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    if sha != sha256:
+    if not sha256_matches(path, sha256):  # M7 7b: the logged CRLF bytes, also when a clone checked them out as LF
         raise SystemExit(f"[rung2_ablation] {path} has sha256 {sha}, not the logged {sha256}: the "
                          f"pre-registered predictions changed; stop and investigate")
-    return {**json.loads(path.read_text()), "sha256": sha}
+    return {**json.loads(path.read_text()), "sha256": sha256}
 
 
 def mechanism_rows(book, runs, scenes, seeds, arms, ds=("rung3",)):

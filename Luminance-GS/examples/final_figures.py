@@ -37,6 +37,7 @@ sys.path.insert(0, str(EXAMPLES))
 from datasets.colmap import Dataset, Parser  # noqa: E402
 from diagnostics import nchw, psnr  # noqa: E402
 from protected import refuse_finished  # noqa: E402
+from paths import portable  # noqa: E402  (M7 7b: cfg.json's recorded data_dir, read in this clone)
 
 RESULTS = EXAMPLES.parent / "results"
 OUT_ROOT = RESULTS / "final_figures"
@@ -70,7 +71,7 @@ def read_csv(p: Path):
 def load_parser(rd: Path):
     c = json.loads((rd / "cfg.json").read_text())
     with contextlib.redirect_stdout(io.StringIO()):
-        p = Parser(data_dir=c["data_dir"], exp_name=c["exp_name"], method=c.get("method", ""),
+        p = Parser(data_dir=str(portable(c["data_dir"])), exp_name=c["exp_name"], method=c.get("method", ""),
                    factor=c["data_factor"], normalize=True, test_every=c["test_every"])
     return p, Dataset(p, split="val")
 

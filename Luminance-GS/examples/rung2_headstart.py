@@ -33,6 +33,7 @@ from pathlib import Path
 import numpy as np
 
 from protected import refuse_finished
+from paths import portable  # M7 7b: the re-score's recorded ref_depth_run, read in this clone
 
 EXAMPLES = Path(__file__).resolve().parent
 RESULTS = EXAMPLES.parent / "results"
@@ -83,7 +84,7 @@ def check_inputs(selftest, id_seeds=(0,)):
                     continue
                 if not (ok0 if v == "detach" else ok2).get(d.name, False):
                     problems.append(f"{d.name}: no ok row in runs.csv")
-                ref = Path(val(d).get("ref_depth_run", ""))
+                ref = portable(val(d).get("ref_depth_run", ""))
                 if ref.name != f"{sc}_baseline_seed0" or ref.parent.name != "rung0":
                     problems.append(f"{d.name}: re-scored against {ref} (needs rung0/{sc}_baseline_seed0)")
         for s in id_seeds:

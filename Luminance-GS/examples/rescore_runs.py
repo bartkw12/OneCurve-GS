@@ -27,6 +27,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from paths import portable  # M7 7b: cfg.json's recorded data_dir, read in this clone
+
 EXAMPLES = Path(__file__).resolve().parent
 RUN_RE = re.compile(r"^(?P<scene>[a-z]+)_(?P<variant>[a-z0-9]+)_seed(?P<seed>\d+)$")  # M2: digits too (rung2)
 REF_VARIANT, REF_SEED = "baseline", 0
@@ -79,7 +81,7 @@ def main():
         out = run_dir / "rescore"
         cmd = [
             sys.executable, "simple_trainer_ours.py",
-            "--data_dir", cfg["data_dir"], "--exp_name", cfg["exp_name"],
+            "--data_dir", str(portable(cfg["data_dir"])), "--exp_name", cfg["exp_name"],
             "--data_factor", str(cfg["data_factor"]), "--test_every", str(cfg["test_every"]),
             "--result_dir", str(out), "--rescore_run", str(run_dir), "--ref_depth_run", str(ref),
         ]

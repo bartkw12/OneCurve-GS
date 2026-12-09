@@ -41,6 +41,7 @@ sys.path.insert(0, str(EXAMPLES))
 from datasets.colmap import Dataset, Parser  # noqa: E402
 from diagnostics import color_metrics, load_train_gt, nchw, psnr, psnr_gt_mean  # noqa: E402
 from protected import refuse_finished  # noqa: E402
+from paths import portable  # noqa: E402  (M7 7b: cfg.json's recorded data_dir, read in this clone)
 from rung2 import COLORS, ExposureCurve, init_heights  # noqa: E402
 
 RESULTS = EXAMPLES.parent / "results"
@@ -81,7 +82,7 @@ def preview_run(run_dir: Path):
     assert cfg.get("rung2_F_init") == "identity" and cfg.get("rung2_color", "rgb") == "rgb" \
         and int(cfg.get("rung3_zones", 1)) == 1 and cfg.get("rung2_attach", "none") == "none", f"{run_dir}: not rung2id"
     with contextlib.redirect_stdout(io.StringIO()):
-        parser = Parser(data_dir=cfg["data_dir"], exp_name=cfg["exp_name"], method=cfg.get("method", ""),
+        parser = Parser(data_dir=str(portable(cfg["data_dir"])), exp_name=cfg["exp_name"], method=cfg.get("method", ""),
                         factor=cfg["data_factor"], normalize=True, test_every=cfg["test_every"])
     trainset = Dataset(parser, split="train", patch_size=cfg.get("patch_size"))
     m = load_curve(run_dir)

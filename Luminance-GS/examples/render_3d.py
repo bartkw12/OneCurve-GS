@@ -58,6 +58,7 @@ sys.path.append(str(EXAMPLES.parent / "gsplat"))
 from datasets.colmap import Dataset, Parser  # noqa: E402
 from diagnostics import color_metrics, nchw, psnr, psnr_gt_mean, to_png_levels  # noqa: E402
 from protected import refuse_finished  # noqa: E402
+from paths import portable  # noqa: E402  (M7 7b: cfg.json's recorded data_dir, read in this clone)
 
 RESULTS = EXAMPLES.parent / "results"
 PSNR_TOL = 1e-3   # test 2 (plan 2.3): --score at the final step against rescore/val_summary.json
@@ -91,7 +92,7 @@ class Run:
         assert not c.get("app_opt", False), "app_opt runs are not supported"
         assert not c.get("antialiased", False) and not c.get("packed", False), "the project's runs are classic, unpacked"
         with contextlib.redirect_stdout(io.StringIO()):
-            self.parser = Parser(data_dir=c["data_dir"], exp_name=c["exp_name"], method=c.get("method", ""),
+            self.parser = Parser(data_dir=str(portable(c["data_dir"])), exp_name=c["exp_name"], method=c.get("method", ""),
                                  factor=c["data_factor"], normalize=True, test_every=c["test_every"])
         self.valset = Dataset(self.parser, split="val")
         self.device = device

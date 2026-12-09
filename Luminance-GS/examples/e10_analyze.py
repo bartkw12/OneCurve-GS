@@ -30,6 +30,7 @@ EXAMPLES = Path(__file__).resolve().parent
 sys.path.insert(0, str(EXAMPLES))
 
 from protected import refuse_finished  # noqa: E402
+from paths import portable  # noqa: E402  (M7 7b: cfg.json's recorded paths, read in this clone)
 from rung0_analyze import md_table  # noqa: E402
 from vexp_analyze import paired  # noqa: E402  (imported only)
 
@@ -132,7 +133,7 @@ def main():
             cfg_ok[r["name"]] = all(c.get(k) == v for k, v in REQUIRED.items()) and c.get("seed") == s and \
                 (c.get("rung2_color") or "rgb") == "rgb" and int(c.get("rung3_zones") or 1) == 1 and \
                 c.get("e10_kind") == want_kind and not c.get("e10_passthrough") and \
-                Path(c.get("pseudo_target_dir", "")).resolve() == (ENHFIT / "targets").resolve()
+                portable(c.get("pseudo_target_dir", "")) == (ENHFIT / "targets").resolve()
             prov_ok[r["name"]] = rc.get("pseudo_target_dir") == c.get("pseudo_target_dir") and \
                 rc.get("e10_kind") == c.get("e10_kind")
             want = ref[(sc, A4_SOURCE[arm], str(s) if arm == "r2idfix" else "")]

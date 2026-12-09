@@ -34,6 +34,7 @@ from scipy.stats import spearmanr
 from rung0_analyze import (SCENES, SEEDS, SERIES, MUTED, INK2, TIMING_EXCLUDE,
                            read_csv, write_csv, md_table, mean_std, savefig, run_name)
 from build_vexp import fit_exposure_form, slope_r
+from paths import portable
 
 EXAMPLES = Path(__file__).resolve().parent
 RESULTS = EXAMPLES.parent / "results"
@@ -125,8 +126,7 @@ def pc1_score(X):
 
 
 def as_path(p):
-    p = Path(p)
-    return (p if p.is_absolute() else EXAMPLES / p).resolve()
+    return portable(p)  # M7 7b: recorded paths mapped onto this clone; on the PC that wrote them, unchanged
 
 
 def last_ok_minutes(path):

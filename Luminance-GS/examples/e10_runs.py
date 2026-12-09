@@ -28,6 +28,7 @@ EXAMPLES = Path(__file__).resolve().parent
 sys.path.insert(0, str(EXAMPLES))
 
 from protected import refuse_finished  # noqa: E402
+from paths import portable  # noqa: E402  (M7 7b: cfg.json's recorded paths, read in this clone)
 from rescore_runs import MODEL_FLAGS  # noqa: E402  (imported only)
 from run_rung0 import VARIANTS as RUNG0_VARIANTS  # noqa: E402  (imported only)
 
@@ -55,9 +56,10 @@ def rescore_cmd(run_dir: Path) -> list:
     cfg = json.loads((run_dir / "cfg.json").read_text())
     if not cfg.get("pseudo_target_dir") or not cfg.get("e10_kind"):
         raise SystemExit(f"[e10_runs] {run_dir.name}: cfg.json has no E10 target (not an e10_train.py run)")
-    scene = Path(cfg["data_dir"]).name
-    cmd = [sys.executable, "e10_train.py", "--pseudo_target_dir", cfg["pseudo_target_dir"], "--e10_kind", cfg["e10_kind"],
-           "--data_dir", cfg["data_dir"], "--exp_name", cfg["exp_name"], "--data_factor", str(cfg["data_factor"]),
+    scene = portable(cfg["data_dir"]).name
+    cmd = [sys.executable, "e10_train.py", "--pseudo_target_dir", str(portable(cfg["pseudo_target_dir"])),
+           "--e10_kind", cfg["e10_kind"],
+           "--data_dir", str(portable(cfg["data_dir"])), "--exp_name", cfg["exp_name"], "--data_factor", str(cfg["data_factor"]),
            "--test_every", str(cfg["test_every"]), "--result_dir", str(run_dir / "rescore"),
            "--rescore_run", str(run_dir), "--ref_depth_run", str(RUNG0 / f"{scene}_baseline_seed0")]
     for flag in MODEL_FLAGS:  # never pass a null value as the text "None"
