@@ -85,7 +85,8 @@
       "Edit(/Luminance-GS/results/enhfit/targets/**)",
       "Edit(/Luminance-GS/results/enhfit/summary_e10/**)",
       "Edit(/Luminance-GS/Implementation_guides/E10_results.md)",
-      "Edit(/Luminance-GS/results/enhfit/summary_more/**)"
+      "Edit(/Luminance-GS/results/enhfit/summary_more/**)",
+      "Edit(/Luminance-GS/results/final_tables/**)"
     ]
   },
   "hooks": {
