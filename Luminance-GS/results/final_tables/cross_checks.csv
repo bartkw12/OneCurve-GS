@@ -1,0 +1,2405 @@
+source,label,group,metric,q,abs_diff
+vexp2/summary,LOM: rung2 − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,buu,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,buu,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,buu,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,buu,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,buu,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,buu,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,chair,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,chair,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,chair,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,chair,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,chair,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,chair,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,sofa,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,bike,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,bike,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,bike,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,bike,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,bike,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,bike,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,shrub,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled,lpips,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2 − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,buu,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,buu,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,buu,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,buu,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,buu,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,buu,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,chair,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,chair,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,chair,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,chair,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,chair,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,chair,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,sofa,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,bike,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,bike,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,bike,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,bike,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,bike,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,bike,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,shrub,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,buu,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,chair,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,sofa,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,bike,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,shrub,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled,lpips,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,LOM: rung2id − rung2,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,buu,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,buu,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,buu,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,buu,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,buu,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,buu,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,chair,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,chair,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,chair,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,chair,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,chair,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,chair,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,sofa,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,sofa,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,sofa,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,sofa,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,sofa,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,sofa,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,bike,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,bike,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,bike,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,bike,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,bike,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,bike,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled,lpips,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2 − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,buu,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,buu,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,buu,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,buu,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,buu,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,buu,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,chair,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,chair,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,chair,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,chair,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,chair,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,chair,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,sofa,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,sofa,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,sofa,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,sofa,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,sofa,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,sofa,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,bike,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,bike,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,bike,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,bike,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,bike,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,bike,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled,lpips,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,buu,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,buu,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,buu,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,buu,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,buu,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,buu,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,chair,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,chair,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,chair,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,chair,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,chair,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,chair,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,sofa,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,bike,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,bike,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,bike,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,bike,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,bike,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,bike,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,shrub,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled,lpips,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±1: rung2id − rung2,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,buu,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,buu,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,buu,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,buu,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,buu,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,buu,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,chair,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,chair,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,chair,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,chair,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,chair,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,chair,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,sofa,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,sofa,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,sofa,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,sofa,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,sofa,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,sofa,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,bike,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,bike,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,bike,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,bike,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,bike,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,bike,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled,lpips,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2 − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,buu,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,buu,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,buu,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,buu,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,buu,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,buu,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,chair,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,chair,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,chair,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,chair,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,chair,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,chair,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,sofa,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,sofa,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,sofa,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,sofa,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,sofa,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,sofa,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,bike,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,bike,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,bike,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,bike,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,bike,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,bike,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled,lpips,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,buu,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,buu,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,buu,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,buu,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,buu,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,buu,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,buu,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,buu,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,chair,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,chair,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,chair,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,chair,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,chair,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,chair,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,chair,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,chair,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,sofa,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,bike,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,bike,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,bike,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,bike,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,bike,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,bike,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,bike,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,bike,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,shrub,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled,lpips,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,psnr_gtmean,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,psnr_gtmean,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,psnr,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,psnr,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,ssim,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,ssim,noise,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,lpips,diff,0.0
+vexp2/summary,±2: rung2id − rung2,pooled_no_shrub,lpips,noise,0.0
+overexp/summary,rung2 − detach,buu,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,buu,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,buu,psnr,diff,0.0
+overexp/summary,rung2 − detach,buu,psnr,noise,0.0
+overexp/summary,rung2 − detach,buu,ssim,diff,0.0
+overexp/summary,rung2 − detach,buu,ssim,noise,0.0
+overexp/summary,rung2 − detach,buu,lpips,diff,0.0
+overexp/summary,rung2 − detach,buu,lpips,noise,0.0
+overexp/summary,rung2 − detach,chair,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,chair,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,chair,psnr,diff,0.0
+overexp/summary,rung2 − detach,chair,psnr,noise,0.0
+overexp/summary,rung2 − detach,chair,ssim,diff,0.0
+overexp/summary,rung2 − detach,chair,ssim,noise,0.0
+overexp/summary,rung2 − detach,chair,lpips,diff,0.0
+overexp/summary,rung2 − detach,chair,lpips,noise,0.0
+overexp/summary,rung2 − detach,sofa,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,sofa,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,sofa,psnr,diff,0.0
+overexp/summary,rung2 − detach,sofa,psnr,noise,0.0
+overexp/summary,rung2 − detach,sofa,ssim,diff,0.0
+overexp/summary,rung2 − detach,sofa,ssim,noise,0.0
+overexp/summary,rung2 − detach,sofa,lpips,diff,0.0
+overexp/summary,rung2 − detach,sofa,lpips,noise,0.0
+overexp/summary,rung2 − detach,bike,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,bike,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,bike,psnr,diff,0.0
+overexp/summary,rung2 − detach,bike,psnr,noise,0.0
+overexp/summary,rung2 − detach,bike,ssim,diff,0.0
+overexp/summary,rung2 − detach,bike,ssim,noise,0.0
+overexp/summary,rung2 − detach,bike,lpips,diff,0.0
+overexp/summary,rung2 − detach,bike,lpips,noise,0.0
+overexp/summary,rung2 − detach,shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,shrub,psnr,diff,0.0
+overexp/summary,rung2 − detach,shrub,psnr,noise,0.0
+overexp/summary,rung2 − detach,shrub,ssim,diff,0.0
+overexp/summary,rung2 − detach,shrub,ssim,noise,0.0
+overexp/summary,rung2 − detach,shrub,lpips,diff,0.0
+overexp/summary,rung2 − detach,shrub,lpips,noise,0.0
+overexp/summary,rung2 − detach,pooled,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,pooled,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,pooled,psnr,diff,0.0
+overexp/summary,rung2 − detach,pooled,psnr,noise,0.0
+overexp/summary,rung2 − detach,pooled,ssim,diff,0.0
+overexp/summary,rung2 − detach,pooled,ssim,noise,0.0
+overexp/summary,rung2 − detach,pooled,lpips,diff,0.0
+overexp/summary,rung2 − detach,pooled,lpips,noise,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,psnr,diff,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,psnr,noise,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,ssim,diff,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,ssim,noise,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,lpips,diff,0.0
+overexp/summary,rung2 − detach,pooled_no_shrub,lpips,noise,0.0
+overexp/summary,detach − official,buu,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,buu,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,buu,psnr,diff,0.0
+overexp/summary,detach − official,buu,psnr,noise,0.0
+overexp/summary,detach − official,buu,ssim,diff,0.0
+overexp/summary,detach − official,buu,ssim,noise,0.0
+overexp/summary,detach − official,buu,lpips,diff,0.0
+overexp/summary,detach − official,buu,lpips,noise,0.0
+overexp/summary,detach − official,chair,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,chair,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,chair,psnr,diff,0.0
+overexp/summary,detach − official,chair,psnr,noise,0.0
+overexp/summary,detach − official,chair,ssim,diff,0.0
+overexp/summary,detach − official,chair,ssim,noise,0.0
+overexp/summary,detach − official,chair,lpips,diff,0.0
+overexp/summary,detach − official,chair,lpips,noise,0.0
+overexp/summary,detach − official,sofa,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,sofa,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,sofa,psnr,diff,0.0
+overexp/summary,detach − official,sofa,psnr,noise,0.0
+overexp/summary,detach − official,sofa,ssim,diff,0.0
+overexp/summary,detach − official,sofa,ssim,noise,0.0
+overexp/summary,detach − official,sofa,lpips,diff,0.0
+overexp/summary,detach − official,sofa,lpips,noise,0.0
+overexp/summary,detach − official,bike,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,bike,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,bike,psnr,diff,0.0
+overexp/summary,detach − official,bike,psnr,noise,0.0
+overexp/summary,detach − official,bike,ssim,diff,0.0
+overexp/summary,detach − official,bike,ssim,noise,0.0
+overexp/summary,detach − official,bike,lpips,diff,0.0
+overexp/summary,detach − official,bike,lpips,noise,0.0
+overexp/summary,detach − official,shrub,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,shrub,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,shrub,psnr,diff,0.0
+overexp/summary,detach − official,shrub,psnr,noise,0.0
+overexp/summary,detach − official,shrub,ssim,diff,0.0
+overexp/summary,detach − official,shrub,ssim,noise,0.0
+overexp/summary,detach − official,shrub,lpips,diff,0.0
+overexp/summary,detach − official,shrub,lpips,noise,0.0
+overexp/summary,detach − official,pooled,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,pooled,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,pooled,psnr,diff,0.0
+overexp/summary,detach − official,pooled,psnr,noise,0.0
+overexp/summary,detach − official,pooled,ssim,diff,0.0
+overexp/summary,detach − official,pooled,ssim,noise,0.0
+overexp/summary,detach − official,pooled,lpips,diff,0.0
+overexp/summary,detach − official,pooled,lpips,noise,0.0
+overexp/summary,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary,detach − official,pooled_no_shrub,psnr,diff,0.0
+overexp/summary,detach − official,pooled_no_shrub,psnr,noise,0.0
+overexp/summary,detach − official,pooled_no_shrub,ssim,diff,0.0
+overexp/summary,detach − official,pooled_no_shrub,ssim,noise,0.0
+overexp/summary,detach − official,pooled_no_shrub,lpips,diff,0.0
+overexp/summary,detach − official,pooled_no_shrub,lpips,noise,0.0
+overexp/summary,rung2 − official,buu,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,buu,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,buu,psnr,diff,0.0
+overexp/summary,rung2 − official,buu,psnr,noise,0.0
+overexp/summary,rung2 − official,buu,ssim,diff,0.0
+overexp/summary,rung2 − official,buu,ssim,noise,0.0
+overexp/summary,rung2 − official,buu,lpips,diff,0.0
+overexp/summary,rung2 − official,buu,lpips,noise,0.0
+overexp/summary,rung2 − official,chair,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,chair,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,chair,psnr,diff,0.0
+overexp/summary,rung2 − official,chair,psnr,noise,0.0
+overexp/summary,rung2 − official,chair,ssim,diff,0.0
+overexp/summary,rung2 − official,chair,ssim,noise,0.0
+overexp/summary,rung2 − official,chair,lpips,diff,0.0
+overexp/summary,rung2 − official,chair,lpips,noise,0.0
+overexp/summary,rung2 − official,sofa,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,sofa,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,sofa,psnr,diff,0.0
+overexp/summary,rung2 − official,sofa,psnr,noise,0.0
+overexp/summary,rung2 − official,sofa,ssim,diff,0.0
+overexp/summary,rung2 − official,sofa,ssim,noise,0.0
+overexp/summary,rung2 − official,sofa,lpips,diff,0.0
+overexp/summary,rung2 − official,sofa,lpips,noise,0.0
+overexp/summary,rung2 − official,bike,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,bike,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,bike,psnr,diff,0.0
+overexp/summary,rung2 − official,bike,psnr,noise,0.0
+overexp/summary,rung2 − official,bike,ssim,diff,0.0
+overexp/summary,rung2 − official,bike,ssim,noise,0.0
+overexp/summary,rung2 − official,bike,lpips,diff,0.0
+overexp/summary,rung2 − official,bike,lpips,noise,0.0
+overexp/summary,rung2 − official,shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,shrub,psnr,diff,0.0
+overexp/summary,rung2 − official,shrub,psnr,noise,0.0
+overexp/summary,rung2 − official,shrub,ssim,diff,0.0
+overexp/summary,rung2 − official,shrub,ssim,noise,0.0
+overexp/summary,rung2 − official,shrub,lpips,diff,0.0
+overexp/summary,rung2 − official,shrub,lpips,noise,0.0
+overexp/summary,rung2 − official,pooled,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,pooled,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,pooled,psnr,diff,0.0
+overexp/summary,rung2 − official,pooled,psnr,noise,0.0
+overexp/summary,rung2 − official,pooled,ssim,diff,0.0
+overexp/summary,rung2 − official,pooled,ssim,noise,0.0
+overexp/summary,rung2 − official,pooled,lpips,diff,0.0
+overexp/summary,rung2 − official,pooled,lpips,noise,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,psnr,diff,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,psnr,noise,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,ssim,diff,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,ssim,noise,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,lpips,diff,0.0
+overexp/summary,rung2 − official,pooled_no_shrub,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),buu,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),buu,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),buu,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),buu,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),buu,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),buu,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),buu,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),buu,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),chair,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),chair,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),chair,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),chair,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),chair,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),chair,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),chair,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),chair,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),sofa,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),bike,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),bike,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),bike,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),bike,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),bike,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),bike,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),bike,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),bike,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),shrub,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled,lpips,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,psnr,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,psnr,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,ssim,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,ssim,noise,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,lpips,diff,0.0
+overexp/summary,rung2id − detach (exploratory),pooled_no_shrub,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),buu,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),chair,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),sofa,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),bike,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),shrub,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled,lpips,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,psnr,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,psnr,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,ssim,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,ssim,noise,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,lpips,diff,0.0
+overexp/summary,rung2id − rung2 (exploratory),pooled_no_shrub,lpips,noise,0.0
+overexp/summary_e5,detach − official,buu,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,buu,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,buu,psnr,diff,0.0
+overexp/summary_e5,detach − official,buu,psnr,noise,0.0
+overexp/summary_e5,detach − official,buu,ssim,diff,0.0
+overexp/summary_e5,detach − official,buu,ssim,noise,0.0
+overexp/summary_e5,detach − official,buu,lpips,diff,0.0
+overexp/summary_e5,detach − official,buu,lpips,noise,0.0
+overexp/summary_e5,detach − official,chair,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,chair,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,chair,psnr,diff,0.0
+overexp/summary_e5,detach − official,chair,psnr,noise,0.0
+overexp/summary_e5,detach − official,chair,ssim,diff,0.0
+overexp/summary_e5,detach − official,chair,ssim,noise,0.0
+overexp/summary_e5,detach − official,chair,lpips,diff,0.0
+overexp/summary_e5,detach − official,chair,lpips,noise,0.0
+overexp/summary_e5,detach − official,sofa,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,sofa,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,sofa,psnr,diff,0.0
+overexp/summary_e5,detach − official,sofa,psnr,noise,0.0
+overexp/summary_e5,detach − official,sofa,ssim,diff,0.0
+overexp/summary_e5,detach − official,sofa,ssim,noise,0.0
+overexp/summary_e5,detach − official,sofa,lpips,diff,0.0
+overexp/summary_e5,detach − official,sofa,lpips,noise,0.0
+overexp/summary_e5,detach − official,bike,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,bike,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,bike,psnr,diff,0.0
+overexp/summary_e5,detach − official,bike,psnr,noise,0.0
+overexp/summary_e5,detach − official,bike,ssim,diff,0.0
+overexp/summary_e5,detach − official,bike,ssim,noise,0.0
+overexp/summary_e5,detach − official,bike,lpips,diff,0.0
+overexp/summary_e5,detach − official,bike,lpips,noise,0.0
+overexp/summary_e5,detach − official,shrub,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,shrub,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,shrub,psnr,diff,0.0
+overexp/summary_e5,detach − official,shrub,psnr,noise,0.0
+overexp/summary_e5,detach − official,shrub,ssim,diff,0.0
+overexp/summary_e5,detach − official,shrub,ssim,noise,0.0
+overexp/summary_e5,detach − official,shrub,lpips,diff,0.0
+overexp/summary_e5,detach − official,shrub,lpips,noise,0.0
+overexp/summary_e5,detach − official,pooled,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,pooled,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,pooled,psnr,diff,0.0
+overexp/summary_e5,detach − official,pooled,psnr,noise,0.0
+overexp/summary_e5,detach − official,pooled,ssim,diff,0.0
+overexp/summary_e5,detach − official,pooled,ssim,noise,0.0
+overexp/summary_e5,detach − official,pooled,lpips,diff,0.0
+overexp/summary_e5,detach − official,pooled,lpips,noise,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,psnr,diff,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,psnr,noise,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,ssim,diff,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,ssim,noise,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,lpips,diff,0.0
+overexp/summary_e5,detach − official,pooled_no_shrub,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),buu,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),chair,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),sofa,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),bike,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),shrub,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled,lpips,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,psnr,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,psnr,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,ssim,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,ssim,noise,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,lpips,diff,0.0
+overexp/summary_e5,rung2id − detach (exploratory),pooled_no_shrub,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),buu,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),chair,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),sofa,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),bike,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),shrub,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled,lpips,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,psnr,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,psnr,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,ssim,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,ssim,noise,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,lpips,diff,0.0
+overexp/summary_m6,rung2id − detach (exploratory),pooled_no_shrub,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),buu,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),chair,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),sofa,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),bike,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),shrub,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled,lpips,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,psnr,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,psnr,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,ssim,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,ssim,noise,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,lpips,diff,0.0
+overexp/summary_m6b,rung2id − detach (exploratory),pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,buu,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,chair,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,sofa,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,bike,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,shrub,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,buu,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,chair,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,sofa,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,bike,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,shrub,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled,lpips,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_e5,varying: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,buu,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,chair,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,sofa,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,bike,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,shrub,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled,lpips,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_e5,over_exp: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,buu,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,buu,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,buu,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,buu,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,buu,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,buu,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,chair,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,chair,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,chair,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,chair,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,chair,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,chair,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,sofa,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,sofa,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,sofa,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,sofa,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,sofa,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,sofa,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,bike,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,bike,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,bike,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,bike,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,bike,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,bike,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,shrub,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,shrub,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,shrub,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,shrub,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,shrub,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,shrub,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled,lpips,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung3/summary,LOM: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,buu,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,buu,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,buu,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,buu,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,buu,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,buu,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,chair,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,chair,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,chair,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,chair,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,chair,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,chair,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,sofa,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,sofa,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,sofa,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,sofa,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,sofa,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,sofa,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,bike,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,bike,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,bike,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,bike,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,bike,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,bike,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,shrub,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,shrub,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,shrub,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,shrub,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,shrub,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,shrub,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled,lpips,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung3/summary,varying: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,buu,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,buu,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,buu,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,buu,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,buu,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,buu,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,buu,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,buu,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,chair,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,chair,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,chair,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,chair,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,chair,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,chair,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,chair,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,chair,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,sofa,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,bike,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,bike,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,bike,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,bike,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,bike,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,bike,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,bike,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,bike,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,shrub,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled,lpips,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,psnr,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,psnr,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,ssim,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,ssim,noise,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,lpips,diff,0.0
+rung3/summary,over_exp: rung2id − detach,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,buu,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,buu,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,buu,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,buu,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,buu,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,buu,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,buu,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,buu,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,chair,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,chair,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,chair,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,chair,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,chair,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,chair,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,chair,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,chair,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,sofa,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,sofa,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,sofa,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,sofa,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,sofa,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,sofa,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,sofa,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,sofa,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,bike,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,bike,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,bike,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,bike,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,bike,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,bike,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,shrub,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,shrub,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,shrub,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,shrub,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,shrub,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,shrub,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled,lpips,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_e5_h1,detach − official,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,buu,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,buu,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,buu,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,buu,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,buu,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,buu,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,buu,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,buu,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,chair,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,chair,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,chair,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,chair,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,chair,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,chair,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,chair,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,chair,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,sofa,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,sofa,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,sofa,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,sofa,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,sofa,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,sofa,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,sofa,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,sofa,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,bike,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,bike,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,bike,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,bike,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,bike,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,bike,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,bike,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,bike,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,shrub,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,shrub,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,shrub,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,shrub,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,shrub,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,shrub,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,shrub,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,shrub,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled,lpips,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_e7_h1,detach − official,pooled_no_shrub,lpips,noise,0.0
+rung3/summary_h1,detach − official,buu,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,buu,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,buu,psnr,diff,0.0
+rung3/summary_h1,detach − official,buu,psnr,noise,0.0
+rung3/summary_h1,detach − official,buu,ssim,diff,0.0
+rung3/summary_h1,detach − official,buu,ssim,noise,0.0
+rung3/summary_h1,detach − official,buu,lpips,diff,0.0
+rung3/summary_h1,detach − official,buu,lpips,noise,0.0
+rung3/summary_h1,detach − official,chair,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,chair,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,chair,psnr,diff,0.0
+rung3/summary_h1,detach − official,chair,psnr,noise,0.0
+rung3/summary_h1,detach − official,chair,ssim,diff,0.0
+rung3/summary_h1,detach − official,chair,ssim,noise,0.0
+rung3/summary_h1,detach − official,chair,lpips,diff,0.0
+rung3/summary_h1,detach − official,chair,lpips,noise,0.0
+rung3/summary_h1,detach − official,sofa,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,sofa,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,sofa,psnr,diff,0.0
+rung3/summary_h1,detach − official,sofa,psnr,noise,0.0
+rung3/summary_h1,detach − official,sofa,ssim,diff,0.0
+rung3/summary_h1,detach − official,sofa,ssim,noise,0.0
+rung3/summary_h1,detach − official,sofa,lpips,diff,0.0
+rung3/summary_h1,detach − official,sofa,lpips,noise,0.0
+rung3/summary_h1,detach − official,bike,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,bike,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,bike,psnr,diff,0.0
+rung3/summary_h1,detach − official,bike,psnr,noise,0.0
+rung3/summary_h1,detach − official,bike,ssim,diff,0.0
+rung3/summary_h1,detach − official,bike,ssim,noise,0.0
+rung3/summary_h1,detach − official,bike,lpips,diff,0.0
+rung3/summary_h1,detach − official,bike,lpips,noise,0.0
+rung3/summary_h1,detach − official,shrub,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,shrub,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,shrub,psnr,diff,0.0
+rung3/summary_h1,detach − official,shrub,psnr,noise,0.0
+rung3/summary_h1,detach − official,shrub,ssim,diff,0.0
+rung3/summary_h1,detach − official,shrub,ssim,noise,0.0
+rung3/summary_h1,detach − official,shrub,lpips,diff,0.0
+rung3/summary_h1,detach − official,shrub,lpips,noise,0.0
+rung3/summary_h1,detach − official,pooled,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,pooled,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,pooled,psnr,diff,0.0
+rung3/summary_h1,detach − official,pooled,psnr,noise,0.0
+rung3/summary_h1,detach − official,pooled,ssim,diff,0.0
+rung3/summary_h1,detach − official,pooled,ssim,noise,0.0
+rung3/summary_h1,detach − official,pooled,lpips,diff,0.0
+rung3/summary_h1,detach − official,pooled,lpips,noise,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,psnr,diff,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,psnr,noise,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,ssim,diff,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,ssim,noise,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,lpips,diff,0.0
+rung3/summary_h1,detach − official,pooled_no_shrub,lpips,noise,0.0
+rung3b/summary_h1,detach − official,buu,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,buu,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,buu,psnr,diff,0.0
+rung3b/summary_h1,detach − official,buu,psnr,noise,0.0
+rung3b/summary_h1,detach − official,buu,ssim,diff,0.0
+rung3b/summary_h1,detach − official,buu,ssim,noise,0.0
+rung3b/summary_h1,detach − official,buu,lpips,diff,0.0
+rung3b/summary_h1,detach − official,buu,lpips,noise,0.0
+rung3b/summary_h1,detach − official,chair,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,chair,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,chair,psnr,diff,0.0
+rung3b/summary_h1,detach − official,chair,psnr,noise,0.0
+rung3b/summary_h1,detach − official,chair,ssim,diff,0.0
+rung3b/summary_h1,detach − official,chair,ssim,noise,0.0
+rung3b/summary_h1,detach − official,chair,lpips,diff,0.0
+rung3b/summary_h1,detach − official,chair,lpips,noise,0.0
+rung3b/summary_h1,detach − official,sofa,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,sofa,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,sofa,psnr,diff,0.0
+rung3b/summary_h1,detach − official,sofa,psnr,noise,0.0
+rung3b/summary_h1,detach − official,sofa,ssim,diff,0.0
+rung3b/summary_h1,detach − official,sofa,ssim,noise,0.0
+rung3b/summary_h1,detach − official,sofa,lpips,diff,0.0
+rung3b/summary_h1,detach − official,sofa,lpips,noise,0.0
+rung3b/summary_h1,detach − official,bike,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,bike,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,bike,psnr,diff,0.0
+rung3b/summary_h1,detach − official,bike,psnr,noise,0.0
+rung3b/summary_h1,detach − official,bike,ssim,diff,0.0
+rung3b/summary_h1,detach − official,bike,ssim,noise,0.0
+rung3b/summary_h1,detach − official,bike,lpips,diff,0.0
+rung3b/summary_h1,detach − official,bike,lpips,noise,0.0
+rung3b/summary_h1,detach − official,shrub,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,shrub,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,shrub,psnr,diff,0.0
+rung3b/summary_h1,detach − official,shrub,psnr,noise,0.0
+rung3b/summary_h1,detach − official,shrub,ssim,diff,0.0
+rung3b/summary_h1,detach − official,shrub,ssim,noise,0.0
+rung3b/summary_h1,detach − official,shrub,lpips,diff,0.0
+rung3b/summary_h1,detach − official,shrub,lpips,noise,0.0
+rung3b/summary_h1,detach − official,pooled,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,pooled,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,pooled,psnr,diff,0.0
+rung3b/summary_h1,detach − official,pooled,psnr,noise,0.0
+rung3b/summary_h1,detach − official,pooled,ssim,diff,0.0
+rung3b/summary_h1,detach − official,pooled,ssim,noise,0.0
+rung3b/summary_h1,detach − official,pooled,lpips,diff,0.0
+rung3b/summary_h1,detach − official,pooled,lpips,noise,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,psnr,diff,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,psnr,noise,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,ssim,diff,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,ssim,noise,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,lpips,diff,0.0
+rung3b/summary_h1,detach − official,pooled_no_shrub,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),buu,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),chair,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),sofa,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),bike,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),shrub,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled,lpips,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,psnr_gtmean,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,psnr,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,psnr,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,ssim,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,ssim,noise,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,lpips,diff,0.0
+rung3/summary_h1,rung2id − detach (exploratory),pooled_no_shrub,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),buu,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),chair,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),sofa,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),bike,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),shrub,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled,lpips,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,psnr,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,psnr,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,ssim,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,ssim,noise,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,lpips,diff,0.0
+rung2/summary_h2b,rung2id − rung2 (shared column),pooled_no_shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,buu,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,chair,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,sofa,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,bike,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled,lpips,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2 − detach @10k,pooled_no_shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,buu,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,chair,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,sofa,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,bike,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − detach @10k,pooled_no_shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),buu,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),chair,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),sofa,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),bike,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),shrub,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled,lpips,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,psnr_gtmean,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,psnr_gtmean,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,psnr,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,psnr,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,ssim,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,ssim,noise,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,lpips,diff,0.0
+long50k/summary_5scenes,rung2id − rung2 @10k (Δ10),pooled_no_shrub,lpips,noise,0.0
+rung2/summary,R1,buu,psnr_gtmean,diff,0.0
+rung2/summary,R1,buu,psnr_gtmean,noise,0.0
+rung2/summary,R1,buu,psnr,diff,0.0
+rung2/summary,R1,buu,psnr,noise,0.0
+rung2/summary,R1,buu,ssim,diff,0.0
+rung2/summary,R1,buu,ssim,noise,0.0
+rung2/summary,R1,buu,lpips,diff,0.0
+rung2/summary,R1,buu,lpips,noise,0.0
+rung2/summary,R1,chair,psnr_gtmean,diff,0.0
+rung2/summary,R1,chair,psnr_gtmean,noise,0.0
+rung2/summary,R1,chair,psnr,diff,0.0
+rung2/summary,R1,chair,psnr,noise,0.0
+rung2/summary,R1,chair,ssim,diff,0.0
+rung2/summary,R1,chair,ssim,noise,0.0
+rung2/summary,R1,chair,lpips,diff,0.0
+rung2/summary,R1,chair,lpips,noise,0.0
+rung2/summary,R1,sofa,psnr_gtmean,diff,0.0
+rung2/summary,R1,sofa,psnr_gtmean,noise,0.0
+rung2/summary,R1,sofa,psnr,diff,0.0
+rung2/summary,R1,sofa,psnr,noise,0.0
+rung2/summary,R1,sofa,ssim,diff,0.0
+rung2/summary,R1,sofa,ssim,noise,0.0
+rung2/summary,R1,sofa,lpips,diff,0.0
+rung2/summary,R1,sofa,lpips,noise,0.0
+rung2/summary,R1,bike,psnr_gtmean,diff,0.0
+rung2/summary,R1,bike,psnr_gtmean,noise,0.0
+rung2/summary,R1,bike,psnr,diff,0.0
+rung2/summary,R1,bike,psnr,noise,0.0
+rung2/summary,R1,bike,ssim,diff,0.0
+rung2/summary,R1,bike,ssim,noise,0.0
+rung2/summary,R1,bike,lpips,diff,0.0
+rung2/summary,R1,bike,lpips,noise,0.0
+rung2/summary,R1,shrub,psnr_gtmean,diff,0.0
+rung2/summary,R1,shrub,psnr_gtmean,noise,0.0
+rung2/summary,R1,shrub,psnr,diff,0.0
+rung2/summary,R1,shrub,psnr,noise,0.0
+rung2/summary,R1,shrub,ssim,diff,0.0
+rung2/summary,R1,shrub,ssim,noise,0.0
+rung2/summary,R1,shrub,lpips,diff,0.0
+rung2/summary,R1,shrub,lpips,noise,0.0
+rung2/summary,R1,pooled,psnr_gtmean,diff,0.0
+rung2/summary,R1,pooled,psnr_gtmean,noise,0.0
+rung2/summary,R1,pooled,psnr,diff,0.0
+rung2/summary,R1,pooled,psnr,noise,0.0
+rung2/summary,R1,pooled,ssim,diff,0.0
+rung2/summary,R1,pooled,ssim,noise,0.0
+rung2/summary,R1,pooled,lpips,diff,0.0
+rung2/summary,R1,pooled,lpips,noise,0.0
+rung2/summary,R1,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary,R1,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary,R1,pooled_no_shrub,psnr,diff,0.0
+rung2/summary,R1,pooled_no_shrub,psnr,noise,0.0
+rung2/summary,R1,pooled_no_shrub,ssim,diff,0.0
+rung2/summary,R1,pooled_no_shrub,ssim,noise,0.0
+rung2/summary,R1,pooled_no_shrub,lpips,diff,0.0
+rung2/summary,R1,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_rung2id,R1,buu,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,buu,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,buu,psnr,diff,0.0
+rung2/summary_rung2id,R1,buu,psnr,noise,0.0
+rung2/summary_rung2id,R1,buu,ssim,diff,0.0
+rung2/summary_rung2id,R1,buu,ssim,noise,0.0
+rung2/summary_rung2id,R1,buu,lpips,diff,0.0
+rung2/summary_rung2id,R1,buu,lpips,noise,0.0
+rung2/summary_rung2id,R1,chair,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,chair,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,chair,psnr,diff,0.0
+rung2/summary_rung2id,R1,chair,psnr,noise,0.0
+rung2/summary_rung2id,R1,chair,ssim,diff,0.0
+rung2/summary_rung2id,R1,chair,ssim,noise,0.0
+rung2/summary_rung2id,R1,chair,lpips,diff,0.0
+rung2/summary_rung2id,R1,chair,lpips,noise,0.0
+rung2/summary_rung2id,R1,sofa,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,sofa,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,sofa,psnr,diff,0.0
+rung2/summary_rung2id,R1,sofa,psnr,noise,0.0
+rung2/summary_rung2id,R1,sofa,ssim,diff,0.0
+rung2/summary_rung2id,R1,sofa,ssim,noise,0.0
+rung2/summary_rung2id,R1,sofa,lpips,diff,0.0
+rung2/summary_rung2id,R1,sofa,lpips,noise,0.0
+rung2/summary_rung2id,R1,bike,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,bike,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,bike,psnr,diff,0.0
+rung2/summary_rung2id,R1,bike,psnr,noise,0.0
+rung2/summary_rung2id,R1,bike,ssim,diff,0.0
+rung2/summary_rung2id,R1,bike,ssim,noise,0.0
+rung2/summary_rung2id,R1,bike,lpips,diff,0.0
+rung2/summary_rung2id,R1,bike,lpips,noise,0.0
+rung2/summary_rung2id,R1,shrub,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,shrub,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,shrub,psnr,diff,0.0
+rung2/summary_rung2id,R1,shrub,psnr,noise,0.0
+rung2/summary_rung2id,R1,shrub,ssim,diff,0.0
+rung2/summary_rung2id,R1,shrub,ssim,noise,0.0
+rung2/summary_rung2id,R1,shrub,lpips,diff,0.0
+rung2/summary_rung2id,R1,shrub,lpips,noise,0.0
+rung2/summary_rung2id,R1,pooled,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,pooled,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,pooled,psnr,diff,0.0
+rung2/summary_rung2id,R1,pooled,psnr,noise,0.0
+rung2/summary_rung2id,R1,pooled,ssim,diff,0.0
+rung2/summary_rung2id,R1,pooled,ssim,noise,0.0
+rung2/summary_rung2id,R1,pooled,lpips,diff,0.0
+rung2/summary_rung2id,R1,pooled,lpips,noise,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,psnr,diff,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,psnr,noise,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,ssim,diff,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,ssim,noise,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,lpips,diff,0.0
+rung2/summary_rung2id,R1,pooled_no_shrub,lpips,noise,0.0
+rung2/summary,R4 shared column,buu,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,buu,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,buu,psnr,diff,0.0
+rung2/summary,R4 shared column,buu,psnr,noise,0.0
+rung2/summary,R4 shared column,buu,ssim,diff,0.0
+rung2/summary,R4 shared column,buu,ssim,noise,0.0
+rung2/summary,R4 shared column,buu,lpips,diff,0.0
+rung2/summary,R4 shared column,buu,lpips,noise,0.0
+rung2/summary,R4 shared column,chair,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,chair,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,chair,psnr,diff,0.0
+rung2/summary,R4 shared column,chair,psnr,noise,0.0
+rung2/summary,R4 shared column,chair,ssim,diff,0.0
+rung2/summary,R4 shared column,chair,ssim,noise,0.0
+rung2/summary,R4 shared column,chair,lpips,diff,0.0
+rung2/summary,R4 shared column,chair,lpips,noise,0.0
+rung2/summary,R4 shared column,sofa,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,sofa,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,sofa,psnr,diff,0.0
+rung2/summary,R4 shared column,sofa,psnr,noise,0.0
+rung2/summary,R4 shared column,sofa,ssim,diff,0.0
+rung2/summary,R4 shared column,sofa,ssim,noise,0.0
+rung2/summary,R4 shared column,sofa,lpips,diff,0.0
+rung2/summary,R4 shared column,sofa,lpips,noise,0.0
+rung2/summary,R4 shared column,bike,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,bike,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,bike,psnr,diff,0.0
+rung2/summary,R4 shared column,bike,psnr,noise,0.0
+rung2/summary,R4 shared column,bike,ssim,diff,0.0
+rung2/summary,R4 shared column,bike,ssim,noise,0.0
+rung2/summary,R4 shared column,bike,lpips,diff,0.0
+rung2/summary,R4 shared column,bike,lpips,noise,0.0
+rung2/summary,R4 shared column,shrub,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,shrub,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,shrub,psnr,diff,0.0
+rung2/summary,R4 shared column,shrub,psnr,noise,0.0
+rung2/summary,R4 shared column,shrub,ssim,diff,0.0
+rung2/summary,R4 shared column,shrub,ssim,noise,0.0
+rung2/summary,R4 shared column,shrub,lpips,diff,0.0
+rung2/summary,R4 shared column,shrub,lpips,noise,0.0
+rung2/summary,R4 shared column,pooled,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,pooled,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,pooled,psnr,diff,0.0
+rung2/summary,R4 shared column,pooled,psnr,noise,0.0
+rung2/summary,R4 shared column,pooled,ssim,diff,0.0
+rung2/summary,R4 shared column,pooled,ssim,noise,0.0
+rung2/summary,R4 shared column,pooled,lpips,diff,0.0
+rung2/summary,R4 shared column,pooled,lpips,noise,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,psnr_gtmean,diff,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,psnr_gtmean,noise,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,psnr,diff,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,psnr,noise,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,ssim,diff,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,ssim,noise,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,lpips,diff,0.0
+rung2/summary,R4 shared column,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,psnr,diff,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,psnr,noise,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,ssim,diff,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,ssim,noise,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,lpips,diff,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,lpips,noise,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung2/summary_e5,LOM: rung2idlum − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,psnr_gtmean,diff,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,psnr_gtmean,noise,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,psnr,diff,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,psnr,noise,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,ssim,diff,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,ssim,noise,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,lpips,diff,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,lpips,noise,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung2/summary_e5,varying: rung2idlum − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,psnr_gtmean,diff,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,psnr_gtmean,noise,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,psnr,diff,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,psnr,noise,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,ssim,diff,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,ssim,noise,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,lpips,diff,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,lpips,noise,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung2/summary_e7,LOM: rung2idmix − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,psnr_gtmean,diff,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,psnr_gtmean,noise,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,psnr,diff,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,psnr,noise,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,ssim,diff,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,ssim,noise,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,lpips,diff,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,lpips,noise,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung2/summary_e7,varying: rung2idmix − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,psnr_gtmean,diff,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,psnr_gtmean,noise,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,psnr,diff,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,psnr,noise,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,ssim,diff,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,ssim,noise,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,lpips,diff,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,lpips,noise,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung3/summary,LOM: rung3 − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung3/summary,varying: rung3 − rung2id,bike,psnr_gtmean,diff,0.0
+rung3/summary,varying: rung3 − rung2id,bike,psnr_gtmean,noise,0.0
+rung3/summary,varying: rung3 − rung2id,bike,psnr,diff,0.0
+rung3/summary,varying: rung3 − rung2id,bike,psnr,noise,0.0
+rung3/summary,varying: rung3 − rung2id,bike,ssim,diff,0.0
+rung3/summary,varying: rung3 − rung2id,bike,ssim,noise,0.0
+rung3/summary,varying: rung3 − rung2id,bike,lpips,diff,0.0
+rung3/summary,varying: rung3 − rung2id,bike,lpips,noise,0.0
+rung3/summary,varying: rung3 − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung3/summary,varying: rung3 − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,psnr_gtmean,diff,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,psnr_gtmean,noise,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,psnr,diff,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,psnr,noise,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,ssim,diff,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,ssim,noise,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,lpips,diff,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,lpips,noise,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung3b/summary,LOM: rung3b − rung2id,bike,hue_err_sat_deg,noise,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,psnr_gtmean,diff,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,psnr_gtmean,noise,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,psnr,diff,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,psnr,noise,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,ssim,diff,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,ssim,noise,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,lpips,diff,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,lpips,noise,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,hue_err_sat_deg,diff,0.0
+rung3b/summary,varying: rung3b − rung2id,bike,hue_err_sat_deg,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,buu,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,chair,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,sofa,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,bike,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,shrub,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled,lpips,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,psnr_gtmean,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,psnr_gtmean,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,psnr,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,psnr,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,ssim,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,ssim,noise,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,lpips,diff,0.0
+enhfit/summary_e10,R1 enhfit − rung2id,pooled_no_shrub,lpips,noise,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,buu,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,buu,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,buu,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,buu,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,chair,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,chair,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,chair,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,chair,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,sofa,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,sofa,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,sofa,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,sofa,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,bike,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,bike,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,bike,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,bike,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled_no_shrub,psnr_gtmean,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled_no_shrub,psnr,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled_no_shrub,ssim,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 0,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 1,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2id seed 2,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 0,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 1,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,rung2 seed 2,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 0,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 1,pooled_no_shrub,lpips,value,0.0
+rung2/summary_headstart_seeds012,detach seed 2,pooled_no_shrub,lpips,value,0.0

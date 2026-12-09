@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>index</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>index.</b> Experiments: runs and GPU-hours (from each root&#x27;s runs.csv)</caption>
+<thead><tr><th>ID</th><th>Question</th><th>Runs</th><th>GPU-h</th><th>Results</th></tr></thead><tbody>
+<tr><td>Rung 0</td><td>Diagnostics of the official curve</td><td>30</td><td>5.0 (+1 slept)</td><td>Rung0_results.md</td></tr>
+<tr><td>Rung 0.5</td><td>Colour basis × curve detach, a 2×2</td><td>30</td><td>6.1</td><td>Rung0.5_results.md</td></tr>
+<tr><td>M1</td><td>Varying-exposure set: official and detach (the H2 bar)</td><td>30</td><td>5.3</td><td>M1_vexp_results.md</td></tr>
+<tr><td>M2</td><td>Exposure-aware dark branch (detachexp)</td><td>15</td><td>2.1</td><td>Rung2_results.md</td></tr>
+<tr><td>M3</td><td>Rung 2: H1 on LOM, H2 on the varying set</td><td>45</td><td>3.5</td><td>Rung2_results.md</td></tr>
+<tr><td>M3 5.3</td><td>Head start: F initialised at the identity (rung2id), LOM</td><td>15</td><td>1.1</td><td>Rung2_results.md</td></tr>
+<tr><td>M5</td><td>H1b, H2b, H3, no prior, overexposure (E1–E4, E6)</td><td>165</td><td>15.6 (+1 slept)</td><td>M5_results.md</td></tr>
+<tr><td>E5</td><td>Colour-preserving luminance variant (rung2idlum)</td><td>45</td><td>3.3</td><td>E5_results.md</td></tr>
+<tr><td>M6</td><td>Rung 3: two zone curves (H4)</td><td>45</td><td>3.8</td><td>M6_results.md</td></tr>
+<tr><td>M6b</td><td>Rung 3b: anchored zone targets and a tied control (H4b, H4c)</td><td>75</td><td>6.2</td><td>M6b_results.md</td></tr>
+<tr><td>E7</td><td>Fixed colour half-blend (rung2idmix)</td><td>30</td><td>2.2</td><td>E7_results.md</td></tr>
+<tr><td>E8</td><td>50k-step budget</td><td>45</td><td>19.1</td><td>E8_results.md</td></tr>
+<tr><td>E9</td><td>H2 dose-response at ±2 stops</td><td>45</td><td>4.1</td><td>E9_results.md</td></tr>
+<tr><td>E10</td><td>2D-enhancer targets trained into 3DGS (future work)</td><td>60</td><td>4.2</td><td>E10_results.md</td></tr>
+<tr><td>A1</td><td>Long curve replay (identity against cdf init)</td><td>CPU</td><td>—</td><td>M5_results.md</td></tr>
+<tr><td>A2</td><td>Rung 3 long replay (10k against 50k)</td><td>CPU</td><td>—</td><td>M6_results.md</td></tr>
+<tr><td>A3</td><td>Oracle error budget</td><td>CPU</td><td>—</td><td>results/oracle/summary/tables.md</td></tr>
+<tr><td>A4</td><td>2D-enhancer targets through the shared curve</td><td>CPU</td><td>—</td><td>results/enhfit/summary/tables.md</td></tr>
+<tr><td>A4+</td><td>LOM&#x27;s other enhancers through A4 (step 1)</td><td>CPU</td><td>—</td><td>results/enhfit/summary_more/tables.md</td></tr>
+</tbody></table>
+<p class='note'>675 training runs; 94.66 GPU-hours as logged, including two sleep-interrupted runs (shown as &#x27;+n slept&#x27;, left out of the GPU-h column).</p>
+</body></html>

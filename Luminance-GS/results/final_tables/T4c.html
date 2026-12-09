@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T4c</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T4c.</b> E10: fixed targets trained into 3DGS (LOM, pooled over five scenes)</caption>
+<thead><tr><th>Reading</th><th>Comparison</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Verdict</th><th>Guess</th></tr></thead><tbody>
+<tr><td>R0</td><td>r2idfix − rung2id</td><td>+0.04 (+0.8×)</td><td>+0.02 (+0.2×)</td><td>+0.0009 (+2.3×)*</td><td>−0.0029 (−1.7×)</td><td>hurts</td><td>no effect</td></tr>
+<tr><td>R1</td><td>enhfit − rung2id</td><td>+1.02 (+13.4×)*</td><td>−0.21 (−2.0×)*</td><td>−0.0032 (−3.4×)*</td><td>−0.0315 (−10.8×)*</td><td>mixed</td><td>improves</td></tr>
+<tr><td>R1b</td><td>enhfit − r2idfix</td><td>+0.97 (+16.1×)*</td><td>−0.23 (−2.5×)*</td><td>−0.0040 (−4.2×)*</td><td>−0.0285 (−9.9×)*</td><td>mixed</td><td>improves</td></tr>
+<tr><td>R2</td><td>enhfit − enhraw</td><td>−0.06 (−0.3×)</td><td>−0.02 (−0.2×)</td><td>+0.0044 (+4.4×)*</td><td>+0.0036 (+1.3×)</td><td>hurts</td><td>improves</td></tr>
+<tr><td>R3</td><td>enhfitrgb − enhfit</td><td>+0.02 (+0.1×)</td><td>+0.07 (+0.6×)</td><td>+0.0001 (+0.1×)</td><td>+0.0042 (+1.2×)</td><td>no effect</td><td>mixed</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: results/enhfit/summary_e10/numbers.json</p>
+</body></html>

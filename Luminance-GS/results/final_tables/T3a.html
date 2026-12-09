@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T3a</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T3a.</b> Ablations on the rung2 (cdf-init) base</caption>
+<thead><tr><th>Change</th><th>Data</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>bm PSNR w/o shrub</th><th>Reading</th></tr></thead><tbody>
+<tr><td>no shape prior (E4)</td><td>LOM</td><td>−6.47 (−130.0×)*</td><td>−2.26 (−18.4×)*</td><td>−0.1046 (−66.3×)*</td><td>+0.0065 (+3.1×)*</td><td>−8.48 (−138.7×)*</td><td>reported only</td></tr>
+<tr><td>s_k attached to the image loss (E2, H3)</td><td>LOM</td><td>+0.08 (+1.5×)</td><td>+0.08 (+0.6×)</td><td>+0.0007 (+0.7×)</td><td>+0.0004 (+0.2×)</td><td>+0.09 (+1.4×)</td><td>no effect</td></tr>
+<tr><td>s_k attached to the image loss (E2, H3)</td><td>±1</td><td>−0.01 (−0.1×)</td><td>+0.17 (+1.9×)</td><td>+0.0004 (+0.1×)</td><td>+0.0015 (+0.2×)</td><td>−0.01 (−0.1×)</td><td>no effect</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: the summaries named in the plan</p>
+</body></html>

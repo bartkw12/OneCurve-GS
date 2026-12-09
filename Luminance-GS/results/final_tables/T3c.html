@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T3c</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T3c.</b> Budget: 50k steps (E8; pooled = the four decision scenes, as logged)</caption>
+<thead><tr><th>Change</th><th>Data</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Reading</th></tr></thead><tbody>
+<tr><td>rung2id − rung2 at 50k (R1, Δ50)</td><td>LOM</td><td>−0.06 (−0.7×)</td><td>−0.03 (−0.6×)</td><td>+0.0024 (+1.0×)</td><td>+0.0028 (+1.2×)</td><td>closes</td></tr>
+<tr><td>rung2id − rung2 at 10k (Δ10)</td><td>LOM</td><td>+0.54 (+6.2×)*</td><td>+0.28 (+1.5×)</td><td>+0.0142 (+15.4×)*</td><td>−0.0124 (−5.1×)*</td><td>reference</td></tr>
+<tr><td>rung2 − detach at 50k (R2)</td><td>LOM</td><td>+1.93 (+0.9×)</td><td>+2.12 (+1.5×)</td><td>+0.0820 (+0.9×)</td><td>−0.0851 (−1.1×)</td><td>11 of 12</td></tr>
+<tr><td>rung2id − detach at 50k (R2)</td><td>LOM</td><td>+1.87 (+0.9×)</td><td>+2.09 (+1.5×)</td><td>+0.0843 (+0.9×)</td><td>−0.0823 (−1.0×)</td><td>11 of 12</td></tr>
+<tr><td>rung2 − detach at 50k, diverged run left out (R2-PH, post hoc)</td><td>LOM</td><td>+0.29 (+1.6×)</td><td>+0.95 (+7.0×)*</td><td>+0.0084 (+3.4×)*</td><td>−0.0205 (−8.0×)*</td><td>11 of 12</td></tr>
+<tr><td>rung2id − detach at 50k, diverged run left out (R2-PH, post hoc)</td><td>LOM</td><td>+0.20 (+0.9×)</td><td>+0.93 (+7.8×)*</td><td>+0.0128 (+5.3×)*</td><td>−0.0178 (−18.1×)*</td><td>11 of 12</td></tr>
+<tr><td>rung2: 50k − 10k (R3)</td><td>LOM</td><td>+0.44 (+5.9×)*</td><td>+0.46 (+2.9×)*</td><td>−0.0088 (−7.8×)*</td><td>−0.0214 (−7.3×)*</td><td>reported</td></tr>
+<tr><td>rung2id: 50k − 10k (R3)</td><td>LOM</td><td>−0.16 (−1.6×)</td><td>+0.16 (+1.4×)</td><td>−0.0206 (−9.6×)*</td><td>−0.0061 (−3.3×)*</td><td>reported</td></tr>
+<tr><td>detach: 50k − 10k (R3)</td><td>LOM</td><td>−1.55 (−0.8×)</td><td>−1.77 (−1.2×)</td><td>−0.0911 (−1.0×)</td><td>+0.0542 (+0.7×)</td><td>reported</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: the summaries named in the plan</p>
+</body></html>

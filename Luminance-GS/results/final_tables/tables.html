@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Final tables</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T1.</b> Main results, pooled over five scenes (mean ± sd over seeds 0–2)</caption>
+<thead><tr><th>Data</th><th>Model</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Curve params</th><th>Min/run</th></tr></thead><tbody>
+<tr><td>LOM low-light</td><td>official</td><td>22.00 ± 0.32</td><td>18.47 ± 0.40</td><td>0.8032 ± 0.0049</td><td>0.2944 ± 0.0039</td><td>255,343–255,448</td><td>12.6</td></tr>
+<tr><td>LOM low-light</td><td>detach</td><td>23.25 ± 0.07</td><td>18.33 ± 0.02</td><td>0.8042 ± 0.0016</td><td>0.2704 ± 0.0116</td><td>255,343–255,448</td><td>7.9</td></tr>
+<tr><td>LOM low-light</td><td>rung2</td><td>23.23 ± 0.07</td><td>18.26 ± 0.17</td><td>0.8025 ± 0.0011</td><td>0.2727 ± 0.0024</td><td>55–76</td><td>4.6</td></tr>
+<tr><td>LOM low-light</td><td>rung2id</td><td>23.67 ± 0.07</td><td>18.49 ± 0.12</td><td>0.8135 ± 0.0003</td><td>0.2634 ± 0.0017</td><td>55–76</td><td>4.5</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>official</td><td>19.31 ± 0.33</td><td>16.35 ± 0.59</td><td>0.7685 ± 0.0040</td><td>0.3517 ± 0.0073</td><td>255,343–255,448</td><td>13.2</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>detach</td><td>21.03 ± 0.72</td><td>16.87 ± 1.15</td><td>0.7748 ± 0.0126</td><td>0.3064 ± 0.0167</td><td>255,343–255,448</td><td>8.1</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>rung2</td><td>23.11 ± 0.11</td><td>18.25 ± 0.10</td><td>0.7949 ± 0.0031</td><td>0.2756 ± 0.0066</td><td>55–76</td><td>4.7</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>rung2id</td><td>23.71 ± 0.14</td><td>18.57 ± 0.10</td><td>0.8081 ± 0.0009</td><td>0.2623 ± 0.0024</td><td>55–76</td><td>4.4</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>detach</td><td>18.52 ± 0.35</td><td>15.78 ± 0.24</td><td>0.7357 ± 0.0108</td><td>0.3755 ± 0.0234</td><td>255,343–255,448</td><td>7.2</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>rung2</td><td>22.59 ± 0.45</td><td>18.58 ± 0.07</td><td>0.7841 ± 0.0049</td><td>0.2868 ± 0.0101</td><td>55–76</td><td>4.6</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>rung2id</td><td>23.28 ± 0.20</td><td>19.04 ± 0.18</td><td>0.8008 ± 0.0026</td><td>0.2642 ± 0.0070</td><td>55–76</td><td>4.6</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>official</td><td>21.69 ± 0.10</td><td>20.12 ± 0.06</td><td>0.8402 ± 0.0010</td><td>0.2208 ± 0.0041</td><td>255,343–255,448</td><td>11.1</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>detach</td><td>20.75 ± 0.10</td><td>18.49 ± 0.01</td><td>0.8265 ± 0.0005</td><td>0.2126 ± 0.0021</td><td>255,343–255,448</td><td>7.9</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>rung2</td><td>19.48 ± 0.02</td><td>18.59 ± 0.02</td><td>0.8109 ± 0.0004</td><td>0.2218 ± 0.0001</td><td>55–76</td><td>5.1</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>rung2id</td><td>19.55 ± 0.04</td><td>18.57 ± 0.02</td><td>0.8139 ± 0.0008</td><td>0.2201 ± 0.0008</td><td>55–76</td><td>5.1</td></tr>
+</tbody></table>
+<p class='note'>Curve params: official and detach 255,233 + 5 per training view; Rung 2 K + N + 1 (from each run&#x27;s rung2_state.json). Min/run: mean wall time per run (two sleep-interrupted runs left out).<br>±2 has no official runs (E9 ran detach, rung2 and rung2id).<br>Source: per-run rescore/val_summary.json (seeds 0–2), via rung2_ablation.load_arm; checked against the summaries</p>
+<table><caption><b>T1_no_shrub.</b> Main results, pooled over the four decision scenes (buu, chair, sofa, bike)</caption>
+<thead><tr><th>Data</th><th>Model</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Curve params</th><th>Min/run</th></tr></thead><tbody>
+<tr><td>LOM low-light</td><td>official</td><td>22.90 ± 0.16</td><td>20.05 ± 0.21</td><td>0.8499 ± 0.0019</td><td>0.3022 ± 0.0057</td><td>255,343–255,448</td><td>12.3</td></tr>
+<tr><td>LOM low-light</td><td>detach</td><td>24.55 ± 0.08</td><td>19.97 ± 0.18</td><td>0.8561 ± 0.0018</td><td>0.2660 ± 0.0014</td><td>255,343–255,448</td><td>7.6</td></tr>
+<tr><td>LOM low-light</td><td>rung2</td><td>24.48 ± 0.08</td><td>19.85 ± 0.21</td><td>0.8558 ± 0.0013</td><td>0.2565 ± 0.0029</td><td>55–76</td><td>4.1</td></tr>
+<tr><td>LOM low-light</td><td>rung2id</td><td>25.02 ± 0.09</td><td>20.12 ± 0.16</td><td>0.8700 ± 0.0001</td><td>0.2441 ± 0.0018</td><td>55–76</td><td>4.0</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>official</td><td>19.86 ± 0.33</td><td>17.76 ± 0.65</td><td>0.8174 ± 0.0038</td><td>0.3589 ± 0.0080</td><td>255,343–255,448</td><td>12.8</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>detach</td><td>22.11 ± 0.91</td><td>18.63 ± 1.41</td><td>0.8310 ± 0.0156</td><td>0.3090 ± 0.0212</td><td>255,343–255,448</td><td>7.8</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>rung2</td><td>24.30 ± 0.14</td><td>19.79 ± 0.11</td><td>0.8450 ± 0.0038</td><td>0.2578 ± 0.0083</td><td>55–76</td><td>4.2</td></tr>
+<tr><td>varying exposure, ±1 stop (M1)</td><td>rung2id</td><td>25.05 ± 0.17</td><td>20.18 ± 0.12</td><td>0.8620 ± 0.0011</td><td>0.2400 ± 0.0027</td><td>55–76</td><td>3.9</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>detach</td><td>18.89 ± 0.46</td><td>16.63 ± 0.31</td><td>0.7744 ± 0.0132</td><td>0.3900 ± 0.0284</td><td>255,343–255,448</td><td>6.9</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>rung2</td><td>23.52 ± 0.56</td><td>20.08 ± 0.10</td><td>0.8294 ± 0.0066</td><td>0.2814 ± 0.0124</td><td>55–76</td><td>4.1</td></tr>
+<tr><td>varying exposure, ±2 stops (E9)</td><td>rung2id</td><td>24.38 ± 0.24</td><td>20.63 ± 0.22</td><td>0.8502 ± 0.0033</td><td>0.2514 ± 0.0082</td><td>55–76</td><td>4.1</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>official</td><td>22.00 ± 0.12</td><td>21.20 ± 0.07</td><td>0.8557 ± 0.0013</td><td>0.2322 ± 0.0055</td><td>255,343–255,448</td><td>10.7</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>detach</td><td>20.52 ± 0.12</td><td>18.95 ± 0.01</td><td>0.8335 ± 0.0007</td><td>0.2266 ± 0.0028</td><td>255,343–255,448</td><td>7.1</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>rung2</td><td>18.96 ± 0.02</td><td>19.09 ± 0.02</td><td>0.8142 ± 0.0008</td><td>0.2378 ± 0.0002</td><td>55–76</td><td>4.3</td></tr>
+<tr><td>LOM overexposure (E6)</td><td>rung2id</td><td>19.04 ± 0.05</td><td>19.07 ± 0.04</td><td>0.8181 ± 0.0009</td><td>0.2356 ± 0.0010</td><td>55–76</td><td>4.3</td></tr>
+</tbody></table>
+<p class='note'>Source: per-run rescore/val_summary.json (seeds 0–2), via rung2_ablation.load_arm; checked against the summaries</p>
+<table><caption><b>T1_scenes.</b> Main results per scene (mean ± sd over seeds 0–2)</caption>
+<thead><tr><th>Scene</th><th>Data</th><th>Model</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Curve params</th><th>Min/run</th></tr></thead><tbody>
+<tr><td>buu</td><td>LOM</td><td>official</td><td>26.00 ± 0.33</td><td>20.81 ± 0.21</td><td>0.9089 ± 0.0016</td><td>0.1862 ± 0.0047</td><td>255,343</td><td>12.1</td></tr>
+<tr><td>buu</td><td>LOM</td><td>detach</td><td>26.37 ± 0.25</td><td>21.56 ± 0.52</td><td>0.9039 ± 0.0045</td><td>0.2026 ± 0.0093</td><td>255,343</td><td>7.4</td></tr>
+<tr><td>buu</td><td>LOM</td><td>rung2</td><td>26.25 ± 0.20</td><td>20.02 ± 0.24</td><td>0.8968 ± 0.0026</td><td>0.1824 ± 0.0080</td><td>55</td><td>4.0</td></tr>
+<tr><td>buu</td><td>LOM</td><td>rung2id</td><td>26.89 ± 0.20</td><td>20.51 ± 0.37</td><td>0.9097 ± 0.0027</td><td>0.1575 ± 0.0036</td><td>55</td><td>4.0</td></tr>
+<tr><td>buu</td><td>±1</td><td>official</td><td>22.33 ± 0.73</td><td>22.01 ± 0.84</td><td>0.8768 ± 0.0065</td><td>0.2607 ± 0.0141</td><td>255,343</td><td>12.5</td></tr>
+<tr><td>buu</td><td>±1</td><td>detach</td><td>24.26 ± 1.51</td><td>22.81 ± 0.75</td><td>0.8807 ± 0.0135</td><td>0.2515 ± 0.0142</td><td>255,343</td><td>7.7</td></tr>
+<tr><td>buu</td><td>±1</td><td>rung2</td><td>25.53 ± 0.32</td><td>19.63 ± 0.64</td><td>0.8808 ± 0.0072</td><td>0.2053 ± 0.0214</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>±1</td><td>rung2id</td><td>25.96 ± 0.38</td><td>19.85 ± 0.76</td><td>0.8891 ± 0.0063</td><td>0.1958 ± 0.0075</td><td>55</td><td>3.9</td></tr>
+<tr><td>buu</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>buu</td><td>±2</td><td>detach</td><td>19.64 ± 0.26</td><td>17.61 ± 0.06</td><td>0.8039 ± 0.0088</td><td>0.3715 ± 0.0219</td><td>255,343</td><td>6.9</td></tr>
+<tr><td>buu</td><td>±2</td><td>rung2</td><td>24.24 ± 0.62</td><td>19.28 ± 0.45</td><td>0.8464 ± 0.0047</td><td>0.2568 ± 0.0063</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>±2</td><td>rung2id</td><td>24.78 ± 1.07</td><td>20.10 ± 0.94</td><td>0.8649 ± 0.0161</td><td>0.2245 ± 0.0301</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>official</td><td>21.60 ± 0.17</td><td>17.54 ± 0.37</td><td>0.8538 ± 0.0022</td><td>0.3025 ± 0.0104</td><td>255,343</td><td>14.2</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>detach</td><td>23.55 ± 0.27</td><td>15.39 ± 0.26</td><td>0.8423 ± 0.0022</td><td>0.2618 ± 0.0026</td><td>255,343</td><td>6.9</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>rung2</td><td>18.19 ± 0.04</td><td>17.07 ± 0.08</td><td>0.7838 ± 0.0016</td><td>0.2836 ± 0.0026</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>rung2id</td><td>18.51 ± 0.11</td><td>17.00 ± 0.05</td><td>0.7951 ± 0.0006</td><td>0.2834 ± 0.0041</td><td>55</td><td>4.1</td></tr>
+<tr><td>chair</td><td>LOM</td><td>official</td><td>20.94 ± 0.16</td><td>17.76 ± 0.36</td><td>0.8394 ± 0.0032</td><td>0.3379 ± 0.0069</td><td>255,448</td><td>12.2</td></tr>
+<tr><td>chair</td><td>LOM</td><td>detach</td><td>23.09 ± 0.12</td><td>18.82 ± 0.03</td><td>0.8525 ± 0.0007</td><td>0.3105 ± 0.0020</td><td>255,448</td><td>7.4</td></tr>
+<tr><td>chair</td><td>LOM</td><td>rung2</td><td>23.49 ± 0.26</td><td>19.89 ± 0.33</td><td>0.8590 ± 0.0010</td><td>0.2941 ± 0.0023</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>LOM</td><td>rung2id</td><td>23.51 ± 0.22</td><td>20.01 ± 0.27</td><td>0.8691 ± 0.0012</td><td>0.2842 ± 0.0011</td><td>76</td><td>3.7</td></tr>
+<tr><td>chair</td><td>±1</td><td>official</td><td>17.82 ± 0.18</td><td>14.76 ± 0.11</td><td>0.7972 ± 0.0066</td><td>0.3967 ± 0.0132</td><td>255,448</td><td>12.3</td></tr>
+<tr><td>chair</td><td>±1</td><td>detach</td><td>19.89 ± 0.82</td><td>15.49 ± 1.38</td><td>0.8145 ± 0.0253</td><td>0.3559 ± 0.0533</td><td>255,448</td><td>7.7</td></tr>
+<tr><td>chair</td><td>±1</td><td>rung2</td><td>23.63 ± 0.33</td><td>20.03 ± 0.19</td><td>0.8520 ± 0.0009</td><td>0.2826 ± 0.0043</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>±1</td><td>rung2id</td><td>24.02 ± 0.28</td><td>20.45 ± 0.28</td><td>0.8660 ± 0.0031</td><td>0.2635 ± 0.0045</td><td>76</td><td>3.7</td></tr>
+<tr><td>chair</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>chair</td><td>±2</td><td>detach</td><td>18.55 ± 0.63</td><td>17.28 ± 0.67</td><td>0.8083 ± 0.0096</td><td>0.4057 ± 0.0263</td><td>255,448</td><td>6.6</td></tr>
+<tr><td>chair</td><td>±2</td><td>rung2</td><td>23.82 ± 0.31</td><td>20.80 ± 0.23</td><td>0.8469 ± 0.0047</td><td>0.2988 ± 0.0076</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>±2</td><td>rung2id</td><td>24.29 ± 0.09</td><td>21.34 ± 0.08</td><td>0.8610 ± 0.0017</td><td>0.2695 ± 0.0040</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>official</td><td>21.24 ± 0.33</td><td>21.85 ± 0.30</td><td>0.8406 ± 0.0006</td><td>0.2249 ± 0.0029</td><td>255,448</td><td>9.8</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>detach</td><td>19.10 ± 0.17</td><td>19.82 ± 0.17</td><td>0.8092 ± 0.0012</td><td>0.2358 ± 0.0012</td><td>255,448</td><td>7.1</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>rung2</td><td>18.71 ± 0.07</td><td>19.28 ± 0.05</td><td>0.8048 ± 0.0007</td><td>0.2432 ± 0.0015</td><td>76</td><td>4.3</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>rung2id</td><td>18.97 ± 0.08</td><td>19.51 ± 0.10</td><td>0.8103 ± 0.0002</td><td>0.2360 ± 0.0023</td><td>76</td><td>4.3</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>official</td><td>25.22 ± 0.46</td><td>23.22 ± 0.58</td><td>0.8994 ± 0.0077</td><td>0.2757 ± 0.0098</td><td>255,378</td><td>10.9</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>detach</td><td>27.41 ± 0.40</td><td>23.47 ± 0.29</td><td>0.9042 ± 0.0044</td><td>0.2599 ± 0.0057</td><td>255,378</td><td>7.2</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>rung2</td><td>27.03 ± 0.27</td><td>23.13 ± 0.40</td><td>0.9040 ± 0.0021</td><td>0.2509 ± 0.0082</td><td>62</td><td>3.9</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>rung2id</td><td>28.28 ± 0.40</td><td>23.77 ± 0.07</td><td>0.9130 ± 0.0033</td><td>0.2325 ± 0.0058</td><td>62</td><td>3.7</td></tr>
+<tr><td>sofa</td><td>±1</td><td>official</td><td>20.04 ± 0.50</td><td>18.77 ± 0.85</td><td>0.8534 ± 0.0111</td><td>0.3753 ± 0.0201</td><td>255,378</td><td>11.4</td></tr>
+<tr><td>sofa</td><td>±1</td><td>detach</td><td>23.84 ± 1.11</td><td>21.67 ± 2.59</td><td>0.8841 ± 0.0132</td><td>0.2997 ± 0.0235</td><td>255,378</td><td>7.4</td></tr>
+<tr><td>sofa</td><td>±1</td><td>rung2</td><td>26.79 ± 0.18</td><td>23.03 ± 0.28</td><td>0.8936 ± 0.0010</td><td>0.2559 ± 0.0076</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>±1</td><td>rung2id</td><td>28.66 ± 0.70</td><td>24.05 ± 0.20</td><td>0.9083 ± 0.0003</td><td>0.2214 ± 0.0117</td><td>62</td><td>3.6</td></tr>
+<tr><td>sofa</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>sofa</td><td>±2</td><td>detach</td><td>17.81 ± 1.39</td><td>13.31 ± 0.22</td><td>0.7014 ± 0.0440</td><td>0.4495 ± 0.0611</td><td>255,378</td><td>6.6</td></tr>
+<tr><td>sofa</td><td>±2</td><td>rung2</td><td>25.10 ± 1.57</td><td>22.83 ± 0.58</td><td>0.8756 ± 0.0109</td><td>0.2927 ± 0.0328</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>±2</td><td>rung2id</td><td>26.78 ± 0.38</td><td>23.93 ± 0.88</td><td>0.8897 ± 0.0052</td><td>0.2474 ± 0.0212</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>official</td><td>20.33 ± 0.06</td><td>20.63 ± 0.07</td><td>0.8713 ± 0.0048</td><td>0.2099 ± 0.0099</td><td>255,378</td><td>9.3</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>detach</td><td>18.37 ± 0.15</td><td>19.17 ± 0.14</td><td>0.8530 ± 0.0016</td><td>0.2131 ± 0.0012</td><td>255,378</td><td>6.8</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>rung2</td><td>18.02 ± 0.03</td><td>18.67 ± 0.05</td><td>0.8397 ± 0.0012</td><td>0.2237 ± 0.0037</td><td>62</td><td>4.0</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>rung2id</td><td>17.85 ± 0.13</td><td>18.51 ± 0.10</td><td>0.8385 ± 0.0026</td><td>0.2264 ± 0.0016</td><td>62</td><td>4.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>official</td><td>19.45 ± 0.13</td><td>18.42 ± 0.45</td><td>0.7520 ± 0.0043</td><td>0.4089 ± 0.0206</td><td>255,413</td><td>14.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>detach</td><td>21.31 ± 0.05</td><td>16.02 ± 0.10</td><td>0.7637 ± 0.0040</td><td>0.2910 ± 0.0069</td><td>255,413</td><td>8.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>rung2</td><td>21.16 ± 0.03</td><td>16.35 ± 0.04</td><td>0.7633 ± 0.0041</td><td>0.2986 ± 0.0040</td><td>69</td><td>4.8</td></tr>
+<tr><td>bike</td><td>LOM</td><td>rung2id</td><td>21.41 ± 0.00</td><td>16.21 ± 0.03</td><td>0.7882 ± 0.0016</td><td>0.3021 ± 0.0059</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>±1</td><td>official</td><td>19.24 ± 0.15</td><td>15.48 ± 0.93</td><td>0.7421 ± 0.0064</td><td>0.4027 ± 0.0111</td><td>255,413</td><td>15.0</td></tr>
+<tr><td>bike</td><td>±1</td><td>detach</td><td>20.42 ± 0.35</td><td>14.55 ± 1.18</td><td>0.7448 ± 0.0216</td><td>0.3288 ± 0.0120</td><td>255,413</td><td>8.3</td></tr>
+<tr><td>bike</td><td>±1</td><td>rung2</td><td>21.23 ± 0.04</td><td>16.48 ± 0.09</td><td>0.7537 ± 0.0075</td><td>0.2876 ± 0.0062</td><td>69</td><td>4.9</td></tr>
+<tr><td>bike</td><td>±1</td><td>rung2id</td><td>21.55 ± 0.03</td><td>16.39 ± 0.07</td><td>0.7846 ± 0.0015</td><td>0.2795 ± 0.0025</td><td>69</td><td>4.5</td></tr>
+<tr><td>bike</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>bike</td><td>±2</td><td>detach</td><td>19.56 ± 0.90</td><td>18.33 ± 1.32</td><td>0.7840 ± 0.0155</td><td>0.3332 ± 0.0184</td><td>255,413</td><td>7.4</td></tr>
+<tr><td>bike</td><td>±2</td><td>rung2</td><td>20.92 ± 0.12</td><td>17.41 ± 0.32</td><td>0.7487 ± 0.0102</td><td>0.2774 ± 0.0102</td><td>69</td><td>4.7</td></tr>
+<tr><td>bike</td><td>±2</td><td>rung2id</td><td>21.68 ± 0.15</td><td>17.16 ± 0.08</td><td>0.7851 ± 0.0035</td><td>0.2640 ± 0.0065</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>official</td><td>24.84 ± 0.09</td><td>24.78 ± 0.02</td><td>0.8573 ± 0.0010</td><td>0.1916 ± 0.0052</td><td>255,413</td><td>9.4</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>detach</td><td>21.04 ± 0.15</td><td>21.43 ± 0.12</td><td>0.8294 ± 0.0013</td><td>0.1956 ± 0.0096</td><td>255,413</td><td>7.4</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>rung2</td><td>20.90 ± 0.17</td><td>21.33 ± 0.17</td><td>0.8284 ± 0.0036</td><td>0.2007 ± 0.0047</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>rung2id</td><td>20.83 ± 0.18</td><td>21.28 ± 0.17</td><td>0.8285 ± 0.0030</td><td>0.1964 ± 0.0030</td><td>69</td><td>4.6</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>official</td><td>18.37 ± 0.99</td><td>12.13 ± 1.13</td><td>0.6161 ± 0.0203</td><td>0.2632 ± 0.0047</td><td>255,383</td><td>13.8</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>detach</td><td>18.06 ± 0.50</td><td>11.76 ± 0.66</td><td>0.5967 ± 0.0043</td><td>0.2877 ± 0.0525</td><td>255,383</td><td>9.1</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>rung2</td><td>18.22 ± 0.03</td><td>11.91 ± 0.03</td><td>0.5891 ± 0.0014</td><td>0.3375 ± 0.0022</td><td>63</td><td>6.6</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>rung2id</td><td>18.24 ± 0.01</td><td>11.95 ± 0.03</td><td>0.5875 ± 0.0011</td><td>0.3409 ± 0.0013</td><td>63</td><td>6.5</td></tr>
+<tr><td>shrub</td><td>±1</td><td>official</td><td>17.13 ± 0.61</td><td>10.74 ± 0.68</td><td>0.5727 ± 0.0054</td><td>0.3231 ± 0.0685</td><td>255,383</td><td>14.6</td></tr>
+<tr><td>shrub</td><td>±1</td><td>detach</td><td>16.71 ± 0.03</td><td>9.83 ± 0.19</td><td>0.5496 ± 0.0007</td><td>0.2959 ± 0.0017</td><td>255,383</td><td>9.5</td></tr>
+<tr><td>shrub</td><td>±1</td><td>rung2</td><td>18.39 ± 0.02</td><td>12.07 ± 0.04</td><td>0.5941 ± 0.0007</td><td>0.3468 ± 0.0010</td><td>63</td><td>6.9</td></tr>
+<tr><td>shrub</td><td>±1</td><td>rung2id</td><td>18.38 ± 0.02</td><td>12.11 ± 0.03</td><td>0.5926 ± 0.0016</td><td>0.3512 ± 0.0014</td><td>63</td><td>6.3</td></tr>
+<tr><td>shrub</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>shrub</td><td>±2</td><td>detach</td><td>17.04 ± 0.16</td><td>12.39 ± 0.57</td><td>0.5809 ± 0.0095</td><td>0.3176 ± 0.0073</td><td>255,383</td><td>8.6</td></tr>
+<tr><td>shrub</td><td>±2</td><td>rung2</td><td>18.89 ± 0.03</td><td>12.61 ± 0.04</td><td>0.6030 ± 0.0018</td><td>0.3082 ± 0.0030</td><td>63</td><td>6.5</td></tr>
+<tr><td>shrub</td><td>±2</td><td>rung2id</td><td>18.85 ± 0.02</td><td>12.67 ± 0.03</td><td>0.6034 ± 0.0010</td><td>0.3155 ± 0.0021</td><td>63</td><td>6.4</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>official</td><td>20.44 ± 0.03</td><td>15.83 ± 0.04</td><td>0.7781 ± 0.0016</td><td>0.1750 ± 0.0014</td><td>255,383</td><td>12.9</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>detach</td><td>21.67 ± 0.02</td><td>16.64 ± 0.04</td><td>0.7987 ± 0.0013</td><td>0.1566 ± 0.0008</td><td>255,383</td><td>11.1</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>rung2</td><td>21.59 ± 0.10</td><td>16.58 ± 0.11</td><td>0.7980 ± 0.0023</td><td>0.1577 ± 0.0008</td><td>63</td><td>8.5</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>rung2id</td><td>21.58 ± 0.03</td><td>16.57 ± 0.10</td><td>0.7969 ± 0.0015</td><td>0.1580 ± 0.0002</td><td>63</td><td>8.5</td></tr>
+</tbody></table>
+<p class='note'>Source: per-run rescore/val_summary.json (seeds 0–2), via rung2_ablation.load_arm; checked against the summaries</p>
+<table><caption><b>T2.</b> Scorecard: every reading, by class</caption>
+<thead><tr><th>ID</th><th>Class</th><th>Claim</th><th>Comparison</th><th>Metric</th><th>Effect</th><th>Noise</th><th>× noise</th><th>Verdict</th><th>Logged prediction</th><th>Matched</th><th>Note</th><th>Pre-registered</th><th>Source</th></tr></thead><tbody>
+<tr><td>H1</td><td>confirmatory</td><td>On LOM, Rung 2 matches detach within the detectable effect</td><td>rung2 − detach, LOM</td><td>bm PSNR, bike (the check that fails)</td><td>−0.15</td><td>0.04</td><td>−3.8×</td><td>not supported</td><td>none logged</td><td>—</td><td>pooled bm PSNR −0.02 (−0.3×)</td><td>M2_rung2_plan.md 6.5 (2026-11-11)</td><td>results/rung2/summary/numbers.json</td></tr>
+<tr><td>H2</td><td>confirmatory</td><td>On the varying set, Rung 2 beats detach</td><td>curve-model main effect, ±1 (2×2)</td><td>bm PSNR, pooled</td><td>+2.11</td><td>0.40</td><td>+5.3×</td><td>supported</td><td>none logged</td><td>—</td><td>pooled leak, rung2 − detach −0.500 (−720.6×)*</td><td>M2_rung2_plan.md 6.5 (2026-11-11)</td><td>results/rung2/summary/numbers.json</td></tr>
+<tr><td>H1b</td><td>confirmatory</td><td>The identity-init variant meets the H1 rule on fresh seeds 3–5</td><td>rung2id − detach, LOM, seeds 3–5</td><td>bm PSNR, pooled</td><td>+0.37</td><td>0.10</td><td>+3.7×</td><td>supported</td><td>none logged</td><td>—</td><td>12 of 12 checks meet</td><td>log 2026-11-24 (M5 readings)</td><td>results/h1b/summary/numbers.json</td></tr>
+<tr><td>H1-over</td><td>confirmatory</td><td>The H1 rule holds on LOM&#x27;s overexposure set</td><td>rung2 − detach, over_exp</td><td>bm PSNR, pooled</td><td>−1.26</td><td>0.07</td><td>−17.6×</td><td>not supported</td><td>none logged</td><td>—</td><td>3 of 12 checks meet; detach − official −0.94 (−9.7×)*</td><td>log 2026-11-24 (M5 readings)</td><td>results/overexp/summary/numbers.json</td></tr>
+<tr><td>H2b(a)</td><td>confirmatory</td><td>The identity init helps on the varying set</td><td>init main effect, ±1 (2×2)</td><td>bm PSNR, pooled</td><td>+0.61</td><td>0.12</td><td>+5.1×</td><td>confirmed</td><td>none logged</td><td>—</td><td></td><td>log 2026-11-24 (M5 readings)</td><td>results/rung2/summary_h2b/numbers.json</td></tr>
+<tr><td>H2b(b)</td><td>confirmatory</td><td>The H2 rule holds for the identity-init variant</td><td>curve-model main effect with rung2id, ±1 (2×2)</td><td>bm PSNR, pooled</td><td>+2.72</td><td>0.40</td><td>+6.8×</td><td>supported</td><td>none logged</td><td>—</td><td></td><td>log 2026-11-24 (M5 readings)</td><td>results/rung2/summary_rung2id/numbers.json</td></tr>
+<tr><td>H2 ±2</td><td>confirmatory</td><td>H2&#x27;s rule replicates at ±2 stops</td><td>rung2 − detach, ±2</td><td>bm PSNR, pooled</td><td>+4.07</td><td>0.40</td><td>+10.1×</td><td>replicates</td><td>none logged</td><td>—</td><td></td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/vexp2/summary/numbers.json</td></tr>
+<tr><td>E9 I</td><td>confirmatory</td><td>Rung 2&#x27;s advantage over detach grows with the exposure spread</td><td>(rung2 − detach)@±2 − (rung2 − detach)@±1</td><td>bm PSNR, pooled (four-arm noise)</td><td>+1.98</td><td>0.66</td><td>+3.0×</td><td>grows</td><td>grows</td><td>yes</td><td></td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/vexp2/summary/numbers.json</td></tr>
+<tr><td>H3</td><td>confirmatory</td><td>Sending the image loss into the exposures s_k changes quality</td><td>rung2att − rung2, LOM</td><td>bm PSNR, pooled</td><td>+0.08</td><td>0.05</td><td>+1.5×</td><td>no effect</td><td>none logged</td><td>—</td><td>±1: −0.01 (−0.1×)</td><td>log 2026-11-24 (M5 readings)</td><td>results/rung2/summary_h3/numbers.json</td></tr>
+<tr><td>E5</td><td>confirmatory</td><td>Applying F to luminance fixes bike&#x27;s hue without a cost</td><td>rung2idlum − rung2id</td><td>hue error (°), bike, ±1</td><td>−17.67</td><td>3.99</td><td>−4.4×</td><td>fixes at a cost</td><td>none logged</td><td>—</td><td>costs: LOM buu bm PSNR −2.24 (−9.4×); varying buu bm PSNR −1.64 (−5.8×); varying sofa bm PSNR −1.91 (−3.1×)</td><td>log 2026-11-25 (E5 readings)</td><td>results/rung2/summary_e5/numbers.json</td></tr>
+<tr><td>E5 adopt</td><td>confirmatory</td><td>E5&#x27;s adoption rule: rung2idlum replaces rung2id as M6&#x27;s base</td><td>rung2idlum − rung2id, LOM</td><td>SSIM, pooled</td><td>−0.0131</td><td>0.0020</td><td>−6.7×</td><td>not adopted</td><td>none logged</td><td>—</td><td></td><td>log 2026-11-25 (E5 readings)</td><td>results/rung2/summary_e5/numbers.json</td></tr>
+<tr><td>H4</td><td>confirmatory</td><td>Rung 3 (two zone curves, mixed per pixel) changes quality</td><td>rung3 − rung2id, LOM</td><td>bm PSNR, pooled</td><td>−3.45</td><td>0.08</td><td>−45.1×</td><td>hurts</td><td>none logged</td><td>—</td><td>±1: −3.64 (−31.2×)*</td><td>log 2026-11-26 (M6 step 1)</td><td>results/rung3/summary/numbers.json</td></tr>
+<tr><td>H4b</td><td>confirmatory</td><td>With anchored targets, letting the two curves separate changes quality</td><td>rung3b − rung3bt, LOM</td><td>bm PSNR, pooled</td><td>+0.35</td><td>0.09</td><td>+3.8×</td><td>mixed</td><td>none logged</td><td>—</td><td>harm: varying sofa bm PSNR; ±1 pooled bm −0.00 (−0.0×)</td><td>log 2026-12-02 (M6b step 1)</td><td>results/rung3b/summary/numbers.json</td></tr>
+<tr><td>H4c</td><td>confirmatory</td><td>M6&#x27;s loss comes from its zone targets&#x27; brightness allocation</td><td>interaction (rung3b − rung3bt) − (rung3 − rung2id), LOM</td><td>bm PSNR, pooled (four-arm noise)</td><td>+3.81</td><td>0.12</td><td>+31.7×</td><td>explained</td><td>explained</td><td>yes</td><td>R′ 1.10 (LOM), 1.00 (±1)</td><td>log 2026-12-02 (M6b step 1)</td><td>results/rung3b/summary/numbers.json</td></tr>
+<tr><td>E8 R1</td><td>confirmatory</td><td>rung2id&#x27;s 10k gain over rung2 closes with a 50k budget</td><td>rung2id − rung2 at 50k (Δ50)</td><td>bm PSNR, pooled (four decision scenes)</td><td>−0.064</td><td>0.087</td><td>−0.7×</td><td>closes</td><td>closes</td><td>yes</td><td>Δ10 +0.540 (+6.2×)*</td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/long50k/summary/numbers.json</td></tr>
+<tr><td>old H3</td><td>confirmatory</td><td>A fixed RGB colour basis removes the hue flips and explains most of the detach gain</td><td>Rung 0.5 2×2 (basis × curve detach), LOM</td><td>share of the bm detach gain, pooled</td><td>—</td><td>—</td><td>—</td><td>not supported</td><td>none logged</td><td>—</td><td>freezing the basis explains 10–42% (needs ≥ 75%); detaching the curve 90%</td><td>Rung0.5_diagnostics_plan.md</td><td>results/rung0/summary_rung05/numbers.json</td></tr>
+<tr><td>E7</td><td>pre-registered exploratory</td><td>A fixed ½ RGB + ½ luminance blend changes quality</td><td>rung2idmix − rung2id, LOM</td><td>bm PSNR, pooled</td><td>+0.65</td><td>0.08</td><td>+7.9×</td><td>mixed</td><td>none logged</td><td>—</td><td>harm: pooled SSIM on both sets (shrub)</td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/rung2/summary_e7/numbers.json</td></tr>
+<tr><td>E8 R1b</td><td>pre-registered exploratory</td><td>Inside the 50k runs, the 10k gap is smaller than Δ10</td><td>rung2id − rung2 at the 10k checkpoint of the 50k runs</td><td>bm PSNR, pooled (four decision scenes)</td><td>−0.189</td><td>0.149</td><td>−1.3×</td><td>smaller than Δ10</td><td>smaller than Δ10</td><td>yes</td><td></td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/long50k/summary/numbers.json</td></tr>
+<tr><td>M6 4.2</td><td>pre-registered exploratory</td><td>Bike&#x27;s hue error falls (&quot;fixes&quot;) without a bike bm PSNR cost</td><td>rung3 − rung2id, LOM</td><td>hue error (°), bike</td><td>−10.16</td><td>1.45</td><td>−7.0×</td><td>fixes at a cost</td><td>none logged</td><td>—</td><td></td><td>log 2026-11-26 (M6 step 1)</td><td>results/rung3/summary/numbers.json</td></tr>
+<tr><td>M6b 4.3</td><td>pre-registered exploratory</td><td>Bike&#x27;s hue error falls (&quot;fixes&quot;) without a bike bm PSNR cost</td><td>rung3b − rung3bt, LOM</td><td>hue error (°), bike</td><td>−0.31</td><td>2.35</td><td>−0.1×</td><td>no fix</td><td>none logged</td><td>—</td><td></td><td>log 2026-12-02 (M6b step 1)</td><td>results/rung3b/summary/numbers.json</td></tr>
+<tr><td>E7 hue</td><td>pre-registered exploratory</td><td>Bike&#x27;s hue error falls (&quot;fixes&quot;) without a bike bm PSNR cost</td><td>rung2idmix − rung2id, LOM</td><td>hue error (°), bike</td><td>−16.64</td><td>2.31</td><td>−7.2×</td><td>fixes</td><td>none logged</td><td>—</td><td></td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/rung2/summary_e7/numbers.json</td></tr>
+<tr><td>M6 4.3</td><td>pre-registered exploratory</td><td>The saturation change follows the photo-only preview&#x27;s predicted direction</td><td>validation saturation ratio, decision scenes</td><td>scenes as predicted</td><td>—</td><td>—</td><td>—</td><td>as predicted</td><td>as predicted</td><td>yes</td><td>4 of 4 scenes with a prediction</td><td>log 2026-11-27 (M6 step 3, test 5)</td><td>results/rung3/summary/numbers.json</td></tr>
+<tr><td>M6b 4.4</td><td>pre-registered exploratory</td><td>The saturation change follows the photo-only preview&#x27;s predicted direction</td><td>validation saturation ratio, decision scenes</td><td>scenes as predicted</td><td>—</td><td>—</td><td>—</td><td>as predicted</td><td>as predicted</td><td>yes</td><td>3 of 3 scenes with a prediction</td><td>log 2026-12-02 (M6b step 3)</td><td>results/rung3b/summary/numbers.json</td></tr>
+<tr><td>E7 mech</td><td>pre-registered exploratory</td><td>The saturation change follows the photo-only preview&#x27;s predicted direction</td><td>validation saturation ratio, decision scenes</td><td>scenes as predicted</td><td>—</td><td>—</td><td>—</td><td>as predicted</td><td>as predicted</td><td>yes</td><td>4 of 4 scenes</td><td>log 2026-12-03 (E7/E8/E9/V1 step 1)</td><td>results/rung2/summary_e7/numbers.json</td></tr>
+<tr><td>A3 P1</td><td>pre-registered exploratory</td><td>Per-view curves beat one curve + exposure by &lt; 0.5 dB with perfect targets</td><td>least-squares fits to the GT (deterministic)</td><td>bm PSNR gap</td><td>—</td><td>—</td><td>—</td><td>holds</td><td>holds</td><td>yes</td><td>largest +0.21 dB (buu)</td><td>log 2026-12-02 (A3 predictions)</td><td>results/oracle/summary/numbers.json</td></tr>
+<tr><td>A3 P2</td><td>pre-registered exploratory</td><td>Two zone curves gain &lt; 0.5 dB pooled with perfect targets</td><td>least-squares fits to the GT (deterministic)</td><td>bm PSNR gap</td><td>—</td><td>—</td><td>—</td><td>holds</td><td>holds</td><td>yes</td><td>pooled +0.30 dB</td><td>log 2026-12-02 (A3 predictions)</td><td>results/oracle/summary/numbers.json</td></tr>
+<tr><td>A3 P3</td><td>pre-registered exploratory</td><td>The target costs more than locality could gain, in every decision scene</td><td>least-squares fits to the GT (deterministic)</td><td>bm PSNR gap</td><td>—</td><td>—</td><td>—</td><td>holds</td><td>holds</td><td>yes</td><td>tightest chair: +1.59 against +0.62 dB</td><td>log 2026-12-02 (A3 predictions)</td><td>results/oracle/summary/numbers.json</td></tr>
+<tr><td>A3 P4</td><td>pre-registered exploratory</td><td>A luminance-only curve fits worse than RGB, in every decision scene</td><td>least-squares fits to the GT (deterministic)</td><td>bm PSNR gap</td><td>—</td><td>—</td><td>—</td><td>fails</td><td>holds</td><td>no</td><td>O-lum − O-R2 ≥ 0 in chair +0.74, bike +0.49</td><td>log 2026-12-02 (A3 predictions)</td><td>results/oracle/summary/numbers.json</td></tr>
+<tr><td>A3 P5</td><td>pre-registered exploratory</td><td>Per-channel curves gain &lt; 0.5 dB, in every decision scene</td><td>least-squares fits to the GT (deterministic)</td><td>bm PSNR gap</td><td>—</td><td>—</td><td>—</td><td>fails</td><td>holds</td><td>no</td><td>O-RGB − O-R2 ≥ 0.5 in buu +1.02, chair +5.13</td><td>log 2026-12-02 (A3 predictions)</td><td>results/oracle/summary/numbers.json</td></tr>
+<tr><td>A4 Q1</td><td>pre-registered exploratory</td><td>The shared-curve fit of the anchored enhancer target beats rung2id&#x27;s own target</td><td>Zero-DCE target, anchored (deterministic)</td><td>bm PSNR gap, pooled</td><td>—</td><td>—</td><td>—</td><td>beats</td><td>beats</td><td>yes</td><td>+0.72 dB</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary/numbers.json</td></tr>
+<tr><td>A4 Q2a</td><td>pre-registered exploratory</td><td>The shared-curve projection keeps the target&#x27;s quality (net)</td><td>Zero-DCE target, anchored (deterministic)</td><td>bm PSNR gap, pooled</td><td>—</td><td>—</td><td>—</td><td>level</td><td>level</td><td>yes</td><td>+0.21 dB</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary/numbers.json</td></tr>
+<tr><td>A4 Q2b</td><td>pre-registered exploratory</td><td>One shared curve loses little against per-view curves on the same target</td><td>Zero-DCE target, anchored (deterministic)</td><td>bm PSNR gap, pooled</td><td>—</td><td>—</td><td>—</td><td>level</td><td>level</td><td>yes</td><td>+0.01 dB</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary/numbers.json</td></tr>
+<tr><td>A4 Q3</td><td>pre-registered exploratory</td><td>Per-channel curves carry chair&#x27;s colour gain</td><td>Zero-DCE target, anchored (deterministic)</td><td>bm PSNR gap, chair</td><td>—</td><td>—</td><td>—</td><td>carries</td><td>carries</td><td>yes</td><td>+1.22 dB</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary/numbers.json</td></tr>
+<tr><td>E10 R0</td><td>pre-registered exploratory</td><td>Freezing rung2id&#x27;s own target (r2idfix) changes nothing against the evolving one</td><td>r2idfix − rung2id, LOM</td><td>bm PSNR, pooled</td><td>+0.04</td><td>0.05</td><td>+0.8×</td><td>hurts</td><td>no effect</td><td>no</td><td>harm: bike bm PSNR −0.05 (−4.1×)</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary_e10/numbers.json</td></tr>
+<tr><td>E10 R1</td><td>pre-registered exploratory</td><td>Training on the shared-curve fit of the Zero-DCE target improves on rung2id</td><td>enhfit − rung2id, LOM</td><td>bm PSNR, pooled</td><td>+1.02</td><td>0.08</td><td>+13.4×</td><td>mixed</td><td>improves</td><td>no</td><td>harm: pooled SSIM −0.0032</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary_e10/numbers.json</td></tr>
+<tr><td>E10 R1b</td><td>pre-registered exploratory</td><td>The shared-curve Zero-DCE target improves on rung2id&#x27;s own target, both fixed</td><td>enhfit − r2idfix, LOM</td><td>bm PSNR, pooled</td><td>+0.97</td><td>0.06</td><td>+16.1×</td><td>mixed</td><td>improves</td><td>no</td><td>harm: pooled SSIM −0.0040</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary_e10/numbers.json</td></tr>
+<tr><td>E10 R2</td><td>pre-registered exploratory</td><td>The shared-curve projection improves on the raw Zero-DCE output</td><td>enhfit − enhraw, LOM</td><td>bm PSNR, pooled</td><td>−0.06</td><td>0.19</td><td>−0.3×</td><td>hurts</td><td>improves</td><td>no</td><td>harm: chair bm PSNR −1.11 (−2.7×); bike bm PSNR −0.74 (−9.4×)</td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary_e10/numbers.json</td></tr>
+<tr><td>E10 R3</td><td>pre-registered exploratory</td><td>Per-channel curves on the Zero-DCE target improve on the shared curve</td><td>enhfitrgb − enhfit, LOM</td><td>bm PSNR, pooled</td><td>+0.02</td><td>0.20</td><td>+0.1×</td><td>no effect</td><td>mixed</td><td>no</td><td></td><td>log 2026-12-06 (A4/E10 step 0)</td><td>results/enhfit/summary_e10/numbers.json</td></tr>
+<tr><td>A4+ S1</td><td>pre-registered exploratory</td><td>LOM&#x27;s other enhancers beat Zero-DCE as a target</td><td>O-R2(T_a, e) − O-R2(T_a, Zero-DCE), e = IAT, LLVE, RetinexNet</td><td>bm PSNR, pooled</td><td>—</td><td>—</td><td>—</td><td>worse (all three)</td><td>worse</td><td>yes</td><td>IAT −2.90, LLVE −4.34, RetinexNet −4.85 dB</td><td>log 2026-12-07 (A4+ step 1 readings)</td><td>results/enhfit/summary_more/numbers.json</td></tr>
+<tr><td>head start</td><td>post hoc</td><td>Initialising F at the identity (rung2id) beats the cdf init on LOM</td><td>rung2id − rung2, LOM, seeds 0–2</td><td>bm PSNR, pooled</td><td>+0.435</td><td>0.070</td><td>+6.2×</td><td>init effect confirmed</td><td>none logged</td><td>—</td><td>not adopted: F never converges to the cdf one (A1: early stopping)</td><td>M2_rung2_plan.md 5.3; judged post hoc (2026-11-16)</td><td>results/rung2/summary_headstart_seeds012/numbers.json</td></tr>
+<tr><td>R2-PH</td><td>post hoc</td><td>The H1 rule at 50k with the one diverged detach run left out</td><td>rung2 − detach at 50k, buu on 2 seeds</td><td>bm PSNR, pooled (four decision scenes)</td><td>+0.288</td><td>0.186</td><td>+1.6×</td><td>11 of 12</td><td>none logged</td><td>—</td><td>rung2id: +0.200 (+0.9×)</td><td>added 2026-12-04, not pre-registered</td><td>results/long50k/summary/numbers.json</td></tr>
+<tr><td>A4+ D</td><td>post hoc</td><td>Where one enhancer&#x27;s per-view outputs drift most, one shared curve beats per-view curves against the GT</td><td>drift index D against Q2b, 5 enhancer × scene cells</td><td>—</td><td>—</td><td>—</td><td>—</td><td>observed (post hoc)</td><td>none logged</td><td>—</td><td>pattern read after the results; see the log</td><td>log 2026-12-07 (A4+ step 1 results)</td><td>results/enhfit/summary_more/numbers.json</td></tr>
+</tbody></table>
+<p class='note'>Effect and noise in the metric&#x27;s units (dB, °, or SSIM/LPIPS units); × noise = effect / seed noise; real beyond 2×. A3, A4 and A4+ are deterministic fits (no seed noise).<br>Logged prediction: only where a direction or outcome was logged before the run; otherwise &#x27;none logged&#x27; (hypotheses state their claim, not a prediction).<br>Source: each row&#x27;s numbers.json (Source column)</p>
+<table><caption><b>T3a.</b> Ablations on the rung2 (cdf-init) base</caption>
+<thead><tr><th>Change</th><th>Data</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>bm PSNR w/o shrub</th><th>Reading</th></tr></thead><tbody>
+<tr><td>no shape prior (E4)</td><td>LOM</td><td>−6.47 (−130.0×)*</td><td>−2.26 (−18.4×)*</td><td>−0.1046 (−66.3×)*</td><td>+0.0065 (+3.1×)*</td><td>−8.48 (−138.7×)*</td><td>reported only</td></tr>
+<tr><td>s_k attached to the image loss (E2, H3)</td><td>LOM</td><td>+0.08 (+1.5×)</td><td>+0.08 (+0.6×)</td><td>+0.0007 (+0.7×)</td><td>+0.0004 (+0.2×)</td><td>+0.09 (+1.4×)</td><td>no effect</td></tr>
+<tr><td>s_k attached to the image loss (E2, H3)</td><td>±1</td><td>−0.01 (−0.1×)</td><td>+0.17 (+1.9×)</td><td>+0.0004 (+0.1×)</td><td>+0.0015 (+0.2×)</td><td>−0.01 (−0.1×)</td><td>no effect</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: the summaries named in the plan</p>
+<table><caption><b>T3b.</b> Ablations on the rung2id (identity-init) base</caption>
+<thead><tr><th>Change</th><th>Data</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>bm PSNR w/o shrub</th><th>Reading</th></tr></thead><tbody>
+<tr><td>F on luminance (E5)</td><td>LOM</td><td>+0.12 (+0.7×)</td><td>−0.74 (−4.8×)*</td><td>−0.0131 (−6.7×)*</td><td>+0.0006 (+0.2×)</td><td>+0.08 (+0.4×)</td><td>fixes at a cost</td></tr>
+<tr><td>F on luminance (E5)</td><td>±1</td><td>−0.03 (−0.3×)</td><td>−0.83 (−7.2×)*</td><td>−0.0135 (−9.8×)*</td><td>−0.0046 (−2.2×)*</td><td>−0.12 (−0.9×)</td><td>fixes at a cost</td></tr>
+<tr><td>F on luminance (E5)</td><td>over_exp</td><td>−1.56 (−19.2×)*</td><td>−0.95 (−10.9×)*</td><td>−0.0107 (−5.7×)*</td><td>+0.0710 (+25.5×)*</td><td>−1.34 (−13.0×)*</td><td>exploratory</td></tr>
+<tr><td>½ RGB + ½ luminance (E7)</td><td>LOM</td><td>+0.65 (+7.9×)*</td><td>−0.19 (−1.5×)</td><td>−0.0034 (−3.5×)*</td><td>−0.0113 (−4.3×)*</td><td>+0.68 (+6.6×)*</td><td>mixed</td></tr>
+<tr><td>½ RGB + ½ luminance (E7)</td><td>±1</td><td>+0.52 (+2.2×)*</td><td>−0.18 (−2.3×)*</td><td>−0.0040 (−3.8×)*</td><td>−0.0109 (−5.0×)*</td><td>+0.51 (+1.8×)</td><td>mixed</td></tr>
+<tr><td>Rung 3: two zone curves (M6, H4)</td><td>LOM</td><td>−3.45 (−45.1×)*</td><td>−1.44 (−13.0×)*</td><td>−0.0218 (−12.8×)*</td><td>+0.0088 (+6.7×)*</td><td>−4.22 (−44.3×)*</td><td>hurts</td></tr>
+<tr><td>Rung 3: two zone curves (M6, H4)</td><td>±1</td><td>−3.64 (−31.2×)*</td><td>−1.64 (−15.6×)*</td><td>−0.0278 (−10.7×)*</td><td>+0.0182 (+5.1×)*</td><td>−4.45 (−31.5×)*</td><td>hurts</td></tr>
+<tr><td>Rung 3: two zone curves (M6)</td><td>over_exp</td><td>+0.56 (+7.4×)*</td><td>+0.56 (+7.5×)*</td><td>+0.0050 (+6.0×)*</td><td>+0.0003 (+0.3×)</td><td>+0.68 (+6.8×)*</td><td>exploratory</td></tr>
+<tr><td>anchored targets, tied curves (M6b, A)</td><td>LOM</td><td>−0.36 (−3.4×)*</td><td>−1.62 (−17.8×)*</td><td>−0.0095 (−26.0×)*</td><td>+0.0145 (+6.3×)*</td><td>−0.45 (−3.3×)*</td><td>reported</td></tr>
+<tr><td>curves free vs tied (M6b, H4b)</td><td>LOM</td><td>+0.35 (+3.8×)*</td><td>+0.82 (+13.1×)*</td><td>+0.0036 (+7.7×)*</td><td>−0.0092 (−4.2×)*</td><td>+0.44 (+3.7×)*</td><td>mixed</td></tr>
+<tr><td>Rung 3b against the base (M6b)</td><td>LOM</td><td>−0.00 (−0.1×)</td><td>−0.80 (−8.1×)*</td><td>−0.0059 (−15.1×)*</td><td>+0.0053 (+3.4×)*</td><td>−0.00 (−0.0×)</td><td>reported</td></tr>
+<tr><td>anchored targets, tied curves (M6b, A)</td><td>±1</td><td>−0.28 (−2.7×)*</td><td>−1.56 (−14.8×)*</td><td>−0.0105 (−6.5×)*</td><td>+0.0145 (+8.6×)*</td><td>−0.36 (−2.8×)*</td><td>reported</td></tr>
+<tr><td>curves free vs tied (M6b, H4b)</td><td>±1</td><td>−0.00 (−0.0×)</td><td>+0.65 (+5.8×)*</td><td>+0.0018 (+1.1×)</td><td>−0.0059 (−5.1×)*</td><td>+0.00 (+0.0×)</td><td>mixed</td></tr>
+<tr><td>Rung 3b against the base (M6b)</td><td>±1</td><td>−0.29 (−2.6×)*</td><td>−0.91 (−8.6×)*</td><td>−0.0087 (−10.1×)*</td><td>+0.0087 (+4.3×)*</td><td>−0.35 (−2.6×)*</td><td>reported</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: the summaries named in the plan</p>
+<table><caption><b>T3c.</b> Budget: 50k steps (E8; pooled = the four decision scenes, as logged)</caption>
+<thead><tr><th>Change</th><th>Data</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Reading</th></tr></thead><tbody>
+<tr><td>rung2id − rung2 at 50k (R1, Δ50)</td><td>LOM</td><td>−0.06 (−0.7×)</td><td>−0.03 (−0.6×)</td><td>+0.0024 (+1.0×)</td><td>+0.0028 (+1.2×)</td><td>closes</td></tr>
+<tr><td>rung2id − rung2 at 10k (Δ10)</td><td>LOM</td><td>+0.54 (+6.2×)*</td><td>+0.28 (+1.5×)</td><td>+0.0142 (+15.4×)*</td><td>−0.0124 (−5.1×)*</td><td>reference</td></tr>
+<tr><td>rung2 − detach at 50k (R2)</td><td>LOM</td><td>+1.93 (+0.9×)</td><td>+2.12 (+1.5×)</td><td>+0.0820 (+0.9×)</td><td>−0.0851 (−1.1×)</td><td>11 of 12</td></tr>
+<tr><td>rung2id − detach at 50k (R2)</td><td>LOM</td><td>+1.87 (+0.9×)</td><td>+2.09 (+1.5×)</td><td>+0.0843 (+0.9×)</td><td>−0.0823 (−1.0×)</td><td>11 of 12</td></tr>
+<tr><td>rung2 − detach at 50k, diverged run left out (R2-PH, post hoc)</td><td>LOM</td><td>+0.29 (+1.6×)</td><td>+0.95 (+7.0×)*</td><td>+0.0084 (+3.4×)*</td><td>−0.0205 (−8.0×)*</td><td>11 of 12</td></tr>
+<tr><td>rung2id − detach at 50k, diverged run left out (R2-PH, post hoc)</td><td>LOM</td><td>+0.20 (+0.9×)</td><td>+0.93 (+7.8×)*</td><td>+0.0128 (+5.3×)*</td><td>−0.0178 (−18.1×)*</td><td>11 of 12</td></tr>
+<tr><td>rung2: 50k − 10k (R3)</td><td>LOM</td><td>+0.44 (+5.9×)*</td><td>+0.46 (+2.9×)*</td><td>−0.0088 (−7.8×)*</td><td>−0.0214 (−7.3×)*</td><td>reported</td></tr>
+<tr><td>rung2id: 50k − 10k (R3)</td><td>LOM</td><td>−0.16 (−1.6×)</td><td>+0.16 (+1.4×)</td><td>−0.0206 (−9.6×)*</td><td>−0.0061 (−3.3×)*</td><td>reported</td></tr>
+<tr><td>detach: 50k − 10k (R3)</td><td>LOM</td><td>−1.55 (−0.8×)</td><td>−1.77 (−1.2×)</td><td>−0.0911 (−1.0×)</td><td>+0.0542 (+0.7×)</td><td>reported</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: the summaries named in the plan</p>
+<table><caption><b>T4a.</b> A3: oracle error budget (pseudo-target bm PSNR against the GT; deterministic least-squares fits)</caption>
+<thead><tr><th>Class</th><th>What</th><th>buu</th><th>chair</th><th>sofa</th><th>bike</th><th>shrub</th><th>pooled</th><th>w/o shrub</th></tr></thead><tbody>
+<tr><td>O-R2</td><td>one shared curve + exposure (Rung 2&#x27;s class)</td><td>30.66</td><td>25.35</td><td>31.82</td><td>24.11</td><td>21.03</td><td>26.59</td><td>27.98</td></tr>
+<tr><td>O-view</td><td>one curve per view</td><td>30.87</td><td>25.41</td><td>31.88</td><td>24.12</td><td>21.06</td><td>26.67</td><td>28.07</td></tr>
+<tr><td>O-R3</td><td>two zone curves (Rung 3&#x27;s class)</td><td>31.15</td><td>25.97</td><td>32.08</td><td>24.21</td><td>21.06</td><td>26.90</td><td>28.35</td></tr>
+<tr><td>O-RGB</td><td>per-channel curves</td><td>31.68</td><td>30.48</td><td>32.06</td><td>24.30</td><td>21.41</td><td>27.98</td><td>29.63</td></tr>
+<tr><td>O-lum</td><td>curve on luminance</td><td>24.81</td><td>26.09</td><td>28.46</td><td>24.60</td><td>20.77</td><td>24.95</td><td>25.99</td></tr>
+<tr><td>actual</td><td>rung2id&#x27;s own pseudo-targets</td><td>27.57</td><td>23.76</td><td>29.65</td><td>22.83</td><td>17.73</td><td>24.31</td><td>25.95</td></tr>
+</tbody></table>
+<p class='note'>Source: results/oracle/summary/numbers.json</p>
+<table><caption><b>T4b.</b> A4 and A4+: LOM&#x27;s 2D-enhancer outputs as targets through our curve classes (bm PSNR gaps in dB, deterministic; ±0.5 dB decides)</caption>
+<thead><tr><th>Enhancer</th><th>Year</th><th>Q1 (pooled)</th><th>Q2a (pooled)</th><th>Q2b (pooled)</th><th>Q3 (chair)</th><th>S1 vs Zero-DCE</th><th>Source</th></tr></thead><tbody>
+<tr><td>Zero-DCE</td><td>2020</td><td>+0.72 beats</td><td>+0.21 level</td><td>+0.01 level</td><td>+1.22 carries</td><td>—</td><td>A4</td></tr>
+<tr><td>SCI</td><td>2022</td><td>−4.00 worse</td><td>+0.40 level</td><td>+0.01 level</td><td>−1.19 does not</td><td>—</td><td>A4</td></tr>
+<tr><td>MBLLEN</td><td>2018</td><td>+0.53 beats</td><td>−0.28 level</td><td>+0.07 level</td><td>+0.84 carries</td><td>—</td><td>A4</td></tr>
+<tr><td>IAT</td><td>2022</td><td>−2.18 worse</td><td>+0.60 beats</td><td>+0.38 level</td><td>−0.43 does not</td><td>−2.90 worse</td><td>A4+ step 1</td></tr>
+<tr><td>LLVE</td><td>2021</td><td>−3.62 worse</td><td>−0.11 level</td><td>+0.00 level</td><td>+0.07 does not</td><td>−4.34 worse</td><td>A4+ step 1</td></tr>
+<tr><td>RetinexNet</td><td>2018</td><td>−4.13 worse</td><td>+1.66 beats</td><td>+0.11 level</td><td>+0.27 does not</td><td>−4.85 worse</td><td>A4+ step 1</td></tr>
+</tbody></table>
+<p class='note'>Source: results/enhfit/summary/ and summary_more/numbers.json</p>
+<table><caption><b>T4c.</b> E10: fixed targets trained into 3DGS (LOM, pooled over five scenes)</caption>
+<thead><tr><th>Reading</th><th>Comparison</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Verdict</th><th>Guess</th></tr></thead><tbody>
+<tr><td>R0</td><td>r2idfix − rung2id</td><td>+0.04 (+0.8×)</td><td>+0.02 (+0.2×)</td><td>+0.0009 (+2.3×)*</td><td>−0.0029 (−1.7×)</td><td>hurts</td><td>no effect</td></tr>
+<tr><td>R1</td><td>enhfit − rung2id</td><td>+1.02 (+13.4×)*</td><td>−0.21 (−2.0×)*</td><td>−0.0032 (−3.4×)*</td><td>−0.0315 (−10.8×)*</td><td>mixed</td><td>improves</td></tr>
+<tr><td>R1b</td><td>enhfit − r2idfix</td><td>+0.97 (+16.1×)*</td><td>−0.23 (−2.5×)*</td><td>−0.0040 (−4.2×)*</td><td>−0.0285 (−9.9×)*</td><td>mixed</td><td>improves</td></tr>
+<tr><td>R2</td><td>enhfit − enhraw</td><td>−0.06 (−0.3×)</td><td>−0.02 (−0.2×)</td><td>+0.0044 (+4.4×)*</td><td>+0.0036 (+1.3×)</td><td>hurts</td><td>improves</td></tr>
+<tr><td>R3</td><td>enhfitrgb − enhfit</td><td>+0.02 (+0.1×)</td><td>+0.07 (+0.6×)</td><td>+0.0001 (+0.1×)</td><td>+0.0042 (+1.2×)</td><td>no effect</td><td>mixed</td></tr>
+</tbody></table>
+<p class='note'>Effects are paired by seed (seeds 0–2): mean difference (× seed noise); * = beyond 2× noise (real). Noise = sqrt(mean of the two arms&#x27; seed variances). Pooled = per seed, the mean over the five scenes.<br>bm PSNR = brightness-matched PSNR (the render scaled to the GT&#x27;s mean before scoring).<br>Source: results/enhfit/summary_e10/numbers.json</p>
+<table><caption><b>T4d.</b> Bike&#x27;s hue error (degrees, saturated pixels; mean ± sd over seeds 0–2)</caption>
+<thead><tr><th>Model</th><th>LOM</th><th>±1</th></tr></thead><tbody>
+<tr><td>official</td><td>21.5 ± 1.3</td><td>16.9 ± 0.8</td></tr>
+<tr><td>detach</td><td>31.8 ± 1.9</td><td>12.3 ± 1.0</td></tr>
+<tr><td>rung2</td><td>38.5 ± 2.2</td><td>35.4 ± 0.7</td></tr>
+<tr><td>rung2id</td><td>33.6 ± 0.5</td><td>27.0 ± 5.6</td></tr>
+<tr><td>rung2idlum (E5)</td><td>9.6 ± 0.8</td><td>9.3 ± 0.9</td></tr>
+<tr><td>rung2idmix (E7)</td><td>16.9 ± 3.2</td><td>15.3 ± 3.3</td></tr>
+<tr><td>rung3 (M6)</td><td>23.4 ± 2.0</td><td>23.1 ± 2.5</td></tr>
+<tr><td>rung3b (M6b)</td><td>35.0 ± 3.2</td><td>27.8 ± 5.8</td></tr>
+<tr><td>enhfit (E10)</td><td>8.1 ± 0.2</td><td>not run</td></tr>
+</tbody></table>
+<p class='note'>Source: per-run rescore/val_summary.json, bike, seeds 0–2</p>
+<table><caption><b>index.</b> Experiments: runs and GPU-hours (from each root&#x27;s runs.csv)</caption>
+<thead><tr><th>ID</th><th>Question</th><th>Runs</th><th>GPU-h</th><th>Results</th></tr></thead><tbody>
+<tr><td>Rung 0</td><td>Diagnostics of the official curve</td><td>30</td><td>5.0 (+1 slept)</td><td>Rung0_results.md</td></tr>
+<tr><td>Rung 0.5</td><td>Colour basis × curve detach, a 2×2</td><td>30</td><td>6.1</td><td>Rung0.5_results.md</td></tr>
+<tr><td>M1</td><td>Varying-exposure set: official and detach (the H2 bar)</td><td>30</td><td>5.3</td><td>M1_vexp_results.md</td></tr>
+<tr><td>M2</td><td>Exposure-aware dark branch (detachexp)</td><td>15</td><td>2.1</td><td>Rung2_results.md</td></tr>
+<tr><td>M3</td><td>Rung 2: H1 on LOM, H2 on the varying set</td><td>45</td><td>3.5</td><td>Rung2_results.md</td></tr>
+<tr><td>M3 5.3</td><td>Head start: F initialised at the identity (rung2id), LOM</td><td>15</td><td>1.1</td><td>Rung2_results.md</td></tr>
+<tr><td>M5</td><td>H1b, H2b, H3, no prior, overexposure (E1–E4, E6)</td><td>165</td><td>15.6 (+1 slept)</td><td>M5_results.md</td></tr>
+<tr><td>E5</td><td>Colour-preserving luminance variant (rung2idlum)</td><td>45</td><td>3.3</td><td>E5_results.md</td></tr>
+<tr><td>M6</td><td>Rung 3: two zone curves (H4)</td><td>45</td><td>3.8</td><td>M6_results.md</td></tr>
+<tr><td>M6b</td><td>Rung 3b: anchored zone targets and a tied control (H4b, H4c)</td><td>75</td><td>6.2</td><td>M6b_results.md</td></tr>
+<tr><td>E7</td><td>Fixed colour half-blend (rung2idmix)</td><td>30</td><td>2.2</td><td>E7_results.md</td></tr>
+<tr><td>E8</td><td>50k-step budget</td><td>45</td><td>19.1</td><td>E8_results.md</td></tr>
+<tr><td>E9</td><td>H2 dose-response at ±2 stops</td><td>45</td><td>4.1</td><td>E9_results.md</td></tr>
+<tr><td>E10</td><td>2D-enhancer targets trained into 3DGS (future work)</td><td>60</td><td>4.2</td><td>E10_results.md</td></tr>
+<tr><td>A1</td><td>Long curve replay (identity against cdf init)</td><td>CPU</td><td>—</td><td>M5_results.md</td></tr>
+<tr><td>A2</td><td>Rung 3 long replay (10k against 50k)</td><td>CPU</td><td>—</td><td>M6_results.md</td></tr>
+<tr><td>A3</td><td>Oracle error budget</td><td>CPU</td><td>—</td><td>results/oracle/summary/tables.md</td></tr>
+<tr><td>A4</td><td>2D-enhancer targets through the shared curve</td><td>CPU</td><td>—</td><td>results/enhfit/summary/tables.md</td></tr>
+<tr><td>A4+</td><td>LOM&#x27;s other enhancers through A4 (step 1)</td><td>CPU</td><td>—</td><td>results/enhfit/summary_more/tables.md</td></tr>
+</tbody></table>
+<p class='note'>675 training runs; 94.66 GPU-hours as logged, including two sleep-interrupted runs (shown as &#x27;+n slept&#x27;, left out of the GPU-h column).</p>
+</body></html>

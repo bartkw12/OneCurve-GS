@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T1_scenes</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T1_scenes.</b> Main results per scene (mean ± sd over seeds 0–2)</caption>
+<thead><tr><th>Scene</th><th>Data</th><th>Model</th><th>bm PSNR</th><th>raw PSNR</th><th>SSIM</th><th>LPIPS</th><th>Curve params</th><th>Min/run</th></tr></thead><tbody>
+<tr><td>buu</td><td>LOM</td><td>official</td><td>26.00 ± 0.33</td><td>20.81 ± 0.21</td><td>0.9089 ± 0.0016</td><td>0.1862 ± 0.0047</td><td>255,343</td><td>12.1</td></tr>
+<tr><td>buu</td><td>LOM</td><td>detach</td><td>26.37 ± 0.25</td><td>21.56 ± 0.52</td><td>0.9039 ± 0.0045</td><td>0.2026 ± 0.0093</td><td>255,343</td><td>7.4</td></tr>
+<tr><td>buu</td><td>LOM</td><td>rung2</td><td>26.25 ± 0.20</td><td>20.02 ± 0.24</td><td>0.8968 ± 0.0026</td><td>0.1824 ± 0.0080</td><td>55</td><td>4.0</td></tr>
+<tr><td>buu</td><td>LOM</td><td>rung2id</td><td>26.89 ± 0.20</td><td>20.51 ± 0.37</td><td>0.9097 ± 0.0027</td><td>0.1575 ± 0.0036</td><td>55</td><td>4.0</td></tr>
+<tr><td>buu</td><td>±1</td><td>official</td><td>22.33 ± 0.73</td><td>22.01 ± 0.84</td><td>0.8768 ± 0.0065</td><td>0.2607 ± 0.0141</td><td>255,343</td><td>12.5</td></tr>
+<tr><td>buu</td><td>±1</td><td>detach</td><td>24.26 ± 1.51</td><td>22.81 ± 0.75</td><td>0.8807 ± 0.0135</td><td>0.2515 ± 0.0142</td><td>255,343</td><td>7.7</td></tr>
+<tr><td>buu</td><td>±1</td><td>rung2</td><td>25.53 ± 0.32</td><td>19.63 ± 0.64</td><td>0.8808 ± 0.0072</td><td>0.2053 ± 0.0214</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>±1</td><td>rung2id</td><td>25.96 ± 0.38</td><td>19.85 ± 0.76</td><td>0.8891 ± 0.0063</td><td>0.1958 ± 0.0075</td><td>55</td><td>3.9</td></tr>
+<tr><td>buu</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>buu</td><td>±2</td><td>detach</td><td>19.64 ± 0.26</td><td>17.61 ± 0.06</td><td>0.8039 ± 0.0088</td><td>0.3715 ± 0.0219</td><td>255,343</td><td>6.9</td></tr>
+<tr><td>buu</td><td>±2</td><td>rung2</td><td>24.24 ± 0.62</td><td>19.28 ± 0.45</td><td>0.8464 ± 0.0047</td><td>0.2568 ± 0.0063</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>±2</td><td>rung2id</td><td>24.78 ± 1.07</td><td>20.10 ± 0.94</td><td>0.8649 ± 0.0161</td><td>0.2245 ± 0.0301</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>official</td><td>21.60 ± 0.17</td><td>17.54 ± 0.37</td><td>0.8538 ± 0.0022</td><td>0.3025 ± 0.0104</td><td>255,343</td><td>14.2</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>detach</td><td>23.55 ± 0.27</td><td>15.39 ± 0.26</td><td>0.8423 ± 0.0022</td><td>0.2618 ± 0.0026</td><td>255,343</td><td>6.9</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>rung2</td><td>18.19 ± 0.04</td><td>17.07 ± 0.08</td><td>0.7838 ± 0.0016</td><td>0.2836 ± 0.0026</td><td>55</td><td>4.1</td></tr>
+<tr><td>buu</td><td>over_exp</td><td>rung2id</td><td>18.51 ± 0.11</td><td>17.00 ± 0.05</td><td>0.7951 ± 0.0006</td><td>0.2834 ± 0.0041</td><td>55</td><td>4.1</td></tr>
+<tr><td>chair</td><td>LOM</td><td>official</td><td>20.94 ± 0.16</td><td>17.76 ± 0.36</td><td>0.8394 ± 0.0032</td><td>0.3379 ± 0.0069</td><td>255,448</td><td>12.2</td></tr>
+<tr><td>chair</td><td>LOM</td><td>detach</td><td>23.09 ± 0.12</td><td>18.82 ± 0.03</td><td>0.8525 ± 0.0007</td><td>0.3105 ± 0.0020</td><td>255,448</td><td>7.4</td></tr>
+<tr><td>chair</td><td>LOM</td><td>rung2</td><td>23.49 ± 0.26</td><td>19.89 ± 0.33</td><td>0.8590 ± 0.0010</td><td>0.2941 ± 0.0023</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>LOM</td><td>rung2id</td><td>23.51 ± 0.22</td><td>20.01 ± 0.27</td><td>0.8691 ± 0.0012</td><td>0.2842 ± 0.0011</td><td>76</td><td>3.7</td></tr>
+<tr><td>chair</td><td>±1</td><td>official</td><td>17.82 ± 0.18</td><td>14.76 ± 0.11</td><td>0.7972 ± 0.0066</td><td>0.3967 ± 0.0132</td><td>255,448</td><td>12.3</td></tr>
+<tr><td>chair</td><td>±1</td><td>detach</td><td>19.89 ± 0.82</td><td>15.49 ± 1.38</td><td>0.8145 ± 0.0253</td><td>0.3559 ± 0.0533</td><td>255,448</td><td>7.7</td></tr>
+<tr><td>chair</td><td>±1</td><td>rung2</td><td>23.63 ± 0.33</td><td>20.03 ± 0.19</td><td>0.8520 ± 0.0009</td><td>0.2826 ± 0.0043</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>±1</td><td>rung2id</td><td>24.02 ± 0.28</td><td>20.45 ± 0.28</td><td>0.8660 ± 0.0031</td><td>0.2635 ± 0.0045</td><td>76</td><td>3.7</td></tr>
+<tr><td>chair</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>chair</td><td>±2</td><td>detach</td><td>18.55 ± 0.63</td><td>17.28 ± 0.67</td><td>0.8083 ± 0.0096</td><td>0.4057 ± 0.0263</td><td>255,448</td><td>6.6</td></tr>
+<tr><td>chair</td><td>±2</td><td>rung2</td><td>23.82 ± 0.31</td><td>20.80 ± 0.23</td><td>0.8469 ± 0.0047</td><td>0.2988 ± 0.0076</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>±2</td><td>rung2id</td><td>24.29 ± 0.09</td><td>21.34 ± 0.08</td><td>0.8610 ± 0.0017</td><td>0.2695 ± 0.0040</td><td>76</td><td>3.9</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>official</td><td>21.24 ± 0.33</td><td>21.85 ± 0.30</td><td>0.8406 ± 0.0006</td><td>0.2249 ± 0.0029</td><td>255,448</td><td>9.8</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>detach</td><td>19.10 ± 0.17</td><td>19.82 ± 0.17</td><td>0.8092 ± 0.0012</td><td>0.2358 ± 0.0012</td><td>255,448</td><td>7.1</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>rung2</td><td>18.71 ± 0.07</td><td>19.28 ± 0.05</td><td>0.8048 ± 0.0007</td><td>0.2432 ± 0.0015</td><td>76</td><td>4.3</td></tr>
+<tr><td>chair</td><td>over_exp</td><td>rung2id</td><td>18.97 ± 0.08</td><td>19.51 ± 0.10</td><td>0.8103 ± 0.0002</td><td>0.2360 ± 0.0023</td><td>76</td><td>4.3</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>official</td><td>25.22 ± 0.46</td><td>23.22 ± 0.58</td><td>0.8994 ± 0.0077</td><td>0.2757 ± 0.0098</td><td>255,378</td><td>10.9</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>detach</td><td>27.41 ± 0.40</td><td>23.47 ± 0.29</td><td>0.9042 ± 0.0044</td><td>0.2599 ± 0.0057</td><td>255,378</td><td>7.2</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>rung2</td><td>27.03 ± 0.27</td><td>23.13 ± 0.40</td><td>0.9040 ± 0.0021</td><td>0.2509 ± 0.0082</td><td>62</td><td>3.9</td></tr>
+<tr><td>sofa</td><td>LOM</td><td>rung2id</td><td>28.28 ± 0.40</td><td>23.77 ± 0.07</td><td>0.9130 ± 0.0033</td><td>0.2325 ± 0.0058</td><td>62</td><td>3.7</td></tr>
+<tr><td>sofa</td><td>±1</td><td>official</td><td>20.04 ± 0.50</td><td>18.77 ± 0.85</td><td>0.8534 ± 0.0111</td><td>0.3753 ± 0.0201</td><td>255,378</td><td>11.4</td></tr>
+<tr><td>sofa</td><td>±1</td><td>detach</td><td>23.84 ± 1.11</td><td>21.67 ± 2.59</td><td>0.8841 ± 0.0132</td><td>0.2997 ± 0.0235</td><td>255,378</td><td>7.4</td></tr>
+<tr><td>sofa</td><td>±1</td><td>rung2</td><td>26.79 ± 0.18</td><td>23.03 ± 0.28</td><td>0.8936 ± 0.0010</td><td>0.2559 ± 0.0076</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>±1</td><td>rung2id</td><td>28.66 ± 0.70</td><td>24.05 ± 0.20</td><td>0.9083 ± 0.0003</td><td>0.2214 ± 0.0117</td><td>62</td><td>3.6</td></tr>
+<tr><td>sofa</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>sofa</td><td>±2</td><td>detach</td><td>17.81 ± 1.39</td><td>13.31 ± 0.22</td><td>0.7014 ± 0.0440</td><td>0.4495 ± 0.0611</td><td>255,378</td><td>6.6</td></tr>
+<tr><td>sofa</td><td>±2</td><td>rung2</td><td>25.10 ± 1.57</td><td>22.83 ± 0.58</td><td>0.8756 ± 0.0109</td><td>0.2927 ± 0.0328</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>±2</td><td>rung2id</td><td>26.78 ± 0.38</td><td>23.93 ± 0.88</td><td>0.8897 ± 0.0052</td><td>0.2474 ± 0.0212</td><td>62</td><td>3.8</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>official</td><td>20.33 ± 0.06</td><td>20.63 ± 0.07</td><td>0.8713 ± 0.0048</td><td>0.2099 ± 0.0099</td><td>255,378</td><td>9.3</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>detach</td><td>18.37 ± 0.15</td><td>19.17 ± 0.14</td><td>0.8530 ± 0.0016</td><td>0.2131 ± 0.0012</td><td>255,378</td><td>6.8</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>rung2</td><td>18.02 ± 0.03</td><td>18.67 ± 0.05</td><td>0.8397 ± 0.0012</td><td>0.2237 ± 0.0037</td><td>62</td><td>4.0</td></tr>
+<tr><td>sofa</td><td>over_exp</td><td>rung2id</td><td>17.85 ± 0.13</td><td>18.51 ± 0.10</td><td>0.8385 ± 0.0026</td><td>0.2264 ± 0.0016</td><td>62</td><td>4.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>official</td><td>19.45 ± 0.13</td><td>18.42 ± 0.45</td><td>0.7520 ± 0.0043</td><td>0.4089 ± 0.0206</td><td>255,413</td><td>14.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>detach</td><td>21.31 ± 0.05</td><td>16.02 ± 0.10</td><td>0.7637 ± 0.0040</td><td>0.2910 ± 0.0069</td><td>255,413</td><td>8.1</td></tr>
+<tr><td>bike</td><td>LOM</td><td>rung2</td><td>21.16 ± 0.03</td><td>16.35 ± 0.04</td><td>0.7633 ± 0.0041</td><td>0.2986 ± 0.0040</td><td>69</td><td>4.8</td></tr>
+<tr><td>bike</td><td>LOM</td><td>rung2id</td><td>21.41 ± 0.00</td><td>16.21 ± 0.03</td><td>0.7882 ± 0.0016</td><td>0.3021 ± 0.0059</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>±1</td><td>official</td><td>19.24 ± 0.15</td><td>15.48 ± 0.93</td><td>0.7421 ± 0.0064</td><td>0.4027 ± 0.0111</td><td>255,413</td><td>15.0</td></tr>
+<tr><td>bike</td><td>±1</td><td>detach</td><td>20.42 ± 0.35</td><td>14.55 ± 1.18</td><td>0.7448 ± 0.0216</td><td>0.3288 ± 0.0120</td><td>255,413</td><td>8.3</td></tr>
+<tr><td>bike</td><td>±1</td><td>rung2</td><td>21.23 ± 0.04</td><td>16.48 ± 0.09</td><td>0.7537 ± 0.0075</td><td>0.2876 ± 0.0062</td><td>69</td><td>4.9</td></tr>
+<tr><td>bike</td><td>±1</td><td>rung2id</td><td>21.55 ± 0.03</td><td>16.39 ± 0.07</td><td>0.7846 ± 0.0015</td><td>0.2795 ± 0.0025</td><td>69</td><td>4.5</td></tr>
+<tr><td>bike</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>bike</td><td>±2</td><td>detach</td><td>19.56 ± 0.90</td><td>18.33 ± 1.32</td><td>0.7840 ± 0.0155</td><td>0.3332 ± 0.0184</td><td>255,413</td><td>7.4</td></tr>
+<tr><td>bike</td><td>±2</td><td>rung2</td><td>20.92 ± 0.12</td><td>17.41 ± 0.32</td><td>0.7487 ± 0.0102</td><td>0.2774 ± 0.0102</td><td>69</td><td>4.7</td></tr>
+<tr><td>bike</td><td>±2</td><td>rung2id</td><td>21.68 ± 0.15</td><td>17.16 ± 0.08</td><td>0.7851 ± 0.0035</td><td>0.2640 ± 0.0065</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>official</td><td>24.84 ± 0.09</td><td>24.78 ± 0.02</td><td>0.8573 ± 0.0010</td><td>0.1916 ± 0.0052</td><td>255,413</td><td>9.4</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>detach</td><td>21.04 ± 0.15</td><td>21.43 ± 0.12</td><td>0.8294 ± 0.0013</td><td>0.1956 ± 0.0096</td><td>255,413</td><td>7.4</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>rung2</td><td>20.90 ± 0.17</td><td>21.33 ± 0.17</td><td>0.8284 ± 0.0036</td><td>0.2007 ± 0.0047</td><td>69</td><td>4.6</td></tr>
+<tr><td>bike</td><td>over_exp</td><td>rung2id</td><td>20.83 ± 0.18</td><td>21.28 ± 0.17</td><td>0.8285 ± 0.0030</td><td>0.1964 ± 0.0030</td><td>69</td><td>4.6</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>official</td><td>18.37 ± 0.99</td><td>12.13 ± 1.13</td><td>0.6161 ± 0.0203</td><td>0.2632 ± 0.0047</td><td>255,383</td><td>13.8</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>detach</td><td>18.06 ± 0.50</td><td>11.76 ± 0.66</td><td>0.5967 ± 0.0043</td><td>0.2877 ± 0.0525</td><td>255,383</td><td>9.1</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>rung2</td><td>18.22 ± 0.03</td><td>11.91 ± 0.03</td><td>0.5891 ± 0.0014</td><td>0.3375 ± 0.0022</td><td>63</td><td>6.6</td></tr>
+<tr><td>shrub</td><td>LOM</td><td>rung2id</td><td>18.24 ± 0.01</td><td>11.95 ± 0.03</td><td>0.5875 ± 0.0011</td><td>0.3409 ± 0.0013</td><td>63</td><td>6.5</td></tr>
+<tr><td>shrub</td><td>±1</td><td>official</td><td>17.13 ± 0.61</td><td>10.74 ± 0.68</td><td>0.5727 ± 0.0054</td><td>0.3231 ± 0.0685</td><td>255,383</td><td>14.6</td></tr>
+<tr><td>shrub</td><td>±1</td><td>detach</td><td>16.71 ± 0.03</td><td>9.83 ± 0.19</td><td>0.5496 ± 0.0007</td><td>0.2959 ± 0.0017</td><td>255,383</td><td>9.5</td></tr>
+<tr><td>shrub</td><td>±1</td><td>rung2</td><td>18.39 ± 0.02</td><td>12.07 ± 0.04</td><td>0.5941 ± 0.0007</td><td>0.3468 ± 0.0010</td><td>63</td><td>6.9</td></tr>
+<tr><td>shrub</td><td>±1</td><td>rung2id</td><td>18.38 ± 0.02</td><td>12.11 ± 0.03</td><td>0.5926 ± 0.0016</td><td>0.3512 ± 0.0014</td><td>63</td><td>6.3</td></tr>
+<tr><td>shrub</td><td>±2</td><td>official</td><td>not run</td><td>not run</td><td>not run</td><td>not run</td><td>—</td><td>—</td></tr>
+<tr><td>shrub</td><td>±2</td><td>detach</td><td>17.04 ± 0.16</td><td>12.39 ± 0.57</td><td>0.5809 ± 0.0095</td><td>0.3176 ± 0.0073</td><td>255,383</td><td>8.6</td></tr>
+<tr><td>shrub</td><td>±2</td><td>rung2</td><td>18.89 ± 0.03</td><td>12.61 ± 0.04</td><td>0.6030 ± 0.0018</td><td>0.3082 ± 0.0030</td><td>63</td><td>6.5</td></tr>
+<tr><td>shrub</td><td>±2</td><td>rung2id</td><td>18.85 ± 0.02</td><td>12.67 ± 0.03</td><td>0.6034 ± 0.0010</td><td>0.3155 ± 0.0021</td><td>63</td><td>6.4</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>official</td><td>20.44 ± 0.03</td><td>15.83 ± 0.04</td><td>0.7781 ± 0.0016</td><td>0.1750 ± 0.0014</td><td>255,383</td><td>12.9</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>detach</td><td>21.67 ± 0.02</td><td>16.64 ± 0.04</td><td>0.7987 ± 0.0013</td><td>0.1566 ± 0.0008</td><td>255,383</td><td>11.1</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>rung2</td><td>21.59 ± 0.10</td><td>16.58 ± 0.11</td><td>0.7980 ± 0.0023</td><td>0.1577 ± 0.0008</td><td>63</td><td>8.5</td></tr>
+<tr><td>shrub</td><td>over_exp</td><td>rung2id</td><td>21.58 ± 0.03</td><td>16.57 ± 0.10</td><td>0.7969 ± 0.0015</td><td>0.1580 ± 0.0002</td><td>63</td><td>8.5</td></tr>
+</tbody></table>
+<p class='note'>Source: per-run rescore/val_summary.json (seeds 0–2), via rung2_ablation.load_arm; checked against the summaries</p>
+</body></html>

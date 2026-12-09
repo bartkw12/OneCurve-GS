@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T4a</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 2em; }
+table { border-collapse: collapse; margin: 1.5em 0 0.4em 0; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.4em; }
+thead tr { border-top: 1.5pt solid #000; border-bottom: 0.75pt solid #000; }
+tbody tr:last-child { border-bottom: 1.5pt solid #000; }
+th, td { padding: 2pt 6pt; text-align: left; vertical-align: top; }
+p.note { font-size: 9pt; color: #333; margin-top: 0.2em; }
+</style></head><body>
+<table><caption><b>T4a.</b> A3: oracle error budget (pseudo-target bm PSNR against the GT; deterministic least-squares fits)</caption>
+<thead><tr><th>Class</th><th>What</th><th>buu</th><th>chair</th><th>sofa</th><th>bike</th><th>shrub</th><th>pooled</th><th>w/o shrub</th></tr></thead><tbody>
+<tr><td>O-R2</td><td>one shared curve + exposure (Rung 2&#x27;s class)</td><td>30.66</td><td>25.35</td><td>31.82</td><td>24.11</td><td>21.03</td><td>26.59</td><td>27.98</td></tr>
+<tr><td>O-view</td><td>one curve per view</td><td>30.87</td><td>25.41</td><td>31.88</td><td>24.12</td><td>21.06</td><td>26.67</td><td>28.07</td></tr>
+<tr><td>O-R3</td><td>two zone curves (Rung 3&#x27;s class)</td><td>31.15</td><td>25.97</td><td>32.08</td><td>24.21</td><td>21.06</td><td>26.90</td><td>28.35</td></tr>
+<tr><td>O-RGB</td><td>per-channel curves</td><td>31.68</td><td>30.48</td><td>32.06</td><td>24.30</td><td>21.41</td><td>27.98</td><td>29.63</td></tr>
+<tr><td>O-lum</td><td>curve on luminance</td><td>24.81</td><td>26.09</td><td>28.46</td><td>24.60</td><td>20.77</td><td>24.95</td><td>25.99</td></tr>
+<tr><td>actual</td><td>rung2id&#x27;s own pseudo-targets</td><td>27.57</td><td>23.76</td><td>29.65</td><td>22.83</td><td>17.73</td><td>24.31</td><td>25.95</td></tr>
+</tbody></table>
+<p class='note'>Source: results/oracle/summary/numbers.json</p>
+</body></html>
