@@ -30,7 +30,7 @@ In all: 675 training runs, 94.7 GPU-hours.
 | `stats/val_step*.json`, `train_step*.json` | yes | the trainer's own evaluations (`val_step9999.json` is the final 10k one) |
 | `rescore/val_summary.json`, `val_metrics.csv`, `pseudo_targets.csv`, `consistency.csv` | yes | the re-score against the shared reference depth: the numbers every table uses |
 | `diagnostics/*.csv`, `rung2_state.json`, `timing.json` | yes | curve, exposure, loss and consistency measurements; Rung 2's learned F, s and γ |
-| `ckpts/ckpt_9999.pt` | no | the trained Gaussians. The seed-0 checkpoints of the four main models are in the [`v2.0` release](../../../../releases/tag/v2.0) |
+| `ckpts/ckpt_9999.pt` | no | the trained Gaussians. The seed-0 checkpoints of the four main models are in the [`v2.0` release](../../../../releases/tag/v2.0); [`download_pretrained.py`](../examples/download_pretrained.py) puts them here |
 | `renders/`, `renders_depth/`, `videos/`, `tb/`, `diagnostics/*.npz`, `*.png` | no | images, curve snapshots and TensorBoard logs, on the original PC only |
 
 ## Protected outputs
