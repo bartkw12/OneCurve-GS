@@ -1,3 +1,6 @@
+> [!NOTE]
+> This is the upstream Luminance-GS code's own README. This repository is **OneCurve-GS**, built on that code. Start at the [top-level README](../README.md); the changed files are listed in [NOTICE](../NOTICE).
+
 <br/>
 
 ***"The straight line belongs to men, the curved line belongs to God"
