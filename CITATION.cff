@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code or its results, please cite it as below, and also cite Luminance-GS, on whose code it is built,
+  and the LOM dataset (see "references").
+title: "OneCurve-GS: one shared tone curve and a per-view exposure for low-light 3D Gaussian Splatting"
+type: software
+authors:
+  - family-names: Kowal
+    given-names: Bart
+    affiliation: McMaster University
+version: "2.0"
+date-released: "2026-12-07"
+license: Apache-2.0
+keywords:
+  - 3D Gaussian Splatting
+  - low-light enhancement
+  - novel view synthesis
+  - tone curve
+  - exposure
+  - pre-registration
+references:
+  - type: conference-paper
+    title: "Luminance-GS: Adapting 3D Gaussian Splatting to Challenging Lighting Conditions with View-Adaptive Curve Adjustment"
+    authors:
+      - family-names: Cui
+        given-names: Ziteng
+      - family-names: Chu
+        given-names: Xuangeng
+      - family-names: Harada
+        given-names: Tatsuya
+    collection-title: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2025
+    url: "https://github.com/cuiziteng/Luminance-GS"
+  - type: conference-paper
+    title: "Aleth-NeRF: Illumination Adaptive NeRF with Concealing Field Assumption"
+    authors:
+      - family-names: Cui
+        given-names: Ziteng
+      - family-names: Gu
+        given-names: Lin
+      - family-names: Sun
+        given-names: Xiao
+      - family-names: Ma
+        given-names: Xianzheng
+      - family-names: Qiao
+        given-names: Yu
+      - family-names: Harada
+        given-names: Tatsuya
+    collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+    year: 2024
+    url: "https://github.com/cuiziteng/Aleth-NeRF"
+  - type: software
+    title: "gsplat"
+    authors:
+      - name: "the nerfstudio team"
+    version: "1.0.0"
+    url: "https://github.com/nerfstudio-project/gsplat"
