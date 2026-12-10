@@ -1,0 +1,26 @@
+OneCurve-GS
+Copyright 2026 Bart Kowal
+
+This product includes software from Luminance-GS (Ziteng Cui, Xuangeng Chu and Tatsuya Harada, CVPR 2025;
+https://github.com/cuiziteng/Luminance-GS), licensed under the Apache License, Version 2.0. Luminance-GS in turn
+builds on gsplat (https://github.com/nerfstudio-project/gsplat), also licensed under the Apache License, Version 2.0.
+The code under Luminance-GS/ comes from that repository; LICENSE (a copy of Luminance-GS/LICENSE) applies to all of it
+and to this project's own files.
+
+Files from the upstream repository that this project modified:
+  Luminance-GS/examples/simple_trainer_ours.py   new options, each behind a command-line flag whose default reproduces
+                                                 the official code (seeds, detaching, diagnostics, the Rung 2 and
+                                                 Rung 3 curve models, the exposure-aware dark branch, re-scoring)
+  Luminance-GS/examples/losses.py                an optional return_parts argument for the diagnostics; the default
+                                                 is unchanged
+  README.md                                      replaced by this project's README; the upstream README is kept in
+                                                 docs/upstream_README.md
+  Luminance-GS/README.md                         a two-line pointer to this project's README added at the top
+
+Every other upstream file is unchanged. The files this project added (for example Luminance-GS/examples/rung2.py,
+rung3.py, diagnostics.py, paths.py and the analysis scripts, and everything under docs/, environment/ and
+Luminance-GS/results/) are this project's own. The git history holds every change: tag v1.0 is the unmodified upstream
+code with the reproduction results, and tag v2.0 is the state in which every experiment was run (frozen 2026-12-07).
+
+The LOM dataset (Ziteng Cui et al., Aleth-NeRF, AAAI 2024; https://github.com/cuiziteng/Aleth-NeRF) is not included.
+Download it from the Aleth-NeRF repository and cite it as that repository asks.
