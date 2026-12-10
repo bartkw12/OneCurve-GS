@@ -3129,3 +3129,65 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
     - push, then look at the page on GitHub: WebP animation, maths, the light/dark pictures, `CITATION.cff` validity;
     - optionally rename the repository, set the About text and topics, and upload `docs/assets/brand/onecurve-gs_social_1280x640.png` as the social preview.
   - **Step 8:** the `v2.0` Release (its link 404s until then) and the backup.
+
+### 2026-12-10: M7 step 8: the `v2.0` Release staged and checked from a fresh clone; the backup set hashed
+
+- **Rung / type:** M7 · setup (release and backup). No training: about 1 min of GPU for re-scoring.
+  - Two new stdlib scripts; no existing code changed.
+  - Bart committed step 7a before this step (HEAD `a003979`).
+- **Why:** plan 7.4, step 8. The repository goes public with the 20 seed-0 checkpoints, and what GitHub does not hold needs a second copy before the report.
+- **Pre-checks (measured):**
+  - **The 20 files:** `ckpt_9999.pt` of official (`rung0/<scene>_baseline_seed0`), `detach`, `rung2` and `rung2id` × 5 scenes. 1,311,202,876 bytes in all, 8.4–220.9 MiB each.
+  - **Contents:** each holds only `step` (9999) and `splats`, 8 float32 tensors.
+    - A regex over each `data.pkl` finds no path, drive or name strings.
+    - Each Gaussian count equals the run's recorded `num_GS`.
+    - `torch.load(..., weights_only=True)` loads them in torch 1.13.1.
+  - **This PC:** no `gh` CLI. No external drive attached: all six drive letters are internal SATA or NVMe disks.
+- **What was done:**
+  - **`examples/download_pretrained.py`** (new; sha256 `7730a5e40afd8f4b`).
+    - Its `CKPTS` table pins the 20 sizes and sha256s.
+    - A download goes to `.part` and is moved to `<run>/ckpts/ckpt_9999.pt` only if both match. A different file in place is replaced only with `--force`.
+    - Modes: `--list`, `--verify`, `--check_release` (into memory, writes nothing), `--base_url` and `--stage` (maintainer).
+    - Source: `github.com/bartkw12/Research-Project-Luminance-GS/releases/download/v2.0/`. GitHub redirects the URL if the repository is renamed.
+  - **Staged** with `--stage ../../release_assets/v2.0`: the 20 renamed copies `<scene>_<variant>_seed0.pt` and `SHA256SUMS.txt` (21 files, 1,311,204,630 bytes). The folder is git-ignored (new `.gitignore` line).
+  - **`docs/release_notes_v2.0.md`:** the Release text, covering:
+    - the models and where each goes;
+    - download, by script and by hand, the check and the viewer;
+    - seed-0 scores from each run's `rescore/val_summary.json`;
+    - what a file holds and `weights_only`;
+    - the LOM citation and the licence.
+  - **`examples/backup_untracked.py`** (new; sha256 `7a9844efa493b765`).
+    - **`--manifest`:** every file in `git ls-files --others`, except older checkpoints (the highest step per `ckpts/` folder is kept), caches and `release_assets/`.
+    - **`--copy DEST`:** a `git bundle --all`, then the files under `DEST/files/`, hashed on the way. It stops if the listing no longer matches the manifest.
+    - **`--verify DEST`:** re-reads every file and writes `verify_<time>.txt`.
+  - **Manifest made:** `archive/backup_manifest.csv` and `.json` (local), at HEAD `a003979`, in 18.6 min (58 MB/s on `I:`).
+    - **In it:** 34,191 files, 65.11 GB: final checkpoints 53.82 GB (751 files), videos 2.47 GB, the other run files (diagnostics, renders, logs), data 0.30 GB, `archive/`, `examples_e8/`, `wei_drafts/` and the proposal PDF.
+    - **Left out:** 738 older checkpoints (51.94 GB), 47 cache files, and `release_assets/` (1.31 GB).
+  - **Docs:** README Quick start 5 (the script and the check); the IMPORTANT note (`main` adds two stdlib utilities); the repository map; the `results/README.md` row; CLAUDE.md's repository map.
+- **Checks (measured):**
+  - **On this PC:** `--verify` gives 20 ok, so the table has no typing error. `--stage` re-hashed every copy.
+  - **Fresh clone** (scratchpad, HEAD `a003979` plus the script, data linked), with `--base_url file:///…/release_assets/v2.0/`:
+    - **Downloads:** 4 files, then all 20, placed. A repeat skips them, `--verify` passes, and no `.part` is left.
+    - **`--check_release --all`:** `SHA256SUMS.txt` equals the table, and 20 of 20 files match.
+    - **`render_3d.py --score` on all 20 runs:** PASS, with |Δ PSNR| = |Δ bm PSNR| = 0 against each run's tracked `rescore/val_summary.json`.
+    - **Failure paths:**
+      - a changed file in place: `--verify` says DIFFERENT (exit 1); a download is refused without `--force` and replaces the file with it;
+      - a corrupted mirror: FAIL, and nothing placed;
+      - an unreachable URL: three tries, exit 1, nothing left behind.
+    - **My slip:** the first corrupted-mirror test wrote 0x5A at byte 1000, which was already `Z` (torch's zip padding). The file was unchanged, and the test passed. Redone with a bit flip, it fails as it should.
+  - **Backup** (`--only Luminance-GS/data/LOM_vexp/`, into the scratchpad, system Python 3.14):
+    - **Happy path:** the bundle is 296 MB with 15 refs and verifies; 403 files copied; `--verify` PASS; a re-copy skips all 403.
+    - **Failures caught:** a flipped byte and a deleted file give FAIL with both named; a new untracked file makes `--copy` refuse; a destination inside the repository is refused.
+    - **Restore:** `git clone` of the bundle gives HEAD `a003979`, tags `v1.0` and `v2.0`, and all four branches.
+  - **Cleanup:** the test folders were deleted, the clone's data junction first. The real `data/` still holds 3,200 files.
+- **Reproduce:** branch `main`, HEAD `a003979` plus the uncommitted changes above. From `examples/`: `python download_pretrained.py --stage ../../release_assets/v2.0`; `python backup_untracked.py --manifest`.
+- **Takeaway:** the Release is ready, and checked end to end: its 20 files reproduce every recorded seed-0 score exactly in a fresh clone. The backup set is defined and hashed; the copy waits for a destination.
+- **Next (Bart):**
+  - **The Release:**
+    - commit and push;
+    - publish it on GitHub: tag `v2.0`, the notes' title, the text from line 3, and the 21 files;
+    - then `python download_pretrained.py --check_release --all` (a 1.3 GB download).
+  - **The backup:**
+    - choose a destination, ideally an external drive (`G:` and `H:` are internal);
+    - `--copy DEST` (with `--force` if it lists only the newly committed files as removed), then `--verify DEST`;
+    - *estimated* 35–45 min in all (copy about 20 min at `I:`'s read speed, verify 15–20 min), so on Bart's go-ahead.
