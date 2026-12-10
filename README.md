@@ -229,12 +229,23 @@ python run_rung0.py --root ../results/my_runs --variants rung2id detach --scenes
 python rescore_runs.py --root ../results/my_runs --ref_root ../results/rung0
 ```
 
-The re-score needs the scene's reference run, `results/rung0/<scene>_baseline_seed0`, with its checkpoint (see 5).
+The re-score needs the scene's reference run, `results/rung0/<scene>_baseline_seed0`, with its checkpoint (`download_pretrained.py --models official`; see 5).
 
 **5. Pre-trained models.**
-- **What:** the 20 seed-0 checkpoints of the four main models (official, `detach`, `rung2` and `rung2id`, five scenes each) are attached to the [`v2.0` release](../../releases/tag/v2.0), with their sha256.
-- **Where they go:** put each in its run folder, for example `Luminance-GS/results/rung2/bike_rung2id_seed0/ckpts/ckpt_9999.pt`. The run's `cfg.json` and scores are already in the repository.
+- **What:** the 20 seed-0 checkpoints of the four main models (official, `detach`, `rung2` and `rung2id`, five scenes each; 1.31 GB in all), attached to the [`v2.0` release](../../releases/tag/v2.0).
+- **How:** [`download_pretrained.py`](Luminance-GS/examples/download_pretrained.py) uses only the standard library. It fetches the files, checks each one's size and sha256, and puts it in its run folder, next to the `cfg.json` and scores already in the repository.
+
+```bash
+python download_pretrained.py --list                          # what is available, and what is in place
+python download_pretrained.py --scenes bike --models rung2id  # 47 MiB: enough for the viewer above
+python download_pretrained.py --all                           # all 20
+python render_3d.py --score ../results/rung2/bike_rung2id_seed0 --out ../results/pretrained_check
+# re-renders the test views: PASS = within 0.001 dB of the run's recorded score
+```
+
 - **Then:** the viewer above and [`render_3d.py`](Luminance-GS/examples/render_3d.py) (renders, scores and fly-throughs) work without training.
+- **Checked:** all 20 files, placed this way in a fresh clone, re-score to exactly their recorded values.
+- **More:** the release notes ([`docs/release_notes_v2.0.md`](docs/release_notes_v2.0.md)) list each checkpoint's seed-0 scores, what a file holds, and how to place the files by hand.
 
 ## Reproduce every experiment
 
@@ -272,7 +283,10 @@ Every experiment's runs, GPU-hours and results document come from each root's `r
 - **Final tables:** `python final_tables.py --out ../results/final_tables_check` rebuilds them all from the runs and checks them against every summary. A fresh clone reproduces them byte for byte.
 
 > [!IMPORTANT]
-> The results were produced by the code at tag [`v2.0`](../../tree/v2.0), frozen on 2026-12-07. Since then, `main` has added only documentation, the final tables and figures, and [`paths.py`](Luminance-GS/examples/paths.py). That last file lets the analysis read the runs' recorded Windows paths in any clone, and it leaves behaviour on the original PC unchanged (checked on all 4,189 recorded paths).
+> The results were produced by the code at tag [`v2.0`](../../tree/v2.0), frozen on 2026-12-07. Since then, `main` has added only:
+> - documentation, and the final tables and figures;
+> - two stdlib utilities that train nothing: [`download_pretrained.py`](Luminance-GS/examples/download_pretrained.py) and [`backup_untracked.py`](Luminance-GS/examples/backup_untracked.py), the author's backup;
+> - [`paths.py`](Luminance-GS/examples/paths.py), which lets the analysis read the runs' recorded Windows paths in any clone. It leaves behaviour on the original PC unchanged (checked on all 4,189 recorded paths).
 
 ## Repository map
 
@@ -289,6 +303,7 @@ Luminance-GS/             the official Luminance-GS code base (gsplat 1.0.0 + th
     run_rung0.py, rescore_runs.py, build_vexp.py         batches, re-scoring, the varying-exposure sets
     rung2_analyze.py, rung2_ablation.py, final_tables.py analysis, with built-in checks and self-tests
     render_3d.py, final_figures.py, readme_media.py      renders, figures, README media
+    download_pretrained.py    the v2.0 release's checkpoints, checked and put in their run folders
     protected.py, paths.py    finished outputs that no script may overwrite; recorded paths in any clone
   Implementation_guides/  every plan (pre-registered readings) and results document; start at its README
   results/                every run's config, scores and diagnostics, and every summary (see its README)
