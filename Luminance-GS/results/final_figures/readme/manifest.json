@@ -36,10 +36,10 @@
   }
  },
  "imports_unchanged": {
-  "render_3d.py": "a40e37e165bd34a7",
-  "final_figures.py": "4f71b9e889a2f522"
+  "render_3d.py": "110920a4e1aefce5",
+  "final_figures.py": "d072a5717effda40"
  },
- "script_sha256_16": "54efce2b6e98f283",
+ "script_sha256_16": "f46450fff548fcea",
  "compare": {
   "source": "Luminance-GS/results/final_figures/videos/bike/bike_compare_P1.mp4",
   "source_sha256": "699c0bb4e41163240e5869856534dc2eb30e011b61acbf97a9bf32325166f0bf",
@@ -65,6 +65,31 @@
    "docs/assets/viewer_bike.mp4": {
     "bytes": 2628586,
     "sha256": "3626ef5fab98b03786b3392567d16781ea6e5d242ddfff20cd136c37bdedc685"
+   }
+  }
+ },
+ "figures": {
+  "curves_sources": {
+   "vexp/bike_baseline_seed0": "fe82c81047ae69a52eac5b3f6516f9095e32f55591c84cc93529237e8b516c6e",
+   "vexp/bike_rung2id_seed0": "4f75a229b02bb2c1f23d3b6d326de7b08abfa26634bfaaae0be8d314fb249098"
+  },
+  "gains": "Luminance-GS/results/vexp/dataset/gains.json",
+  "outputs": {
+   "docs/assets/method_light.svg": {
+    "bytes": 85887,
+    "sha256": "cf7f24c70a1991812e5282a1872933a9bce12a5f1096d6821dc1f5bedcfc2b03"
+   },
+   "docs/assets/curves_bike_light.svg": {
+    "bytes": 139281,
+    "sha256": "c179e6f3c0676a1dd6c73e290867bfe3d9938c22f96b4ddd07531c46da24ecc0"
+   },
+   "docs/assets/method_dark.svg": {
+    "bytes": 85887,
+    "sha256": "35cd6dedc9a80ff3360b9fbe24eb34fcfccfd42e47d01d8a30ef03a6f1a074c9"
+   },
+   "docs/assets/curves_bike_dark.svg": {
+    "bytes": 139245,
+    "sha256": "0b33010524004792d7795eaf975f1bb9895632a7b004bfca68ec5f4f4a772802"
    }
   }
  }
