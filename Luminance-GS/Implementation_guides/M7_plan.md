@@ -53,6 +53,17 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - **New figures:** `method_*.svg` and `curves_bike_*.svg`.
   - **Files:** `LICENSE`, `NOTICE` and the two header comments; `CITATION.cff`; `docs/upstream_README.md`, `ai_assisted_workflow.md`; `Implementation_guides/README.md`, `A3_results.md`, `A4plus_results.md`; `results/README.md`; the inner README's pointer; the `experiment_protocol.md` table; the A4 status line.
   - **Left for Bart:** the names in `NOTICE`, `CITATION.cff` and the README; the repository rename, About text and topics, and the social preview; a look at the page on GitHub after the push.
+- **Step 8 prepared (2026-12-10; log "M7 step 8"):**
+  - **Release:** `examples/download_pretrained.py` (stdlib; the 20 sizes and sha256s pinned), `docs/release_notes_v2.0.md`, and the 21 upload files staged in the git-ignored `release_assets/v2.0/`.
+    - Checked in a fresh clone from the staged files: all 20 placed, and `render_3d.py --score` reproduces every recorded seed-0 score exactly. Every failure path is caught.
+  - **Backup:** `examples/backup_untracked.py`. The manifest (`archive/backup_manifest.csv`) holds 34,191 files and 65.11 GB.
+    - Copy, verify and a bundle restore were tested on one data folder.
+  - **Changes from the plan:**
+    - The backup takes every file git does not track, not a hand-made list. That adds the per-run diagnostics, renders and logs, about 8.7 GB.
+    - It keeps only each run's last checkpoint, and adds a git bundle of every branch and tag.
+  - **Open:**
+    - Bart publishes the Release and runs `--check_release --all`.
+    - The copy and verify (*estimated* 35–45 min) wait for a destination and his go-ahead.
 
 ## 1. What M7 is
 
