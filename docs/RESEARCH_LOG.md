@@ -3080,3 +3080,52 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Step 7a: the README and docs. The README says the results come from `v2.0`, and that `main` adds this path layer.
   - Step 8: the Release.
+
+### 2026-12-09: M7 step 7a: the OneCurve-GS README, licence and attribution files, and the supporting docs
+
+- **Rung / type:** M7 · setup (documentation). No run. The only code changes are a one-line comment in each of two upstream files, and a `--figures` mode in `readme_media.py`.
+- **Why:** plan 7.4, step 7a. The repository goes public: a stranger must understand, install, run and check it from the README. Bart agreed the licence approach on 2026-12-09.
+- **What was done:**
+  - **`README.md`, rewritten** (the upstream text moved to `docs/upstream_README.md`, from `upstream/main` `f9b4b86`; only its logo path changed). It follows the plan's section 3:
+    - the animated logo in a light/dark `<picture>`, then badges;
+    - the side-by-side hero, with its caption saying the dark side is the model's dark branch at ×1;
+    - a TL;DR with the model's formula;
+    - the scorecard block and the forest plot;
+    - the method, with two new figures;
+    - results: the headline block, F_params, E9's dose response, the comparison clip and a table of results docs;
+    - the viewer clip and its command;
+    - a quick start (conda, gsplat v1.0.0, requirements; LOM data and `build_vexp.py`; train, batch, re-score; pre-trained models);
+    - reproduce: the index block, how to re-run, and the note that the results come from `v2.0`;
+    - repository map, research practice, AI use, limitations, citation, acknowledgements and licence.
+  - **The three `final_tables` blocks** were filled from `readme_blocks.md` by script. `final_tables.py --check_readme`: 3 of 3 equal.
+  - **New figures** (`readme_media.py --figures`, CPU, light and dark SVG with text as paths):
+    - **`method_*.svg`:** one training step, official against OneCurve-GS, with the shared 3DGS block.
+    - **`curves_bike_*.svg`:** bike on the ±1 set, seed 0, every view's curve at step 10k, coloured by the applied gain u_k (the dataviz diverging pair). Luminance-GS's per-view curves rise with the gain; OneCurve-GS's are F slid by s_k, which lifts the darkened views more.
+    - Both were rendered headless and looked at. Fixed after the first look: overlapping panel titles, and math typesetting for L_k and the losses.
+  - **Licence and attribution** (agreed 2026-12-09):
+    - root `LICENSE`, a copy of upstream's Apache-2.0 (sha256 equal);
+    - `NOTICE`: upstream credit, the modified upstream files (`simple_trainer_ours.py`, `losses.py`, the two READMEs) and the dataset note;
+    - a one-line "Modified for OneCurve-GS (2026)" comment at the top of `simple_trainer_ours.py` and `losses.py`. Both compile. Line numbers quoted in older plans now sit one line lower; they still resolve at `v2.0`;
+    - `CITATION.cff`, with Luminance-GS, Aleth-NeRF and gsplat as references. It was not validated locally (no PyYAML; nothing was installed into the env); GitHub validates it on push.
+  - **New docs:**
+    - `docs/ai_assisted_workflow.md`: who did what, the workflow, the guardrails, the audit table, and what went wrong and was caught. Each item was checked against its log entry; two were corrected while writing: the A4 review had 11 findings, and the `long50k/` advice was given and reversed on 12-04;
+    - `Implementation_guides/README.md`: milestone → plan → results → pre-registration → verdict;
+    - `results/README.md`: roots, a run's folder and what git tracks, protected outputs;
+    - `A3_results.md` and `A4plus_results.md`, with tables printed from their protected summaries.
+  - **Doc fixes:**
+    - `experiment_protocol.md`: a table of the M5–M7 roots, variants and analyses;
+    - `A4_enhancer_target_plan.md`: its status line now records A4+ step 1 and the deferral;
+    - `environment/system.md`: "GIFs" → WebP/MP4;
+    - `Luminance-GS/README.md`: a pointer to the top-level README.
+- **Checks (measured):**
+  - 209 relative links in 12 Markdown files resolve. GitHub routes (`../../releases`, `../../tree/v2.0`) were checked by folder depth.
+  - `--check_readme` passes.
+  - Both edited upstream files compile.
+- **Reproduce:** branch `main`, HEAD `0f890e7` plus the uncommitted changes of steps 7b and 7a. Figures: `python readme_media.py --figures` (from `examples/`).
+- **Takeaway:** the repository now has a front page, a licence trail, a citation file and an index to every plan, result and run.
+- **Next:**
+  - **Bart:**
+    - confirm the names (author in `NOTICE`, `CITATION.cff` and the README; the supervisors' full names);
+    - push, then look at the page on GitHub: WebP animation, maths, the light/dark pictures, `CITATION.cff` validity;
+    - optionally rename the repository, set the About text and topics, and upload `docs/assets/brand/onecurve-gs_social_1280x640.png` as the social preview.
+  - **Step 8:** the `v2.0` Release (its link 404s until then) and the backup.
