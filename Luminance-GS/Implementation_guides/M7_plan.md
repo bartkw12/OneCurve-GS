@@ -48,6 +48,11 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - **Verified:**
     - on this PC: 0 of 4,189 recorded paths map differently; the final tables rebuild byte-identical; the H3, M6b and E7 summaries rebuild equal; `render_3d --check_png` passes;
     - in a fresh clone: without the fix, check 1 fails, which reproduces finding 12; with it, the tables and summaries rebuild equal, the M6b mode passes with an LF-only preview, and a 300-step `rung2id` smoke trains.
+- **Step 7a done (2026-12-09; log "M7 step 7a"):** the README and its docs.
+  - **The README:** in the plan's section 3 structure, with the animated logo, the side-by-side hero and the generated blocks.
+  - **New figures:** `method_*.svg` and `curves_bike_*.svg`.
+  - **Files:** `LICENSE`, `NOTICE` and the two header comments; `CITATION.cff`; `docs/upstream_README.md`, `ai_assisted_workflow.md`; `Implementation_guides/README.md`, `A3_results.md`, `A4plus_results.md`; `results/README.md`; the inner README's pointer; the `experiment_protocol.md` table; the A4 status line.
+  - **Left for Bart:** the names in `NOTICE`, `CITATION.cff` and the README; the repository rename, About text and topics, and the social preview; a look at the page on GitHub after the push.
 
 ## 1. What M7 is
 
