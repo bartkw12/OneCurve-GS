@@ -37,6 +37,20 @@ How experiments in this project are set up, scored and compared, so results from
   - *Built 2026-11-13 (part C):* the variants are `rung2` (`--curve_model rung2`), `rung2exp` (plus `--dark_branch model`) and `rung2att` (plus `--rung2_attach s`; H3, run in M5). `run_rung0.py` refuses them with the default `results/rung0` root. The Rung 2 default keeps the official shape-prior term with one global γ on F (`--rung2_prior F`, decided 2026-11-13).
   - *Added 2026-11-15:* `rung2id` (plus `--rung2_F_init identity`) is plan 5.3's head-start check: LOM, seed 0, in `results/rung2/`. It is analysed by `rung2_headstart.py` (`results/rung2/summary_headstart/`), not by `rung2_analyze.py`.
   - *Added 2026-11-16:* seeds 1–2 followed. `rung2_headstart.py --seeds 0 1 2` writes `summary_headstart_seeds012/`. These results are exploratory (post hoc), because the identity init was picked after seeing seed 0. Report them next to the pre-registered default, never in its place. One-seed checks never call an effect "real". They show each difference next to the 3-seed sd of the M3 cells, and their reading is written in the log before the results.
+- *Added 2026-12-09 (M7):* the later roots and variants:
+
+  | Milestone | Root (LOM; varying set; overexposure) | Variants (flags in `run_rung0.py` `VARIANTS`) | Analysis |
+  |---|---|---|---|
+  | M5 (H1b, H2b, H3, E4, E6) | `h1b/` (seeds 3–5); `vexp/`; `overexp/` | `rung2id`, `rung2idexp`, `rung2att`, `rung2noprior`; `--exp_name over_exp` | `rung2_ablation.py --mode h1, init, h3, noprior`; `rung2_analyze.py --rung2_variant rung2id` |
+  | E5 | `rung2/`; `vexp/`; `overexp/` | `rung2idlum` | `--mode lum` |
+  | M6 | `rung3/`; `vexp/`; `overexp/` | `rung3` | `--mode rung3` |
+  | M6b | `rung3b/`; `vexp/`; `overexp/` | `rung3b`, `rung3bt` | `--mode rung3b` |
+  | E7 | `rung2/`; `vexp/` | `rung2idmix` | `--mode mix` |
+  | E8 | `long50k/` (run from the frozen copy `examples_e8/`, `--max_steps 50000`) | `detach`, `rung2`, `rung2id` | `--mode long50k` |
+  | E9 | `vexp2/` (data `LOM_vexp2`, ±2 stops) | `detach`, `rung2`, `rung2id` | `--mode dose` |
+  | E10 | `enhfit/` (`e10_runs.py`, the `e10_train.py` wrapper) | `enhfit`, `enhraw`, `r2idfix`, `enhfitrgb` | `e10_analyze.py` |
+  | M7 | `final_tables/` | — | `final_tables.py` (every final number, checked against all summaries) |
+
 - **Variants** are entries in `VARIANTS` in `examples/run_rung0.py` (name → extra flags). `baseline` (no flags) is the official code and stays in every table, labelled "official".
 - **Batch runner:** `python run_rung0.py --scenes ... --variants ... --seeds 0 1 2 [--root ...] [--dry_run]`. It is resumable: a run counts as done when `stats/val_step9999.json` exists, and an incomplete run folder is deleted and restarted. Each run logs to `<root>/logs/<run>.log` and adds a row to `<root>/runs.csv` (finish time, ok, return code, minutes).
 - **Smoke test first:** about 300 steps per new flag set, for example `--max_steps 300 --eval_steps 300 --save_steps 300 --diag_steps 1 300 --diagnostics`, into a `smoke*` folder (git-ignored).
