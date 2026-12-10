@@ -24,7 +24,7 @@ These facts were *measured* on 2026-12-08, the day after the experiments froze (
 | torchmetrics | 1.4.0 | pip; SSIM and LPIPS |
 | pycolmap | 0.0.1 | `git+https://github.com/rmbrualla/pycolmap@cc7ea4b7301720ac29287dbe450952511b32125e` |
 | Others | see `pip_freeze_windows.txt` | opencv-python 4.11.0.86, imageio 2.37.2, matplotlib 3.9.4, Pillow 11.1.0, scikit-learn 1.6.1, scipy 1.13.1, tensorboard 2.17.0, tyro 0.9.1 |
-| ffmpeg | 8.1.1 | used only to make the README's GIFs, never in an experiment |
+| ffmpeg | 8.1.1 | used only to make the README's media (animated WebP and MP4), never in an experiment |
 
 ## Compilers and CUDA toolkits
 
