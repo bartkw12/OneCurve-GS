@@ -58,3 +58,5 @@ archive/
 Luminance-GS/results/final_figures/report/
 # M7 step 6: the README media's 30 fps masters (readme_media.py); the web encodes are in docs/assets/
 Luminance-GS/results/final_figures/readme/*.mp4
+# M7 step 8: the v2.0 release's files, staged for upload (download_pretrained.py --stage); copies of 20 checkpoints
+release_assets/
