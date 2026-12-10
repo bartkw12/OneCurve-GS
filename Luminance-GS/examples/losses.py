@@ -1,3 +1,4 @@
+# Modified for OneCurve-GS (2026) from the official Luminance-GS code; see NOTICE at the repository root and the git history.
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
