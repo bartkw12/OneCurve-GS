@@ -97,4 +97,4 @@ The files are pickles, so open only ones whose sha256 matches (the script checks
 
 - **Data:** the models were trained on LOM's low-light views (Cui et al., *Aleth-NeRF*, AAAI 2024). LOM is not included: download it as the README describes, and cite its paper.
 - **Credit:** OneCurve-GS is built on Luminance-GS (Cui, Chu and Harada, CVPR 2025) and gsplat 1.0.0.
-- **Licence:** the code is under Apache-2.0. See `LICENSE` and `NOTICE`.
+- **Licence:** the code and the checkpoints are released under Apache-2.0 (see `LICENSE` and `NOTICE`). If you use them, please cite this repository (`CITATION.cff`), Luminance-GS and LOM.
