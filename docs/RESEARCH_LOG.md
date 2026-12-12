@@ -3191,3 +3191,24 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
     - choose a destination, ideally an external drive (`G:` and `H:` are internal);
     - `--copy DEST` (with `--force` if it lists only the newly committed files as removed), then `--verify DEST`;
     - *estimated* 35–45 min in all (copy about 20 min at `I:`'s read speed, verify 15–20 min), so on Bart's go-ahead.
+
+### 2026-12-11: M7 step 8 done: the `v2.0` Release is published and checked; the repository is renamed; the backup is skipped
+
+- **Rung / type:** M7 · setup (release) and decisions (Bart). No run.
+- **Bart, 2026-12-10/11:**
+  - published the `v2.0` Release on GitHub (published 2026-12-10T17:51:53Z; 21 files) and committed step 8 (`0241613`, `c3eb84c`);
+  - renamed the repository to `bartkw12/OneCurve-GS`. GitHub redirects the old URLs;
+  - **skipped the backup.** GitHub holds everything the report needs, plus the 20 main checkpoints. The rest, about 52.5 GB of other checkpoints, the videos and the per-run renders, stays only on `I:`. `backup_untracked.py` and the local manifest of 2026-12-10 (`archive/backup_manifest.*`) are kept, should a copy be wanted later. A later copy needs `--manifest` again, or `--force`;
+  - kept everything under Apache-2.0. A separate licence for the checkpoints was considered and not taken: no licence can require academic citation, and the weights are trained on LOM, which states no licence.
+- **What was done:**
+  - **`download_pretrained.py`:** `REPO = "bartkw12/OneCurve-GS"`, a one-line change; sha256 now `25cc7c73d2cb6bf3`. The 2026-12-10 entry above names the old URL, which redirects.
+  - **`docs/release_notes_v2.0.md`:** the licence bullet now reads "the code and the checkpoints are released under Apache-2.0 … If you use them, please cite this repository (`CITATION.cff`), Luminance-GS and LOM." Bart pastes the same line into the published Release text.
+- **The light check (measured; Bart chose it over downloading all 1.3 GB):**
+  - **GitHub's REST API for the release:** 21 files, each in state `uploaded`, no extra and none missing. Every file's size and GitHub-computed sha256 digest equal `download_pretrained.py`'s table; `SHA256SUMS.txt` equals the staged file.
+  - **`download_pretrained.py --check_release --scenes sofa --models rung2id`**, from the new repository name: `SHA256SUMS.txt` (20 entries) equals the table, and `sofa_rung2id_seed0.pt` (9,984,675 bytes) matches its sha256. 2 of 2 ok.
+- **Takeaway:** the published files are byte-identical to the ones re-scored exactly in the fresh clone on 2026-12-10. Step 8 is done, and M7 has no open step.
+- **Next (Bart):**
+  - paste the licence line into the Release text on GitHub;
+  - optionally run `git remote set-url origin https://github.com/bartkw12/OneCurve-GS.git`;
+  - set the About text and topics;
+  - at submission (18 Dec), tag `v3.0` with a Release carrying the report PDF.
