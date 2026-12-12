@@ -45,7 +45,7 @@ sys.path.insert(0, str(EXAMPLES))
 from paths import CODE_ROOT  # noqa: E402
 from protected import refuse_finished  # noqa: E402
 
-REPO = "bartkw12/Research-Project-Luminance-GS"  # GitHub redirects the old name if the repository is renamed
+REPO = "bartkw12/OneCurve-GS"  # renamed from Research-Project-Luminance-GS on 2026-12-11; GitHub redirects old URLs
 TAG = "v2.0"
 BASE_URL = f"https://github.com/{REPO}/releases/download/{TAG}/"
 SUMS = "SHA256SUMS.txt"
