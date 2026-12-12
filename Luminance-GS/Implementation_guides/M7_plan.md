@@ -64,6 +64,11 @@ Written 2026-12-07 (evening, Eastern) for Bart, as a plan for Claude Code on his
   - **Open:**
     - Bart publishes the Release and runs `--check_release --all`.
     - The copy and verify (*estimated* 35–45 min) wait for a destination and his go-ahead.
+- **Step 8 done (2026-12-11; log "M7 step 8 done"):**
+  - Bart published the Release, and the repository is renamed `OneCurve-GS`.
+  - A light check replaced `--check_release --all`: GitHub's sha256 for all 21 files, plus one checkpoint downloaded under the new name. Both match.
+  - Everything stays under Apache-2.0, with a "please cite" line in the notes.
+  - **The backup is skipped (Bart).** GitHub holds what the report needs.
 
 ## 1. What M7 is
 
