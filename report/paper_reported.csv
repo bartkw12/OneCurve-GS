@@ -1,0 +1,37 @@
+table,page,condition,method,printed_as,scene,psnr,ssim,lpips,checked
+6,14,low,Luminance-GS,Luminance-GS,buu,18.09,0.877,0.193,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Luminance-GS,Luminance-GS,chair,19.82,0.835,0.367,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Luminance-GS,Luminance-GS,sofa,20.12,0.871,0.259,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Luminance-GS,Luminance-GS,bike,18.27,0.749,0.411,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Luminance-GS,Luminance-GS,shrub,15.40,0.666,0.241,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Luminance-GS,Luminance-GS,mean,18.34,0.799,0.294,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,buu,19.67,0.811,0.311,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,chair,22.63,0.856,0.207,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,sofa,21.16,0.878,0.204,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,bike,24.05,0.851,0.216,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,shrub,16.04,0.780,0.173,Claude 2026-12-13 from arXiv v2 PDF text
+7,14,over,Luminance-GS,Luminance-GS,mean,20.71,0.835,0.222,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,3DGS,3DGS [29],mean,6.88,0.157,0.662,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,3DGS + Z-DCE,3DGS + Z-DCE [23],mean,13.64,0.672,0.408,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Z-DCE + 3DGS,Z-DCE [23] + 3DGS,mean,13.45,0.702,0.349,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,3DGS + SCI,3DGS + SCI [39],mean,15.22,0.748,0.430,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,SCI + 3DGS,SCI [39] + 3DGS,mean,11.73,0.692,0.407,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,3DGS + NeRCo,3DGS + NeRCo [54],mean,17.21,0.712,0.421,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,NeRCo + 3DGS,NeRCo [54] + 3DGS,mean,17.59,0.727,0.345,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,LLVE + 3DGS,LLVE [61] + 3DGS,mean,16.43,0.728,0.399,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,SGZ + 3DGS,SGZ [64] + 3DGS,mean,14.14,0.706,0.353,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,AME-NeRF*,AME-NeRF* [67],mean,17.65,0.729,0.405,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Aleth-NeRF (0.45),Aleth-NeRF [15](0.45),mean,19.87,0.754,0.417,Claude 2026-12-13 from arXiv v2 PDF text
+6,14,low,Aleth-NeRF (0.4),Aleth-NeRF [15](0.4),mean,17.64,0.736,0.415,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,3DGS,GS [29],mean,6.88,0.157,0.662,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,3DGS + Z-DCE,GS + Z-DCE [23],mean,13.64,0.672,0.408,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,Z-DCE + 3DGS,Z-DCE [23] + GS,mean,13.45,0.702,0.349,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,3DGS + SCI,GS + SCI [39],mean,15.22,0.748,0.430,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,SCI + 3DGS,SCI [39] + GS,mean,11.73,0.692,0.407,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,3DGS + NeRCo,GS + NeRCo [54],mean,17.21,0.712,0.421,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,NeRCo + 3DGS,NeRCo [54] + GS,mean,17.59,0.727,0.345,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,LLVE + 3DGS,LLVE [61] + GS,mean,16.43,0.728,0.399,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,SGZ + 3DGS,SGZ [64] + GS,mean,14.14,0.706,0.353,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,AME-NeRF*,AME-NeRF [67],mean,17.65,0.729,0.405,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,Aleth-NeRF (0.45),Aleth-NeRF [15],mean,19.87,0.754,0.417,Claude 2026-12-13 from arXiv v2 PDF text
+1,6,low,Luminance-GS,Luminance-GS,mean,18.34,0.799,0.294,Claude 2026-12-13 from arXiv v2 PDF text
