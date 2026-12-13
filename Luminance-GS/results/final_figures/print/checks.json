@@ -1,0 +1,79 @@
+{
+ "C1_protected_unchanged": {
+  "result": "pass",
+  "files": 706,
+  "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
+ },
+ "C2_numbers": {
+  "n": 138,
+  "max_abs_diff": 0.0,
+  "tol": 1e-09,
+  "result": "pass"
+ },
+ "C8_palette": {
+  "colors": {
+   "official": "#1f4e8c",
+   "detach": "#6fa8dc",
+   "rung2": "#f4a261",
+   "rung2id": "#d35400",
+   "nonmodel0": "#000000",
+   "nonmodel1": "#7b3294",
+   "nonmodel2": "#1b9e77",
+   "nonmodel3": "#b2182b"
+  },
+  "contrast_on_white": {
+   "official": 8.31,
+   "detach": 2.53,
+   "rung2": 2.06,
+   "rung2id": 4.17,
+   "nonmodel0": 21.0,
+   "nonmodel1": 7.7,
+   "nonmodel2": 3.39,
+   "nonmodel3": 6.87
+  },
+  "core_min_normal": 18.652001237789452,
+  "core_min_cvd_min": 17.21416477594707,
+  "core_min_gray_dL": 6.780315014758054,
+  "nonmodel_min_normal": 19.291156124411007,
+  "nonmodel_min_cvd_min": 13.293094212652953,
+  "nonmodel_min_gray_dL": 2.919422128165733,
+  "cross_min_normal": 13.164400737648307,
+  "cross_min_cvd_min": 3.4714160545542625,
+  "cross_min_gray_dL": 1.8838578921829496,
+  "fails": [],
+  "warns": [
+   "detach (#6fa8dc): contrast on white 2.53 < 3 (markers, legend and tables carry it)",
+   "rung2 (#f4a261): contrast on white 2.06 < 3 (markers, legend and tables carry it)"
+  ],
+  "result": "pass"
+ },
+ "C9_numbering": "pass",
+ "C10_look": "manual: Claude Code views every PNG at print size (recorded in the research log)",
+ "figures": {
+  "dose": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.7
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 31
+   },
+   "C6_spelling": "pass",
+   "caption_words": 107
+  }
+ }
+}

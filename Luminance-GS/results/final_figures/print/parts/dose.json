@@ -1,0 +1,241 @@
+{
+ "key": "dose",
+ "number": 16,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/16_dose.pdf",
+  "body/16_dose.png"
+ ],
+ "words": {
+  "caption": "Dose response to the exposure spread (E9). (a) Brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness) of Luminance-GS with a detached pseudo-target (`detach`) and of OneCurve-GS initialized at histogram equalization (`rung2`) or at the identity (`rung2id`), on LOM and its varying-exposure sets (training-view gains up to ±1 and ±2 stops). Markers: means over seeds 0–2 of the five-scene mean; whiskers: seed standard deviations. (b) Paired advantage over `detach`, with whiskers at ±2× seed noise. `rung2`'s advantage grows from ±1 to ±2 stops (interaction I = +1.98 dB, 3.0× four-arm seed noise). The official code was not run at ±2 stops.",
+  "does": "It names the experiment (E9), so the reader can find it in the text. It says exactly what is averaged and what the whiskers mean, so the reader can judge the noise without the text. It gives the one number the figure exists to show, and it says what is missing (no official runs at ±2), so nobody wonders why.",
+  "say": [
+   "**What it shows:** as the photos' exposures differ more, `detach` falls from 23.25 to 21.03 to 18.52 dB, while `rung2` (23.23, 23.11, 22.59) and `rung2id` (23.67, 23.71, 23.28) barely move.",
+   "**What it means:** this is H2's mechanism in one picture. A curve learned per photo passes part of each exposure change into its target, while one shared curve after an explicit exposure removes it. The more the exposures vary, the more that matters.",
+   "**The result:** my logged prediction, \"grows\", came true (confirmatory; verdict \"grows\"). I = +1.98 dB at 3.0× four-arm noise, with all three seeds positive, driven by buu (+3.33 dB, 2.8×) and sofa (+4.35 dB, 2.6×), where `detach` collapses at ±2. The lead over `detach` is −0.02 dB on LOM, +2.09 dB at ±1 and +4.07 dB at ±2: H2 replicates at ±2 (+4.07 dB, 10.1×; confirmatory, \"replicates\").",
+   "**Caveats:** on raw PSNR the interaction is +1.42 dB (1.7×), under the 2× bar, so the dose response holds on bm PSNR, SSIM (+0.0283, 2.3×) and LPIPS (−0.0580, −2.6×), not on raw PSNR. The gains are synthetic (applied to 8-bit photos and saved as JPEG, one draw), and the darkest ±2 views are close to black, so the ±2 point mixes spread with quantization.",
+   "**Lead-in:** \"[[fig:dose]] shows how the advantage depends on how much the exposure varies across the photos.\"",
+   "**Same numbers elsewhere:** [[tab:main]] gives the pooled means with their sd."
+  ],
+  "limits": [
+   "Pooled over the five scenes, so shrub, which never decides, is included.",
+   "±2 has no official runs and no exposure-aware dark-branch arm (E9 ran `detach`, `rung2` and `rung2id` with the shared dark branch).",
+   "The seeds re-test mainly the 3DGS randomness; the gains are one fixed draw."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "23.25",
+   "value": 23.251132738325328,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.23",
+   "value": 23.2308209101359,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.67",
+   "value": 23.665677528381348,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "21.03",
+   "value": 21.027000240749782,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.11",
+   "value": 23.114747193654377,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.71",
+   "value": 23.71299790488349,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.52",
+   "value": 18.521588623258804,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "22.59",
+   "value": 22.593262193467883,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.28",
+   "value": 23.27606189727783,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "+1.98",
+   "value": 1.9839266173044823,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "3.0×",
+   "value": 3.02827449572108,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+3.33",
+   "value": 3.330474535624185,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/buu/psnr_gtmean/diff"
+  },
+  {
+   "text": "2.8×",
+   "value": 2.8074942051905154,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/buu/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+4.35",
+   "value": 4.349248806635539,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/sofa/psnr_gtmean/diff"
+  },
+  {
+   "text": "2.6×",
+   "value": 2.5842380597086474,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/sofa/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+1.42",
+   "value": 1.4235180552800486,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/psnr/diff"
+  },
+  {
+   "text": "1.7×",
+   "value": 1.7116584474567826,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/psnr/x_noise"
+  },
+  {
+   "text": "+0.0283",
+   "value": 0.028267624477545456,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/ssim/diff"
+  },
+  {
+   "text": "2.3×",
+   "value": 2.2721642454187543,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/ssim/x_noise"
+  },
+  {
+   "text": "−0.0580",
+   "value": -0.05798083681199284,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/lpips/diff"
+  },
+  {
+   "text": "−2.6×",
+   "value": -2.629475468279332,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "interactions/I[rung2]: (rung2 − detach)@±2 − (rung2 − detach)@±1/pooled/lpips/x_noise"
+  },
+  {
+   "text": "−0.02",
+   "value": -0.020311828189427672,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "effects/LOM: rung2 − detach/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "+2.09",
+   "value": 2.0877469529045967,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "effects/±1: rung2 − detach/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "+4.07",
+   "value": 4.071673570209079,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "effects/±2: rung2 − detach/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "+4.07",
+   "value": 4.071673570209079,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "effects/±2: rung2 − detach/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "10.1×",
+   "value": 10.11541513903525,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "effects/±2: rung2 − detach/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "grows",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E9 I/Logged prediction"
+  },
+  {
+   "text": "grows",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E9 I/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E9 I/Class"
+  },
+  {
+   "text": "replicates",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2 ±2/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2 ±2/Class"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.7
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 31
+  },
+  "C6_spelling": "pass",
+  "caption_words": 107
+ },
+ "built": "2026-12-13"
+}
