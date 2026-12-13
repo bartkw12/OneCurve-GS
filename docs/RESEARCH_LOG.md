@@ -3212,3 +3212,103 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - optionally run `git remote set-url origin https://github.com/bartkw12/OneCurve-GS.git`;
   - set the About text and topics;
   - at submission (18 Dec), tag `v3.0` with a Release carrying the report PDF.
+
+### 2026-12-13: M8 step 0: the report figures and tables plan checked against the code; 27 findings, Bart's answers, 4 decisions
+
+- **Rung / type:** M8 (report) · review and decision. Read-only; no run, no code change.
+- **Why:** step 0 of `Implementation_guides/M8_figures_plan.md` (print-ready figures and tables for the report, made by new scripts into new folders). Every data source, loader and claim is checked before any code.
+- **What was done:** read the plan's sources and code paths. Built the official curve modules on the CPU to count their parameters. Fetched arXiv 2504.01503v2 (HTML; the PDF is over the fetch limit) to check the plan's transcription of the paper's tables. The full list is in the plan's new section 12.
+- **Reproduce:** branch `main`, commit `828593a` (clean `examples/`).
+- **Results (measured):**
+  - **Confirmed:**
+    - T1's ± is the sd over the three per-seed five-scene means.
+    - Official curve parameters: 255 + 143,743 (bias network) + 111,235 (shape network) = 255,233, plus 5 per view.
+    - The loss is `L_low + 0.5·L_enh + L_spa + 10·L_curve` (`simple_trainer_ours.py:831`).
+    - T2: 42 readings, 16 confirmatory; 15 of 22 predictions matched. 675 indexed runs.
+    - The oracle and enhfit summaries hold every value F17 and F18 plot, so no refit.
+    - PC1 99.27–99.77%, |r| 0.976–1.000.
+    - All 24 rows of the plan's `paper_reported.csv` match arXiv v2. Page numbers are unconfirmed.
+  - **Rule 8 discrepancies (the code wins):**
+    - The exposure-aware dark branch belongs to the `*exp` variants only, not to the varying sets: every core run uses the shared branch.
+    - The dark render is the per-Gaussian affine c·k + b of the SH colors (`repo_vs_paper.md` #1). Only 10·L_curve trains θ, s and ρ.
+    - The test split is `transforms_test.json` (21 views). `transforms_val.json`, named in the plan, is never read.
+    - Bike's Rung 0.5 example (view 29) is a training view, the middle one by Rung 0's fixed rule.
+    - The pseudo-target hue metric ranks official (21.5°) below `detach` and `rung2id` on bike, and the protocol calls it unreliable on desaturated renders.
+  - **Doc inconsistency:** `CLAUDE.md` and `Rung0.5_results.md` line 139 say detaching the curve explains "85–100%" of the detach gain where it is real. Sofa's share is 129% (`Rung0.5_results.md` Q3). The report will say "85–129% (90% pooled)". Old entries and protected docs are unchanged.
+  - **GPU-hours:** the 94.7 h total includes two sleep-interrupted runs. Without them it is about 81.6 h.
+- **Bart's answers (plan section 11):**
+  - code names in legends;
+  - all 24 body figures and every table;
+  - bike as the teaser;
+  - track every output in git;
+  - `tables_word.html`, no `python-docx`.
+- **Decisions (approved defaults):**
+  - D1: `paper_reported.csv`'s `checked` cites the HTML check.
+  - D2: both GPU-hour numbers, computed.
+  - D3: `rung0_diag` drops the monotone-fit column (no row with quadratic knots).
+  - D4: the I–XI section map goes in `report_style.py`. `docs/report_outline.md`'s 0–9 numbering is superseded.
+- **Takeaway:** the plan's data sources hold. The training-step diagram (Fig. 9) and the `datasets` table needed corrections before drawing.
+- **Next:** M8 step 1, the pilot: `report_style.py`, Fig. 16 `dose`, Table XII `main` and `report/paper_reported.csv`. Then Bart looks at the style.
+
+### 2026-12-13: M8 step 1 pilot: the print style, Fig. 16 `dose`, Table XII `main` and `paper_reported.csv`; every check passes
+
+- **Rung / type:** M8 (report) · new code and outputs. CPU only; no training; no existing script changed.
+- **Why:** plan step 1. Fix the look on one figure and one table, with the full check machinery, before the batches.
+- **What was done:**
+  - **New scripts** in `Luminance-GS/examples/`:
+    - `report_style.py`: sizes, the RC settings (Arial, mathtext in Arial, white, TrueType), the palette and `model_style()`, the glossary (with `frozenbasis` and `detachcurve`), the I–XI section map, the spelling map, the `Numbers` registry, and checks C1, C3–C5 and C8.
+    - `report_captions.py`: the words, with no typed numbers.
+    - `report_print_figures.py`: all 24 `FIGURES`; only `dose` is built.
+    - `report_tables.py`: all 24 `TABLES` plus 13 appendix keys; only `main` is built.
+    - The 40 existing scripts are byte-identical (sha256 before and after).
+  - **`report/paper_reported.csv`:** the plan's 24 rows, plus [1]'s Table 1 means (12 rows), plus a `printed_as` column.
+    - arXiv 2504.01503v2's PDF was downloaded to the scratchpad (13.9 MB) and its page text extracted with a stdlib parser. All 36 rows match it.
+    - Pages confirmed: Table 1 on p. 6, Tables 6 and 7 on p. 14.
+    - `checked` reads "Claude 2026-12-13 from arXiv v2 PDF text". This updates D1, which cited the HTML.
+  - **Outputs:**
+    - `results/final_figures/print/`: `body/16_dose.pdf` and `.png`, `parts/dose.json`, `captions.md`, `figures.tex`, `contact_sheet.pdf`, `manifest.json`, `checks.json`.
+    - `results/report_tables/`: `body/12_main.{tex,html,csv,md}`, `parts/main.json`, `tables.tex`, `tables_preamble.tex`, `tables_word.html`, `table_captions.md`, `manifest.json`, `checks.json`.
+- **Reproduce:** branch `main` at `828593a` plus the new, uncommitted files. From `Luminance-GS/examples` with the `luminancegs` env:
+  - `python report_print_figures.py --only dose`
+  - `python report_tables.py --only main`
+  - `python report_tables.py --selftest`
+  - Each takes a few seconds.
+- **Results (measured):**
+  - **C1:** pass. The 706 files in the protected folders are unchanged (size and mtime, before and after), and every input's sha256 is in the manifests.
+  - **C2:** 138 comparisons with T1 and `vexp2/summary`, max |Δ| 0.
+  - **C3:** every number in the words comes from a registered source.
+  - **C4:** 6.5 × 2.7 in, smallest text 8 pt, nothing outside the figure.
+  - **C5:** ArialMT and Arial-BoldMT embedded as TrueType, no Type 3.
+  - **C6 and C15:** no British spelling.
+  - **C7:** two builds are byte-identical, for both the figure and the table.
+  - **C9 and C16:** pass.
+  - **C11:** 304 comparisons, none differing: 210 numbers (max |Δ| 0) and 94 printed cells equal to `T1.csv`. `--selftest` moves one value by 1e-6, and C11 then fails, as it must.
+  - **C12:** pass. 36 rows; the two five-scene means agree; Table 1's 12 means equal Table 6's.
+  - **C14:** 423.9 pt with the 10% margin, against 468 pt (an estimate: no `pdflatex` here).
+  - **C17:** pass.
+  - Fig. 16's caption is 107 words. C10: Claude viewed the PNG at print size and widened the panel (b) dodge after looking.
+  - **New talking-point number:** on LOM, `detach`, `rung2` and `rung2id` against the official code, pooled bm PSNR, paired: +1.24 to +1.67 dB, each at least 5.3× seed noise (`rung2_ablation.effect`).
+- **Deviations from the plan:**
+  1. **Palette:**
+     - The non-model gray `#7f7f7f` is replaced by dark red `#b2182b`. Teal against gray failed the normal-vision floor (ΔE 12.5; deuteranopia 3.3).
+     - With the core four as well, official against purple has CVD ΔE 3.5, and `rung2id` against dark red has normal-vision ΔE 13.2.
+     - A search over 53 candidate colors found no set of four that clears the floors against all four core colors (best CVD 10.4, all near black).
+     - So C8 is scoped: core pairs (min normal 18.7, CVD 17.2) and non-model pairs (19.3, 13.3) must pass, and cross pairs are reported. A per-figure check fails any legend that mixes the two groups.
+     - Warnings:
+       - contrast on white: `detach` 2.53 and `rung2` 2.06;
+       - core grayscale ΔL as low as 6.8 (light blue against light orange).
+       - Markers, line styles, legends and tables carry both.
+  2. **C1** uses a size-and-mtime snapshot of the protected files instead of hashing all of them (817 MB on the HDD), plus the sha256 of every input read.
+  3. **`paper_reported.csv`** adds `printed_as` and Table 1's rows, for the plan's "the means equal Table 1" check.
+  4. **C3 method:** the digits left after removing the registered numbers, the structural strings (for example "seeds 0–2", "±2", "8-bit", "3DGS"), code spans, IDs and placeholders.
+  5. **Sections IX and XI** read "pending (Bart)": the plan does not name them.
+  6. **Not verified:** plan 7.2 says `\footnotesize` is 8 pt in an 11 pt IEEEtran document (there is no TeX here). C14 is estimated at 8 pt, as in Word.
+- **Paper inconsistency (measured, from the PDF text):** in [1]'s own tables, some printed means differ from the average of their per-scene values:
+  - Table 6: 3DGS + Z-DCE PSNR 13.64 against 13.68; 3DGS + SCI PSNR 15.22 against 16.43; NeRCo + 3DGS LPIPS 0.345 against 0.377.
+  - Table 7: 3DGS + MSEC LPIPS 0.382 against 0.383; 3DGS + MSLT PSNR 20.39 against 20.47, and LPIPS 0.345 against 0.325.
+  - The Luminance-GS rows are consistent.
+  - This affects only the optional `related_reported` table, which prints means as reported; its note will say so.
+- **Takeaway:** the pipeline works end to end on one figure and one table, with every automatic check passing. The look is ready for Bart's review.
+- **Next:**
+  - Bart looks at Fig. 16 (PNG and PDF), Table XII in Word (from `tables_word.html`) and the two captions files.
+  - Then batch A with batch TA.
