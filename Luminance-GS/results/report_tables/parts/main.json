@@ -1,0 +1,838 @@
+{
+ "key": "main",
+ "number": 12,
+ "words": {
+  "title": "Main Results on LOM and the Varying-Exposure Sets",
+  "note": "Mean ± sd over seeds 0–2 of the five-scene mean (buu, chair, sofa, bike, shrub), after 10k training steps; sd: sample standard deviation over the three seeds. PSNR: peak signal-to-noise ratio of the render against the ground truth. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1 and ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views are unchanged).",
+  "footnotes": [
+   [
+    "a",
+    "Curve parameters, range over the five scenes. `official` and `detach`: 255,233 + 5 per training view (color basis); OneCurve-GS: K + N + 1 (K = 32 curve increments, N training views, one shape prior γ), from each run's `rung2_state.json`."
+   ],
+   [
+    "b",
+    "Minutes per 10k-step run on one GPU (measured; the two runs interrupted by the PC sleeping are left out)."
+   ],
+   [
+    "c",
+    "The official code was not run at ±2 stops (E9 ran `detach`, `rung2` and `rung2id`)."
+   ]
+  ],
+  "does": "The title names the data, so the reader knows the table covers more than LOM's low-light set. The note says what ± means and what bm PSNR is, so the table can be read without the text; the footnotes give the parameter formula and explain the empty official row at ±2.",
+  "say": [
+   "**What it shows:** on LOM, `detach`, `rung2` and `rung2id` all beat the official code on bm PSNR (22.00 against 23.25, 23.23 and 23.67 dB; paired gains +1.24 to +1.67 dB, each at least 5.3× seed noise), while raw PSNR stays close (18.26–18.49 dB).",
+   "**What it means:** about 255k curve parameters reduce to 55–76 with no loss on LOM, and each run takes 4.5–4.6 min instead of 12.6.",
+   "**Under varying exposure,** the shared curve holds (23.11 and 23.71 dB at ±1), while `detach` falls to 21.03 and the official code to 19.31. That is H2 (confirmatory, \"supported\").",
+   "**Caveats:** `rung2` against `detach` on LOM is H1, which is not supported (bike's bm PSNR −0.15 dB, −3.8×). `rung2id`'s seeds 0–2 runs are post hoc; its confirmatory test, H1b, used fresh seeds 3–5 (12 of 12; supported). On overexposure, `detach` (20.75 dB) and OneCurve-GS (19.48 and 19.55) trail the official code (21.69): a limitation.",
+   "**Lead-in:** \"[[tab:main]] summarizes every main model on the four data sets.\"",
+   "**Same numbers elsewhere:** [[fig:dose]] plots the bm PSNR column for LOM, ±1 and ±2."
+  ],
+  "limits": [
+   "Pooled over the five scenes, so shrub, which never decides, is included; Appendix B has the version without shrub.",
+   "Curve parameters count the curve machinery only; the Gaussians' own parameters are not counted (both models have them)."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "22.00",
+   "value": 21.995612871381976,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.47",
+   "value": 18.466579293145074,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8032",
+   "value": 0.8031734238730537,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2944",
+   "value": 0.2943717159993119,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/params"
+  },
+  {
+   "text": "12.6",
+   "value": 12.599333333333334,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/minutes_mean"
+  },
+  {
+   "text": "23.25",
+   "value": 23.251132738325328,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.33",
+   "value": 18.327739895714654,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8042",
+   "value": 0.8042200497786204,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2704",
+   "value": 0.2703527791466978,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/params"
+  },
+  {
+   "text": "7.9",
+   "value": 7.890000000000001,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/minutes_mean"
+  },
+  {
+   "text": "23.23",
+   "value": 23.2308209101359,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.26",
+   "value": 18.260906211005317,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8025",
+   "value": 0.8024512069092857,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2727",
+   "value": 0.27270000346832807,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/params"
+  },
+  {
+   "text": "4.6",
+   "value": 4.629333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/minutes_mean"
+  },
+  {
+   "text": "23.67",
+   "value": 23.665677528381348,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.49",
+   "value": 18.49029782825046,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8135",
+   "value": 0.8134942874643537,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2634",
+   "value": 0.26343945751587544,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/params"
+  },
+  {
+   "text": "4.5",
+   "value": 4.521333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/minutes_mean"
+  },
+  {
+   "text": "19.31",
+   "value": 19.31110325919257,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "16.35",
+   "value": 16.3525045659807,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/psnr/mean"
+  },
+  {
+   "text": "0.7685",
+   "value": 0.7684514023198021,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/ssim/mean"
+  },
+  {
+   "text": "0.3517",
+   "value": 0.3517013301783138,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/params"
+  },
+  {
+   "text": "13.2",
+   "value": 13.164666666666667,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/minutes_mean"
+  },
+  {
+   "text": "21.03",
+   "value": 21.027000240749782,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "16.87",
+   "value": 16.871021756066217,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/psnr/mean"
+  },
+  {
+   "text": "0.7748",
+   "value": 0.774753056301011,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/ssim/mean"
+  },
+  {
+   "text": "0.3064",
+   "value": 0.3063644068936507,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/params"
+  },
+  {
+   "text": "8.1",
+   "value": 8.116666666666667,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/minutes_mean"
+  },
+  {
+   "text": "23.11",
+   "value": 23.114747193654377,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.25",
+   "value": 18.248072829776337,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/psnr/mean"
+  },
+  {
+   "text": "0.7949",
+   "value": 0.7948564867178599,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2756",
+   "value": 0.2756290649539895,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/params"
+  },
+  {
+   "text": "4.7",
+   "value": 4.718666666666667,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/minutes_mean"
+  },
+  {
+   "text": "23.71",
+   "value": 23.71299790488349,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.57",
+   "value": 18.56842270639208,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8081",
+   "value": 0.8081124578581916,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2623",
+   "value": 0.262261173211866,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/params"
+  },
+  {
+   "text": "4.4",
+   "value": 4.441428571428571,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/minutes_mean"
+  },
+  {
+   "text": "18.52",
+   "value": 18.521588623258804,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "15.78",
+   "value": 15.784002482626173,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/psnr/mean"
+  },
+  {
+   "text": "0.7357",
+   "value": 0.7357177188330226,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/ssim/mean"
+  },
+  {
+   "text": "0.3755",
+   "value": 0.3754946034815576,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/params"
+  },
+  {
+   "text": "7.2",
+   "value": 7.216666666666667,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/detach/pooled/minutes_mean"
+  },
+  {
+   "text": "22.59",
+   "value": 22.593262193467883,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.58",
+   "value": 18.584571611616344,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/psnr/mean"
+  },
+  {
+   "text": "0.7841",
+   "value": 0.784088773727417,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2868",
+   "value": 0.2867784247299035,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/params"
+  },
+  {
+   "text": "4.6",
+   "value": 4.588,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2/pooled/minutes_mean"
+  },
+  {
+   "text": "23.28",
+   "value": 23.27606189727783,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "19.04",
+   "value": 19.039176962110734,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8008",
+   "value": 0.8008275312185287,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2642",
+   "value": 0.26418794150153796,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/params"
+  },
+  {
+   "text": "4.6",
+   "value": 4.570666666666666,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±2/rung2id/pooled/minutes_mean"
+  },
+  {
+   "text": "21.69",
+   "value": 21.68928374608358,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "20.12",
+   "value": 20.124704185061983,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8402",
+   "value": 0.8402082004149755,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2208",
+   "value": 0.22076849707298807,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/params"
+  },
+  {
+   "text": "11.1",
+   "value": 11.117999999999999,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/official/pooled/minutes_mean"
+  },
+  {
+   "text": "20.75",
+   "value": 20.746619373957316,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.49",
+   "value": 18.491858898798622,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8265",
+   "value": 0.8265320130851533,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2126",
+   "value": 0.21258374116486975,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/lpips/mean"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/params"
+  },
+  {
+   "text": "7.9",
+   "value": 7.874666666666668,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/detach/pooled/minutes_mean"
+  },
+  {
+   "text": "19.48",
+   "value": 19.483056575987074,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.59",
+   "value": 18.58617235607571,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8109",
+   "value": 0.8109218284156589,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2218",
+   "value": 0.22176395361622173,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/params"
+  },
+  {
+   "text": "5.1",
+   "value": 5.106,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2/pooled/minutes_mean"
+  },
+  {
+   "text": "19.55",
+   "value": 19.548951064215768,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "18.57",
+   "value": 18.574329340193007,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/psnr/mean"
+  },
+  {
+   "text": "0.8139",
+   "value": 0.8138587529129452,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/ssim/mean"
+  },
+  {
+   "text": "0.2201",
+   "value": 0.22006046725644005,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/lpips/mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/params"
+  },
+  {
+   "text": "5.1",
+   "value": 5.111999999999999,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/over_exp/rung2id/pooled/minutes_mean"
+  },
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "Luminance-GS/examples/rung2_ablation.py",
+   "key": "STEPS (checked per run by check_run)"
+  },
+  {
+   "text": "two",
+   "value": 2,
+   "source": "Luminance-GS/examples/final_tables.py",
+   "key": "SLEPT"
+  },
+  {
+   "text": "255,233",
+   "value": 255233,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "OFFICIAL_CURVE_PARAMS"
+  },
+  {
+   "text": "255",
+   "value": 255233,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "OFFICIAL_CURVE_PARAMS / 1000"
+  },
+  {
+   "text": "5",
+   "value": 5,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "curve_params: (count − OFFICIAL_CURVE_PARAMS) / training views, every official and detach run in the table"
+  },
+  {
+   "text": "32",
+   "value": 32,
+   "source": "every Rung 2 run's diagnostics/rung2_state.json",
+   "key": "K"
+  },
+  {
+   "text": "+1.24",
+   "value": 1.2352080387539306,
+   "source": "per-seed T1 cells, rung2_ablation.effect",
+   "key": "LOM pooled bm PSNR, {detach, rung2, rung2id} − official (min)"
+  },
+  {
+   "text": "+1.67",
+   "value": 1.6700646569993758,
+   "source": "per-seed T1 cells, rung2_ablation.effect",
+   "key": "LOM pooled bm PSNR, {detach, rung2, rung2id} − official (max)"
+  },
+  {
+   "text": "5.3×",
+   "value": 5.301738401462572,
+   "source": "per-seed T1 cells, rung2_ablation.effect",
+   "key": "LOM pooled bm PSNR, {detach, rung2, rung2id} − official (smallest × noise)"
+  },
+  {
+   "text": "18.26",
+   "value": 18.260906211005317,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/*/pooled/psnr/mean (min)"
+  },
+  {
+   "text": "18.49",
+   "value": 18.49029782825046,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/*/pooled/psnr/mean (max)"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63,
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2, rung2id/pooled/params"
+  },
+  {
+   "text": "4.5",
+   "value": 4.521333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2, rung2id/pooled/minutes_mean (min)"
+  },
+  {
+   "text": "4.6",
+   "value": 4.629333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2, rung2id/pooled/minutes_mean (max)"
+  },
+  {
+   "text": "not supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Verdict"
+  },
+  {
+   "text": "−0.15",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Effect"
+  },
+  {
+   "text": "−3.8×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/× noise"
+  },
+  {
+   "text": "supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/Verdict"
+  },
+  {
+   "text": "12 of 12",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/Note"
+  },
+  {
+   "text": "supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Class"
+  }
+ ],
+ "sources": [
+  "results/final_tables/numbers.json",
+  "results/final_tables/T1.csv",
+  "results/final_tables/T2.csv"
+ ],
+ "checks": {
+  "C7_determinism": "pass",
+  "C3_words": {
+   "unregistered": [],
+   "numbers": 111
+  },
+  "C14_width": {
+   "columns_pt": [
+    48.0,
+    52.4,
+    52.4,
+    64.4,
+    64.4,
+    68.0,
+    35.8
+   ],
+   "total_pt": 385.4,
+   "with_margin_pt": 423.9,
+   "limit_pt": 468.0,
+   "method": "estimate (no pdflatex on this PC)",
+   "result": "pass"
+  },
+  "C15_text": "pass",
+  "C16_numbering": "pass",
+  "C17_names": "pass (glossary; Table variants not built yet)"
+ },
+ "tex": "% TABLE XII: main (generated by Luminance-GS/examples/report_tables.py, M8)\n\\begin{table}[!t]\n\\centering\n\\begin{threeparttable}\n\\caption{Main Results on LOM and the Varying-Exposure Sets}\n\\label{tab:main}\n\\footnotesize\n\\begin{tabular}{@{}lcccccc@{}}\n\\toprule\nModel & \\begin{tabular}[b]{@{}c@{}}bm PSNR\\\\(dB) $\\uparrow$\\end{tabular} & \\begin{tabular}[b]{@{}c@{}}PSNR\\\\(dB) $\\uparrow$\\end{tabular} & SSIM $\\uparrow$ & LPIPS $\\downarrow$ & \\begin{tabular}[b]{@{}c@{}}Curve\\\\params\\end{tabular}\\tnote{a} & Min/run\\tnote{b} \\\\\n\\midrule\n\\multicolumn{7}{@{}l}{\\textit{LOM, low light}} \\\\\n\\texttt{official} & 22.00 $\\pm$ 0.32 & 18.47 $\\pm$ 0.40 & 0.8032 $\\pm$ 0.0049 & 0.2944 $\\pm$ 0.0039 & 255,343--255,448 & 12.6 \\\\\n\\texttt{detach} & 23.25 $\\pm$ 0.07 & 18.33 $\\pm$ 0.02 & 0.8042 $\\pm$ 0.0016 & 0.2704 $\\pm$ 0.0116 & 255,343--255,448 & 7.9 \\\\\n\\texttt{rung2} & 23.23 $\\pm$ 0.07 & 18.26 $\\pm$ 0.17 & 0.8025 $\\pm$ 0.0011 & 0.2727 $\\pm$ 0.0024 & 55--76 & 4.6 \\\\\n\\texttt{rung2id} & 23.67 $\\pm$ 0.07 & 18.49 $\\pm$ 0.12 & 0.8135 $\\pm$ 0.0003 & 0.2634 $\\pm$ 0.0017 & 55--76 & 4.5 \\\\\n\\addlinespace[3pt]\n\\multicolumn{7}{@{}l}{\\textit{Varying exposure, $\\pm$1 stop (M1)}} \\\\\n\\texttt{official} & 19.31 $\\pm$ 0.33 & 16.35 $\\pm$ 0.59 & 0.7685 $\\pm$ 0.0040 & 0.3517 $\\pm$ 0.0073 & 255,343--255,448 & 13.2 \\\\\n\\texttt{detach} & 21.03 $\\pm$ 0.72 & 16.87 $\\pm$ 1.15 & 0.7748 $\\pm$ 0.0126 & 0.3064 $\\pm$ 0.0167 & 255,343--255,448 & 8.1 \\\\\n\\texttt{rung2} & 23.11 $\\pm$ 0.11 & 18.25 $\\pm$ 0.10 & 0.7949 $\\pm$ 0.0031 & 0.2756 $\\pm$ 0.0066 & 55--76 & 4.7 \\\\\n\\texttt{rung2id} & 23.71 $\\pm$ 0.14 & 18.57 $\\pm$ 0.10 & 0.8081 $\\pm$ 0.0009 & 0.2623 $\\pm$ 0.0024 & 55--76 & 4.4 \\\\\n\\addlinespace[3pt]\n\\multicolumn{7}{@{}l}{\\textit{Varying exposure, $\\pm$2 stops (E9)}} \\\\\n\\texttt{official}\\tnote{c} & not run & not run & not run & not run & --- & --- \\\\\n\\texttt{detach} & 18.52 $\\pm$ 0.35 & 15.78 $\\pm$ 0.24 & 0.7357 $\\pm$ 0.0108 & 0.3755 $\\pm$ 0.0234 & 255,343--255,448 & 7.2 \\\\\n\\texttt{rung2} & 22.59 $\\pm$ 0.45 & 18.58 $\\pm$ 0.07 & 0.7841 $\\pm$ 0.0049 & 0.2868 $\\pm$ 0.0101 & 55--76 & 4.6 \\\\\n\\texttt{rung2id} & 23.28 $\\pm$ 0.20 & 19.04 $\\pm$ 0.18 & 0.8008 $\\pm$ 0.0026 & 0.2642 $\\pm$ 0.0070 & 55--76 & 4.6 \\\\\n\\addlinespace[3pt]\n\\multicolumn{7}{@{}l}{\\textit{LOM, overexposure (E6)}} \\\\\n\\texttt{official} & 21.69 $\\pm$ 0.10 & 20.12 $\\pm$ 0.06 & 0.8402 $\\pm$ 0.0010 & 0.2208 $\\pm$ 0.0041 & 255,343--255,448 & 11.1 \\\\\n\\texttt{detach} & 20.75 $\\pm$ 0.10 & 18.49 $\\pm$ 0.01 & 0.8265 $\\pm$ 0.0005 & 0.2126 $\\pm$ 0.0021 & 255,343--255,448 & 7.9 \\\\\n\\texttt{rung2} & 19.48 $\\pm$ 0.02 & 18.59 $\\pm$ 0.02 & 0.8109 $\\pm$ 0.0004 & 0.2218 $\\pm$ 0.0001 & 55--76 & 5.1 \\\\\n\\texttt{rung2id} & 19.55 $\\pm$ 0.04 & 18.57 $\\pm$ 0.02 & 0.8139 $\\pm$ 0.0008 & 0.2201 $\\pm$ 0.0008 & 55--76 & 5.1 \\\\\n\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}[flushleft]\n\\footnotesize\n\\item[] Note: Mean $\\pm$ sd over seeds 0--2 of the five-scene mean (buu, chair, sofa, bike, shrub), after 10k training steps; sd: sample standard deviation over the three seeds. PSNR: peak signal-to-noise ratio of the render against the ground truth. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\\uparrow$/$\\downarrow$: higher/lower is better. $\\pm$1 and $\\pm$2: LOM's training views with gains of up to $\\pm$1 and $\\pm$2 stops (the test views are unchanged).\n\\item[a] Curve parameters, range over the five scenes. \\texttt{official} and \\texttt{detach}: 255,233 + 5 per training view (color basis); OneCurve-GS: K + N + 1 (K = 32 curve increments, N training views, one shape prior $\\gamma$), from each run's \\texttt{rung2\\_state.json}.\n\\item[b] Minutes per 10k-step run on one GPU (measured; the two runs interrupted by the PC sleeping are left out).\n\\item[c] The official code was not run at $\\pm$2 stops (E9 ran \\texttt{detach}, \\texttt{rung2} and \\texttt{rung2id}).\n\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n",
+ "html": "<div class=\"tbl\" id=\"tab-main\">\n<p class=\"tnum\">TABLE XII</p>\n<p class=\"ttitle\">Main Results on LOM and the Varying-Exposure Sets</p>\n<table class=\"ieee\" align=\"center\">\n<thead><tr>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;\">Model</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">bm PSNR<br>(dB) ↑</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">PSNR<br>(dB) ↑</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">SSIM ↑</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">LPIPS ↓</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">Curve<br>params<sup>a</sup></th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">Min/run<sup>b</sup></th>\n</tr></thead><tbody>\n<tr class=\"grp\"><td colspan=\"7\" style=\"\">LOM, low light</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">official</span></td><td style=\"text-align:center;\">22.00 ± 0.32</td><td style=\"text-align:center;\">18.47 ± 0.40</td><td style=\"text-align:center;\">0.8032 ± 0.0049</td><td style=\"text-align:center;\">0.2944 ± 0.0039</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">12.6</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">detach</span></td><td style=\"text-align:center;\">23.25 ± 0.07</td><td style=\"text-align:center;\">18.33 ± 0.02</td><td style=\"text-align:center;\">0.8042 ± 0.0016</td><td style=\"text-align:center;\">0.2704 ± 0.0116</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">7.9</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2</span></td><td style=\"text-align:center;\">23.23 ± 0.07</td><td style=\"text-align:center;\">18.26 ± 0.17</td><td style=\"text-align:center;\">0.8025 ± 0.0011</td><td style=\"text-align:center;\">0.2727 ± 0.0024</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.6</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">23.67 ± 0.07</td><td style=\"text-align:center;\">18.49 ± 0.12</td><td style=\"text-align:center;\">0.8135 ± 0.0003</td><td style=\"text-align:center;\">0.2634 ± 0.0017</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.5</td></tr>\n<tr class=\"grp\"><td colspan=\"7\" style=\"\">Varying exposure, ±1 stop (M1)</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">official</span></td><td style=\"text-align:center;\">19.31 ± 0.33</td><td style=\"text-align:center;\">16.35 ± 0.59</td><td style=\"text-align:center;\">0.7685 ± 0.0040</td><td style=\"text-align:center;\">0.3517 ± 0.0073</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">13.2</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">detach</span></td><td style=\"text-align:center;\">21.03 ± 0.72</td><td style=\"text-align:center;\">16.87 ± 1.15</td><td style=\"text-align:center;\">0.7748 ± 0.0126</td><td style=\"text-align:center;\">0.3064 ± 0.0167</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">8.1</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2</span></td><td style=\"text-align:center;\">23.11 ± 0.11</td><td style=\"text-align:center;\">18.25 ± 0.10</td><td style=\"text-align:center;\">0.7949 ± 0.0031</td><td style=\"text-align:center;\">0.2756 ± 0.0066</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.7</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">23.71 ± 0.14</td><td style=\"text-align:center;\">18.57 ± 0.10</td><td style=\"text-align:center;\">0.8081 ± 0.0009</td><td style=\"text-align:center;\">0.2623 ± 0.0024</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.4</td></tr>\n<tr class=\"grp\"><td colspan=\"7\" style=\"\">Varying exposure, ±2 stops (E9)</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">official</span><sup>c</sup></td><td style=\"text-align:center;\">not run</td><td style=\"text-align:center;\">not run</td><td style=\"text-align:center;\">not run</td><td style=\"text-align:center;\">not run</td><td style=\"text-align:center;\">—</td><td style=\"text-align:center;\">—</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">detach</span></td><td style=\"text-align:center;\">18.52 ± 0.35</td><td style=\"text-align:center;\">15.78 ± 0.24</td><td style=\"text-align:center;\">0.7357 ± 0.0108</td><td style=\"text-align:center;\">0.3755 ± 0.0234</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">7.2</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2</span></td><td style=\"text-align:center;\">22.59 ± 0.45</td><td style=\"text-align:center;\">18.58 ± 0.07</td><td style=\"text-align:center;\">0.7841 ± 0.0049</td><td style=\"text-align:center;\">0.2868 ± 0.0101</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.6</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">23.28 ± 0.20</td><td style=\"text-align:center;\">19.04 ± 0.18</td><td style=\"text-align:center;\">0.8008 ± 0.0026</td><td style=\"text-align:center;\">0.2642 ± 0.0070</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">4.6</td></tr>\n<tr class=\"grp\"><td colspan=\"7\" style=\"\">LOM, overexposure (E6)</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">official</span></td><td style=\"text-align:center;\">21.69 ± 0.10</td><td style=\"text-align:center;\">20.12 ± 0.06</td><td style=\"text-align:center;\">0.8402 ± 0.0010</td><td style=\"text-align:center;\">0.2208 ± 0.0041</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">11.1</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">detach</span></td><td style=\"text-align:center;\">20.75 ± 0.10</td><td style=\"text-align:center;\">18.49 ± 0.01</td><td style=\"text-align:center;\">0.8265 ± 0.0005</td><td style=\"text-align:center;\">0.2126 ± 0.0021</td><td style=\"text-align:center;\">255,343–255,448</td><td style=\"text-align:center;\">7.9</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2</span></td><td style=\"text-align:center;\">19.48 ± 0.02</td><td style=\"text-align:center;\">18.59 ± 0.02</td><td style=\"text-align:center;\">0.8109 ± 0.0004</td><td style=\"text-align:center;\">0.2218 ± 0.0001</td><td style=\"text-align:center;\">55–76</td><td style=\"text-align:center;\">5.1</td></tr>\n<tr><td style=\"text-align:left;border-bottom:1pt solid #000;\"><span class=\"code\">rung2id</span></td><td style=\"text-align:center;border-bottom:1pt solid #000;\">19.55 ± 0.04</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">18.57 ± 0.02</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">0.8139 ± 0.0008</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">0.2201 ± 0.0008</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">55–76</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">5.1</td></tr>\n</tbody></table>\n<p class=\"tnote\">Note: Mean ± sd over seeds 0–2 of the five-scene mean (buu, chair, sofa, bike, shrub), after 10k training steps; sd: sample standard deviation over the three seeds. PSNR: peak signal-to-noise ratio of the render against the ground truth. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1 and ±2: LOM&#x27;s training views with gains of up to ±1 and ±2 stops (the test views are unchanged).</p>\n<p class=\"tnote\"><sup>a</sup> Curve parameters, range over the five scenes. <span class=\"code\">official</span> and <span class=\"code\">detach</span>: 255,233 + 5 per training view (color basis); OneCurve-GS: K + N + 1 (K = 32 curve increments, N training views, one shape prior γ), from each run&#x27;s <span class=\"code\">rung2_state.json</span>.</p>\n<p class=\"tnote\"><sup>b</sup> Minutes per 10k-step run on one GPU (measured; the two runs interrupted by the PC sleeping are left out).</p>\n<p class=\"tnote\"><sup>c</sup> The official code was not run at ±2 stops (E9 ran <span class=\"code\">detach</span>, <span class=\"code\">rung2</span> and <span class=\"code\">rung2id</span>).</p>\n</div>",
+ "built": "2026-12-13"
+}

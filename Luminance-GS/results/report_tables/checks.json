@@ -1,0 +1,52 @@
+{
+ "C1_protected_unchanged": {
+  "result": "pass",
+  "files": 706,
+  "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
+ },
+ "C11_values": {
+  "n": 304,
+  "numbers": 210,
+  "max_abs_diff": 0.0,
+  "tol": 1e-09,
+  "result": "pass"
+ },
+ "C12_paper": {
+  "rows": 36,
+  "five_scene_mean_checks": 2,
+  "table1_vs_table6": 12,
+  "problems": [],
+  "warnings": [],
+  "result": "pass"
+ },
+ "C13_verdicts": "n/a (no built table prints a verdict yet)",
+ "C16_numbering": "pass",
+ "tables": {
+  "main": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 111
+   },
+   "C14_width": {
+    "columns_pt": [
+     48.0,
+     52.4,
+     52.4,
+     64.4,
+     64.4,
+     68.0,
+     35.8
+    ],
+    "total_pt": 385.4,
+    "with_margin_pt": 423.9,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  }
+ }
+}
