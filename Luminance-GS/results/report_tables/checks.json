@@ -839,18 +839,18 @@
    "C7_determinism": "pass",
    "C3_words": {
     "unregistered": [],
-    "numbers": 2
+    "numbers": 3
    },
    "C14_width": {
     "columns_pt": [
-     34.7,
+     38.3,
      100.0,
      96.0,
-     146.0,
+     144.0,
      46.0
     ],
-    "total_pt": 422.7,
-    "with_margin_pt": 464.9,
+    "total_pt": 424.3,
+    "with_margin_pt": 466.7,
     "limit_pt": 468.0,
     "method": "estimate (no pdflatex on this PC)",
     "result": "pass"
@@ -1387,7 +1387,7 @@
    "C7_determinism": "pass",
    "C3_words": {
     "unregistered": [],
-    "numbers": 2
+    "numbers": 3
    },
    "C14_width": {
     "columns_pt": [
@@ -1552,7 +1552,7 @@
    "C7_determinism": "pass",
    "C3_words": {
     "unregistered": [],
-    "numbers": 6
+    "numbers": 7
    },
    "C14_width": {
     "columns_pt": [

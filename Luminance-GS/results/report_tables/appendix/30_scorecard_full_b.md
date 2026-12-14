@@ -19,8 +19,8 @@
 | *From `results/rung2/summary_h3/numbers.json`* | | | | |
 | H3 | Sending the image loss into the exposures s_k changes quality | — | ±1: −0.01 (−0.1×) | log 2026-11-24 (M5 readings) |
 | *From `results/rung2/summary_e5/numbers.json`* | | | | |
-| E5 | Applying F to luminance fixes bike's hue without a cost | — | costs: LOM buu bm PSNR −2.24 (−9.4×); varying buu bm PSNR −1.64 (−5.8×); varying sofa bm PSNR −1.91 (−3.1×) | log 2026-11-25 (E5 readings) |
-| E5 adopt | E5's adoption rule: `rung2idlum` replaces `rung2id` as M6's base | — |  | log 2026-11-25 (E5 readings) |
+| E5 | Applying F to luminance fixes bike's hue without a cost | — | costs: LOM buu bm PSNR −2.24 (−9.4×); varying buu bm PSNR −1.64 (−5.8×); varying sofa bm PSNR −1.91 (−3.1×) | E5_luminance_plan.md 4 (2026-11-25)<sup>a</sup> |
+| E5 adopt | E5's adoption rule: `rung2idlum` replaces `rung2id` as M6's base | — |  | E5_luminance_plan.md 4 (2026-11-25)<sup>a</sup> |
 | *From `results/rung3/summary/numbers.json`* | | | | |
 | H4 | Rung 3 (two zone curves, mixed per pixel) changes quality | — | ±1: −3.64 (−31.2×)* | log 2026-11-26 (M6 step 1) |
 | *From `results/rung3b/summary/numbers.json`* | | | | |
@@ -73,3 +73,4 @@
 | A4+ D | Where one enhancer's per-view outputs drift most, one shared curve beats per-view curves against the GT | — | pattern read after the results; see the log | log 2026-12-07 (A4+ step 1 results) |
 
 Note: The readings of Table XXIX, in the same order, grouped by the summary file each number comes from. Logged prediction: the outcome logged before the runs, and whether it matched. Note: a second number or a caveat (×: divided by the seed noise; *: beyond 2× noise). Pre-registered: where the rule was fixed, a plan section or a research-log entry, with its date. bm PSNR: brightness-matched PSNR. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged).  
+<sup>a</sup> The final scorecard (T2) cites the research-log entry “log 2026-11-25 (E5 readings)”, committed after E5's first run; the same rules were committed earlier in this plan section (Table XXXVII).  
