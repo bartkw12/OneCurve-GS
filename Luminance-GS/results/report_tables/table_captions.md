@@ -46,12 +46,12 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | III | `reproduction` | IV-C | core | — | not built yet (batch TC) |
 | IV | `rung0_diag` | IV-D | rec | — | not built yet (batch TC) |
 | V | `rung05_shares` | IV-E | rec | — | not built yet (batch TC) |
-| VI | `params` | V-F | core | — | not built yet (batch TB) |
-| VII | `variants` | V-G | core | — | not built yet (batch TB) |
-| VIII | `hypotheses` | VI-A | core | — | not built yet (batch TB) |
-| IX | `datasets` | VI-B | core | — | not built yet (batch TB) |
-| X | `training` | VI-C | rec | — | not built yet (batch TB) |
-| XI | `index` | VI-G | rec | — | not built yet (batch TB) |
+| VI | `params` | V-F | core | `body/06_params.tex`, `.html`, `.csv`, `.md` | built |
+| VII | `variants` | V-G | core | `body/07_variants.tex`, `.html`, `.csv`, `.md` | built |
+| VIII | `hypotheses` | VI-A | core | `body/08_hypotheses.tex`, `.html`, `.csv`, `.md` | built |
+| IX | `datasets` | VI-B | core | `body/09_datasets.tex`, `.html`, `.csv`, `.md` | built |
+| X | `training` | VI-C | rec | `body/10_training.tex`, `.html`, `.csv`, `.md` | built |
+| XI | `index` | VI-G | rec | `body/11_index.tex`, `.html`, `.csv`, `.md` | built |
 | XII | `main` | VII-A | core | `body/12_main.tex`, `.html`, `.csv`, `.md` | built |
 | XIII | `scorecard` | VII-A | core | `body/13_scorecard.tex`, `.html`, `.csv`, `.md` | built |
 | XIV | `h1_checks` | VII-B | core | `body/14_h1_checks.tex`, `.html`, `.csv`, `.md` | built |
@@ -78,6 +78,209 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | XXXV | `environment` | App. F | appendix | — | not built yet (batch TE) |
 | XXXVI | `release` | App. G | appendix | — | not built yet (batch TE) |
 | XXXVII | `prereg` | App. H | appendix | — | not built yet (batch TE) |
+
+---
+
+#### TABLE VI: `params` · Section V-F · core
+
+**Files:** `body/06_params.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Curve Parameters and Cost per Model
+
+**Notes** (below the table):
+
+- Note: Counts of the parameters that make the curves, built from the code: Luminance-GS's modules as the trainer creates them; OneCurve-GS's from each run's saved state (K + N + 1). N: the number of training views. The Gaussians' own parameters are not counted; every model has them. Minutes: wall-clock time per run on one GPU, the mean of the LOM runs, listed in the order of the column heading.
+
+**What the title and notes do:** The note says what is counted and what is not, so the totals are not read as model size.
+
+**What to say about it in the text:**
+
+- **What it shows:** Luminance-GS's curve machinery has 255,233 parameters plus 5 per training view (255,343–255,448 on LOM); OneCurve-GS has K + N + 1 (55–76), about 3,400–4,600× fewer.
+- **Cost:** minutes per run, `official` 12.6, `detach` 7.9, `rung2` 4.6, `rung2id` 4.5.
+- **Lead-in:** "Table VI counts the curve parameters of each model."
+- **Same numbers elsewhere:** Fig. 13 and Table XII.
+
+**Numbers used:**
+
+- 3,400–4,600: `results/final_tables/numbers.json`, `T1/LOM params per scene: official / rung2id, rounded to hundreds`
+- 255,343–255,448: `results/final_tables/numbers.json`, `T1/LOM/official/pooled/params`
+- 55–76: `results/final_tables/numbers.json`, `T1/LOM/rung2id/pooled/params`
+- 32 (= 32): `results/rung2/<scene>_rung2id_seed<s>/diagnostics/rung2_state.json`, `K`
+- 5 (= 5): `Luminance-GS/examples/simple_trainer_ours.py`, `axis1_para (3) + axis2_para (2)`
+- 255,233 (= 255233): `CrossAttention, CrossAttention_Curve built on the CPU; the trainer's global curve`, `sum of numel`
+- 12.6 (= 12.5993): `results/final_tables/numbers.json`, `T1/LOM/official/pooled/minutes_mean`
+- 7.9 (= 7.89): `results/final_tables/numbers.json`, `T1/LOM/detach/pooled/minutes_mean`
+- 4.6 (= 4.62933): `results/final_tables/numbers.json`, `T1/LOM/rung2/pooled/minutes_mean`
+- 4.5 (= 4.52133): `results/final_tables/numbers.json`, `T1/LOM/rung2id/pooled/minutes_mean`
+
+**Sources of the table's values:** `results/final_tables/numbers.json`, `Luminance-GS/examples/simple_trainer_ours.py`, `Luminance-GS/examples/utils.py`, `results/rung2/*_rung2id_seed*/diagnostics/rung2_state.json`
+
+**Limits:**
+
+- Wall-clock minutes on one PC, measured during the batches; not a controlled timing.
+
+---
+
+#### TABLE VII: `variants` · Section V-G · core
+
+**Files:** `body/07_variants.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Model Variants
+
+**Notes** (below the table):
+
+- Note: Every variant with runs, by its code name as in the figures and tables, with its readable name. "What it changes" is relative to the variant named in it, or to the official code. The exact flags are in Appendix A.
+
+**What the title and notes do:** It is the glossary for every code name in the report.
+
+**What to say about it in the text:**
+
+- **What it shows:** the 20 variants, grouped by family, and the experiments that used each.
+- **Lead-in:** "Table VII lists every variant; the text refers to them by these names."
+
+**Numbers used:**
+
+- 20 (= 20): `Luminance-GS/examples/final_tables.py`, `EXPERIMENTS: distinct variants`
+
+**Sources of the table's values:** `Luminance-GS/examples/final_tables.py (EXPERIMENTS)`, `Luminance-GS/examples/run_rung0.py (VARIANTS)`, `Luminance-GS/examples/e10_runs.py (KIND)`, `Luminance-GS/examples/report_style.py (GLOSSARY)`
+
+**Limits:**
+
+- One phrase per change; the plans hold the full designs.
+
+---
+
+#### TABLE VIII: `hypotheses` · Section VI-A · core
+
+**Files:** `body/08_hypotheses.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Hypotheses and Pre-Registered Decision Rules
+
+**Notes** (below the table):
+
+- Note: The confirmatory readings, each with the rule and any prediction fixed before its runs, grouped by the plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the paired spread over the seeds; "beyond 2×": larger than twice that noise. ±1, ±2: the varying-exposure sets (training-view gains up to ±1 and ±2 stops). The outcomes are in Table XIII; the exploratory readings are in Appendix C.
+
+**What the title and notes do:** It shows what was decided before any result, separately from the outcomes.
+
+**What to say about it in the text:**
+
+- **What it shows:** the 16 confirmatory readings and their rules; 3 of them also carry a logged prediction.
+- **Lead-in:** "Table VIII lists each hypothesis with the rule fixed before its runs."
+- **Check:** the rule sentences are short paraphrases; the script confirms that each source text exists, and Bart confirms the wording.
+
+**Numbers used:**
+
+- 16 (= 16): `results/final_tables/T2.csv`, `rows with Class = confirmatory`
+- 3: `results/final_tables/T2.csv`, `confirmatory rows with a logged prediction`
+
+**Sources of the table's values:** `results/final_tables/T2.csv`, `docs/RESEARCH_LOG.md`, `Luminance-GS/Implementation_guides/M2_rung2_plan.md`, `Luminance-GS/Implementation_guides/Rung0.5_diagnostics_plan.md`
+
+**Limits:**
+
+- The rules are paraphrased; the cited plan section or log entry is the binding text.
+
+---
+
+#### TABLE IX: `datasets` · Section VI-B · core
+
+**Files:** `body/09_datasets.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Scenes and Data Sets
+
+**Notes** (below the table):
+
+- Note: LOM's five scenes. Views: the training and test splits the loader reads. Mean input level: the training photos' mean on a 0–1 scale, before any gain. Azimuth span: the training cameras' range around the scene. u_k: the gain in stops applied to training view k in the ±1 and ±2 sets (a stratified draw, seed 701, the ±2 set doubling the ±1 draw; JPEG quality 100, 4:4:4); the test views and ground truth are unchanged. Max error: the largest realized |log2 ratio − u_k| over both sets. The overexposure set uses the same views. Photos are 500 × 375 pixels; the loader trains and scores at 374 × 499 (height × width).
+
+**What the title and notes do:** It gives every fact about the data a reader needs to judge the splits and the synthetic gains.
+
+**What to say about it in the text:**
+
+- **What it shows:** 160 training and 21 test views in all; shrub never decides.
+- **Lead-in:** "Table IX summarizes the scenes and the varying-exposure sets."
+- **Same data elsewhere:** Fig. 11.
+
+**Numbers used:**
+
+- 500 × 375: `Luminance-GS/data/LOM_full/bike/low/10.JPG`, `PIL size (W × H)`
+- 374 × 499: `Luminance-GS/results/rung2/bike_rung2id_seed0/renders/val_0000_enh.png`, `PIL size, written H × W`
+- 701 (= 701): `results/vexp/dataset/gains.json`, `meta/seed`
+- 4:4:4 (= 0): `results/vexp/dataset/gains.json`, `meta/jpeg/subsampling = 0`
+- 0–1: `results/vexp/dataset/gains.csv`, `mean_in: the mean of the 8-bit values / 255`
+- 100 (= 100): `results/vexp/dataset/gains.json`, `meta/jpeg/quality`
+- 160 (= 160): `data/LOM_full/<scene>/transforms_train.json`, `frames`
+- 21 (= 21): `data/LOM_full/<scene>/transforms_test.json`, `frames`
+
+**Sources of the table's values:** `data/LOM_full/<scene>/transforms_{train,test}.json`, `results/vexp/dataset/gains.csv`, `results/vexp2/dataset/gains.csv`, `results/final_figures/v1c/paths.json`
+
+**Limits:**
+
+- The gains are synthetic, applied to 8-bit low-light JPEGs.
+
+---
+
+#### TABLE X: `training` · Section VI-C · rec
+
+**Files:** `body/10_training.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Training Settings
+
+**Notes** (below the table):
+
+- Note: Read from the trainer's defaults and checked against each model's saved configuration (buu, seed 0). Every run trains for 10,000 steps. Loss weights from `train()` (line 831 of `simple_trainer_ours.py`). Learning rates are Adam's. Every other setting is the official default (Appendix F).
+
+**What the title and notes do:** It shows that the models differ only in the curve, with everything else shared.
+
+**What to say about it in the text:**
+
+- **What it shows:** the 3DGS settings are the same for all four models; only the curve part differs.
+- **Lead-in:** "Table X lists the settings; only the curve part differs between the models."
+- **Same content elsewhere:** Fig. 9 draws the loss.
+
+**Numbers used:**
+
+- 831 (= 831): `Luminance-GS/examples/simple_trainer_ours.py`, `the loss line`
+- 10,000 (= 10000): `results/<root>/buu_<variant>_seed0/cfg.json`, `max_steps`
+
+**Sources of the table's values:** `Luminance-GS/examples/simple_trainer_ours.py`, `Luminance-GS/examples/rung2.py`, `results/{rung0,rung2}/buu_<variant>_seed0/cfg.json`
+
+**Limits:**
+
+- The seeds 3–5 runs (H1b) use the same settings.
+
+---
+
+#### TABLE XI: `index` · Section VI-G · rec
+
+**Files:** `body/11_index.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Experiment Index
+
+**Notes** (below the table):
+
+- Note: Every experiment, its question, its training runs (CPU: no training) and GPU-hours (wall-clock, one GPU), and the report section where it appears. ±2: the varying-exposure set with gains up to ±2 stops.
+- <sup>a</sup> Leaves out one run interrupted by the PC sleeping.
+- <sup>b</sup> 81.6 GPU-hours without the sleep-interrupted runs; 94.7 as logged, including the two interrupted runs.
+
+**What the title and notes do:** It gives the size and cost of the whole study and points to where each part is reported.
+
+**What to say about it in the text:**
+
+- **What it shows:** 675 training runs, about 81.6 GPU-hours (94.7 as logged).
+- **Lead-in:** "Table XI lists every experiment and where it is reported."
+- **Same content elsewhere:** Fig. 12 (in time order, with the verdicts).
+
+**Numbers used:**
+
+- 94.7 (= 94.6635): `results/final_tables/numbers.json`, `index_totals/gpu_h_as_logged`
+- 81.6 (= 81.6): `results/final_tables/index.csv`, `sum of GPU-h`
+- 675 (= 675): `results/final_tables/index.csv`, `sum of Runs`
+- two (= 2): `results/final_tables/index.csv`, `(+N slept) notes`
+
+**Sources of the table's values:** `results/final_tables/index.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- Not counted: the reproduction runs, smoke tests and CPU replays.
 
 ---
 

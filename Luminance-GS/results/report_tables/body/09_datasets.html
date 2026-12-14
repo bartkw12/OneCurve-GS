@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE IX</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-datasets">
+<p class="tnum">TABLE IX</p>
+<p class="ttitle">Scenes and Data Sets</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Training<br>views</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Test<br>views</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Mean input<br>level</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Azimuth<br>span (°)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">u_k range,<br>±1 set</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">u_k range,<br>±2 set</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Max error<br>(stops)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Role</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">22</td><td style="text-align:right;">3</td><td style="text-align:right;">0.091</td><td style="text-align:right;">43.8</td><td style="text-align:center;">−0.95 to +0.95</td><td style="text-align:center;">−1.91 to +1.91</td><td style="text-align:right;">0.036</td><td style="text-align:left;">decides</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">43</td><td style="text-align:right;">5</td><td style="text-align:right;">0.051</td><td style="text-align:right;">50.0</td><td style="text-align:center;">−0.98 to +0.98</td><td style="text-align:center;">−1.95 to +1.95</td><td style="text-align:right;">0.102</td><td style="text-align:left;">decides</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">29</td><td style="text-align:right;">4</td><td style="text-align:right;">0.070</td><td style="text-align:right;">42.3</td><td style="text-align:center;">−0.97 to +0.97</td><td style="text-align:center;">−1.93 to +1.93</td><td style="text-align:right;">0.015</td><td style="text-align:left;">decides</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">36</td><td style="text-align:right;">4</td><td style="text-align:right;">0.029</td><td style="text-align:right;">37.2</td><td style="text-align:center;">−0.97 to +0.97</td><td style="text-align:center;">−1.94 to +1.94</td><td style="text-align:right;">0.060</td><td style="text-align:left;">decides</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">30</td><td style="text-align:right;">5</td><td style="text-align:right;">0.032</td><td style="text-align:right;">59.1</td><td style="text-align:center;">−0.97 to +0.97</td><td style="text-align:center;">−1.93 to +1.93</td><td style="text-align:right;">0.086</td><td style="text-align:left;">never decides</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">total</td><td style="text-align:right;border-bottom:1pt solid #000;">160</td><td style="text-align:right;border-bottom:1pt solid #000;">21</td><td style="text-align:right;border-bottom:1pt solid #000;"></td><td style="text-align:right;border-bottom:1pt solid #000;"></td><td style="text-align:center;border-bottom:1pt solid #000;"></td><td style="text-align:center;border-bottom:1pt solid #000;"></td><td style="text-align:right;border-bottom:1pt solid #000;"></td><td style="text-align:left;border-bottom:1pt solid #000;"></td></tr>
+</tbody></table>
+<p class="tnote">Note: LOM&#x27;s five scenes. Views: the training and test splits the loader reads. Mean input level: the training photos&#x27; mean on a 0–1 scale, before any gain. Azimuth span: the training cameras&#x27; range around the scene. u_k: the gain in stops applied to training view k in the ±1 and ±2 sets (a stratified draw, seed 701, the ±2 set doubling the ±1 draw; JPEG quality 100, 4:4:4); the test views and ground truth are unchanged. Max error: the largest realized |log2 ratio − u_k| over both sets. The overexposure set uses the same views. Photos are 500 × 375 pixels; the loader trains and scores at 374 × 499 (height × width).</p>
+</div>
+</body></html>

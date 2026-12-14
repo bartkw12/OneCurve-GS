@@ -1,0 +1,11 @@
+﻿Group,Component,"Luminance-GS (`official`, `detach`)","OneCurve-GS (`rung2`, `rung2id`)"
+Curve parameters,global curve (one value per level),255,—
+Curve parameters,bias network,"143,743",—
+Curve parameters,shape network,"111,235",—
+Curve parameters,"color basis, per training view",5,—
+Curve parameters,shared curve F (K increments),—,32
+Curve parameters,"exposure s_k, per training view",—,1
+Curve parameters,shape prior γ,—,1
+Curve parameters,total for N training views,"255,233 + 5N",32 + N + 1
+Curve parameters,total on LOM (five scenes),"255,343–255,448",55–76
+"Cost (LOM, mean of the runs)",minutes per 10k-step run,"12.6, 7.9","4.6, 4.5"

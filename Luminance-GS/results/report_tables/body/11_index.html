@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XI</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-index">
+<p class="tnum">TABLE XI</p>
+<p class="ttitle">Experiment Index</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">ID</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:210pt;">Question</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Runs</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">GPU-h</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Section</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">Rung 0</td><td style="text-align:left;vertical-align:top;">Diagnostics of the official curve</td><td style="text-align:right;">30</td><td style="text-align:right;">5.0<sup>a</sup></td><td style="text-align:left;">IV-D</td></tr>
+<tr><td style="text-align:left;">Rung 0.5</td><td style="text-align:left;vertical-align:top;">Color basis × curve detach, a 2×2</td><td style="text-align:right;">30</td><td style="text-align:right;">6.1</td><td style="text-align:left;">IV-E</td></tr>
+<tr><td style="text-align:left;">M1</td><td style="text-align:left;vertical-align:top;">Varying-exposure set: official and <span class="code">detach</span> (the H2 bar)</td><td style="text-align:right;">30</td><td style="text-align:right;">5.3</td><td style="text-align:left;">IV-F</td></tr>
+<tr><td style="text-align:left;">M2</td><td style="text-align:left;vertical-align:top;">Exposure-aware dark branch (<span class="code">detachexp</span>)</td><td style="text-align:right;">15</td><td style="text-align:right;">2.1</td><td style="text-align:left;">V, VII-C</td></tr>
+<tr><td style="text-align:left;">M3</td><td style="text-align:left;vertical-align:top;">Rung 2: H1 on LOM, H2 on the varying set</td><td style="text-align:right;">45</td><td style="text-align:right;">3.5</td><td style="text-align:left;">VII-A–C</td></tr>
+<tr><td style="text-align:left;">M3 5.3</td><td style="text-align:left;vertical-align:top;">Head start: F initialized at the identity (<span class="code">rung2id</span>), LOM</td><td style="text-align:right;">15</td><td style="text-align:right;">1.1</td><td style="text-align:left;">VII-B</td></tr>
+<tr><td style="text-align:left;">M5</td><td style="text-align:left;vertical-align:top;">H1b, H2b, H3, no prior, overexposure (E1–E4, E6)</td><td style="text-align:right;">165</td><td style="text-align:right;">15.6<sup>a</sup></td><td style="text-align:left;">VII-B–D, VII-G</td></tr>
+<tr><td style="text-align:left;">E5</td><td style="text-align:left;vertical-align:top;">Color-preserving luminance variant (<span class="code">rung2idlum</span>)</td><td style="text-align:right;">45</td><td style="text-align:right;">3.3</td><td style="text-align:left;">VII-E</td></tr>
+<tr><td style="text-align:left;">M6</td><td style="text-align:left;vertical-align:top;">Rung 3: two zone curves (H4)</td><td style="text-align:right;">45</td><td style="text-align:right;">3.8</td><td style="text-align:left;">VII-F</td></tr>
+<tr><td style="text-align:left;">M6b</td><td style="text-align:left;vertical-align:top;">Rung 3b: anchored zone targets and a tied control (H4b, H4c)</td><td style="text-align:right;">75</td><td style="text-align:right;">6.2</td><td style="text-align:left;">VII-F</td></tr>
+<tr><td style="text-align:left;">E7</td><td style="text-align:left;vertical-align:top;">Fixed color half-blend (<span class="code">rung2idmix</span>)</td><td style="text-align:right;">30</td><td style="text-align:right;">2.2</td><td style="text-align:left;">VII-E</td></tr>
+<tr><td style="text-align:left;">E8</td><td style="text-align:left;vertical-align:top;">50k-step budget</td><td style="text-align:right;">45</td><td style="text-align:right;">19.1</td><td style="text-align:left;">VII-B</td></tr>
+<tr><td style="text-align:left;">E9</td><td style="text-align:left;vertical-align:top;">H2 dose-response at ±2 stops</td><td style="text-align:right;">45</td><td style="text-align:right;">4.1</td><td style="text-align:left;">VII-C</td></tr>
+<tr><td style="text-align:left;">E10</td><td style="text-align:left;vertical-align:top;">2D-enhancer targets trained into 3DGS (future work)</td><td style="text-align:right;">60</td><td style="text-align:right;">4.2</td><td style="text-align:left;">X</td></tr>
+<tr><td style="text-align:left;">A1</td><td style="text-align:left;vertical-align:top;">Long curve replay (identity against cdf init)</td><td style="text-align:right;">CPU</td><td style="text-align:right;">—</td><td style="text-align:left;">VII-B</td></tr>
+<tr><td style="text-align:left;">A2</td><td style="text-align:left;vertical-align:top;">Rung 3 long replay (10k against 50k)</td><td style="text-align:right;">CPU</td><td style="text-align:right;">—</td><td style="text-align:left;">VII-F</td></tr>
+<tr><td style="text-align:left;">A3</td><td style="text-align:left;vertical-align:top;">Oracle error budget</td><td style="text-align:right;">CPU</td><td style="text-align:right;">—</td><td style="text-align:left;">VIII</td></tr>
+<tr><td style="text-align:left;">A4</td><td style="text-align:left;vertical-align:top;">2D-enhancer targets through the shared curve</td><td style="text-align:right;">CPU</td><td style="text-align:right;">—</td><td style="text-align:left;">X</td></tr>
+<tr><td style="text-align:left;">A4+</td><td style="text-align:left;vertical-align:top;">LOM&#x27;s other enhancers through A4 (step 1)</td><td style="text-align:right;">CPU</td><td style="text-align:right;">—</td><td style="text-align:left;">X</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">total</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;"></td><td style="text-align:right;border-bottom:1pt solid #000;">675</td><td style="text-align:right;border-bottom:1pt solid #000;">81.6<sup>b</sup></td><td style="text-align:left;border-bottom:1pt solid #000;"></td></tr>
+</tbody></table>
+<p class="tnote">Note: Every experiment, its question, its training runs (CPU: no training) and GPU-hours (wall-clock, one GPU), and the report section where it appears. ±2: the varying-exposure set with gains up to ±2 stops.</p>
+<p class="tnote"><sup>a</sup> Leaves out one run interrupted by the PC sleeping.</p>
+<p class="tnote"><sup>b</sup> 81.6 GPU-hours without the sleep-interrupted runs; 94.7 as logged, including the two interrupted runs.</p>
+</div>
+</body></html>

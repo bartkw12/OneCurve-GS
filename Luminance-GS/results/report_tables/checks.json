@@ -5,8 +5,8 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C11_values": {
-  "n": 959,
-  "numbers": 576,
+  "n": 1012,
+  "numbers": 604,
   "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
@@ -223,6 +223,149 @@
  },
  "C16_numbering": "pass",
  "tables": {
+  "params": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 10
+   },
+   "C14_width": {
+    "columns_pt": [
+     113.7,
+     76.0,
+     69.5
+    ],
+    "total_pt": 259.2,
+    "with_margin_pt": 285.1,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "variants": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 1
+   },
+   "C14_width": {
+    "columns_pt": [
+     63.6,
+     130.0,
+     140.0,
+     68.0
+    ],
+    "total_pt": 401.6,
+    "with_margin_pt": 441.8,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "hypotheses": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 2
+   },
+   "C14_width": {
+    "columns_pt": [
+     34.7,
+     100.0,
+     96.0,
+     146.0,
+     46.0
+    ],
+    "total_pt": 422.7,
+    "with_margin_pt": 464.9,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "datasets": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C14_width": {
+    "columns_pt": [
+     25.1,
+     39.5,
+     30.7,
+     48.7,
+     40.0,
+     59.2,
+     59.2,
+     44.2,
+     49.8
+    ],
+    "total_pt": 396.4,
+    "with_margin_pt": 436.1,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "training": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 2
+   },
+   "C14_width": {
+    "columns_pt": [
+     136.0,
+     162.0,
+     124.0
+    ],
+    "total_pt": 422.0,
+    "with_margin_pt": 464.2,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "index": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 4
+   },
+   "C14_width": {
+    "columns_pt": [
+     35.3,
+     222.0,
+     28.4,
+     34.7,
+     58.4
+    ],
+    "total_pt": 378.9,
+    "with_margin_pt": 416.8,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
   "main": {
    "C7_determinism": "pass",
    "C3_words": {

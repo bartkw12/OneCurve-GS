@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE X</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-training">
+<p class="tnum">TABLE X</p>
+<p class="ttitle">Training Settings</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:130pt;">Setting</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:150pt;">Luminance-GS (`official`, `detach`)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:118pt;">OneCurve-GS (`rung2`, `rung2id`)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="3" style="">Shared by every model</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">training steps; batch size</td><td style="text-align:left;vertical-align:top;">10,000; 1</td><td style="text-align:left;vertical-align:top;">10,000; 1</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">seeds</td><td style="text-align:left;vertical-align:top;">0, 1, 2 (and 3–5 for H1b)</td><td style="text-align:left;vertical-align:top;">0, 1, 2 (and 3–5 for H1b)</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">SSIM weight λ in L_low and L_enh</td><td style="text-align:left;vertical-align:top;">0.2</td><td style="text-align:left;vertical-align:top;">0.2</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">loss weights: L_low, L_enh, L_spa, curve loss</td><td style="text-align:left;vertical-align:top;">1, 0.5, 1, 10</td><td style="text-align:left;vertical-align:top;">1, 0.5, 1, 10</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">Gaussians: SH degree; initial opacity</td><td style="text-align:left;vertical-align:top;">3; 0.1</td><td style="text-align:left;vertical-align:top;">3; 0.1</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">learning rates: means; scales; rotations; opacities</td><td style="text-align:left;vertical-align:top;">1.6e-4 × scene scale; 5e-3; 1e-3; 5e-2</td><td style="text-align:left;vertical-align:top;">1.6e-4 × scene scale; 5e-3; 1e-3; 5e-2</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">learning rates: SH base; SH rest; k and b</td><td style="text-align:left;vertical-align:top;">2.5e-3; 2.5e-3 / 20; 2.5e-3</td><td style="text-align:left;vertical-align:top;">2.5e-3; 2.5e-3 / 20; 2.5e-3</td></tr>
+<tr class="grp"><td colspan="3" style="">The curve</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">curve learning rate (weight decay)</td><td style="text-align:left;vertical-align:top;">global curve 1e-3 (1e-4); networks 1e-5 (1e-5); color basis 2e-4 (1e-4)</td><td style="text-align:left;vertical-align:top;">F and γ 0.01; s_k 0.001 (none)</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">curve shape</td><td style="text-align:left;vertical-align:top;">255 values plus two networks</td><td style="text-align:left;vertical-align:top;">K = 32 increments, quadratic knots</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">curve initialization</td><td style="text-align:left;vertical-align:top;">identity</td><td style="text-align:left;vertical-align:top;">HE-CDF (<span class="code">rung2</span>); identity (<span class="code">rung2id</span>)</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">exposure initialization</td><td style="text-align:left;vertical-align:top;">—</td><td style="text-align:left;vertical-align:top;">log2 of the mean brightness ratio, mean zero</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">curve-loss weights: fit w; smoothness; prior</td><td style="text-align:left;vertical-align:top;">w = 1, then 0.5 from step 3,000; 0.1; 0.5 (a network per view)</td><td style="text-align:left;vertical-align:top;">same; 0.1; 0.5 (one γ on F)</td></tr>
+<tr><td style="text-align:left;vertical-align:top;">pseudo-target in L_enh</td><td style="text-align:left;vertical-align:top;">attached (<span class="code">official</span>); detached (<span class="code">detach</span>)</td><td style="text-align:left;vertical-align:top;">detached (computed without gradient)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">dark branch</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">shared</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">shared</td></tr>
+</tbody></table>
+<p class="tnote">Note: Read from the trainer&#x27;s defaults and checked against each model&#x27;s saved configuration (buu, seed 0). Every run trains for 10,000 steps. Loss weights from <span class="code">train()</span> (line 831 of <span class="code">simple_trainer_ours.py</span>). Learning rates are Adam&#x27;s. Every other setting is the official default (Appendix F).</p>
+</div>
+</body></html>

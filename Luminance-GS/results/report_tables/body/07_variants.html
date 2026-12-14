@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE VII</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-variants">
+<p class="tnum">TABLE VII</p>
+<p class="ttitle">Model Variants</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Code name</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:118pt;">Readable name</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:128pt;">What it changes</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:62pt;">Used in</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="4" style="">Luminance-GS and its cells</td></tr>
+<tr><td style="text-align:left;"><span class="code">official</span></td><td style="text-align:left;vertical-align:top;">Luminance-GS (official code); its runs are named baseline</td><td style="text-align:left;vertical-align:top;">nothing: the reference</td><td style="text-align:left;vertical-align:top;">Rung 0, M1, M5</td></tr>
+<tr><td style="text-align:left;"><span class="code">detach</span></td><td style="text-align:left;vertical-align:top;">Luminance-GS with a detached pseudo-target</td><td style="text-align:left;vertical-align:top;">the pseudo-target is detached from the image loss</td><td style="text-align:left;vertical-align:top;">Rung 0, M1, M5, E8, E9</td></tr>
+<tr><td style="text-align:left;"><span class="code">frozenbasis</span></td><td style="text-align:left;vertical-align:top;">Luminance-GS with a frozen color basis (Rung 0.5)</td><td style="text-align:left;vertical-align:top;">the per-view color basis frozen at RGB</td><td style="text-align:left;vertical-align:top;">Rung 0.5</td></tr>
+<tr><td style="text-align:left;"><span class="code">detachcurve</span></td><td style="text-align:left;vertical-align:top;">Luminance-GS with the curve detached in the pseudo-target (Rung 0.5)</td><td style="text-align:left;vertical-align:top;">only the curve detached inside the pseudo-target</td><td style="text-align:left;vertical-align:top;">Rung 0.5</td></tr>
+<tr><td style="text-align:left;"><span class="code">detachexp</span></td><td style="text-align:left;vertical-align:top;">Luminance-GS with a detached pseudo-target and the exposure-aware dark branch</td><td style="text-align:left;vertical-align:top;"><span class="code">detach</span>, with the dark render scaled by the measured exposure</td><td style="text-align:left;vertical-align:top;">M2</td></tr>
+<tr class="grp"><td colspan="4" style="">OneCurve-GS (Rung 2) and its ablations</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS, HE-CDF initialization</td><td style="text-align:left;vertical-align:top;">one shared curve F and one exposure per view; F starts at the HE-CDF</td><td style="text-align:left;vertical-align:top;">M3, M5, E8, E9</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2exp</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS (HE-CDF initialization) with the exposure-aware dark branch</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span>, with the dark render scaled by 2^(−s_k)</td><td style="text-align:left;vertical-align:top;">M3</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2id</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS, identity initialization</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span>, with F starting at the identity</td><td style="text-align:left;vertical-align:top;">M3 5.3, M5, E8, E9</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idexp</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS (identity initialization) with the exposure-aware dark branch</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>, with the dark render scaled by 2^(−s_k)</td><td style="text-align:left;vertical-align:top;">M5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2att</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS with attached exposures</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span>, with the image loss reaching the s_k</td><td style="text-align:left;vertical-align:top;">M5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2noprior</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS without the shape prior</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> without the γ shape prior</td><td style="text-align:left;vertical-align:top;">M5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idlum</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS, luminance color mode</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>, F on the gray level, RGB scaled by the ratio</td><td style="text-align:left;vertical-align:top;">E5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idmix</span></td><td style="text-align:left;vertical-align:top;">OneCurve-GS, half-blend color mode</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>, half RGB and half luminance</td><td style="text-align:left;vertical-align:top;">E7</td></tr>
+<tr class="grp"><td colspan="4" style="">Two-zone curves (Rung 3 and 3b)</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3</span></td><td style="text-align:left;vertical-align:top;">two-zone curves (Rung 3)</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>, with two zone curves mixed per pixel</td><td style="text-align:left;vertical-align:top;">M6</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3b</span></td><td style="text-align:left;vertical-align:top;">two-zone curves with anchored targets, free (Rung 3b)</td><td style="text-align:left;vertical-align:top;"><span class="code">rung3</span>, with anchored zone targets</td><td style="text-align:left;vertical-align:top;">M6b</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3bt</span></td><td style="text-align:left;vertical-align:top;">two-zone curves with anchored targets, tied (Rung 3b)</td><td style="text-align:left;vertical-align:top;"><span class="code">rung3b</span>, with the two curves tied (control)</td><td style="text-align:left;vertical-align:top;">M6b</td></tr>
+<tr class="grp"><td colspan="4" style="">Future-work pilot (E10): fixed targets on <span class="code">rung2id</span></td></tr>
+<tr><td style="text-align:left;"><span class="code">enhraw</span></td><td style="text-align:left;vertical-align:top;">E10&#x27;s fixed target: raw Zero-DCE</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> trained on raw Zero-DCE outputs as fixed targets</td><td style="text-align:left;vertical-align:top;">E10</td></tr>
+<tr><td style="text-align:left;"><span class="code">enhfit</span></td><td style="text-align:left;vertical-align:top;">E10&#x27;s fixed target: Zero-DCE through the shared curve</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> trained on Zero-DCE fitted through the shared curve</td><td style="text-align:left;vertical-align:top;">E10</td></tr>
+<tr><td style="text-align:left;"><span class="code">enhfitrgb</span></td><td style="text-align:left;vertical-align:top;">E10&#x27;s fixed target: Zero-DCE through the shared curve, per channel</td><td style="text-align:left;vertical-align:top;">as <span class="code">enhfit</span>, fitted per channel</td><td style="text-align:left;vertical-align:top;">E10</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;"><span class="code">r2idfix</span></td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">E10&#x27;s fixed target: rung2id&#x27;s own target, frozen</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;"><span class="code">rung2id</span> trained on its own targets, frozen (control)</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">E10</td></tr>
+</tbody></table>
+<p class="tnote">Note: Every variant with runs, by its code name as in the figures and tables, with its readable name. &quot;What it changes&quot; is relative to the variant named in it, or to the official code. The exact flags are in Appendix A.</p>
+</div>
+</body></html>
