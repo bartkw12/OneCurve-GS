@@ -692,13 +692,131 @@ def fig_m1_varying(n):
     }
 
 
+def fig_teaser(n):
+    return {
+        "caption": (
+            "One test view of the bike scene (LOM): the low-light training input as captured, the upstream method "
+            "(`official`), our shared-curve model (`rung2id`) and the normal-light ground truth. Under each render: "
+            f"PSNR and bm PSNR (dB) for this view only. Bottom line: the curve parameters each method learns for this "
+            "scene. The view is fixed by rule, not chosen: bike, seed 0, the first test view, as in every still in "
+            "this report."),
+        "does": "It names the four panels, says the numbers are this one view's, and states the selection rule.",
+        "say": [
+            f"**What it shows:** on this view, `official` scores {n['official_psnr']} dB PSNR ({n['official_bm']} bm) "
+            f"and `rung2id` {n['rung2id_psnr']} ({n['rung2id_bm']} bm), with {n['p_one']} curve parameters instead "
+            f"of {n['p_off']}.",
+            "**The question:** can one shared monotone curve plus one exposure per view replace the per-view curve "
+            "networks? The rest of the report answers it with seed-averaged numbers.",
+            "**Lead-in:** \"[[fig:teaser]] shows the task and the two models on one view.\"",
+            "**Same scene elsewhere:** [[fig:stills_bike]] adds `detach`, `rung2` and the brightness-matched row.",
+        ],
+        "limits": [
+            "One view and one seed: the scores are not the scene's means ([[tab:main]] has those).",
+            f"The PSNR values are recomputed from the saved PNGs and agree with the re-score within {n['tol']} dB "
+            "(the built-in check).",
+            "The input is shown as captured, without brightening, so it looks almost black.",
+        ],
+    }
+
+
+def fig_background(n):
+    return {
+        "caption": (
+            f"How the shared curve works, on bike (`rung2id`, seed 0, step {n['step']}). (a) For training view "
+            f"{n['view']}: the target the curve is fitted to (T_k, the histogram-equalization CDF of the photo, "
+            f"shifted one bin), the learned curve L_k(x) = F(min(1, 2^(s_k) x)) with s_k = {n['s_k']}, the "
+            f"identity and the view's histogram (gray), from 0 to {n['top']}, the level below which {n['q']} of the photos' values lie. (b) The "
+            f"same F under exposures s = {n['s-1']}, {n['s0']} and {n['s1']} stops on a log₂ input axis. One stop "
+            f"multiplies the light by {n['doubles']}; on this axis an exposure change is a horizontal shift."),
+        "does": "It defines the target, the curve and a stop, and says why a log axis makes exposure a shift.",
+        "say": [
+            "**What it shows:** the target brightens the dark levels steeply, and F follows it with a smooth monotone "
+            f"curve of {n['K']} pieces; the exposure s_k slides the same curve along the input axis.",
+            f"**Why a log axis:** multiplying x by 2^s adds s to log₂ x, so each extra stop moves the curve "
+            f"{n['one']} to the left without changing its shape (until the gained input clips at the top of the range).",
+            "**Lead-in:** \"[[fig:background]] illustrates the two ingredients: a monotone tone curve and an "
+            "exposure gain in stops.\"",
+        ],
+        "limits": [
+            "One view of one run, for illustration; [[fig:curves_bike]] shows every view.",
+            "On LOM the learned exposures are small: the photos have similar brightness.",
+        ],
+    }
+
+
+def fig_oracle(n):
+    return {
+        "caption": (
+            "Oracle error budget (A3): how well each curve class could do with perfect targets. Pseudo-target bm "
+            "PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars, "
+            "with values). (a) Curve classes fitted by least squares to the ground truth: one shared curve plus "
+            "exposure (O-R2), one curve per view (O-view), two zone curves (O-R3), a curve on luminance (O-lum) and "
+            "per-channel curves (O-RGB), with `rung2id`'s own pseudo-targets (mean over seeds 0–2; dashed line: pooled). (b) LOM's 2D "
+            "enhancers' outputs. The fits use the ground truth, so they are bounds, not methods; they are "
+            "deterministic, with no seed noise."),
+        "does": "It says what is fitted to what, that the fits are bounds using the GT, and that there is no noise.",
+        "say": [
+            f"**P1–P3 ({n['P1_verdict']}, {n['P2_verdict']}, {n['P3_verdict']}):** with perfect targets, free "
+            f"per-view curves gain only {n['p1']} dB over one curve plus exposure in the decision scenes; two zones "
+            f"could gain {n['p2']} dB pooled. But the target itself costs {n['p3']} dB ({n['p3_pooled']} pooled: "
+            f"{n['actual_pooled']} against {n['O-R2_pooled']}).",
+            f"**P4 and P5 ({n['P4_verdict']}, {n['P5_verdict']}):** color is where the curve class matters: a "
+            f"luminance curve changes buu by {n['p4_buu']} dB and chair by {n['p4_chair']}; per-channel curves gain "
+            f"{n['p5_chair']} in chair.",
+            f"**2D enhancers (b):** the best of the {n['n_enh']}, {n['enh_best']}, scores {n['enh_best_pooled']} dB "
+            f"pooled; above `rung2id`'s own targets: {n['enh_above']}.",
+            "**Takeaway:** the remaining error is in the target, not in the curve model.",
+            "**Lead-in:** \"[[fig:oracle]] asks where the remaining error lies.\"",
+            "**Same numbers elsewhere:** [[tab:oracle]].",
+        ],
+        "limits": [
+            "These are 2D scores of pseudo-targets on the training views, not renders of trained models.",
+            f"The readings are {n['P1_class']}; they decide nothing.",
+            "The oracle fits see the ground truth, which no method can.",
+        ],
+    }
+
+
+def fig_enhancer_pilot(n):
+    return {
+        "caption": (
+            "Future-work pilot (A4): 2D enhancers' outputs as targets for our curve classes. Pseudo-target bm PSNR "
+            "against the ground truth of the training views, per scene (gray markers) and pooled (black bars). "
+            "(a) Zero-DCE's output, anchored to `rung2id`'s brightness without the ground truth (T_a), as is and "
+            "through each curve class fitted to it, with `rung2id`'s own pseudo-targets (mean over seeds 0–2; dashed line: pooled) and O-R2 "
+            "fitted to the ground truth. (b) O-R2 fitted to each enhancer's anchored output. Pseudo-target scores, "
+            "not 3D renders; deterministic."),
+        "does": "It says what is anchored and how, that no GT enters the targets, and that these are 2D scores.",
+        "say": [
+            f"**Q1 ({n['Q1_verdict']}):** Zero-DCE through one shared curve beats `rung2id`'s own targets by "
+            f"{n['q1']} dB pooled ({n['n_pooled']} against {n['actual']}), though not on bike ({n['q1_bike']}). Q2a and "
+            f"Q2b are {n['Q2a_verdict']} and {n['Q2b_verdict']}; Q3 {n['Q3_verdict']} ({n['q3_chair']} dB in chair, "
+            "white balance).",
+            f"**Trained into 3DGS (E10):** the gain carries over: R1 {n['R1_eff']} dB ({n['R1_x']}, "
+            f"{n['R1_verdict']}); the control R1b ({n['R1b_eff']}, {n['R1b_x']}) shows the gain is the target's "
+            "content, not the fixed-target training.",
+            f"**Other enhancers (A4+, {n['S1_verdict']}):** IAT {n['s1_enh_IAT']}, LLVE {n['s1_enh_LLVE']} and "
+            f"RetinexNet {n['s1_enh_RetiNexNet']} dB pooled against Zero-DCE.",
+            "**Lead-in:** \"[[fig:enhancer_pilot]] tests whether a 2D enhancer could supply a better target.\"",
+            "**Same numbers elsewhere:** [[tab:enhancers]], [[tab:e10]].",
+        ],
+        "limits": [
+            f"Post hoc future work: the readings are {n['R1_class']} and change no default or verdict.",
+            "The enhancers were trained on other data; their outputs here are LOM's released files.",
+            "2D scores on training views; only E10 trains 3D models ([[tab:e10]]).",
+        ],
+    }
+
+
 FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
                 "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
                 "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
                 "training_step": fig_training_step, "curves_bike": fig_curves_bike,
                 "vexp_examples": fig_vexp_examples, "roadmap": fig_roadmap, "method_overview": fig_method_overview,
                 "official_curves": fig_official_curves, "pc1_brightness": fig_pc1_brightness,
-                "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip, "m1_varying": fig_m1_varying}
+                "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip, "m1_varying": fig_m1_varying,
+                "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
+                "enhancer_pilot": fig_enhancer_pilot}
 
 
 # ------------------------------------------------------------------ tables
@@ -1242,9 +1360,104 @@ def tab_rung05_shares(n):
     }
 
 
+def tab_related_reported(n):
+    return {
+        "title": "Reported LOM Low-Light Results of Prior Methods",
+        "note": (
+            f"Values as reported in [1], Table {n['t']} (mean over the five LOM scenes); not rerun here. "
+            "\"A + 3DGS\" enhances the training photos with method A first; \"3DGS + A\" enhances the renders, as [1] "
+            "names them. ↑/↓: higher/lower is better. These numbers and ours come from different code versions and "
+            "seeds; [[tab:reproduction]] is the like-for-like comparison."),
+        "footnotes": [("", "*: the mark is [1]'s, copied as printed. The value in parentheses after Aleth-NeRF is also "
+                           "as printed in [1].")],
+        "does": "It says where the numbers come from, that they were not rerun, and how to read the approach names.",
+        "say": [
+            f"**What it shows:** in [1]'s own table, Luminance-GS reaches {n['lum_psnr']} dB PSNR, ahead of the best "
+            f"other entry ({n['other']}, {n['other_psnr']} dB). Our rerun of the official code gives "
+            f"{n['rep_psnr']} dB on the same data.",
+            "**Lead-in:** \"[[tab:related_reported]] lists the low-light results [1] reports for prior methods.\"",
+        ],
+        "limits": [
+            f"Copied from [1] ({n['n']} rows); the 2D-enhancer pipelines were not rerun.",
+            "Raw PSNR only, as [1] reports; it moves with the renders' overall brightness.",
+        ],
+    }
+
+
+def tab_oracle(n):
+    return {
+        "title": "Oracle Error Budget (A3): Curve Classes Fitted to the Ground Truth",
+        "note": (
+            "Pseudo-target bm PSNR (dB) against the ground truth of the training views. bm PSNR: brightness-matched "
+            "PSNR (PSNR after scaling the image to the ground truth's mean brightness). (a) CPU least-squares fits of "
+            "each curve class to the ground truth: bounds, not methods. (b) The final pseudo-targets of the "
+            "trained `rung2id` runs, mean over seeds 0–2. These are 2D images, not renders; the fits in (a) are "
+            "deterministic, so they have no seed noise."),
+        "footnotes": [],
+        "does": "It says what each row is fitted to, that rows in (a) are bounds, and that no noise applies.",
+        "say": [
+            f"**What it shows:** P1 {n['P1']}, P2 {n['P2']}, P3 {n['P3']}; P4 {n['P4']}, P5 {n['P5']} "
+            f"({n['class']}). Two zone curves could add only {n['d3']} dB pooled over one curve plus exposure, "
+            f"while the target costs `rung2id` {n['dO']} dB against O-R2.",
+            "**Lead-in:** \"[[tab:oracle]] gives the oracle error budget.\"",
+            "**Same numbers elsewhere:** [[fig:oracle]].",
+        ],
+        "limits": ["The oracle fits see the ground truth, which no method can.",
+                   "P1–P5 decide nothing; they locate the remaining error."],
+    }
+
+
+def tab_enhancers(n):
+    return {
+        "title": "2D Enhancers as Targets Through the Shared Curve (A4, A4+)",
+        "note": (
+            "Pseudo-target bm PSNR gaps (dB), pooled over the five LOM scenes unless marked chair; deterministic, so "
+            f"a gap of ±{n['thr']} dB decides. bm PSNR: brightness-matched PSNR. T_a: the enhancer's output anchored "
+            "to `rung2id`'s brightness without the ground truth. Q1: O-R2 fitted to T_a minus `rung2id`'s own "
+            "targets. Q2a: O-R2 of T_a minus T_a as is. Q2b: O-R2 minus one curve per view (O-view), both of T_a. Q3: "
+            "per-channel curves (O-RGB) minus O-R2, chair. S1: O-R2 of T_a minus Zero-DCE's. Year: the enhancer's "
+            "publication year."),
+        "footnotes": [],
+        "does": "It defines each gap, the anchor and the decision threshold.",
+        "say": [
+            f"**What it shows:** only {n['beats']} beat `rung2id`'s own targets through one shared curve "
+            f"(Q1); the three other enhancers are {n['s1']} than Zero-DCE (S1). Readings: {n['class']}.",
+            "**Lead-in:** \"[[tab:enhancers]] scores six 2D enhancers as targets.\"",
+            "**Same content elsewhere:** [[fig:enhancer_pilot]].",
+        ],
+        "limits": ["2D scores on training views; only E10 trains 3D models ([[tab:e10]]).",
+                   "Post hoc future work; nothing here changes a default or a verdict."],
+    }
+
+
+def tab_e10(n):
+    return {
+        "title": "Enhancer Targets Trained Into 3DGS (E10)",
+        "note": (
+            "LOM, pooled over the five scenes, seeds 0–2. Each cell: the paired difference A − B, mean over seeds "
+            "(×: divided by the pooled seed noise; *: beyond 2× noise, taken as real). bm PSNR: brightness-matched "
+            "PSNR. `enhfit`: `rung2id` trained on Zero-DCE's anchored output through O-R2; `enhraw`: on that output "
+            "as is; `r2idfix`: on `rung2id`'s own targets, fixed (the control); `enhfitrgb`: through per-channel "
+            f"curves. Logged guess: the outcome logged before the runs. Class: {n['class']}, future-work pilot."),
+        "footnotes": [],
+        "does": "It defines the effect format, the four arms and the class.",
+        "say": [
+            "**What it shows:** R1, the Zero-DCE target through one shared curve, gains bm PSNR and LPIPS beyond "
+            "noise but loses raw PSNR and SSIM (mixed); R1b against the fixed-target control shows the gain comes from "
+            "the target's content.",
+            "**Lead-in:** \"[[tab:e10]] trains the best 2D target into 3DGS.\"",
+            "**Same content elsewhere:** [[fig:enhancer_pilot]].",
+        ],
+        "limits": ["Post hoc future work; it changes no default or verdict.",
+                   "One enhancer (Zero-DCE) and LOM only."],
+    }
+
+
 TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
               "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
               "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
               "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
               "training": tab_training, "index": tab_index, "diffs_key": tab_diffs_key,
-              "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares}
+              "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares,
+              "related_reported": tab_related_reported, "oracle": tab_oracle, "enhancers": tab_enhancers,
+              "e10": tab_e10}
