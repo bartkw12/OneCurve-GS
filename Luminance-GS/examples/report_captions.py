@@ -300,8 +300,15 @@ def fig_stills_bike(n):
             f"**The numbers on this view** (PSNR / bm PSNR, dB): `official` {n['official_psnr']} / "
             f"{n['official_bm']}, `detach` {n['detach_psnr']} / {n['detach_bm']}, `rung2` {n['rung2_psnr']} / "
             f"{n['rung2_bm']}, `rung2id` {n['rung2id_psnr']} / {n['rung2id_bm']}.",
-            "**What to point at:** pending (Bart, after looking at the figure): describe what differs between the "
-            "renders in your own words.",
+            "**What to point at** (Bart's reading by eye, this view only): the input as rendered is the darkest "
+            "panel. The ground truth is the most vibrant, with a deep yellow that no render reaches. The "
+            "brightness-matched input comes close in color but lacks the ground truth's sharpness. `official` is "
+            "smudged and foggy, with little background detail; its front rim is clearly red and its back rim "
+            "slightly red, in both rows, and it is the only column with this red failure on the rims. `detach` has "
+            "no red on the rims, and its background is much better: the bricks, the ground and the color chart are "
+            "clear. `rung2` shows more detail on the bike than `detach` and looks sharper; the frame is less washed "
+            "out (`detach`'s frame looks as if it had sun glare on it). `rung2` and `rung2id` look much alike; "
+            "`rung2id`'s colors are the most vibrant and the closest to the ground truth.",
             "**Why bike:** it is the scene of the hue flip and the scene where H1 fails, so the example does not "
             "flatter OneCurve-GS by choice.",
             "**Lead-in:** \"[[fig:stills_bike]] shows one test view of bike for the four main models.\"",
@@ -904,6 +911,33 @@ def fig_dose_scenes(n):
     }
 
 
+def fig_zone_curves(n):
+    return {
+        "caption": (
+            "Rung 3's zone curves on LOM, seed 0, at the end of training, one row per scene. (a) `rung3`'s two "
+            "shared curves, for the lit zone (solid) and the shadow zone (dashed), against `rung2id`'s one F "
+            "(orange). (b) The same for `rung3b` (anchored targets, curves free) and `rung3bt` (anchored targets, "
+            "curves tied: one curve). (c) The middle training view's zone targets: M6's (`rung3`) and the anchored "
+            "ones (`rung3b`), with `rung2id`'s target for the whole view (orange). In (a) and (b) the x axis is the "
+            f"gained level the curves read, shown up to {n['gx']}: above it the curves flatten and differ by at "
+            f"most {n['tail']}. In (c) the x axis is the photo level, and runs to "
+            f"{n['xmax']} times the level at which the view's HE-CDF reaches 0.995."),
+        "does": ("It says which line is which zone and which model, and that (c) is on a different axis from (a) "
+                 "and (b)."),
+        "say": [
+            f"**What it shows:** `rung3`'s two curves move far apart (largest gap {n['sep3']} per scene), because "
+            "each zone target stretches its own zone over the whole output range (c). Anchoring lowers the shadow "
+            f"target (exponent {n['beta_sh']}) and raises the lit one ({n['beta_lit']}), so `rung3b`'s curves "
+            f"stay close to each other ({n['sep3b']}) and to `rung2id`'s F.",
+            "**Lead-in:** \"[[fig:zone_curves]] shows the curves behind [[fig:rung3_decomp]] and "
+            "[[fig:rung3_contrast]].\"",
+        ],
+        "limits": ["One seed.", f"Column (c) shows one training view per scene ({n['views']}), picked by Rung 0's "
+                   "fixed rule (the middle view), not by eye.",
+                   "The curves are the learned shared curves; the per-view curves add each view's exposure."],
+    }
+
+
 def stills_caption(scene):
     def words(n):
         return {
@@ -962,6 +996,7 @@ FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom"
                 "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
                 "enhancer_pilot": fig_enhancer_pilot, "rung05_all": fig_rung05_all, "leak_scenes": fig_leak_scenes,
                 "s_recovery": fig_s_recovery, "sofa_curves": fig_sofa_curves, "dose_scenes": fig_dose_scenes,
+                "zone_curves": fig_zone_curves,
                 "keyframes_rung2id": fig_keyframes_rung2id, "keyframes_compare": fig_keyframes_compare,
                 **{f"stills_all_{sc}": stills_caption(sc) for sc in ("buu", "chair", "sofa", "bike", "shrub")}}
 
@@ -1318,7 +1353,9 @@ def tab_hypotheses(n):
             "seeds; \"beyond 2×\": larger than twice that noise. ±1, ±2: the varying-exposure sets (training-view "
             "gains up to ±1 and ±2 stops). The outcomes are in [[tab:scorecard]]; the "
             "exploratory readings are in Appendix C."),
-        "footnotes": [],
+        "footnotes": [("a", f"Cited from the plan. The final scorecard cites the research-log entry “{n['cite_t2']}”, "
+                            "which holds the same rules but was committed after E5's first run; the plan section was "
+                            "committed before it ([[tab:prereg]]).")],
         "does": "It shows what was decided before any result, separately from the outcomes.",
         "say": [
             f"**What it shows:** the {n['n']} confirmatory readings and their rules; {n['n_pred']} of them also "
@@ -1712,7 +1749,9 @@ def tab_scorecard_full_b(n):
             "second number or a caveat (×: divided by the seed noise; *: beyond 2× noise). Pre-registered: where the "
             "rule was fixed, a plan section or a research-log entry, with its date. bm PSNR: brightness-matched "
             f"PSNR. {SET_PLAIN}"),
-        "footnotes": [],
+        "footnotes": [("a", f"The final scorecard (T2) cites the research-log entry “{n['cite_t2']}”, committed after "
+                            "E5's first run; the same rules were committed earlier in this plan section "
+                            "([[tab:prereg]]).")],
         "does": "It shows where each reading's rule, prediction and number come from.",
         "say": [
             f"**What it shows:** {n['n_match']} of the {n['n_pred']} logged predictions matched.",
@@ -1853,25 +1892,24 @@ def tab_prereg(n):
     return {
         "title": "When Each Confirmatory Rule Was Fixed",
         "note": (
-            "For each confirmatory reading: where its rule was fixed (T2's \"Pre-registered\"), the oldest commit "
+            "For each confirmatory reading: where its rule was fixed (as in [[tab:hypotheses]]), the oldest commit "
             "whose change adds the rule's text (`git log -S`, local time), and when the first training run the "
             "reading uses started (each results root's `runs.csv`: finish time minus run time, every attempt "
             "counted). Runs reused from earlier experiments, such as the baselines, are not counted. ±2: the "
             "varying-exposure set with gains of up to ±2 stops."),
         "footnotes": [("a", "The text reached a commit only after the first run started. A commit dates when the "
                             "text was committed, not when it was written."),
-                      ("b", f"The same rule is in `{n['also_plan']}`, section {n['also_sec']}, committed first; "
-                            "the order column uses the earlier of the two commits.")],
+                      ("b", f"Cited from the plan. The final scorecard cites the research-log entry "
+                            f"“{n['also_t2']}”, which holds the same rules but was committed later; the order column "
+                            "uses the earlier of the two commits.")],
         "does": "It checks the pre-registration against the record, and shows any reading where the record cannot "
                 "prove the order.",
         "say": [
             f"**What it shows:** {late_say}.",
-            f"**{n['also_ids']}:** the log entry T2 cites was committed at {n['also_log']}, after E5's first run "
-            f"({n['also_start']}); the same rules are in `{n['also_plan']}` section {n['also_sec']}, committed at "
-            f"{n['also_when']}, before it. Say both.",
+            f"**{n['also_ids']}:** the report cites `{n['also_plan']}` section {n['also_sec']}, committed at "
+            f"{n['also_when']}, before E5's first run ({n['also_start']}). The research-log entry the final "
+            f"scorecard cites holds the same rules but was committed at {n['also_log']}; say both in the text.",
             "**Lead-in:** \"[[tab:prereg]] dates each rule against the first run it governs.\"",
-            "**Bart:** the plan asks that any reading committed after its first run be reported, not fixed; say "
-            "what the log shows for it.",
         ],
         "limits": ["A log entry's own date is when it was written down; git only bounds when it was committed."],
     }
