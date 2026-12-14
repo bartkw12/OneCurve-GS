@@ -1,0 +1,127 @@
+{
+ "key": "pc1_brightness",
+ "number": 5,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/05_pc1_brightness.pdf",
+  "body/05_pc1_brightness.png"
+ ],
+ "words": {
+  "caption": "How the official per-view curves differ across views (official code, step 10k). (a) sofa's 29 per-view curves over the input levels the pixels use, colored by the view's mean input level. (b)–(f) Each scene's first principal component (PC1) of its per-view curves, as an RMS shift in 1/255, against the view's mean input level (seed 0). In every scene and seed, PC1 explains 99.3–99.8% of the cross-view variance and correlates with brightness at r = +0.98 to +1.00: brighter photos get higher curves.",
+  "does": "It defines the score's sign and unit and gives the ranges over all fifteen runs, not only the ones drawn.",
+  "say": [
+   "**What it shows:** the 255-value per-view curves differ by essentially one number per view, and that number follows the photo's brightness.",
+   "**What it means:** one exposure per view can replace the per-view curve. The sign matters: the official curve follows brightness rather than compensating it, so a brighter training photo gets a brighter target. On the varying-exposure set this passes the exposure changes into the targets ([[fig:curves_bike]], [[fig:m1_varying]]).",
+   "**Method:** each view's curve is centered on the scene's mean curve and the matrix decomposed by SVD; the PC1 score is oriented so that positive means higher and scaled to the RMS shift over the levels; the share is the first squared singular value over their sum (`rung0_analyze.py`).",
+   "**Size:** the score spans 5–14 (1/255) across a scene's views (seed 0).",
+   "**Lead-in:** \"[[fig:pc1_brightness]] shows that the per-view curves differ by one number.\""
+  ],
+  "limits": [
+   "The correlation is across one scene's training views: it describes the curves, not test quality.",
+   "The panels show seed 0; the share and r ranges cover seeds 0–2."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "99.3–99.8%",
+   "value": [
+    0.9975239021205616,
+    0.9976513302132078,
+    0.9976067673797732,
+    0.9934045237293659,
+    0.9934290051216188,
+    0.9935500525401605,
+    0.9950531003847937,
+    0.9952844223571582,
+    0.9950763796586757,
+    0.9926628740240777,
+    0.992971643693851,
+    0.9931420690559586,
+    0.9949024154372794,
+    0.9950538547617067,
+    0.9953840793263733
+   ],
+   "source": "results/rung0/summary/pca_per_run.csv",
+   "key": "pc1_frac, baseline, 15 runs"
+  },
+  {
+   "text": "+0.98 to +1.00",
+   "value": [
+    0.9997949516565987,
+    0.9997963907724209,
+    0.999868902356423,
+    0.9870897995127922,
+    0.9878672213557017,
+    0.987387450721708,
+    0.9757971770776663,
+    0.9757558057254814,
+    0.9774383673801493,
+    0.9980225374173675,
+    0.9959920328246835,
+    0.9993033202046075,
+    0.997296934489762,
+    0.99542908619696,
+    0.9957825188764955
+   ],
+   "source": "results/rung0/summary/pca_per_run.csv",
+   "key": "abs_r_pc1_brightness, signed from the npz, 15 runs"
+  },
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "curves_step10000.npz",
+   "key": "step"
+  },
+  {
+   "text": "255",
+   "value": 255,
+   "source": "curves_step10000.npz",
+   "key": "curve_adj's length"
+  },
+  {
+   "text": "29",
+   "value": 29,
+   "source": "rung0/sofa_baseline_seed0",
+   "key": "views in the npz"
+  },
+  {
+   "text": "5–14",
+   "value": [
+    14.297071729086763,
+    8.32930061884737,
+    9.297218672312182,
+    5.077559374974113,
+    8.64024532824659
+   ],
+   "source": "rung0/<scene>_baseline_seed0/diagnostics/curves_step10000.npz",
+   "key": "range of the PC1 score (RMS shift, 1/255) over views, seed 0"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.25
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 6
+  },
+  "C6_spelling": "pass",
+  "caption_words": 83
+ },
+ "built": "2026-12-13"
+}

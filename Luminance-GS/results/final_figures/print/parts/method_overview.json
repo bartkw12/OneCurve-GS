@@ -1,0 +1,101 @@
+{
+ "key": "method_overview",
+ "number": 3,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/03_method_overview.pdf",
+  "body/03_method_overview.png"
+ ],
+ "words": {
+  "caption": "One training step for view k in the two models. Top: Luminance-GS (official code): two networks predict a per-view curve L_k of 255 values on a learned color basis, and the pseudo-target is attached, so the image loss also trains the curve. Bottom: OneCurve-GS: one exposure s_k per view and one shared monotone curve F (K = 32 increments, F(0) = 0) give P_k = F(min(1, 2^(s_k) I_k)), detached from the image loss. Gray: the 3D Gaussians and their two renders, the same in both. Curve parameters on LOM's five scenes: 255,343–255,448 against 55–76.",
+  "does": "It names the two differences, the curve model and whether the image loss reaches it, so that the reader does not credit the Gaussians with either.",
+  "say": [
+   "**What it shows:** Luminance-GS's curve comes from a bias network (143,743 parameters), a shape network (111,235), a 255-value global curve and a color basis per view; OneCurve-GS replaces all of it with K + N + 1 numbers.",
+   "**Correction to the README diagram:** the README's version says the target is detached in both rows. In the official code it is attached (`docs/repo_vs_paper.md` #13); `detach` is the variant that detaches it ([[tab:diffs_key]]).",
+   "**Lead-in:** \"[[fig:method_overview]] compares one training step of the two models.\"",
+   "**Same content elsewhere:** [[fig:training_step]] (OneCurve-GS in detail) and [[tab:params]] (the counts)."
+  ],
+  "limits": [
+   "A schematic: both rows leave out the histogram and shape-prior losses, which both models have ([[fig:training_step]]).",
+   "The counts are for the curves only; the Gaussians are the same in both."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/params (five scenes)"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/params (five scenes)"
+  },
+  {
+   "text": "143,743",
+   "value": 143743,
+   "source": "Luminance-GS/examples/utils.py",
+   "key": "CrossAttention, numel"
+  },
+  {
+   "text": "111,235",
+   "value": 111235,
+   "source": "Luminance-GS/examples/utils.py",
+   "key": "CrossAttention_Curve, numel"
+  },
+  {
+   "text": "255",
+   "value": 255,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "the global curve's length"
+  },
+  {
+   "text": "32",
+   "value": 32,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_knots"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.72
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 6
+  },
+  "C6_spelling": "pass",
+  "caption_words": 94
+ },
+ "built": "2026-12-13"
+}

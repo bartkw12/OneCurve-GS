@@ -1,0 +1,153 @@
+{
+ "key": "hue_flip",
+ "number": 7,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "body/07_hue_flip.pdf",
+  "body/07_hue_flip.png"
+ ],
+ "words": {
+  "caption": "Rung 0.5's fixed example: bike, training view 29 (the middle one of its 36 training views, by Rung 0's fixed rule), seed 0. Rows: the four cells (color basis learned or frozen, curve attached or detached). Columns: the dark input (×4 for display), the pseudo-target, the enhanced render and the ground truth. With the curve attached, the pseudo-target turns the yellow wheel red, whether the basis is learned or frozen; detaching the curve removes the flip. Under the images: this view's bm PSNR, and the pseudo-target's hue error.",
+  "does": "It says how the view was chosen, what the rows and columns are, and what to look at.",
+  "say": [
+   "**What it shows:** the flip follows the curve, not the basis. Pseudo-target hue error: 20.7° (`official`) and 16.5° (`frozenbasis`) with the curve attached, 9.9° (`detachcurve`) and 9.9° (`detach`) detached; bm PSNR 19.94 and 19.69 against 22.96 and 22.96 dB.",
+   "**The renders:** the attached-curve renders keep a reddish wheel; the detached renders are paler, which is why the hue-error metric on renders is unreliable here ([[tab:hue]]).",
+   "**Why this view:** Rung 0's rule fixed it (the first, middle and last training view, `diagnostics.py`), and the re-score keeps the middle one, view 29, number 19 of 36. It was not picked by eye.",
+   "**Lead-in:** \"[[fig:hue_flip]] shows the hue flip on one view.\""
+  ],
+  "limits": [
+   "One training view and one seed; [[fig:rung05_effects]] and [[tab:rung05_shares]] give the averages.",
+   "A training view, so the render is not a test-time result.",
+   "The input is brightened for display only."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "29",
+   "value": null,
+   "source": "Luminance-GS/examples/diagnostics.py",
+   "key": "RESCORE_EXAMPLES['bike']"
+  },
+  {
+   "text": "19",
+   "value": 19,
+   "source": "rung0/bike_baseline_seed0 npz view_names",
+   "key": "position of the view, counted from 1"
+  },
+  {
+   "text": "36",
+   "value": 36,
+   "source": "rung0/bike_baseline_seed0 npz view_names",
+   "key": "training views"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "19.94",
+   "value": 19.935752868652344,
+   "source": "results/rung0/bike_baseline_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_psnr_gtmean"
+  },
+  {
+   "text": "19.85",
+   "value": 19.848602294921875,
+   "source": "results/rung0/bike_baseline_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/render_psnr_gtmean"
+  },
+  {
+   "text": "20.7",
+   "value": 20.656925201416016,
+   "source": "results/rung0/bike_baseline_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_hue_err_sat_deg"
+  },
+  {
+   "text": "19.69",
+   "value": 19.69056510925293,
+   "source": "results/rung0/bike_frozenbasis_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_psnr_gtmean"
+  },
+  {
+   "text": "19.28",
+   "value": 19.27597999572754,
+   "source": "results/rung0/bike_frozenbasis_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/render_psnr_gtmean"
+  },
+  {
+   "text": "16.5",
+   "value": 16.51215934753418,
+   "source": "results/rung0/bike_frozenbasis_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_hue_err_sat_deg"
+  },
+  {
+   "text": "22.96",
+   "value": 22.962421417236328,
+   "source": "results/rung0/bike_detachcurve_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_psnr_gtmean"
+  },
+  {
+   "text": "21.52",
+   "value": 21.519845962524414,
+   "source": "results/rung0/bike_detachcurve_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/render_psnr_gtmean"
+  },
+  {
+   "text": "9.9",
+   "value": 9.897909164428711,
+   "source": "results/rung0/bike_detachcurve_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_hue_err_sat_deg"
+  },
+  {
+   "text": "22.96",
+   "value": 22.96242332458496,
+   "source": "results/rung0/bike_detach_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_psnr_gtmean"
+  },
+  {
+   "text": "21.37",
+   "value": 21.3708553314209,
+   "source": "results/rung0/bike_detach_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/render_psnr_gtmean"
+  },
+  {
+   "text": "9.9",
+   "value": 9.897895812988281,
+   "source": "results/rung0/bike_detach_seed0/rescore/pseudo_targets.csv",
+   "key": "view 29/pseudo_hue_err_sat_deg"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    5.1
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 16
+  },
+  "C6_spelling": "pass",
+  "caption_words": 88,
+  "hue_flip": {
+   "view": "29",
+   "middle_view": "29.JPG",
+   "input_gt_identical": "pass"
+  }
+ },
+ "built": "2026-12-13"
+}

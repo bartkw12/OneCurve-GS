@@ -4,6 +4,48 @@
 
 \begin{figure}[!t]
 \centering
+\includegraphics[width=1.000\textwidth]{body/03_method_overview.pdf}
+\caption{One training step for view k in the two models. Top: Luminance-GS (official code): two networks predict a per-view curve L\_k of 255 values on a learned color basis, and the pseudo-target is attached, so the image loss also trains the curve. Bottom: OneCurve-GS: one exposure s\_k per view and one shared monotone curve F (K = 32 increments, F(0) = 0) give P\_k = F(min(1, 2\textasciicircum{}(s\_k) I\_k)), detached from the image loss. Gray: the 3D Gaussians and their two renders, the same in both. Curve parameters on LOM's five scenes: 255,343--255,448 against 55--76.}
+\label{fig:method_overview}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/04_official_curves.pdf}
+\caption{The learned curves of Luminance-GS (official code, seed 0, step 10k), one panel per scene: every training view's curve (light blue), the global curve (black), the view-mean HE-CDF target of the histogram loss (purple, dashed), the view-mean shape-prior curve (green, dash-dot) and the identity (gray, dotted). Shaded: the input levels any pixel uses. The per-view curves are monotone except in shrub, whose worst view drops by 5/255 in all, and every view's pixels use the bottom 14--25\% of the 255 levels.}
+\label{fig:official_curves}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/05_pc1_brightness.pdf}
+\caption{How the official per-view curves differ across views (official code, step 10k). (a) sofa's 29 per-view curves over the input levels the pixels use, colored by the view's mean input level. (b)--(f) Each scene's first principal component (PC1) of its per-view curves, as an RMS shift in 1/255, against the view's mean input level (seed 0). In every scene and seed, PC1 explains 99.3--99.8\% of the cross-view variance and correlates with brightness at r = +0.98 to +1.00: brighter photos get higher curves.}
+\label{fig:pc1_brightness}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/06_rung05_effects.pdf}
+\caption{What carries the detach gain (Rung 0.5: the color basis learned or frozen $\times$ the curve attached or detached, seeds 0--2). Bars: the factorial effects of freezing the basis ($\frac{1}{2}$[(\texttt{frozenbasis} $-$ \texttt{official}) + (\texttt{detach} $-$ \texttt{detachcurve})]), of detaching the curve (the same over the other factor) and their interaction, on (a) bm PSNR and (b) hue error, per scene and pooled; whiskers: sd over seeds; band: $\pm$2$\times$ seed noise. Detaching the curve gives 85--129\% of the bm PSNR gain where the gain is real (chair, sofa, bike; 90\% pooled).}
+\label{fig:rung05_effects}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/07_hue_flip.pdf}
+\caption{Rung 0.5's fixed example: bike, training view 29 (the middle one of its 36 training views, by Rung 0's fixed rule), seed 0. Rows: the four cells (color basis learned or frozen, curve attached or detached). Columns: the dark input ($\times$4 for display), the pseudo-target, the enhanced render and the ground truth. With the curve attached, the pseudo-target turns the yellow wheel red, whether the basis is learned or frozen; detaching the curve removes the flip. Under the images: this view's bm PSNR, and the pseudo-target's hue error.}
+\label{fig:hue_flip}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/08_m1_varying.pdf}
+\caption{Luminance-GS trained on LOM and on the varying-exposure set (training views gained by up to $\pm$1 stop, M1), per scene and pooled over the five scenes, mean $\pm$ sd over seeds 0--2. Hollow markers: LOM; filled: $\pm$1; a line joins each pair. (a) bm PSNR, (b) raw PSNR, (c) LPIPS (lower is better). Both variants lose quality when the training exposures vary: pooled bm PSNR changes by $-$2.68 dB for \texttt{official} and $-$2.22 dB for \texttt{detach}.}
+\label{fig:m1_varying}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
 \includegraphics[width=1.000\textwidth]{body/09_training_step.pdf}
 \caption{One training step of OneCurve-GS for view k. Gray: the 3D Gaussian splatting (3DGS) part, unchanged from Luminance-GS; its dual rasterizer renders the same Gaussians with their spherical-harmonic (SH) color c (enhanced render) and with a per-Gaussian affine color c·k + b (dark render). Orange: the curve branch. The pseudo-target P\_k = F(min(1, 2\textasciicircum{}(s\_k) I\_k)) depends on the photo alone and reaches the enhancement loss through a stop-gradient (dashed red), so only the curve loss trains F's K = 32 increments θ, the per-view exposures s\_k and the prior exponent $\gamma$. The dashed box applies only to the exposure-aware dark-branch variants.}
 \label{fig:training_step}

@@ -1,0 +1,118 @@
+{
+ "key": "official_curves",
+ "number": 4,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/04_official_curves.pdf",
+  "body/04_official_curves.png"
+ ],
+ "words": {
+  "caption": "The learned curves of Luminance-GS (official code, seed 0, step 10k), one panel per scene: every training view's curve (light blue), the global curve (black), the view-mean HE-CDF target of the histogram loss (purple, dashed), the view-mean shape-prior curve (green, dash-dot) and the identity (gray, dotted). Shaded: the input levels any pixel uses. The per-view curves are monotone except in shrub, whose worst view drops by 5/255 in all, and every view's pixels use the bottom 14–25% of the 255 levels.",
+  "does": "It names every line, and it states the two facts the panels show, so the reader knows what to look for.",
+  "say": [
+   "**What it shows:** the per-view curves lie close together ([[fig:pc1_brightness]] measures how), and only the dark end of each curve is used.",
+   "**Monotone in practice:** at step 10k, only shrub's curves have decreasing steps (up to 11 in one view, 5/255 in all), apart from bike seed 2 (1 step, 0.05/255). So OneCurve-GS's monotone F changes little on its own; its case rests on the shared structure ([[tab:rung0_diag]]).",
+   "**Levels used:** the pixels use the bottom 14–25% of the levels, so most of the curve never receives a gradient from the images.",
+   "**Lead-in:** \"[[fig:official_curves]] shows what the official curve learns.\""
+  ],
+  "limits": [
+   "One seed is drawn; [[tab:rung0_diag]] gives all three.",
+   "The HE-CDF target is the raw one the official loss uses; OneCurve-GS's target shifts it one bin (`rung2.hist_target`).",
+   "The curves act on the color-basis channels, min–max encoded, not on raw RGB.",
+   "The global curve on its own is not monotone in any scene, most visibly at the top; only the per-view curves (the global curve plus the bias network's output, clamped) are applied, and the monotonicity claims are about them."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "rung0/<scene>_baseline_seed<s>/diagnostics/curves_step10000.npz",
+   "key": "step"
+  },
+  {
+   "text": "255",
+   "value": 255,
+   "source": "curves_step10000.npz",
+   "key": "curve_adj's length"
+  },
+  {
+   "text": "5/255",
+   "value": 5.134056508541107,
+   "source": "results/rung0/summary/monotonicity_per_run_step.csv",
+   "key": "shrub seed 0, step 10000, neg_mass_max × 255"
+  },
+  {
+   "text": "11",
+   "value": null,
+   "source": "results/rung0/summary/monotonicity_per_run_step.csv",
+   "key": "shrub, max n_dec_max over seeds"
+  },
+  {
+   "text": "bike seed 2",
+   "value": null,
+   "source": "results/rung0/summary/monotonicity_per_run_step.csv",
+   "key": "the other runs with any decreasing step"
+  },
+  {
+   "text": "1",
+   "value": null,
+   "source": "results/rung0/summary/monotonicity_per_run_step.csv",
+   "key": "n_dec_max of the other runs with any decreasing step"
+  },
+  {
+   "text": "0.05/255",
+   "value": null,
+   "source": "results/rung0/summary/monotonicity_per_run_step.csv",
+   "key": "neg_mass_max × 255 of those runs"
+  },
+  {
+   "text": "14–25%",
+   "value": [
+    0.24759358288770053,
+    0.24812834224598931,
+    0.24759358288770053,
+    0.14072047423620612,
+    0.14062927496580027,
+    0.14062927496580027,
+    0.1887762001352265,
+    0.18864097363083165,
+    0.18864097363083165,
+    0.21089324618736383,
+    0.21045751633986928,
+    0.21089324618736383,
+    0.23254901960784313,
+    0.2322875816993464,
+    0.23032679738562092
+   ],
+   "source": "results/rung0/summary/bin_coverage.csv",
+   "key": "bins_hit_frac_mean, min-max over 15 runs"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.3
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 8
+  },
+  "C6_spelling": "pass",
+  "caption_words": 81
+ },
+ "built": "2026-12-13"
+}

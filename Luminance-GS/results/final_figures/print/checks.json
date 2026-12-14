@@ -5,10 +5,10 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 22,
-  "numbers": 22,
+  "n": 696,
+  "numbers": 696,
   "printed_values": 0,
-  "max_abs_diff": 5.551115123125783e-17,
+  "max_abs_diff": 0.0,
   "tol": 1e-09,
   "result": "pass"
  },
@@ -230,6 +230,111 @@
    "C6_spelling": "pass",
    "caption_words": 110
   },
+  "hue_flip": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     5.1
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 16
+   },
+   "C6_spelling": "pass",
+   "caption_words": 88,
+   "hue_flip": {
+    "view": "29",
+    "middle_view": "29.JPG",
+    "input_gt_identical": "pass"
+   }
+  },
+  "m1_varying": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.6
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 12
+   },
+   "C6_spelling": "pass",
+   "caption_words": 76
+  },
+  "method_overview": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.72
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 6
+   },
+   "C6_spelling": "pass",
+   "caption_words": 94
+  },
+  "official_curves": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.3
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C6_spelling": "pass",
+   "caption_words": 81
+  },
   "params_quality": {
    "C4_legibility": {
     "problems": [],
@@ -253,6 +358,31 @@
    },
    "C6_spelling": "pass",
    "caption_words": 101
+  },
+  "pc1_brightness": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.25
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 6
+   },
+   "C6_spelling": "pass",
+   "caption_words": 83
   },
   "roadmap": {
    "C4_legibility": {
@@ -283,6 +413,31 @@
     "chips": 42,
     "height_in": 7.456
    }
+  },
+  "rung05_effects": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.75
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 14
+   },
+   "C6_spelling": "pass",
+   "caption_words": 89
   },
   "rung3_contrast": {
    "C4_legibility": {

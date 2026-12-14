@@ -1,0 +1,125 @@
+{
+ "key": "m1_varying",
+ "number": 8,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/08_m1_varying.pdf",
+  "body/08_m1_varying.png"
+ ],
+ "words": {
+  "caption": "Luminance-GS trained on LOM and on the varying-exposure set (training views gained by up to ±1 stop, M1), per scene and pooled over the five scenes, mean ± sd over seeds 0–2. Hollow markers: LOM; filled: ±1; a line joins each pair. (a) bm PSNR, (b) raw PSNR, (c) LPIPS (lower is better). Both variants lose quality when the training exposures vary: pooled bm PSNR changes by −2.68 dB for `official` and −2.22 dB for `detach`.",
+  "does": "It says which marker is which set and gives the headline cost, the problem H2 targets.",
+  "say": [
+   "**What it shows:** `official` goes from 22.00 to 19.31 dB pooled bm PSNR (−2.68, −8.2×); `detach` from 23.25 to 21.03 (−2.22, −4.3×). This is the problem H2 targets.",
+   "**Bike:** `official` changes by −0.21 dB (−1.5×), within noise; `detach` by −0.89 (−3.5×).",
+   "**Why:** the per-view curves follow each photo's brightness instead of compensating it ([[fig:pc1_brightness]], [[fig:curves_bike]]), so the exposure changes leak into the pseudo-targets.",
+   "**Lead-in:** \"[[fig:m1_varying]] shows what varying exposure costs the upstream method.\"",
+   "**Same numbers elsewhere:** [[tab:main]]."
+  ],
+  "limits": [
+   "Raw PSNR also moves with the renders' overall brightness; bm PSNR removes that.",
+   "The gains are synthetic ([[fig:vexp_examples]])."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "−2.68",
+   "value": -2.6845096121894017,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "pooled/official/psnr_gtmean/diff"
+  },
+  {
+   "text": "−8.2×",
+   "value": -8.199436406625926,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "pooled/official/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "22.00",
+   "value": 21.995612871381976,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "19.31",
+   "value": 19.31110325919257,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "−0.21",
+   "value": -0.20682684580485025,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "bike/official/psnr_gtmean/diff"
+  },
+  {
+   "text": "−1.5×",
+   "value": -1.4684492602631474,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "bike/official/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−2.22",
+   "value": -2.2241324975755483,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "pooled/detach/psnr_gtmean/diff"
+  },
+  {
+   "text": "−4.3×",
+   "value": -4.333745080687287,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "pooled/detach/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "23.25",
+   "value": 23.251132738325328,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "21.03",
+   "value": 21.027000240749782,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "−0.89",
+   "value": -0.8869945208231608,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "bike/detach/psnr_gtmean/diff"
+  },
+  {
+   "text": "−3.5×",
+   "value": -3.5070716267655873,
+   "source": "results/vexp/summary/T2_cost_varying_minus_lom.csv",
+   "key": "bike/detach/psnr_gtmean/x_noise"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.6
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 12
+  },
+  "C6_spelling": "pass",
+  "caption_words": 76
+ },
+ "built": "2026-12-13"
+}

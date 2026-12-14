@@ -1,0 +1,142 @@
+{
+ "key": "rung05_effects",
+ "number": 6,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/06_rung05_effects.pdf",
+  "body/06_rung05_effects.png"
+ ],
+ "words": {
+  "caption": "What carries the detach gain (Rung 0.5: the color basis learned or frozen × the curve attached or detached, seeds 0–2). Bars: the factorial effects of freezing the basis (½[(`frozenbasis` − `official`) + (`detach` − `detachcurve`)]), of detaching the curve (the same over the other factor) and their interaction, on (a) bm PSNR and (b) hue error, per scene and pooled; whiskers: sd over seeds; band: ±2× seed noise. Detaching the curve gives 85–129% of the bm PSNR gain where the gain is real (chair, sofa, bike; 90% pooled).",
+  "does": "It defines the three effects, the whiskers and the band, and it states the result to take away.",
+  "say": [
+   "**What it shows:** detaching the curve carries the gain: 85–129% of the bm PSNR detach gain in chair, sofa, bike (90% pooled; bike's curve effect +2.08 dB, 26.9×). Freezing the basis explains 10% to 42% of the pooled gain of +1.26 dB, depending on which factor is removed first. Old H3 is not supported ([[tab:rung05_shares]]).",
+   "**Hue:** on bike the hue error moves by +10.3° with `detach`, and the curve effect alone is +11.2°. The metric uses the render's saturated pixels, and `detach`'s bike render is paler, so this number does not say the hue got worse; [[fig:hue_flip]] shows what happens.",
+   "**Where detaching hurts:** buu's LPIPS gets worse by +0.026 (4.5×) from the curve effect; that loss is what H3 was set up to recover ([[tab:ablations]]).",
+   "**Wording:** sofa's curve share is above 100%, so write 85–129%, not the shorter range in the project notes.",
+   "**Lead-in:** \"[[fig:rung05_effects]] splits the detach gain between its two parts.\""
+  ],
+  "limits": [
+   "Hue error is unreliable where a render is desaturated (`docs/experiment_protocol.md`); read panel (b) with [[fig:hue_flip]].",
+   "Shares are defined only where the detach gain is real; a share of a small gain can exceed 100% or be negative.",
+   "The all-metric version is in the appendix."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "100%",
+   "value": 1.0,
+   "source": "definition",
+   "key": "a share equal to the whole detach gain"
+  },
+  {
+   "text": "85–129%",
+   "value": [
+    0.8534486978042581,
+    1.2879308366723632,
+    0.9987674766495253
+   ],
+   "source": "results/rung0/summary_rung05/detach_gain_shares.csv",
+   "key": "share_curve_first, psnr_gtmean, scenes with a real gain"
+  },
+  {
+   "text": "90%",
+   "value": 0.9001321948332657,
+   "source": "results/rung0/summary_rung05/detach_gain_shares.csv",
+   "key": "pooled/psnr_gtmean/share_curve_first"
+  },
+  {
+   "text": "42%",
+   "value": 0.4159698738379616,
+   "source": "results/rung0/summary_rung05/detach_gain_shares.csv",
+   "key": "pooled/psnr_gtmean/share_freeze_first"
+  },
+  {
+   "text": "10%",
+   "value": 0.09986780516673138,
+   "source": "results/rung0/summary_rung05/detach_gain_shares.csv",
+   "key": "pooled/psnr_gtmean/share_freeze_last"
+  },
+  {
+   "text": "+1.26",
+   "value": 1.2555198669433583,
+   "source": "results/rung0/summary_rung05/detach_gain_shares.csv",
+   "key": "pooled/psnr_gtmean/detach_total"
+  },
+  {
+   "text": "+2.08",
+   "value": 2.078049341837565,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "bike/psnr_gtmean/curve_mean"
+  },
+  {
+   "text": "26.9×",
+   "value": 26.9209831196723,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "bike/psnr_gtmean/curve_x_noise"
+  },
+  {
+   "text": "+0.93",
+   "value": 0.9316976398891867,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/psnr_gtmean/curve_mean"
+  },
+  {
+   "text": "5.1×",
+   "value": 5.052651229966218,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/psnr_gtmean/curve_x_noise"
+  },
+  {
+   "text": "+0.026",
+   "value": 0.025542174776395168,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "buu/lpips/curve_mean"
+  },
+  {
+   "text": "4.5×",
+   "value": 4.513095787698844,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "buu/lpips/curve_x_noise"
+  },
+  {
+   "text": "+10.3°",
+   "value": 10.320549011230469,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "bike/hue_err_sat_deg/detach_total_mean"
+  },
+  {
+   "text": "+11.2°",
+   "value": 11.193452676137289,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "bike/hue_err_sat_deg/curve_mean"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.75
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 14
+  },
+  "C6_spelling": "pass",
+  "caption_words": 89
+ },
+ "built": "2026-12-13"
+}
