@@ -3454,3 +3454,23 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - `hyper_full`: 73 `Config` fields. The fields added after M3 (`rung2_color`, `rung3_*`) are absent from all four main models' saved configs; the table footnotes this.
 - **Takeaway:** all figures and tables are built and check clean. *Inferred:* the E5 order is sound on the plan file; T2's pointer to the log entry is the later of the two commits, so the report should cite the plan.
 - **Next:** Bart's review; the stills' "What to point at" bullet (his); step 7 onward. Proposed commit: "M8 step 6: batch E (Figs. 25–36) and batch TE (Tables XXV–XXXVII); every check passes".
+
+### 2026-12-14: M8 step 7: Bart's E5 citation, the zone-curves figure (Fig. 30), Nomenclature, and the look at every table
+
+- **Rung / type:** M8 · decision + code (CPU only, no training, no new experiment)
+- **Why:** Bart's answers to step 6 (2026-12-14): cite the plan for E5, build the Rung 3 zone-curves figure, his reading of the bike stills; then step 7 (`M8_figures_plan.md` section 8: finish the words, run every check, look at every PNG and table).
+- **Decision (Bart, 2026-12-14):** the report cites `E5_luminance_plan.md` section 4 (2026-11-25, commit `64aa846`) for E5 and E5 adopt, not the log entry T2 names (step 6 entry). T2 is protected and unchanged. In `report_tables.py` `PREREG_CITE` overrides only those two readings; `hypotheses`, `prereg` and `scorecard_full_b` footnote that T2 cites the later log entry; `prereg` checks the cited date against the plan commit's day.
+- **What was done:**
+  - Fig. 30 `zone_curves` (App. D, batch E): LOM, seed 0, step 10k, one row per scene. (a) `rung3`'s F_sh/F_lit against `rung2id`'s F; (b) `rung3b` and `rung3bt` (tied); (c) the middle training view's zone targets (M6's, anchored, and `rung2id`'s global target). Data from each run's `curves_step10000.npz`. C2 (stop if not): npz curves = `rung2_state.json` (max |Δ| 0); anchored targets = M6's raised to the stored β (≤ 3e-8); views, s_init and zone shares equal across arms; `rung3bt`'s two curves identical. (a)/(b) show gained levels ≤ 0.3, where the curves differ (above it they differ by at most the registered spread). The appendix figures after it moved up one (31–37).
+  - Measured for the caption: largest F_lit − F_sh gap per scene `rung3` 0.17–0.39, `rung3b` 0.03–0.16; anchoring exponents β > 1 for every shadow zone and < 1 for every lit zone (every view, every scene). *Inferred:* anchoring pulls the two curves back toward one global curve.
+  - Bart's "What to point at" text for the bike stills, edited, is in `fig_stills_bike`.
+  - `table_captions.md`: the Nomenclature list (symbols, losses, abbreviations, each with its section; bm PSNR and sd say "pending (Bart)", since no figure or table fixes their section); the LaTeX note that the four `longtable`s need one-column mode.
+  - Look at all 37 tables in `tables_word.html` (headless Edge, one page per table; no PDF renderer or TeX here, so `table_test.pdf` is skipped). Measured in the browser: every table ≤ 6.5 in, no clipped cells. Two fixes: body cells are top-aligned (tall rows had their ID at the bottom), and a code span never breaks inside a `--flag value` group (Table XXVI broke flags at hyphens).
+  - `report_print_figures.py` now removes copies left by a renumbering once every figure is current (14 stale appendix files removed this time; sha256 equal to their renumbered copies).
+- **Reproduce:** from `Luminance-GS/examples`, `report_print_figures.py --appendix`, `report_print_figures.py`, `report_tables.py`, `report_tables.py --selftest`. Code uncommitted (`report_print_figures.py`, `report_tables.py`, `report_captions.py`) on top of `e960506`.
+- **Results (source: `results/final_figures/print/checks.json`, `results/report_tables/checks.json`):**
+  - Figures: C2 5,348 comparisons (max |Δ| 3.3e-16), 0 differ; C1 and C9 pass; min text 8 pt; 37 of 37 assembled.
+  - Tables: C11 4,309 comparisons (max |Δ| 5.6e-17), 0 differ; C12 pass; C13 91 verdicts, 0 differ; C1 and C16 pass; 37 of 37. `--selftest` fails C11 as it must.
+  - The 40 original `examples/*.py` are byte-identical (sha256).
+- **Takeaway:** every figure and table is built, current and checked; no unresolved placeholder is left. Still Bart's: sections IX and XI in `report_style.SECTIONS`, and the bm PSNR/sd sections in the Nomenclature.
+- **Next:** Bart's review, then step 8 (wrap-up, CLAUDE.md status, protect the folders). Proposed commit: "M8 step 7: E5 cites its plan, zone-curves figure, Nomenclature, table layout fixes".
