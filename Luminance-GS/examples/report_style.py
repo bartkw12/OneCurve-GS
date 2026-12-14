@@ -41,6 +41,7 @@ INK2 = "#404040"       # direct labels on reference lines
 NEUTRAL = "#7f7f7f"    # reference lines (zero, identity), test cameras: never a data series
 GRID = "#d9d9d9"
 BAND = "#e6e6e6"       # the ±2× seed-noise band
+SHADE = "#f2f2f2"      # a panel that does not decide (shrub in Fig. h1_lom): lighter than the band
 WHITE = "#ffffff"
 
 FONT = "Arial"
@@ -159,6 +160,16 @@ def legend_name(code):
     return code if LEGEND_NAMES == "code" else GLOSSARY[code]
 
 
+# code names inside running text from the protected files (T2's comparisons, T3's changes): wrapped in backticks so
+# every format sets them in monospace. "official" stays a word; "curve detach" (Rung 0.5's factor) is not a variant.
+_CODE = sorted((k for k in GLOSSARY if k != "official"), key=len, reverse=True)
+CODE_NAME_RE = re.compile(r"(?<![\w`])(?<!curve )(" + "|".join(_CODE) + r")(?![\w`])")
+
+
+def codeify(text):
+    return CODE_NAME_RE.sub(r"`\1`", text)
+
+
 # ------------------------------------------------------------------ the report's sections (plan 12.4, D4)
 # The top-level titles come from the plan's batch headings; IX and XI are not named in the plan: "pending (Bart)".
 SECTIONS = {
@@ -266,7 +277,8 @@ def render(fig, kind="chart"):
     """The figure as PDF bytes (vector, TrueType fonts, no dates) and PNG bytes (600 dpi charts, 300 dpi photos).
     The figure is drawn at its own size: no bbox_inches='tight', so the saved size is the designed size."""
     pdf, png = io.BytesIO(), io.BytesIO()
-    fig.savefig(pdf, format="pdf", metadata={"CreationDate": None, "ModDate": None})
+    extra = {} if kind == "chart" else {"dpi": PHOTO_DPI}  # photo figures: rasterized parts at 300 dpi in the PDF too
+    fig.savefig(pdf, format="pdf", metadata={"CreationDate": None, "ModDate": None}, **extra)
     fig.savefig(png, format="png", dpi=CHART_DPI if kind == "chart" else PHOTO_DPI)
     return pdf.getvalue(), png.getvalue()
 
