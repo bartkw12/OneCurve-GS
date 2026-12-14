@@ -92,7 +92,8 @@ SECTION = {**{k: s for k, s, *_ in TABLES}, **dict(APPENDIX)}
 PRIORITY = {**{k: p for k, _, p, _ in TABLES}, **{k: "appendix" for k, _ in APPENDIX}}
 BATCH = {**{k: b for k, _, _, b in TABLES}, **{k: "TE" for k, _ in APPENDIX}}
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
-          "vexp_analyze.py", "paths.py"]
+          "vexp_analyze.py", "paths.py", "utils.py", "run_rung0.py", "e10_runs.py", "rung2.py",
+          "simple_trainer_ours.py", "final_figures.py"]
 
 
 # ------------------------------------------------------------------ shared data
@@ -219,7 +220,7 @@ class RTable:
 
     def note_lines(self, fmt):
         lines = [("", f"Note: {self.words['note']}")] + [(a, t) for a, t in self.words["footnotes"]]
-        return [(a, self.inline(t, fmt)) for a, t in lines]
+        return [(a, self.inline(resolve(t), fmt)) for a, t in lines]
 
     def md(self):
         out = [f"**TABLE {self.number}.** {self.title}", "",
@@ -980,9 +981,544 @@ def tab_overexp(ctx):
     return RTable(key, cols, rows, words, n, [src, "results/overexp/summary/numbers.json", SRC_T2])
 
 
+# ------------------------------------------------------------------ batch TB: sections V and VI
+TRAINER = EXAMPLES / "simple_trainer_ours.py"
+LOG = REPO / "docs" / "RESEARCH_LOG.md"
+GUIDES = EXAMPLES.parent / "Implementation_guides"
+DATA = EXAMPLES.parent / "data"
+SRC_TR = "Luminance-GS/examples/simple_trainer_ours.py"
+
+
+def source_hits(ctx, path, pattern):
+    text = Path(path).read_text(encoding="utf-8")
+    ctx.inputs.add(Path(path))
+    return re.findall(pattern, text, re.M)
+
+
+def source_one(ctx, path, pattern, what):
+    hits = source_hits(ctx, path, pattern)
+    if len(hits) != 1:
+        raise SystemExit(f"[report_tables] {what}: {len(hits)} matches of {pattern!r} in {Path(path).name}")
+    return hits[0]
+
+
+def thousands(x):
+    return f"{x:,}"
+
+
+def lom_rung2_state(ctx, scene, seed=0):
+    p = RESULTS / "rung2" / f"{scene}_rung2id_seed{seed}" / "diagnostics" / "rung2_state.json"
+    ctx.inputs.add(p)
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def train_views(ctx, root, scene):
+    p = root / scene / "transforms_train.json"
+    ctx.inputs.add(p)
+    return [Path(f["file_path"]).name for f in json.loads(p.read_text(encoding="utf-8"))["frames"]]
+
+
+def test_views(ctx, root, scene):
+    p = root / scene / "transforms_test.json"
+    ctx.inputs.add(p)
+    return [Path(f["file_path"]).name for f in json.loads(p.read_text(encoding="utf-8"))["frames"]]
+
+
+# ------------------------------------------------------------------ TABLE: params
+def tab_params(ctx):
+    """Official counts from the modules built on the CPU as Runner.__init__ builds them (no training), the global curve
+    and color basis sizes parsed from the trainer; OneCurve-GS from each LOM run's rung2_state.json; all checked
+    against T1's per-scene counts and rung2_analyze.OFFICIAL_CURVE_PARAMS."""
+    from utils import CrossAttention, CrossAttention_Curve
+    key, n = "params", rs.Numbers()
+    ctx.inputs.add(EXAMPLES / "utils.py")
+    g = int(source_one(ctx, TRAINER, r"curve = torch\.linspace\(0, 1, (\d+)\)\.unsqueeze\(0\)\.cuda\(\)\s+# Luminance "
+                                     r"Curve", "the official global curve"))
+    a1 = source_one(ctx, TRAINER, r"self\.axis1_para = \[torch\.nn\.Parameter\(torch\.tensor\(\[([\d., ]+)\]\)",
+                    "axis1")
+    a2 = source_one(ctx, TRAINER, r"self\.axis2_para = \[torch\.nn\.Parameter\(torch\.tensor\(\[([\d., ]+)\]\)",
+                    "axis2")
+    basis = len(a1.split(",")) + len(a2.split(","))
+    bias = sum(p.numel() for p in CrossAttention().parameters())
+    shape = sum(p.numel() for p in CrossAttention_Curve().parameters())
+    fixed = g + bias + shape
+    ctx.cmp(key, "official fixed part = rung2_analyze.OFFICIAL_CURVE_PARAMS", fixed, OFFICIAL_CURVE_PARAMS)
+    ftj = ctx.J("final_tables")
+    t1 = ftj["T1"]["LOM"]
+    lom, one = [], []
+    for i, sc in enumerate(ft.SCENES):
+        N = len(train_views(ctx, DATA / "LOM_full", sc))
+        lom.append(fixed + basis * N)
+        ctx.cmp(key, f"{sc}: official count vs T1", lom[-1], t1["official"]["pooled"]["params"][i])
+        for s in ft.SEEDS:
+            st = lom_rung2_state(ctx, sc, s)
+            if st["N"] != N or st["n_params"] != st["K"] + st["N"] + 1:
+                raise SystemExit(f"[params] {sc} seed {s}: rung2_state.json K {st['K']} N {st['N']} "
+                                 f"n_params {st['n_params']} (training views {N})")
+        one.append(st["n_params"])
+        ctx.cmp(key, f"{sc}: rung2id count vs T1", one[-1], t1["rung2id"]["pooled"]["params"][i])
+        ctx.cmp(key, f"{sc}: rung2 count vs T1", one[-1], t1["rung2"]["pooled"]["params"][i])
+    K = st["K"]
+    mins = {m: t1[m]["pooled"]["minutes_mean"] for m in ft.MODELS}
+    src_t1 = "results/final_tables/numbers.json"
+    cols = [Col("Component", "l"), Col("Luminance-GS\n(`official`, `detach`)", "r"), Col("OneCurve-GS\n(`rung2`, "
+                                                                                          "`rung2id`)", "r")]
+    rows = [{"group": "Curve parameters"},
+            {"cells": ["global curve (one value per level)", thousands(g), "—"]},
+            {"cells": ["bias network", thousands(bias), "—"]},
+            {"cells": ["shape network", thousands(shape), "—"]},
+            {"cells": ["color basis, per training view", str(basis), "—"]},
+            {"cells": [f"shared curve F (K increments)", "—", str(K)]},
+            {"cells": ["exposure s_k, per training view", "—", "1"]},
+            {"cells": ["shape prior γ", "—", "1"]},
+            {"cells": ["total for N training views", f"{thousands(fixed)} + {basis}N", f"{K} + N + 1"]},
+            {"cells": ["total on LOM (five scenes)", f"{thousands(min(lom))}–{thousands(max(lom))}",
+                       f"{min(one)}–{max(one)}"]},
+            {"group": "Cost (LOM, mean of the runs)"},
+            {"cells": ["minutes per 10k-step run", f"{mins['official']:.1f}, {mins['detach']:.1f}",
+                       f"{mins['rung2']:.1f}, {mins['rung2id']:.1f}"]}]
+    w = {"ratio": n.add(f"{round(min(a / b for a, b in zip(lom, one)), -2):,.0f}–"
+                        f"{round(max(a / b for a, b in zip(lom, one)), -2):,.0f}", None, src_t1,
+                        "T1/LOM params per scene: official / rung2id, rounded to hundreds"),
+         "lom": n.add(f"{thousands(min(lom))}–{thousands(max(lom))}", lom, src_t1, "T1/LOM/official/pooled/params"),
+         "one": n.add(f"{min(one)}–{max(one)}", one, src_t1, "T1/LOM/rung2id/pooled/params"),
+         "K": n.add(str(K), K, "results/rung2/<scene>_rung2id_seed<s>/diagnostics/rung2_state.json", "K"),
+         "basis": n.add(str(basis), basis, SRC_TR, "axis1_para (3) + axis2_para (2)"),
+         "fixed": n.add(thousands(fixed), fixed, "CrossAttention, CrossAttention_Curve built on the CPU; "
+                                                  "the trainer's global curve", "sum of numel")}
+    for m in ft.MODELS:
+        w[f"min_{m}"] = n.add(f"{mins[m]:.1f}", mins[m], src_t1, f"T1/LOM/{m}/pooled/minutes_mean")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [src_t1, SRC_TR, "Luminance-GS/examples/utils.py",
+                                              "results/rung2/*_rung2id_seed*/diagnostics/rung2_state.json"])
+
+
+# ------------------------------------------------------------------ TABLE: variants
+# One phrase per variant: what it changes, and the flags it must have (checked against run_rung0.VARIANTS, or E10's
+# runner) so a phrase cannot drift from the code.
+VARIANT_CHANGE = {
+    "official": ("nothing: the reference", []),
+    "detach": ("the pseudo-target is detached from the image loss", ["--detach_pseudo_target"]),
+    "frozenbasis": ("the per-view color basis frozen at RGB", ["--freeze_color_basis"]),
+    "detachcurve": ("only the curve detached inside the pseudo-target", ["--detach_curve_in_target"]),
+    "detachexp": ("`detach`, with the dark render scaled by the measured exposure",
+                  ["--detach_pseudo_target", "--dark_branch", "measured"]),
+    "rung2": ("one shared curve F and one exposure per view; F starts at the HE-CDF", ["--curve_model", "rung2"]),
+    "rung2exp": ("`rung2`, with the dark render scaled by 2^(−s_k)", ["--curve_model", "rung2", "--dark_branch",
+                                                                       "model"]),
+    "rung2id": ("`rung2`, with F starting at the identity", ["--curve_model", "rung2", "--rung2_F_init", "identity"]),
+    "rung2idexp": ("`rung2id`, with the dark render scaled by 2^(−s_k)",
+                   ["--curve_model", "rung2", "--rung2_F_init", "identity", "--dark_branch", "model"]),
+    "rung2att": ("`rung2`, with the image loss reaching the s_k", ["--curve_model", "rung2", "--rung2_attach", "s"]),
+    "rung2noprior": ("`rung2` without the γ shape prior", ["--curve_model", "rung2", "--rung2_prior", "none"]),
+    "rung2idlum": ("`rung2id`, F on the gray level, RGB scaled by the ratio",
+                   ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung2_color", "luminance"]),
+    "rung2idmix": ("`rung2id`, half RGB and half luminance",
+                   ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung2_color", "mix"]),
+    "rung3": ("`rung2id`, with two zone curves mixed per pixel",
+              ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung3_zones", "2"]),
+    "rung3b": ("`rung3`, with anchored zone targets",
+               ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung3_zones", "2", "--rung3_target",
+                "anchored"]),
+    "rung3bt": ("`rung3b`, with the two curves tied (control)",
+                ["--curve_model", "rung2", "--rung2_F_init", "identity", "--rung3_zones", "2", "--rung3_target",
+                 "anchored", "--rung3_curves", "tied"]),
+    "enhraw": ("`rung2id` trained on raw Zero-DCE outputs as fixed targets", "raw"),
+    "enhfit": ("`rung2id` trained on Zero-DCE fitted through the shared curve", "fit"),
+    "enhfitrgb": ("as `enhfit`, fitted per channel", "fitrgb"),
+    "r2idfix": ("`rung2id` trained on its own targets, frozen (control)", "r2idfix_seed{seed}"),
+}
+
+
+def tab_variants(ctx):
+    import e10_runs
+    import run_rung0
+    key, n = "variants", rs.Numbers()
+    ctx.inputs |= {EXAMPLES / "run_rung0.py", EXAMPLES / "e10_runs.py"}
+    used = {}
+    for eid, _, roots, _ in ft.EXPERIMENTS:
+        for _, vs in roots:
+            for v in vs:
+                code = "official" if v == "baseline" else v
+                used.setdefault(code, [])
+                if eid not in used[code]:
+                    used[code].append(eid)
+    if set(used) != set(VARIANT_CHANGE):
+        raise SystemExit(f"[variants] EXPERIMENTS and VARIANT_CHANGE differ: {set(used) ^ set(VARIANT_CHANGE)}")
+    rows = [{"group": "Luminance-GS and its cells"}]
+    groups = {"rung2": "OneCurve-GS (Rung 2) and its ablations", "rung3": "Two-zone curves (Rung 3 and 3b)",
+              "enhraw": "Future-work pilot (E10): fixed targets on `rung2id`"}
+    for code, (what, flags) in VARIANT_CHANGE.items():
+        if code in groups:
+            rows.append({"group": groups[code]})
+        run_name = rs.RUN_NAME.get(code, code)
+        if isinstance(flags, str):
+            ctx.cmp(key, f"{code}: e10_runs.KIND", e10_runs.KIND[code], flags)
+        else:
+            ctx.cmp(key, f"{code}: run_rung0.VARIANTS", " ".join(run_rung0.VARIANTS[run_name]), " ".join(flags))
+        if code not in rs.GLOSSARY:
+            raise SystemExit(f"[variants] {code}: not in the glossary")
+        rows.append({"cells": [code, rs.GLOSSARY[code], what, ", ".join(used[code])]})
+    cols = [Col("Code name", "l", code=True), Col("Readable name", "l", width=118), Col("What it changes", "l",
+                                                                                        width=128),
+            Col("Used in", "l", width=62)]
+    w = {"n": n.add(str(len(VARIANT_CHANGE)), len(VARIANT_CHANGE), "Luminance-GS/examples/final_tables.py",
+                    "EXPERIMENTS: distinct variants")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["Luminance-GS/examples/final_tables.py (EXPERIMENTS)",
+                                              "Luminance-GS/examples/run_rung0.py (VARIANTS)",
+                                              "Luminance-GS/examples/e10_runs.py (KIND)",
+                                              "Luminance-GS/examples/report_style.py (GLOSSARY)"])
+
+
+# ------------------------------------------------------------------ TABLE: hypotheses
+# One short sentence per confirmatory reading, written from the text T2's "Pre-registered" names; the second field is
+# a phrase that must occur in that text (the plan section, or the log entry of that date), so the source exists.
+RULES = {
+    "old H3": ("If freezing the basis explains most", "Supported if freezing the color basis explains about 75% or "
+               "more of the bm detach gain where that gain is real, or removes the hue flips."),
+    "H1": ("**H1 (LOM):** supported if", "Supported if, in each of buu, chair, sofa and bike, bm PSNR is not below "
+           "−2× noise and SSIM and LPIPS are not worse beyond 2× noise (12 checks)."),
+    "H2": ("**Supported:** the pooled curve-model main effect", "Supported if the pooled curve-model main effect on "
+           "bm PSNR is real and positive, LPIPS is not worse beyond noise, and the effect is positive in most "
+           "informative scenes; between 1× and 2× noise, more seeds before concluding."),
+    "H1b": ("**H1b (E3;", "The H1 rule's 12 checks, with the noise of seeds 3–5 only; it does not change H1."),
+    "H1-over": ("**H1-over (E6;", "The H1 rule for `rung2` − `detach` on the overexposed photos, reported next to "
+                "the low-light verdict, never merged with it."),
+    "H2b(a)": ("(a) the init main effect", "Confirmed if the init main effect (four-cell noise) on pooled bm PSNR is "
+               "real and positive with LPIPS not worse; within 2×: not confirmed; real and negative: reversed."),
+    "H2b(b)": ("(b) the H2 rule with the identity cells", "H2's rule with the identity-init cells; between 1× and "
+               "2× noise reads \"inconclusive\", with no extra seeds."),
+    "H3": ("**H3 (E2;", "Helps: on either set, pooled bm PSNR higher or LPIPS lower beyond 2× noise. Harm signals: a "
+           "decision scene's bm PSNR, bike's hue, the leak, the s_k slope. Verdict: helps, hurts, mixed or no "
+           "effect."),
+    "E5": ("**\"Fixes\"** if both hold", "Fixes: bike's hue error on the ±1 set falls beyond 2× noise and no "
+           "decision scene loses bm PSNR beyond 2× on LOM or ±1; fixes at a cost: the hue falls but a scene loses; "
+           "otherwise no fix."),
+    "E5 adopt": ("**Adoption into M6's base:**", "`rung2idlum` replaces `rung2id` as M6's base only if E5 fixes and "
+                 "pooled SSIM and LPIPS are not worse beyond 2× noise on either set."),
+    "H4": ("**Help:** on either set", "Help: on either set, pooled bm PSNR higher or LPIPS lower beyond 2× noise; "
+           "four harm signals (a decision scene's bm PSNR, the pooled metrics, the pseudo-targets' error, the leak "
+           "and s_k slope). Verdict as for H3."),
+    "H4b": ("M6's help rule and harms 1–4, applied to L_a", "H4's help rule and four harm signals, applied to "
+            "L_a = `rung3b` − `rung3bt`."),
+    "H4c": ("**Explained:** on both sets", "Explained: on both sets, the interaction I = L_a − L_z exceeds 2× its "
+            "four-arm noise and R′ = 1 − L_a/L_z is at least 0.75; partly: I beyond 2× on one set; not explained: "
+            "on neither."),
+    "E8 R1": ("closes: |Δ50| ≤ 2× noise and < 0.27 dB", "Δ50 against Δ10 = +0.540 dB: closes if Δ50 is within "
+              "±2× noise and smaller than 0.27 dB in size; otherwise inconclusive, shrinks, persists or reverses."),
+    "H2 ±2": ("**Replication:** H2's rule at ±2", "H2's rule at ±2 stops, on the shared dark-branch column."),
+    "E9 I": ("**Primary:** I = ", "Grows if I exceeds 2× its four-arm noise; shrinks if below −2×; otherwise no "
+             "change."),
+}
+# T2's Metric names the number its effect column shows (for H1, the check that failed: an outcome); a rule over the
+# 12 checks is described by its metrics instead, so this table shows no outcome
+HYP_METRIC = {rid: "bm PSNR, SSIM and LPIPS per decision scene" for rid in ("H1", "H1b", "H1-over")}
+PLAN_WRITTEN = {"Rung0.5_diagnostics_plan.md": r"Wrote the Rung 0\.5 plan"}  # plan -> the log title that wrote it
+HYP_GROUPS = [("Rung 0.5", ["old H3"]), ("M3", ["H1", "H2"]), ("M5", ["H1b", "H1-over", "H2b(a)", "H2b(b)", "H3"]),
+              ("E5", ["E5", "E5 adopt"]), ("M6", ["H4"]), ("M6b", ["H4b", "H4c"]), ("E8 and E9", ["E8 R1", "H2 ±2",
+                                                                                                    "E9 I"])]
+
+
+def log_entries(ctx):
+    ctx.inputs.add(LOG)
+    out = []
+    for block in re.split(r"(?m)^### ", LOG.read_text(encoding="utf-8"))[1:]:
+        m = re.match(r"(\d{4}-\d{2}-\d{2})(?: to \d{4}-\d{2}-\d{2})?: ([^\n]*)", block)
+        if m:
+            out.append((m.group(1), m.group(2), block))
+    return out
+
+
+def tab_hypotheses(ctx):
+    key, n = "hypotheses", rs.Numbers()
+    t2 = ctx.t2()
+    conf = [r for r in t2.values() if r["Class"] == "confirmatory"]
+    placed = [rid for _, ids in HYP_GROUPS for rid in ids]
+    if sorted(placed) != sorted(r["ID"] for r in conf) or set(RULES) != set(placed):
+        raise SystemExit("[hypotheses] the groups or RULES do not cover T2's confirmatory rows exactly")
+    entries = log_entries(ctx)
+    rows, src_check = [], {}
+    for label, ids in HYP_GROUPS:
+        pre = {t2[rid]["Pre-registered"] for rid in ids}
+        if len(pre) != 1:
+            raise SystemExit(f"[hypotheses] {label}: readings fixed in different places: {pre}")
+        pre = pre.pop()
+        m_log = re.match(r"log (\d{4}-\d{2}-\d{2}) \((.+)\)$", pre)
+        m_plan = re.match(r"(\S+\.md)(?: ([\d.]+))?(?: \((\d{4}-\d{2}-\d{2})\))?$", pre)
+        if m_log:
+            date = m_log.group(1)
+            texts = [b for d, _, b in entries if d == date]
+            where = f"log {date}, \"{m_log.group(2)}\""
+        elif m_plan:
+            p = GUIDES / m_plan.group(1)
+            ctx.inputs.add(p)
+            texts = [p.read_text(encoding="utf-8")]
+            if m_plan.group(2) and not re.search(rf"(?m)^#+ {re.escape(m_plan.group(2))}\b", texts[0]):
+                raise SystemExit(f"[hypotheses] {p.name}: no section {m_plan.group(2)}")
+            date = m_plan.group(3)
+            if date is None:  # old H3: the plan was written on the date of the log entry that wrote it
+                hits = [d for d, title, _ in entries if re.match(PLAN_WRITTEN[m_plan.group(1)], title)]
+                if len(hits) != 1:
+                    raise SystemExit(f"[hypotheses] {label}: no single log entry dates {m_plan.group(1)}")
+                date = hits[0]
+            sec = f" {m_plan.group(2)}" if m_plan.group(2) else ""
+            where = f"`{m_plan.group(1)}`{sec}, {date}"
+        else:
+            raise SystemExit(f"[hypotheses] {label}: cannot read {pre!r}")
+        for rid in ids:
+            phrase = RULES[rid][0]
+            if not any(phrase in t for t in texts):
+                raise SystemExit(f"[hypotheses] {rid}: {phrase!r} not in {pre}")
+            src_check[rid] = pre
+        rows.append({"group": f"{label}: fixed in {where}"})
+        for rid in ids:
+            r = t2[rid]
+            metric = HYP_METRIC.get(rid, r["Metric"])
+            comp = rs.codeify(rs.americanize(f"{r['Comparison']}; {metric}"))
+            pred = "—" if r["Logged prediction"] == "none logged" else r["Logged prediction"]
+            rows.append({"cells": [rid, rs.americanize(rs.codeify(r["Claim"])), comp, RULES[rid][1], pred]})
+    cols = [Col("ID", "l"), Col("Claim", "l", width=88), Col("Comparison; metric", "l", width=84),
+            Col("Decision rule", "l", width=134), Col("Logged\nprediction", "l", width=40)]
+    w = {"n": n.add(str(len(conf)), len(conf), SRC_T2, "rows with Class = confirmatory"),
+         "n_pred": n.add(str(sum(r["Logged prediction"] != "none logged" for r in conf)), None, SRC_T2,
+                         "confirmatory rows with a logged prediction")}
+    ctx.rules_checked = src_check
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [SRC_T2, "docs/RESEARCH_LOG.md",
+                                              "Luminance-GS/Implementation_guides/M2_rung2_plan.md",
+                                              "Luminance-GS/Implementation_guides/Rung0.5_diagnostics_plan.md"])
+
+
+# ------------------------------------------------------------------ TABLE: datasets
+def tab_datasets(ctx):
+    from PIL import Image
+    import final_figures as ff
+    key, n = "datasets", rs.Numbers()
+    g1 = ctx.csv("vexp/dataset/gains.csv")
+    g2 = ctx.csv("vexp2/dataset/gains.csv")
+    paths_p = RESULTS / "final_figures" / "v1c" / "paths.json"
+    ctx.inputs.add(paths_p)
+    paths = json.loads(paths_p.read_text(encoding="utf-8"))
+    rows, tot_tr, tot_te, errs = [], 0, 0, {}
+    for sc in ft.SCENES:
+        tr, te = train_views(ctx, DATA / "LOM_full", sc), test_views(ctx, DATA / "LOM_full", sc)
+        r1 = [r for r in g1 if r["scene"] == sc]
+        r2 = [r for r in g2 if r["scene"] == sc]
+        if sorted(r["view"] for r in r1) != sorted(tr) or sorted(r["view"] for r in r2) != sorted(tr):
+            raise SystemExit(f"[datasets] {sc}: the manifests' views are not the training views")
+        # the overexposure photos are the same views (same file names in over_exp/ as in low/; the extension's case
+        # differs on disk, and Windows opens either)
+        low = {p.name.lower() for p in (DATA / "LOM_full" / sc / "low").iterdir()}
+        over = {p.name.lower() for p in (DATA / "LOM_full" / sc / "over_exp").iterdir()}
+        views = {v.lower() for v in tr + te}
+        if not views <= low or not views <= over:
+            raise SystemExit(f"[datasets] {sc}: a training or test view missing from low/ or over_exp/")
+        mean_in = float(np.mean([float(r["mean_in"]) for r in r1]))
+        ctx.cmp(key, f"{sc}: mean_in equal in both manifests", mean_in,
+                float(np.mean([float(r["mean_in"]) for r in r2])))
+        u1 = [float(r["u"]) for r in r1]
+        u2 = [float(r["u"]) for r in r2]
+        e = max(max(abs(float(r["log2_ratio"]) - float(r["u"])) for r in rr) for rr in (r1, r2))
+        errs[sc] = e
+        az = paths[sc]["P1"]["azimuth_span_deg"]
+        rows.append({"cells": [sc, str(len(tr)), str(len(te)), f"{mean_in:.3f}", f"{az:.1f}",
+                               f"{rs.f_num(min(u1), 2)} to {rs.f_num(max(u1), 2, True)}",
+                               f"{rs.f_num(min(u2), 2)} to {rs.f_num(max(u2), 2, True)}", f"{e:.3f}",
+                               "decides" if sc in DECIDE else "never decides"]})
+        tot_tr, tot_te = tot_tr + len(tr), tot_te + len(te)
+    rows.append({"cells": ["total", str(tot_tr), str(tot_te), "", "", "", "", "", ""]})
+    # image sizes: one stored photo, and one render (what the loader trains and scores on)
+    ph = DATA / "LOM_full" / "bike" / "low" / train_views(ctx, DATA / "LOM_full", "bike")[0]
+    rd = ff.run_dir("bike", "rung2id", ff.MAIN) / "renders" / "val_0000_enh.png"
+    ctx.inputs |= {ph, rd}
+    with Image.open(ph) as im:
+        pw, phh = im.size
+    with Image.open(rd) as im:
+        rw, rh = im.size
+    m1 = json.loads((RESULTS / "vexp" / "dataset" / "gains.json").read_text(encoding="utf-8"))["meta"]
+    src_g = "results/vexp/dataset/gains.json"
+    cols = [Col("Scene", "l"), Col("Training\nviews", "r"), Col("Test\nviews", "r"), Col("Mean input\nlevel", "r",
+                                                                                         nd=3),
+            Col("Azimuth\nspan (°)", "r", nd=1), Col("u_k range,\n±1 set", "c"), Col("u_k range,\n±2 set", "c"),
+            Col("Max error\n(stops)", "r", nd=3), Col("Role", "l")]
+    w = {"photo": n.add(f"{pw} × {phh}", (pw, phh), rel(ph), "PIL size (W × H)"),
+         "render": n.add(f"{rh} × {rw}", (rh, rw), rel(rd), "PIL size, written H × W"),
+         "seed": n.add(str(m1["seed"]), m1["seed"], src_g, "meta/seed"),
+         "sub": n.add("4:4:4", m1["jpeg"]["subsampling"], src_g, "meta/jpeg/subsampling = 0"),
+         "scale": n.add("0–1", None, "results/vexp/dataset/gains.csv", "mean_in: the mean of the 8-bit values / 255"),
+         "q": n.add(str(m1["jpeg"]["quality"]), m1["jpeg"]["quality"], src_g, "meta/jpeg/quality"),
+         "tr": n.add(str(tot_tr), tot_tr, "data/LOM_full/<scene>/transforms_train.json", "frames"),
+         "te": n.add(str(tot_te), tot_te, "data/LOM_full/<scene>/transforms_test.json", "frames")}
+    if m1["jpeg"]["subsampling"] != 0 or m1["sampling"] != "stratified":
+        raise SystemExit("[datasets] the note says stratified gains and 4:4:4 JPEG")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["data/LOM_full/<scene>/transforms_{train,test}.json",
+                                              "results/vexp/dataset/gains.csv", "results/vexp2/dataset/gains.csv",
+                                              "results/final_figures/v1c/paths.json"])
+
+
+# ------------------------------------------------------------------ TABLE: training
+def tab_training(ctx):
+    """Config defaults and the loss line, parsed from the trainer; one cfg.json per core variant (buu, seed 0) checked
+    field by field against them."""
+    import rung2
+    key, n = "training", rs.Numbers()
+    runs = ctx.runs()
+    cfgs = {}
+    for m in ft.MODELS:
+        p = runs[("LOM", m)][("buu", 0)]["dir"] / "cfg.json"
+        ctx.inputs.add(p)
+        cfgs[m] = json.loads(p.read_text(encoding="utf-8"))
+    loss_line = source_one(ctx, TRAINER, r"^\s*(loss = loss_regress_low \+ [\d.]+\*loss_regress_enh \+ loss_co \+ "
+                                         r"[\d.]+ \* hist_loss)\s*$", "the loss line")
+    w_enh, w_curve = re.match(r"loss = loss_regress_low \+ ([\d.]+)\*loss_regress_enh \+ loss_co \+ ([\d.]+) \* "
+                              r"hist_loss", loss_line).groups()
+    src_text = TRAINER.read_text(encoding="utf-8")
+    line_no = 1 + src_text[:src_text.index(loss_line)].count("\n")
+    n_levels = int(source_one(ctx, TRAINER, r"curve = torch\.linspace\(0, 1, (\d+)\)\.unsqueeze\(0\)\.cuda\(\)\s+# "
+                                            r"Luminance Curve", "the official global curve"))
+    step_w = int(source_one(ctx, EXAMPLES / "rung2.py", r"^\s*if step < (\d+):", "curve_weight's step"))
+
+    def same(field, models=ft.MODELS):
+        v = {cfgs[m][field] for m in models}
+        if len(v) != 1:
+            raise SystemExit(f"[training] {field} differs across {models}: {v}")
+        return v.pop()
+
+    steps, bs, ssim = same("max_steps"), same("batch_size"), same("ssim_lambda")
+    sh, opa = same("sh_degree"), same("init_opa")
+    for f, typ in (("max_steps", "int"), ("ssim_lambda", "float")):  # sh_degree is also a function argument
+        dflt = source_one(ctx, TRAINER, rf"^\s*{f}: {typ} = ([\d_.e-]+)", f"Config.{f}")
+        ctx.cmp(key, f"Config.{f} default = cfg.json", float(dflt.replace("_", "")), float(same(f)))
+    # the Gaussians' learning rates (create_splats_with_optimizers)
+    glr = {name: source_one(ctx, TRAINER, rf"\(\"{name}\", torch\.nn\.Parameter\({name}\), ([^)]+)\)",
+                            f"lr of {name}") for name in ("scales", "quats", "opacities")}
+    glr["means3d"] = source_one(ctx, TRAINER, r"\(\"means3d\", torch\.nn\.Parameter\(points\), ([^)]+)\)",
+                                "means lr").replace(" * scene_scale", " × scene scale")
+    glr["sh0"] = source_one(ctx, TRAINER, r"\(\"sh0\", torch\.nn\.Parameter\(colors\[:, :1, :\]\), ([^)]+)\)", "sh0")
+    glr["shN"] = source_one(ctx, TRAINER, r"\(\"shN\", torch\.nn\.Parameter\(colors\[:, 1:, :\]\), ([^)]+)\)", "shN")
+    glr["adjust"] = source_one(ctx, TRAINER, r"params\.append\(\(\"adjust_k\", adjust_k, ([^)]+)\)\)", "adjust_k")
+    off_lr = re.findall(r"lr=([\d.e-]+) \* math\.sqrt\(cfg\.batch_size\),\s*\n\s*weight_decay=([\d.e-]+)",
+                        TRAINER.read_text(encoding="utf-8"))
+    if len(off_lr) != 3:
+        raise SystemExit(f"[training] the official curve optimizers: {off_lr}")
+    (lr_curve, wd_curve), (lr_net, wd_net), (lr_basis, wd_basis) = off_lr
+    r2 = {m: cfgs[m] for m in ("rung2", "rung2id")}
+    for f in ("rung2_knots", "rung2_knot_spacing", "rung2_s_init", "rung2_lr_F", "rung2_lr_s", "rung2_smooth_lambda",
+              "rung2_prior", "rung2_attach", "dark_branch"):
+        same(f, ("rung2", "rung2id"))
+        dflt = source_one(ctx, TRAINER, rf"^\s*{f}: [^=]+= \"?([\w.e-]+)\"?", f"Config.{f}")
+        got = same(f, ("rung2", "rung2id"))
+        if isinstance(got, (int, float)):
+            ctx.cmp(key, f"Config.{f} default = rung2 cfg.json", float(dflt), float(got))
+        else:
+            ctx.cmp(key, f"Config.{f} default = rung2 cfg.json", str(dflt), str(got))
+    for m in ("official", "detach"):  # the Rung 0 runs predate the M2 flags: their cfg.json has none of them
+        if any(k.startswith("rung2_") or k in ("curve_model", "dark_branch") for k in cfgs[m]):
+            if cfgs[m].get("curve_model", "official") != "official" or cfgs[m].get("dark_branch", "shared") != \
+                    "shared":
+                raise SystemExit(f"[training] {m}: not the official curve or the shared dark branch")
+    det = {m: cfgs[m].get("detach_pseudo_target", False) for m in ft.MODELS}
+    if det != {"official": False, "detach": True, "rung2": False, "rung2id": False}:
+        raise SystemExit(f"[training] detach_pseudo_target: {det}")
+    F_init = {m: cfgs[m]["rung2_F_init"] for m in ("rung2", "rung2id")}
+    if F_init != {"rung2": "cdf", "rung2id": "identity"}:
+        raise SystemExit(f"[training] F init: {F_init}")
+    seeds = ", ".join(str(s) for s in ft.SEEDS)
+    rows = [{"group": "Shared by every model"},
+            {"cells": ["training steps; batch size", f"{steps:,}; {bs}", f"{steps:,}; {bs}"]},
+            {"cells": ["seeds", f"{seeds} (and 3–5 for H1b)", f"{seeds} (and 3–5 for H1b)"]},
+            {"cells": ["SSIM weight λ in L_low and L_enh", f"{ssim:g}", f"{ssim:g}"]},
+            {"cells": ["loss weights: L_low, L_enh, L_spa, curve loss", f"1, {w_enh}, 1, {w_curve}",
+                       f"1, {w_enh}, 1, {w_curve}"]},
+            {"cells": ["Gaussians: SH degree; initial opacity", f"{sh}; {opa:g}", f"{sh}; {opa:g}"]},
+            {"cells": ["learning rates: means; scales; rotations; opacities",
+                       f"{glr['means3d']}; {glr['scales']}; {glr['quats']}; {glr['opacities']}",
+                       f"{glr['means3d']}; {glr['scales']}; {glr['quats']}; {glr['opacities']}"]},
+            {"cells": ["learning rates: SH base; SH rest; k and b", f"{glr['sh0']}; {glr['shN']}; {glr['adjust']}",
+                       f"{glr['sh0']}; {glr['shN']}; {glr['adjust']}"]},
+            {"group": "The curve"},
+            {"cells": ["curve learning rate (weight decay)",
+                       f"global curve {lr_curve} ({wd_curve}); networks {lr_net} ({wd_net}); color basis {lr_basis} "
+                       f"({wd_basis})",
+                       f"F and γ {r2['rung2']['rung2_lr_F']:g}; s_k {r2['rung2']['rung2_lr_s']:g} (none)"]},
+            {"cells": ["curve shape", f"{n_levels} values plus two networks",
+                       f"K = {r2['rung2']['rung2_knots']} increments, {r2['rung2']['rung2_knot_spacing']} knots"]},
+            {"cells": ["curve initialization", "identity", "HE-CDF (`rung2`); identity (`rung2id`)"]},
+            {"cells": ["exposure initialization", "—", "log2 of the mean brightness ratio, mean zero"]},
+            {"cells": ["curve-loss weights: fit w; smoothness; prior",
+                       f"w = {rung2.curve_weight(0):g}, then {rung2.curve_weight(step_w):g} from step {step_w:,}; "
+                       f"{r2['rung2']['rung2_smooth_lambda']:g}; {rung2.PRIOR_WEIGHT:g} (a network per view)",
+                       f"same; {r2['rung2']['rung2_smooth_lambda']:g}; {rung2.PRIOR_WEIGHT:g} (one γ on F)"]},
+            {"cells": ["pseudo-target in L_enh", "attached (`official`); detached (`detach`)",
+                       "detached (computed without gradient)"]},
+            {"cells": ["dark branch", "shared", r2["rung2"]["dark_branch"]]}]
+    # the official curve weights come from losses.HistogramPriorLoss; Rung 2 reuses them (rung2.curve_weight)
+    cols = [Col("Setting", "l", width=130), Col("Luminance-GS (`official`, `detach`)", "l", width=150),
+            Col("OneCurve-GS (`rung2`, `rung2id`)", "l", width=118)]
+    w = {"line": n.add(str(line_no), line_no, SRC_TR, "the loss line"),
+         "steps": n.add(f"{steps:,}", steps, "results/<root>/buu_<variant>_seed0/cfg.json", "max_steps")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [SRC_TR, "Luminance-GS/examples/rung2.py",
+                                              "results/{rung0,rung2}/buu_<variant>_seed0/cfg.json"])
+
+
+# ------------------------------------------------------------------ TABLE: index
+INDEX_SECTION = {"Rung 0": "IV-D", "Rung 0.5": "IV-E", "M1": "IV-F", "M2": "V, VII-C", "M3": "VII-A–C",
+                 "M3 5.3": "VII-B", "M5": "VII-B–D, VII-G", "E5": "VII-E", "M6": "VII-F", "M6b": "VII-F",
+                 "E7": "VII-E", "E8": "VII-B", "E9": "VII-C", "E10": "X", "A1": "VII-B", "A2": "VII-F",
+                 "A3": "VIII", "A4": "X", "A4+": "X"}
+
+
+def tab_index(ctx):
+    key, n = "index", rs.Numbers()
+    idx = ctx.csv("final_tables/index.csv")
+    if {r["ID"] for r in idx} != set(INDEX_SECTION):
+        raise SystemExit("[index] INDEX_SECTION does not cover index.csv")
+    for sec in INDEX_SECTION.values():
+        for part in re.split(r", ", sec):
+            top = part.split("-")[0]
+            if top not in rs.SECTIONS:
+                raise SystemExit(f"[index] section {part}: not in report_style.SECTIONS")
+    rows, gpu, runs, slept = [], 0.0, 0, 0
+    for r in idx:
+        m = re.match(r"([\d.]+)(?: \(\+(\d+) slept\))?$", r["GPU-h"])
+        foot = {}
+        if m:
+            gpu += float(m.group(1))
+            if m.group(2):
+                slept += int(m.group(2))
+                foot = {3: "a"}
+            g = m.group(1)
+        elif r["GPU-h"] == "—":
+            g = "—"
+        else:
+            raise SystemExit(f"[index] GPU-h {r['GPU-h']!r}")
+        if r["Runs"] != "CPU":
+            runs += int(r["Runs"])
+        rows.append({"cells": [r["ID"], rs.codeify(rs.americanize(r["Question"])), r["Runs"], g,
+                               INDEX_SECTION[r["ID"]]], "foot": foot})
+    tot = ctx.J("final_tables")["index_totals"]
+    ctx.cmp(key, "runs = index_totals.runs", runs, tot["runs"])
+    rows.append({"cells": ["total", "", str(runs), f"{gpu:.1f}", ""], "foot": {3: "b"}})
+    src = "results/final_tables/index.csv"
+    cols = [Col("ID", "l"), Col("Question", "l", width=210), Col("Runs", "r"), Col("GPU-h", "r", nd=1),
+            Col("Section", "l")]
+    w = {"logged": n.add(f"{tot['gpu_h_as_logged']:.1f}", tot["gpu_h_as_logged"],
+                         "results/final_tables/numbers.json", "index_totals/gpu_h_as_logged"),
+         "gpu": n.add(f"{gpu:.1f}", gpu, src, "sum of GPU-h"),
+         "runs": n.add(str(runs), runs, src, "sum of Runs"),
+         "slept": n.add({1: "one", 2: "two"}.get(slept, str(slept)), slept, src, "(+N slept) notes")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [src, "results/final_tables/numbers.json"])
+
+
 BUILDERS = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
             "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
-            "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp}
+            "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
+            "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
+            "training": tab_training, "index": tab_index}
 
 
 # ------------------------------------------------------------------ checks C12, C14, C15, C17
