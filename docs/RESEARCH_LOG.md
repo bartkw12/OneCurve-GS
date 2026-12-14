@@ -3345,3 +3345,31 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart looks at Figs. 13–22 and Tables XIII–XXI.
   - The stills' "What to point at" bullet is still pending for Bart.
   - Then batches B and TB.
+
+### 2026-12-13: M8 step 3: batch B (Figs. 9–12) and batch TB (Tables VI–XI)
+
+- **Rung / type:** M8 (report) · new code and outputs. CPU only; no training. The 40 pre-existing `examples/` scripts are byte-identical (sha256 against the pre-M8 snapshot).
+- **Why:** plan step 3; Bart: "go ahead with batch B and TB".
+- **What was done:**
+  - **Figures** (`report_print_figures.py`): `training_step` (Fig. 9, one training step: which loss trains what), `curves_bike` (Fig. 10, bike ±1: official per-view curves against `rung2id`'s one F plus s_k), `vexp_examples` (Fig. 11, six bike views on LOM, ±1 and ±2, by `build_vexp.save_preview`'s rule) and `roadmap` (Fig. 12, 19 nodes, every T2 reading and index row placed once, in time order).
+  - **Tables** (`report_tables.py`): `params`, `variants`, `hypotheses`, `datasets`, `training` and `index` (VI–XI). Every value is parsed from the code (`Config` defaults, the loss line, `rung2` constants, modules built on the CPU), the data (transforms, manifests) or the summaries, and is checked against `cfg.json`, T1 and `rung2_state.json`. No number is typed in by hand.
+  - `RTable.note_lines` now resolves placeholders in notes. So `13_scorecard` and `20_rung3` change by one line each (`[[tab:hypotheses]]` → "Table VIII", `[[tab:scorecard]]` → "Table XIII"). Nothing else changed.
+- **Reproduce:** branch `main`, commit `c77cad6` plus uncommitted changes to `report_captions.py`, `report_print_figures.py` and `report_tables.py`. From `Luminance-GS/examples`: `python report_print_figures.py --batch B` (about 25 s), `python report_tables.py` and `python report_tables.py --selftest`.
+- **Results (measured):**
+  - **Figures:** C2 made 22 comparisons with the summaries (max |Δ| 5.6e-17), and none differ. C1 and C9 pass. The smallest text is 8 pt, except the roadmap's chips at 7.5 pt (C4's floor is 7). Captions run 85–101 words. 14 of 24 figures are assembled.
+  - **Tables:** C11 made 1,012 comparisons (604 numbers, max |Δ| 5.6e-17), and none differ. C13 checked 28 verdicts, and none differ. C12 checked 36 rows and passes; C1 and C14–C17 pass. 16 of 37 tables are assembled. `--selftest` makes C11 fail, as it must.
+  - **Fig. 10:** official 255,413 curve parameters against `rung2id`'s 69 on bike ±1, both checked against T1.
+  - **Fig. 12:** the roadmap's totals are 675 runs in the index, 81.6 GPU-h (94.7 h as logged, with the two sleep-interrupted runs), plus 9 reproduction runs read from `results/reproduction/`.
+- **C10 (Claude looked at every PNG):**
+  - Fig. 9 was laid out again: the orange arrow is off the text, "trains" sits between the boxes, and "stop-gradient" moved in from the edge.
+  - Fig. 10's legend is at center right, off the curves.
+  - Fig. 12: the question column is at x 1.82 and wraps at 27 characters, with runs as bare numbers. The arrows are explicit elbow lines (matplotlib's "arc" arms overlapped), and M6's question is "Rung 3: two local zone curves". It fits in 8 in with a line height of 0.142.
+- **Rule 8 / notes:**
+  - The trainer writes `max_steps` as `10_000`, and `sh_degree` matches twice in the trainer, so it is not in the default check.
+  - `over_exp`'s file names are `.jpg` where `low/` has `.JPG`; they are compared case-insensitively.
+  - The `hypotheses` table gives no verdicts. Its decision rules are paraphrases: each must contain a phrase from its source, but **Bart should check the wording**. H1, H1b and H1-over show their metric as "bm PSNR, SSIM and LPIPS per decision scene" (`HYP_METRIC`), not T2's metric cell, which gives the outcome away. Old H3's date comes from the log (2026-10-23).
+- **Takeaway:** batches B and TB are done, with every automatic check passing.
+- **Next:**
+  - Bart looks at Figs. 9–12 and Tables VI–XI, and checks the `hypotheses` rule wording.
+  - The stills' "What to point at" bullet is still pending.
+  - Then batches C and TC.
