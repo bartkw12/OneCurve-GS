@@ -1771,12 +1771,188 @@ def tab_rung05_shares(ctx):
                                               "results/rung0/summary_rung05/val_metrics_per_run.csv"])
 
 
+# ------------------------------------------------------------------ batch TD
+def approach(method):
+    """[1]'s naming: "A + 3DGS" enhances the training photos first, "3DGS + A" the renders (plan 7.4)."""
+    if method == "3DGS":
+        return "3DGS on the dark photos"
+    if method.startswith("3DGS + "):
+        return "enhance the renders"
+    if method.endswith(" + 3DGS"):
+        return "enhance the photos first"
+    if "NeRF" in method:
+        return "NeRF-based"
+    if method == "Luminance-GS":
+        return "3DGS with per-view curves"
+    raise SystemExit(f"[related_reported] no approach for {method!r}")
+
+
+def tab_related_reported(ctx):
+    """[1]'s Table 6 mean column, from report/paper_reported.csv (C12 checks that file): every row as printed there."""
+    key, n = "related_reported", rs.Numbers()
+    rows_ = [r for r in paper_rows(ctx) if r["table"] == "6" and r["scene"] == "mean"]
+    t1 = {r["method"]: r for r in paper_rows(ctx) if r["table"] == "1"}
+    cols = [Col("Method", "l"), Col("Approach", "l"), Col("PSNR (dB) ↑", "r", nd=2), Col("SSIM ↑", "r", nd=3),
+            Col("LPIPS ↓", "r", nd=3)]
+    rows = []
+    for r in rows_:
+        for k in ("psnr", "ssim", "lpips"):
+            if r["method"] in t1:
+                ctx.cmp(key, f"{r['method']} {k}: Table 6 = Table 1", float(r[k]), float(t1[r["method"]][k]))
+        cells = [r["method"], approach(r["method"]), f"{float(r['psnr']):.2f}", f"{float(r['ssim']):.3f}",
+                 f"{float(r['lpips']):.3f}"]
+        for got, k in zip(cells[2:], ("psnr", "ssim", "lpips")):
+            ctx.cmp(key, f"{r['method']} {k} printed", got, r[k])
+        rows.append({"cells": cells})
+    lum = next(r for r in rows_ if r["method"] == "Luminance-GS")
+    best_other = max((r for r in rows_ if r["method"] != "Luminance-GS"), key=lambda r: float(r["psnr"]))
+    src = "report/paper_reported.csv"
+    w = {"n": n.add(str(len(rows)), len(rows), src, "table 6, scene mean: rows"),
+         "t": n.add("6", 6, src, "table"), "page": n.add(lum["page"], None, src, "page of table 6"),
+         "lum_psnr": n.add(f"{float(lum['psnr']):.2f}", float(lum["psnr"]), src, "table 6/Luminance-GS/mean/psnr"),
+         "other": n.add(best_other["method"], None, src, "table 6: the best PSNR after Luminance-GS's"),
+         "other_psnr": n.add(f"{float(best_other['psnr']):.2f}", float(best_other["psnr"]), src,
+                             f"table 6/{best_other['method']}/mean/psnr"),
+         "rep_psnr": n.add(f"{ctx.J('final_tables')['T1']['LOM']['official']['pooled']['psnr']['mean']:.2f}",
+                           ctx.J("final_tables")["T1"]["LOM"]["official"]["pooled"]["psnr"]["mean"],
+                           "results/final_tables/numbers.json", "T1/LOM/official/pooled/psnr/mean")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [src])
+
+
+def tab_oracle(ctx):
+    """T4a: A3's pseudo-target bm PSNR per class, from oracle/summary/numbers.json, checked against final_tables'
+    T4a.csv (printed) and numbers.json (C11); P1-P5 verdicts against A3's and T2's (C13)."""
+    key, n = "oracle", rs.Numbers()
+    o, ftj = ctx.J("oracle/summary"), ctx.J("final_tables")
+    printed = {r["Class"]: r for r in ctx.csv("final_tables/T4a.csv")}
+    groups = ft.SCENES + ["pooled", "pooled_no_shrub"]
+    cols = [Col("Class", "l"), Col("What", "l")] + [Col(g, "r", nd=2) for g in ft.SCENES] + \
+        [Col("Pooled", "r", nd=2), Col("W/o\nshrub", "r", nd=2)]
+    rows = [{"group": "(a) Fitted to the ground truth (bounds)"}]
+    what = {"O-R2": "one shared curve + exposure (Rung 2's class)", "O-view": "one curve per view",
+            "O-R3": "two zone curves (Rung 3's class)", "O-RGB": "one curve per channel",
+            "O-lum": "one curve on luminance", "actual": "`rung2id`'s own pseudo-targets"}
+    for c in ("O-R2", "O-view", "O-R3", "O-lum", "O-RGB", "actual"):
+        if c == "actual":
+            rows.append({"group": "(b) Trained model (no ground truth)"})
+        cells = [c, what[c]]
+        for g in groups:
+            v = o["bm"][c][g]
+            ctx.cmp(key, f"{c} {g} vs final_tables", v, ftj["T4"]["T4a"][c][g])
+            col = {"pooled": "pooled", "pooled_no_shrub": "w/o shrub"}.get(g, g)
+            ctx.cmp(key, f"{c} {g} printed", f"{v:.2f}", printed[c][col])
+            cells.append(f"{v:.2f}")
+        rows.append({"cells": cells})
+    w = {}
+    for p in ("P1", "P2", "P3", "P4", "P5"):
+        w[p] = ctx.verdict(key, f"A3 {p}", o["verdicts"][p])
+    w["class"] = t2_field(n, ctx, "A3 P1", "Class")
+    w["dO"] = n.add(f"{o['gaps_bm']['O-R2 − actual']['pooled']:.2f}", o["gaps_bm"]["O-R2 − actual"]["pooled"],
+                    "results/oracle/summary/numbers.json", "gaps_bm/O-R2 − actual/pooled")
+    w["d3"] = n.add(rs.f_num(o["gaps_bm"]["O-R3 − O-R2"]["pooled"], 2, True), o["gaps_bm"]["O-R3 − O-R2"]["pooled"],
+                    "results/oracle/summary/numbers.json", "gaps_bm/O-R3 − O-R2/pooled")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["results/oracle/summary/numbers.json", "results/final_tables/T4a.csv"])
+
+
+ENH_ROWS = [("enh_zerodce", "Zero-DCE", "enhfit/summary"), ("enh_SCI", "SCI", "enhfit/summary"),
+            ("enh_MBLLEN", "MBLLEN", "enhfit/summary"), ("enh_IAT", "IAT", "enhfit/summary_more"),
+            ("enh_LLVE", "LLVE", "enhfit/summary_more"), ("enh_RetiNexNet", "RetinexNet", "enhfit/summary_more")]
+
+
+def tab_enhancers(ctx):
+    """T4b: each enhancer's gaps recomputed from its summary's bm table (Q1 = O-R2(T_a) − actual; Q2a = O-R2(T_a) −
+    T_a; Q2b = O-R2(T_a) − O-view(T_a); Q3 = O-RGB(T_a) − O-R2(T_a), chair; S1 = O-R2(T_a) − Zero-DCE's) against the
+    stored gaps and T4b.csv's printed cells (C11); Zero-DCE's verdicts and S1's against T2 (C13)."""
+    key, n = "enhancers", rs.Numbers()
+    printed = {r["Enhancer"]: r for r in ctx.csv("final_tables/T4b.csv")}
+    cols = [Col("Enhancer", "l"), Col("Year", "r", nd=0), Col("Q1\npooled", "l"), Col("Q2a\npooled", "l"),
+            Col("Q2b\npooled", "l"), Col("Q3\nchair", "l"), Col("S1 vs\nZero-DCE", "l")]
+    rows = []
+    z = ctx.J("enhfit/summary_more")["bm"]["enh_zerodce:a:O-R2"]
+    for e, name, src in ENH_ROWS:
+        J = ctx.J(src)
+        if e == "enh_zerodce":
+            rows.append({"group": "(a) A4, pre-registered (Zero-DCE decides; SCI and MBLLEN reported the same way)"})
+        if e == "enh_IAT":
+            rows.append({"group": "(b) A4+ step 1, LOM's other enhancers"})
+        b, rd = J["bm"], J["readings"]["by_enhancer"][e]
+        gaps = {"Q1": b[f"{e}:a:O-R2"]["pooled"] - b["actual"]["pooled"],
+                "Q2a": b[f"{e}:a:O-R2"]["pooled"] - b[f"{e}:a:raw"]["pooled"],
+                "Q2b": b[f"{e}:a:O-R2"]["pooled"] - b[f"{e}:a:O-view"]["pooled"],
+                "Q3": b[f"{e}:a:O-RGB"]["chair"] - b[f"{e}:a:O-R2"]["chair"]}
+        cells = [name, printed[name]["Year"]]
+        for q, v in gaps.items():
+            ctx.cmp(key, f"{name} {q}", v, rd["gaps"][q]["chair" if q == "Q3" else "pooled"])
+            txt = f"{ft.fnd(v, 2)} {rd['verdict'][q]}"
+            ctx.cmp(key, f"{name} {q} printed", txt, printed[name][f"{q} ({'chair' if q == 'Q3' else 'pooled'})"])
+            if e == "enh_zerodce":
+                ctx.verdict(key, f"A4 {q}", rd["verdict"][q])
+            cells.append(txt)
+        if src.endswith("summary_more"):
+            s1 = b[f"{e}:a:O-R2"]["pooled"] - z["pooled"]
+            ctx.cmp(key, f"{name} S1", s1, J["S1"][e]["gaps"]["pooled"])
+            txt = f"{ft.fnd(s1, 2)} {J['S1'][e]['verdict']}"
+        else:
+            txt = "—"
+        ctx.cmp(key, f"{name} S1 printed", txt, printed[name]["S1 vs Zero-DCE"])
+        cells.append(txt)
+        rows.append({"cells": cells})
+    beats = [nm for e, nm, s in ENH_ROWS if ctx.J(s)["readings"]["by_enhancer"][e]["verdict"]["Q1"] == "beats"]
+    w = {"s1": ctx.verdict(key, "A4+ S1", ctx.t2("A4+ S1")["Verdict"]), "beats": " and ".join(beats),
+         "class": t2_field(n, ctx, "A4 Q1", "Class"), "thr": n.add("0.5", 0.5, "A4_enhancer_target_plan.md",
+                                                                   "±0.5 dB decides Q1, Q2a, Q2b, Q3")}
+    for e, name, src in ENH_ROWS:
+        w[f"year_{name}"] = n.add(printed[name]["Year"], None, "results/final_tables/T4b.csv", f"{name}/Year")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["results/enhfit/summary/numbers.json",
+                                              "results/enhfit/summary_more/numbers.json",
+                                              "results/final_tables/T4b.csv"])
+
+
+def tab_e10(ctx):
+    """T4c: E10's readings from enhfit/summary_e10/numbers.json, pooled over five scenes, printed as final_tables
+    prints effects, checked against T4c.csv (C11) and T2 (effects and verdicts, C13)."""
+    key, n = "e10", rs.Numbers()
+    J = ctx.J("enhfit/summary_e10")
+    printed = {r["Reading"]: r for r in ctx.csv("final_tables/T4c.csv")}
+    mets = [("psnr_gtmean", "bm PSNR\n(dB)", 2), ("psnr", "PSNR\n(dB)", 2), ("ssim", "SSIM", 4), ("lpips", "LPIPS", 4)]
+    cols = [Col("ID", "l"), Col("Comparison", "l", width=50)] + [Col(h, "r") for _, h, _ in mets] + \
+        [Col("Verdict", "l"), Col("Logged\nguess", "l")]
+    rows = []
+    for rid in ("R0", "R1", "R1b", "R2", "R3"):
+        rd, ef = J["readings"][rid], J["effects"][rid]["pooled"]
+        cells = [rid, rs.codeify(rd["comparison"])]
+        for m, h, nd in mets:
+            txt = eff(ef[m], nd)
+            ctx.cmp(key, f"{rid} {m} printed", txt, printed[rid][{"psnr_gtmean": "bm PSNR", "psnr": "raw PSNR",
+                                                                   "ssim": "SSIM", "lpips": "LPIPS"}[m]])
+            cells.append(txt)
+        t2 = ctx.t2(f"E10 {rid}")
+        ctx.cmp(key, f"{rid} effect vs T2", ft.fnd(ef["psnr_gtmean"]["diff"], 2), t2["Effect"])
+        cells.append(ctx.verdict(key, f"E10 {rid}", rd["verdict"]))
+        cells.append(printed[rid]["Guess"])
+        rows.append({"cells": cells})
+    r1 = J["effects"]["R1"]["pooled"]
+    want = {"psnr_gtmean": 1, "psnr": -1, "ssim": -1, "lpips": -1}  # the talking point: bm and LPIPS better, raw and SSIM worse
+    for m, sgn in want.items():
+        e_ = ft.norm(r1[m])
+        if not (abs(e_["diff"]) > 2 * e_["noise"] and e_["diff"] * sgn > 0):
+            raise SystemExit(f"[e10] the talking point's direction for R1 {m} does not hold")
+    w = {"class": t2_field(n, ctx, "E10 R1", "Class")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["results/enhfit/summary_e10/numbers.json",
+                                              "results/final_tables/T4c.csv", SRC_T2])
+
+
 BUILDERS = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
             "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
             "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
             "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
             "training": tab_training, "index": tab_index, "diffs_key": tab_diffs_key,
-            "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares}
+            "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares,
+            "related_reported": tab_related_reported, "oracle": tab_oracle, "enhancers": tab_enhancers, "e10": tab_e10}
 
 
 # ------------------------------------------------------------------ checks C12, C14, C15, C17
