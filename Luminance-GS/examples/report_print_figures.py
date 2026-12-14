@@ -83,6 +83,7 @@ FIGURES = [
     ("s_recovery", "App. D", "E", "full"),
     ("sofa_curves", "App. D", "E", "full"),
     ("dose_scenes", "App. D", "E", "full"),
+    ("zone_curves", "App. D", "E", "full"),
     ("stills_all_buu", "App. E", "E", "full"),
     ("stills_all_chair", "App. E", "E", "full"),
     ("stills_all_sofa", "App. E", "E", "full"),
@@ -2874,6 +2875,137 @@ def fig_dose_scenes(ctx, plt, widths):
     return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
 
 
+ZONE_ARMS = (("rung3", "rung3", 1), ("rung3b", "rung3b", 3), ("rung3bt", "rung3b", 2))  # variant, root, NONMODEL index
+ZONE_LS = ("--", "-")
+ZONE_XMAX = 0.3  # (a), (b): the gained levels where the curves differ; beyond it they agree within names['tail']  # zone 0 (shadow) dashed, zone 1 (lit) solid: rung3.build_zones stacks [1 − w_lit, w_lit]
+
+
+def fig_zone_curves(ctx, plt, widths):
+    """Rung 3's and Rung 3b's zone curves, LOM, seed 0, step 10k, one row per scene: (a) rung3's F_sh and F_lit,
+    (b) rung3b's F_sh and F_lit and rung3bt's tied curve, each against rung2id's F; (c) the middle training view's
+    zone targets, M6's (rung3) and anchored (rung3b), with rung2id's global target T = hist_target(HE-CDF).
+    C2 (stop if not): each npz's curves equal its rung2_state.json; rung3b's targets equal rung3's raised to the
+    stored betas; the views, s_init and zone shares agree across the arms; rung3bt's two curves are one."""
+    import rung2
+    import torch
+    key, n, names = "zone_curves", rs.Numbers(), {}
+    runs = ctx.runs()
+    z, sep, betas, tail = {}, {"rung3": [], "rung3b": []}, [], []
+    for sc in ft.SCENES:
+        dirs = {"rung2id": runs[("LOM", "rung2id")][(sc, 0)]["dir"],
+                **{a: RESULTS / root / f"{sc}_{a}_seed0" for a, root, _ in ZONE_ARMS}}
+        zs = {}
+        for a, d in dirs.items():
+            p, sp = d / "diagnostics" / "curves_step10000.npz", d / "diagnostics" / "rung2_state.json"
+            ctx.inputs.update({p, sp})
+            zz = np.load(p)
+            zs[a] = {k: zz[k] for k in zz.files}
+            st = json.loads(sp.read_text(encoding="utf-8"))
+            if int(zs[a]["step"]) != 10000 or st["step"] != 10000:
+                raise SystemExit(f"[{key}] {sc} {a}: not step 10k")
+            got = zs[a]["curve_global"] if a == "rung2id" else zs[a]["curve_global_zones"]
+            want = np.array(st["F_grid"] if a == "rung2id" else st["F_grid_zones"])
+            ctx.cmp(key, f"{sc} {a}: npz curves = rung2_state.json", float(np.abs(got - want).max()), 0.0)
+            if a != "rung2id":
+                want_c = "tied" if a == "rung3bt" else "free"
+                if st.get("curves", "free") != want_c or (st.get("target", "zone") == "anchored") != (a != "rung3"):
+                    raise SystemExit(f"[{key}] {sc} {a}: rung2_state.json says curves {st.get('curves')}, "
+                                     f"target {st.get('target')}")
+        vn = [str(v) for v in zs["rung2id"]["view_names"]]
+        for a in zs:
+            if [str(v) for v in zs[a]["view_names"]] != vn:
+                raise SystemExit(f"[{key}] {sc} {a}: the views differ from rung2id's")
+            ctx.cmp(key, f"{sc} {a}: s_init = rung2id's", float(np.abs(zs[a]["s_init"] - zs["rung2id"]["s_init"]).max()),
+                    0.0)
+        for a in ("rung3b", "rung3bt"):
+            ctx.cmp(key, f"{sc} {a}: zone shares = rung3's",
+                    float(np.abs(zs[a]["zone_shares"] - zs["rung3"]["zone_shares"]).max()), 0.0)
+            d_anc = float(np.abs(zs[a]["zone_targets"] - zs["rung3"]["zone_targets"].astype(np.float64)
+                                 ** zs[a]["zone_betas"][:, :, None]).max())
+            if d_anc > 1e-6:
+                raise SystemExit(f"[{key}] {sc} {a}: the targets are not rung3's raised to the betas ({d_anc:.2e})")
+        tied = zs["rung3bt"]["curve_global_zones"]
+        ctx.cmp(key, f"{sc} rung3bt: one curve", float(np.abs(tied[1] - tied[0]).max()), 0.0)
+        for a in sep:
+            g = zs[a]["curve_global_zones"]
+            sep[a].append(float(np.abs(g[1] - g[0]).max()))
+        betas.append(zs["rung3b"]["zone_betas"])
+        allc = np.vstack([zs["rung2id"]["curve_global"][None]] + [zs[a]["curve_global_zones"] for a, _, _ in ZONE_ARMS])
+        tail.append(float(np.ptp(allc[:, np.arange(255) / 254.0 >= ZONE_XMAX], axis=0).max()))
+        k = len(vn) // 2  # diagnostics.py's middle example view (Rung 0's fixed rule)
+        cdf = zs["rung2id"]["cdf_target"]
+        t_glob = rung2.hist_target(torch.from_numpy(cdf[k:k + 1].astype(np.float32)))[0].numpy()
+        xmax = min(1.0, 1.25 * float(np.argmax(cdf[k] >= 0.995)) / 254.0)
+        z[sc] = {"zs": zs, "k": k, "view": vn[k], "t_glob": t_glob, "xmax": xmax}
+    src3 = "results/rung3/<scene>_rung3_seed0/diagnostics/curves_step10000.npz"
+    src3b = "results/rung3b/<scene>_rung3b_seed0/diagnostics/curves_step10000.npz"
+    names["sep3"] = n.add(rng(sep["rung3"], 2), sep["rung3"], src3,
+                          "max |curve_global_zones[1] − [0]| per scene (min–max)")
+    names["sep3b"] = n.add(rng(sep["rung3b"], 2), sep["rung3b"], src3b,
+                           "max |curve_global_zones[1] − [0]| per scene (min–max)")
+    be = np.concatenate(betas)
+    names["beta_sh"] = n.add(rng(be[:, 0], 2), be[:, 0].tolist(), src3b, "zone_betas[:, 0], every view and scene (min–max)")
+    names["beta_lit"] = n.add(rng(be[:, 1], 2), be[:, 1].tolist(), src3b, "zone_betas[:, 1], every view and scene (min–max)")
+    if not (be[:, 0].min() > 1.0 > be[:, 1].max()):
+        raise SystemExit(f"[{key}] the caption says the shadow target is lowered and the lit one raised")
+    names["views"] = n.add(", ".join(f"{sc} {z[sc]['view']}" for sc in ft.SCENES), None,
+                           "diagnostics/curves_step10000.npz", "view_names[N // 2] per scene")
+    names["xmax"] = n.add("1.25", 1.25, "Luminance-GS/examples/rung2_analyze.py",
+                          "fig6_curves: x limit = 1.25 × the highest level where a view's HE-CDF reaches 0.995")
+    n.add("0.995", 0.995, "Luminance-GS/examples/rung2_analyze.py", "fig6_curves: cdf >= 0.995")
+    names["gx"] = n.add(f"{ZONE_XMAX}", ZONE_XMAX, "Luminance-GS/examples/report_print_figures.py", "ZONE_XMAX")
+    names["tail"] = n.add(f"{max(tail):.3f}", max(tail), src3 + ", " + src3b,
+                          f"max spread of the five curves at gained levels >= {ZONE_XMAX}, over scenes")
+
+    from matplotlib.lines import Line2D
+    sty = {a: rs.nonmodel_style(i, a)["color"] for a, _, i in ZONE_ARMS}
+    c_id = rs.model_style("rung2id")["color"]
+    fig, axes = plt.subplots(len(ft.SCENES), 3, figsize=(widths["full"], 7.8), sharex="col", sharey=True)
+    x = np.arange(255) / 254.0
+    for r, sc in enumerate(ft.SCENES):
+        zs = z[sc]["zs"]
+        for c, arms in enumerate((("rung3",), ("rung3b", "rung3bt"))):
+            ax = axes[r, c]
+            ax.plot(x, zs["rung2id"]["curve_global"], color=c_id, lw=1.0, zorder=2)
+            for a in arms:
+                g = zs[a]["curve_global_zones"]
+                if a == "rung3bt":
+                    ax.plot(x, g[0], color=sty[a], lw=1.0, linestyle="-.", zorder=3)
+                else:
+                    for m in (0, 1):
+                        ax.plot(x, g[m], color=sty[a], lw=1.0, linestyle=ZONE_LS[m], zorder=4)
+            ax.set_xlim(0, ZONE_XMAX)
+            ax.set_xticks([0, 0.1, 0.2])
+        ax = axes[r, 2]
+        k = z[sc]["k"]
+        ax.plot(x, z[sc]["t_glob"], color=c_id, lw=1.0, zorder=2)
+        for a in ("rung3", "rung3b"):
+            for m in (0, 1):
+                ax.plot(x, zs[a]["zone_targets"][k, m], color=sty[a], lw=1.0, linestyle=ZONE_LS[m], zorder=3)
+        ax.set_xlim(0, z[sc]["xmax"])
+        ax.text(0.97, 0.05, f"view {z[sc]['view']}", transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=rs.TICK_PT, color=rs.INK2)
+        axes[r, 0].set_ylabel(f"{sc}\noutput")
+        for ax in axes[r]:
+            ax.set_ylim(0, 1.02)
+            ax.grid(True, color=rs.GRID, lw=0.4)
+    for ax, letter, head in zip(axes[0], "abc", ("rung3: learned curves", "rung3b and rung3bt",
+                                                 "zone targets, middle view")):
+        rs.panel_letter(ax, letter, head)
+    axes[-1, 0].set_xlabel(r"gained level $\min(1,\,2^{s_k}x)$")
+    axes[-1, 1].set_xlabel(r"gained level $\min(1,\,2^{s_k}x)$")
+    axes[-1, 2].set_xlabel("photo level x")
+    h_core = [Line2D([], [], color=c_id, lw=1.0, label="rung2id")]
+    h_non = [Line2D([], [], color=sty["rung3"], lw=1.0, label="rung3"),
+             Line2D([], [], color=sty["rung3b"], lw=1.0, label="rung3b"),
+             Line2D([], [], color=sty["rung3bt"], lw=1.0, linestyle="-.", label="rung3bt (tied)"),
+             Line2D([], [], color=rs.NONMODEL[0]["color"], lw=1.0, linestyle=ZONE_LS[1], label="lit zone"),
+             Line2D([], [], color=rs.NONMODEL[0]["color"], lw=1.0, linestyle=ZONE_LS[0], label="shadow zone")]
+    fig.legend(handles=h_non, loc="outside upper center", ncols=5, handlelength=2.2)
+    axes[0, 0].legend(handles=h_core, loc="lower right", handlelength=2.2)  # the core model's own legend (C8)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
 def fig_stills_scene(ctx, plt, widths, scene):
     """Every test view of one scene, seed 0: input (×4 for display) | official | detach | rung2 | rung2id | GT, as
     rendered, each render with that view's PSNR / bm PSNR. Data: final_figures.scene_views with its PNG check."""
@@ -3046,7 +3178,7 @@ BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fi
             "pc1_brightness": fig_pc1_brightness, "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip,
             "m1_varying": fig_m1_varying, "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
             "enhancer_pilot": fig_enhancer_pilot, "rung05_all": fig_rung05_all, "leak_scenes": fig_leak_scenes,
-            "s_recovery": fig_s_recovery, "sofa_curves": fig_sofa_curves, "dose_scenes": fig_dose_scenes,
+            "s_recovery": fig_s_recovery, "sofa_curves": fig_sofa_curves, "dose_scenes": fig_dose_scenes, "zone_curves": fig_zone_curves,
             "keyframes_rung2id": fig_keyframes_rung2id, "keyframes_compare": fig_keyframes_compare,
             **{f"stills_all_{sc}": stills_builder(sc) for sc in ("buu", "chair", "sofa", "bike", "shrub")}}
 
@@ -3343,6 +3475,17 @@ def main():
     write_text(out / "captions.md", captions_md(parts, a.width))
     write_text(out / "figures.tex", figures_tex(parts, a.width))
     write_bytes(out / "contact_sheet.pdf", contact_sheet(out, parts, widths))
+
+    if not c9 and set(parts) == set(NUMBER):  # every figure is current: a renumbering leaves its old copies behind; remove them (only ours)
+        current = {f for k in parts for f in fig_files(k)}
+        stale = [p for sub in ("body", "appendix") for p in sorted((out / sub).glob("[0-9][0-9]_*.*"))
+                 if p.suffix in (".png", ".pdf") and p.stem[3:] in NUMBER
+                 and p.relative_to(out).as_posix() not in current]
+        for p in stale:
+            p.unlink()
+        if stale:
+            print(f"[report_print_figures] removed {len(stale)} copies left by a renumbering: "
+                  f"{[p.name for p in stale]}")
 
     snap1 = rs.snapshot_finished()
     c1 = "pass" if snap1 == snap0 else "FAIL"
