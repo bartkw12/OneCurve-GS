@@ -1,0 +1,144 @@
+{
+ "key": "curves_bike",
+ "number": 10,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/10_curves_bike.pdf",
+  "body/10_curves_bike.png"
+ ],
+ "words": {
+  "caption": "Per-view curves on bike at step 10k (±1-stop varying-exposure set, seed 0), colored by each training view's applied gain u_k (blue: darkened, red: brightened). (a) Luminance-GS (`official`): one curve per view, on its color-basis channel (x: that channel, min–max encoded). (b) OneCurve-GS with identity initialization (`rung2id`): each view's composed curve F(min(1, 2^(s_k) x)) on the RGB value (x shown up to 0.35, where the pixels are), with the shared F in black. The official curves move with the gain; OneCurve-GS slides one curve. Curve parameters: 255,413 against 69.",
+  "does": "It warns that the two x axes differ, says what the colors encode, and gives the parameter counts, so the two panels are not compared point by point.",
+  "say": [
+   "**What it shows:** the official per-view curves rise with the gain (r = 0.97 between u_k and each curve's mean level, over the 36 views); in `rung2id` the exposures take the gain instead (slope of s_k on u_k: −0.94).",
+   "**The leak:** the slope of log2 of the pseudo-target's mean brightness (varying set over LOM, same view) on u_k; zero means compensated, one means passed straight through. Pooled over the five scenes and seeds 0–2: `official` 0.405, `detach` 0.512, `rung2` 0.012, `rung2id` 0.009. On bike, seed 0 (the runs shown): `official` 0.265, `rung2id` 0.007.",
+   "**What it means:** this is H2's mechanism. A learned per-view curve passes part of each exposure change into its target; one shared curve after an explicit exposure removes it ([[fig:dose]]).",
+   "**Lead-in:** \"[[fig:curves_bike]] shows the curves the two models learn on the same photos.\""
+  ],
+  "limits": [
+   "One scene and one seed; the leak numbers cover all five scenes and three seeds.",
+   "The x axes differ, so the panels are not comparable point by point.",
+   "Colors encode the applied gain u_k, not the photo's own brightness."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "diagnostics/curves_step10000.npz",
+   "key": "step"
+  },
+  {
+   "text": "0.35",
+   "value": 0.35,
+   "source": "Luminance-GS/examples/readme_media.py",
+   "key": "curves_figure: panel (b)'s x limit"
+  },
+  {
+   "text": "255,413",
+   "value": 255413,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "OFFICIAL_CURVE_PARAMS + 5 × 36 views"
+  },
+  {
+   "text": "69",
+   "value": 69,
+   "source": "Luminance-GS/results/vexp/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "n_params"
+  },
+  {
+   "text": "36",
+   "value": 36,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "rows of bike"
+  },
+  {
+   "text": "0.97",
+   "value": 0.9701473559096669,
+   "source": "Luminance-GS/results/vexp/bike_baseline_seed0/diagnostics/curves_step10000.npz",
+   "key": "corr(u_k, mean of curve_adj_k)"
+  },
+  {
+   "text": "−0.94",
+   "value": -0.9429229489955545,
+   "source": "Luminance-GS/results/vexp/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "slope of s_final on u_k"
+  },
+  {
+   "text": "0.265",
+   "value": 0.2645385532782535,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "bike/official/pseudo_leak_paired/seed0"
+  },
+  {
+   "text": "0.498",
+   "value": 0.49795486893850266,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "bike/detach/pseudo_leak_paired/seed0"
+  },
+  {
+   "text": "0.029",
+   "value": 0.028901111669078175,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "bike/rung2/pseudo_leak_paired/seed0"
+  },
+  {
+   "text": "0.405",
+   "value": 0.40482171769397746,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/official/pseudo_leak_paired/mean of seeds 0–2"
+  },
+  {
+   "text": "0.512",
+   "value": 0.5117214642954072,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/detach/pseudo_leak_paired/mean of seeds 0–2"
+  },
+  {
+   "text": "0.012",
+   "value": 0.012182923981104316,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/rung2/pseudo_leak_paired/mean of seeds 0–2"
+  },
+  {
+   "text": "0.007",
+   "value": 0.006827277574309674,
+   "source": "Luminance-GS/results/rung2/summary_rung2id/R5a_leak.csv",
+   "key": "bike/rung2id/pseudo_leak_paired/seed0"
+  },
+  {
+   "text": "0.009",
+   "value": 0.008518875794144247,
+   "source": "Luminance-GS/results/rung2/summary_rung2id/R5a_leak.csv",
+   "key": "pooled/rung2id/pseudo_leak_paired/mean of seeds 0–2"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.75
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 15
+  },
+  "C6_spelling": "pass",
+  "caption_words": 88
+ },
+ "built": "2026-12-13"
+}

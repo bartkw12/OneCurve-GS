@@ -5,9 +5,9 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 2972,
-  "numbers": 2318,
-  "printed_values": 654,
+  "n": 22,
+  "numbers": 22,
+  "printed_values": 0,
   "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
@@ -52,6 +52,32 @@
  "C9_numbering": "pass",
  "C10_look": "manual: Claude Code views every PNG at print size (recorded in the research log)",
  "figures": {
+  "curves_bike": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.75
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 15
+   },
+   "C6_spelling": "pass",
+   "caption_words": 88
+  },
   "dose": {
    "C4_legibility": {
     "problems": [],
@@ -228,6 +254,36 @@
    "C6_spelling": "pass",
    "caption_words": 101
   },
+  "roadmap": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 7.5,
+    "size_in": [
+     6.5,
+     7.456
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 9
+   },
+   "C6_spelling": "pass",
+   "caption_words": 85,
+   "roadmap": {
+    "nodes": 19,
+    "chips": 42,
+    "height_in": 7.456
+   }
+  },
   "rung3_contrast": {
    "C4_legibility": {
     "problems": [],
@@ -332,6 +388,90 @@
     "tol_db": 0.01,
     "result": "pass",
     "view": "1.JPG"
+   }
+  },
+  "training_step": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.75
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 17
+   },
+   "C6_spelling": "pass",
+   "caption_words": 101,
+   "code": {
+    "loss_line": "L_low + 0.5*L_enh + L_spa + 10*L_curve",
+    "ssim_lambda": "0.2",
+    "rung2_knots": "32",
+    "rung2_smooth_lambda": "0.1",
+    "rung2_lr_F": "1e-2",
+    "rung2_lr_s": "1e-3",
+    "curve_weight": [
+     1.0,
+     0.5
+    ],
+    "bike_rung2_state": 69
+   }
+  },
+  "vexp_examples": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.92
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 13
+   },
+   "C6_spelling": "pass",
+   "caption_words": 98,
+   "vexp": {
+    "views": [
+     "15.JPG",
+     "30.JPG",
+     "33.JPG",
+     "22.JPG",
+     "31.JPG",
+     "18.JPG"
+    ],
+    "u2_is_2u1": "pass",
+    "draw_gains": "pass",
+    "unchanged_files": 88,
+    "tol": {
+     "±1": 0.1,
+     "±2": 0.15
+    },
+    "max_err": {
+     "±1": 0.06,
+     "±2": 0.102
+    }
    }
   }
  }

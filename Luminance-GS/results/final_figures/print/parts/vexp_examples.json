@@ -1,0 +1,151 @@
+{
+ "key": "vexp_examples",
+ "number": 11,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "body/11_vexp_examples.pdf",
+  "body/11_vexp_examples.png"
+ ],
+ "words": {
+  "caption": "Training photos of bike on LOM and on the two varying-exposure sets (top to bottom: original; gains up to ±1 and ±2 stops). Six of the 36 training views, chosen by the build script's preview rule (sorted by u_k, evenly spaced), all shown at display gain ×4. Each set multiplies view k by 2^(u_k), rounds and clips to 8-bit, and saves a JPEG (quality 100, 4:4:4). The u_k are a stratified grid shuffled with seed 701; the ±2 set doubles the ±1 draw. Test views and ground truth are unchanged. Largest realized gain error: 0.060 and 0.102 stops.",
+  "does": "It says how the gains were made and what was left unchanged, so the reader knows the test is the same as LOM's, and it gives the display gain so the photos are not read as the real brightness.",
+  "say": [
+   "**What it shows:** the same views at three exposure spreads; u_k runs from −0.97 to +0.97 stops in the ±1 row, and doubles in the ±2 row.",
+   "**How the gains were drawn:** for N views, N evenly spaced values on the range (mean exactly zero) in a random order; the stream comes from seed 701 and the scene's name.",
+   "**Checks:** the build script's `draw_gains` reproduces both manifests; ±2's u_k are exactly twice ±1's; the 88 files in `high/` and the 4 test views in `low/` are byte-identical to LOM's. Largest realized errors: 0.060 stops at ±1 (bike) and 0.102 at ±2 (chair), under the verify tolerances of 0.1 and 0.15 stops.",
+   "**Lead-in:** \"[[fig:vexp_examples]] shows what the varying-exposure sets look like.\""
+  ],
+  "limits": [
+   "The gains are synthetic: applied to 8-bit low-light JPEGs, so they change brightness but not noise.",
+   "One draw of the gains, shared by every training seed.",
+   "The display gain is for print only; the models see the photos as stored."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "701",
+   "value": 701,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "meta/seed"
+  },
+  {
+   "text": "100",
+   "value": 100,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "meta/jpeg/quality"
+  },
+  {
+   "text": "4:4:4",
+   "value": 0,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "meta/jpeg/subsampling = 0"
+  },
+  {
+   "text": "0.060",
+   "value": 0.06027141828756899,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "max |log2_ratio − u| over all rows"
+  },
+  {
+   "text": "0.1",
+   "value": 0.1,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "verify_scene(ratio_tol=…) default"
+  },
+  {
+   "text": "0.102",
+   "value": 0.10214482922661894,
+   "source": "Luminance-GS/results/vexp2/dataset/gains.json",
+   "key": "max |log2_ratio − u| over all rows"
+  },
+  {
+   "text": "0.15",
+   "value": 0.15,
+   "source": "docs/RESEARCH_LOG.md",
+   "key": "E7/E8/E9/V1 step 3, part 1: --verify_only --ratio_tol"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "4",
+   "value": 4,
+   "source": "data/LOM_full/bike/transforms_test.json",
+   "key": "frames"
+  },
+  {
+   "text": "88",
+   "value": 88,
+   "source": "data/LOM_full, LOM_vexp, LOM_vexp2 (bike)",
+   "key": "files in high/ and test views in low/, sha256 equal"
+  },
+  {
+   "text": "−0.97",
+   "value": -0.9722222222222222,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "bike/15.JPG/u"
+  },
+  {
+   "text": "+0.97",
+   "value": 0.9722222222222223,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "bike/18.JPG/u"
+  },
+  {
+   "text": "36",
+   "value": 36,
+   "source": "Luminance-GS/results/vexp/dataset/gains.json",
+   "key": "bike rows"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.92
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 13
+  },
+  "C6_spelling": "pass",
+  "caption_words": 98,
+  "vexp": {
+   "views": [
+    "15.JPG",
+    "30.JPG",
+    "33.JPG",
+    "22.JPG",
+    "31.JPG",
+    "18.JPG"
+   ],
+   "u2_is_2u1": "pass",
+   "draw_gains": "pass",
+   "unchanged_files": 88,
+   "tol": {
+    "±1": 0.1,
+    "±2": 0.15
+   },
+   "max_err": {
+    "±1": 0.06,
+    "±2": 0.102
+   }
+  }
+ },
+ "built": "2026-12-13"
+}

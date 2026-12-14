@@ -1,0 +1,170 @@
+{
+ "key": "training_step",
+ "number": 9,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/09_training_step.pdf",
+  "body/09_training_step.png"
+ ],
+ "words": {
+  "caption": "One training step of OneCurve-GS for view k. Gray: the 3D Gaussian splatting (3DGS) part, unchanged from Luminance-GS; its dual rasterizer renders the same Gaussians with their spherical-harmonic (SH) color c (enhanced render) and with a per-Gaussian affine color c·k + b (dark render). Orange: the curve branch. The pseudo-target P_k = F(min(1, 2^(s_k) I_k)) depends on the photo alone and reaches the enhancement loss through a stop-gradient (dashed red), so only the curve loss trains F's K = 32 increments θ, the per-view exposures s_k and the prior exponent γ. The dashed box applies only to the exposure-aware dark-branch variants.",
+  "does": "It says what each color and line style means, and it states the one fact the figure exists to show: the pseudo-target is computed from the photo and does not receive the image loss's gradient.",
+  "say": [
+   "**What it shows:** the loss is L_low + 0.5·L_enh + L_spa + 10·L_curve (`simple_trainer_ours.py`, `train()`). L_low and L_enh are each (1 − λ)·L1 + λ·(1 − SSIM) with λ = 0.2; L_spa compares the enhanced render's local contrast with the photo's.",
+   "**The curve loss:** w·mse(L_k, T_k) + 0.1·smoothness + 0.5·[mse(p, F) + 0.01·mse(p, T_k)], with p = x^γ; w = 1 before step 3000, then 0.5. T_k is the photo's HE-CDF shifted one bin. F has 32 increments on 33 quadratic knot positions, with F(0) = 0 and F(1) = 1. The s_k start at log2(m̄/m_k), m̄ the geometric mean of the photos' mean brightness, and their mean is held at zero after every step. Adam learning rates: 1e-2 for θ and γ, 1e-3 for s_k.",
+   "**Parameters:** K + N + 1 = 69 on bike (N = 36 training views); [[fig:curves_bike]] shows them at work.",
+   "**What it means:** with the target detached, the pseudo-targets depend on the photos alone (`docs/repo_vs_paper.md #13`), so 3D consistency has to come from the one shared F and the exposure alignment. This is close to \"2D enhancement, then 3DGS\" with a shared curve. Letting the image loss reach the s_k is H3, the test of putting 3D information back (confirmatory: \"no effect\"; [[tab:ablations]]).",
+   "**Lead-in:** \"[[fig:training_step]] shows one training step, as the code does it.\""
+  ],
+  "limits": [
+   "Drawn for the `rung2`/`rung2id` path at `v2.0`. `official` and `detach` replace the curve branch with per-view curves from two networks and a color basis ([[fig:method_overview]]).",
+   "The dark-branch box is off in every core run (`Config.dark_branch` defaults to `shared`).",
+   "E10's arms replace P_k with a fixed target ([[fig:enhancer_pilot]])."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "0.5",
+   "value": 0.5,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "train(): loss = … line"
+  },
+  {
+   "text": "10",
+   "value": 10.0,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "train(): loss = … line"
+  },
+  {
+   "text": "0.2",
+   "value": 0.2,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.ssim_lambda"
+  },
+  {
+   "text": "32",
+   "value": 32,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_knots"
+  },
+  {
+   "text": "33",
+   "value": 33,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_knots + 1 (knot positions)"
+  },
+  {
+   "text": "0.1",
+   "value": 0.1,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_smooth_lambda"
+  },
+  {
+   "text": "1e-2",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_lr_F"
+  },
+  {
+   "text": "1e-3",
+   "value": 0.001,
+   "source": "Luminance-GS/examples/simple_trainer_ours.py",
+   "key": "Config.rung2_lr_s"
+  },
+  {
+   "text": "0.5",
+   "value": 0.5,
+   "source": "Luminance-GS/examples/rung2.py",
+   "key": "PRIOR_WEIGHT"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/rung2.py",
+   "key": "PRIOR_TARGET_WEIGHT"
+  },
+  {
+   "text": "3000",
+   "value": 3000,
+   "source": "Luminance-GS/examples/rung2.py",
+   "key": "curve_weight: the step where w drops"
+  },
+  {
+   "text": "1",
+   "value": 1.0,
+   "source": "Luminance-GS/examples/rung2.py",
+   "key": "curve_weight(0)"
+  },
+  {
+   "text": "0.5",
+   "value": 0.5,
+   "source": "Luminance-GS/examples/rung2.py",
+   "key": "curve_weight(3000), low light"
+  },
+  {
+   "text": "36",
+   "value": 36,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "N"
+  },
+  {
+   "text": "69",
+   "value": 69,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "n_params"
+  },
+  {
+   "text": "no effect",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H3/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H3/Class"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.75
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 17
+  },
+  "C6_spelling": "pass",
+  "caption_words": 101,
+  "code": {
+   "loss_line": "L_low + 0.5*L_enh + L_spa + 10*L_curve",
+   "ssim_lambda": "0.2",
+   "rung2_knots": "32",
+   "rung2_smooth_lambda": "0.1",
+   "rung2_lr_F": "1e-2",
+   "rung2_lr_s": "1e-3",
+   "curve_weight": [
+    1.0,
+    0.5
+   ],
+   "bike_rung2_state": 69
+  }
+ },
+ "built": "2026-12-13"
+}

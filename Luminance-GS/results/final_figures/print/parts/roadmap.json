@@ -1,0 +1,112 @@
+{
+ "key": "roadmap",
+ "number": 12,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/12_roadmap.pdf",
+  "body/12_roadmap.png"
+ ],
+ "words": {
+  "caption": "The experiments in time order, from Oct 17 to the freeze on Dec 8. Each row gives the dates of its log entries, its question, its training runs (CPU: no training) and one chip per scorecard reading, printed with its verdict; the chip's border gives the reading's class (solid: confirmatory; dashed: exploratory, pre-registered; dotted: post hoc). Arrows mark what led to what. In all, 675 training runs in the experiment index, about 81.6 GPU-hours (94.7 as logged, including two sleep-interrupted runs), plus the 9-run reproduction.",
+  "does": "It defines nodes, chips, borders and arrows, and it gives the total compute with both ways of counting it, so the two numbers in the text do not look inconsistent.",
+  "say": [
+   "**What it shows:** 19 experiments and all 42 scorecard readings, each on the experiment that produced it.",
+   "**The story:** Rung 0 and Rung 0.5 led to OneCurve-GS's design (M2); the head start led to H1b in M5; Rung 3's negative result (M6) led to M6b and the oracle budget (A3), and A3 led to the enhancer pilot (A4, then E10).",
+   "**Lead-in:** \"[[fig:roadmap]] lays out every experiment and what each found.\"",
+   "**Same numbers elsewhere:** [[tab:index]] (runs and GPU-hours per experiment) and [[tab:scorecard]]."
+  ],
+  "limits": [
+   "Dates are those of the log entries, from planning to results, not GPU time.",
+   "The questions are short paraphrases; the plans and results documents have the exact wording.",
+   "GPU-hours are wall-clock hours on one GPU; the logged total counts two runs interrupted by the PC sleeping."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "Dec 8",
+   "value": null,
+   "source": "docs/RESEARCH_LOG.md",
+   "key": "### heading 'Experiments frozen'"
+  },
+  {
+   "text": "Oct 17",
+   "value": null,
+   "source": "docs/RESEARCH_LOG.md",
+   "key": "reproduction heading"
+  },
+  {
+   "text": "9",
+   "value": 9,
+   "source": "Luminance-GS/results/reproduction/",
+   "key": "run*_val_step*.json"
+  },
+  {
+   "text": "675",
+   "value": 675,
+   "source": "Luminance-GS/results/final_tables/index.csv",
+   "key": "sum of Runs"
+  },
+  {
+   "text": "81.6",
+   "value": 81.60000000000001,
+   "source": "Luminance-GS/results/final_tables/index.csv",
+   "key": "sum of GPU-h (sleep-interrupted runs left out)"
+  },
+  {
+   "text": "94.7",
+   "value": 94.66350000000004,
+   "source": "Luminance-GS/results/final_tables/numbers.json",
+   "key": "index_totals/gpu_h_as_logged"
+  },
+  {
+   "text": "two",
+   "value": 2,
+   "source": "Luminance-GS/results/final_tables/index.csv",
+   "key": "the '(+N slept)' notes"
+  },
+  {
+   "text": "19",
+   "value": 19,
+   "source": "report_print_figures.ROADMAP",
+   "key": "nodes"
+  },
+  {
+   "text": "42",
+   "value": 42,
+   "source": "results/final_tables/T2.csv",
+   "key": "rows"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 7.5,
+   "size_in": [
+    6.5,
+    7.456
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 9
+  },
+  "C6_spelling": "pass",
+  "caption_words": 85,
+  "roadmap": {
+   "nodes": 19,
+   "chips": 42,
+   "height_in": 7.456
+  }
+ },
+ "built": "2026-12-13"
+}
