@@ -1,0 +1,154 @@
+{
+ "key": "rung3_contrast",
+ "number": 19,
+ "width": "2/3",
+ "kind": "chart",
+ "files": [
+  "body/19_rung3_contrast.pdf",
+  "body/19_rung3_contrast.png"
+ ],
+ "words": {
+  "caption": "Lit/shadow contrast of the pseudo-targets. Per LOM scene, the mean brightness of the lit zone divided by that of the shadow zone (zones from each photo's local brightness), for the dark photos, the ground truth, and the pseudo-targets of `rung2id` (one curve), `rung3` (M6's zone targets, two free curves), `rung3bt` and `rung3b` (anchored targets, curves tied or free). The targets come from photo-only previews logged before the M6b runs; the ground-truth ratios were computed after M6 (post hoc, two decimals) and decide nothing. `rung3`'s targets flatten the contrast to 1.12–1.27, below the ground truth's 1.33–1.70.",
+  "does": "It says where each series comes from and which one was computed after the fact, so the figure is read as an explanation, not a test. Its last sentence gives the finding with its range.",
+  "say": [
+   "**What it shows:** the photos have the strongest contrast (1.72–2.32); one global curve gives 1.28–1.57; M6's zone targets flatten it to 1.12–1.27; the anchored targets give 1.28–1.68 (tied) and 1.28–1.62 (free); the ground truth has 1.33–1.70.",
+   "**What it means:** this was M6's post hoc explanation of its loss; M6b then tested it with a pre-registered prediction, which came true (H4c, [[fig:rung3_decomp]]).",
+   "**Not a budget effect:** A2 replayed the curves to 50k steps; `rung3`'s ratio moves by at most +0.04 (1.13–1.28), so the flattening is not an artifact of the 10k-step budget.",
+   "**Lead-in:** \"[[fig:rung3_contrast]] shows what M6's zone targets do to the scene's contrast.\""
+  ],
+  "limits": [
+   "Photo-only previews (curve fits without 3D training), not the trained runs' targets.",
+   "The ground-truth ratios are post hoc (from M6's results document), with two decimals.",
+   "LOM only."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "1.72–2.32",
+   "value": [
+    2.066056596232323,
+    2.3188715933967243,
+    2.2681517194279768,
+    1.7187446179998487,
+    1.8498040291133473
+   ],
+   "source": "Luminance-GS/results/rung3b/preview/numbers.json",
+   "key": "lom/*/photo_lit_over_sh (min–max over scenes)"
+  },
+  {
+   "text": "1.33–1.70",
+   "value": [
+    1.56,
+    1.7,
+    1.59,
+    1.33,
+    1.56
+   ],
+   "source": "Luminance-GS/examples/rung2_ablation.py",
+   "key": "GT_RATIO_M6 (from M6_results.md section 2) (min–max over scenes)"
+  },
+  {
+   "text": "1.28–1.57",
+   "value": [
+    1.544232458179457,
+    1.5683550996056104,
+    1.5582287755108664,
+    1.2924698853308476,
+    1.2797029646557567
+   ],
+   "source": "Luminance-GS/results/rung3b/preview/numbers.json",
+   "key": "lom/*/rung2id_lit_over_sh (min–max over scenes)"
+  },
+  {
+   "text": "1.12–1.27",
+   "value": [
+    1.230902954263716,
+    1.2674378678341083,
+    1.2381067576316795,
+    1.1243330966561231,
+    1.132434180344436
+   ],
+   "source": "Luminance-GS/results/rung3b/preview/numbers.json",
+   "key": "lom/*/rung3_lit_over_sh (min–max over scenes)"
+  },
+  {
+   "text": "1.28–1.68",
+   "value": [
+    1.549771973588381,
+    1.6779864917692777,
+    1.5950635305738459,
+    1.2875555986084917,
+    1.2830198726555628
+   ],
+   "source": "Luminance-GS/results/rung3b/preview/numbers.json",
+   "key": "lom/*/rung3bt_lit_over_sh (min–max over scenes)"
+  },
+  {
+   "text": "1.28–1.62",
+   "value": [
+    1.504012673050361,
+    1.622007543940313,
+    1.5162749294912852,
+    1.2788672728119497,
+    1.2759349553290076
+   ],
+   "source": "Luminance-GS/results/rung3b/preview/numbers.json",
+   "key": "lom/*/rung3b_lit_over_sh (min–max over scenes)"
+  },
+  {
+   "text": "+0.04",
+   "value": 0.037994678889445854,
+   "source": "results/rung3/replay_long/numbers.json",
+   "key": "rows/*: ratio_rung3_long − ratio_rung3_short (max)"
+  },
+  {
+   "text": "1.13–1.28",
+   "value": [
+    1.2406066475150246,
+    1.279981798061678,
+    1.248990861116344,
+    1.162327775545569,
+    1.133966746862905
+   ],
+   "source": "results/rung3/replay_long/numbers.json",
+   "key": "rows/*/ratio_rung3_long (min–max)"
+  },
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "Luminance-GS/examples/rung2_ablation.py",
+   "key": "STEPS"
+  },
+  {
+   "text": "50k",
+   "value": 50000,
+   "source": "results/rung3/replay_long/numbers.json",
+   "key": "rows/*/long"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    4.3,
+    3.0
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 10
+  },
+  "C6_spelling": "pass",
+  "caption_words": 95
+ },
+ "built": "2026-12-13"
+}

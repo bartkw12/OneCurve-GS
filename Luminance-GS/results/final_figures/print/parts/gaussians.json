@@ -1,0 +1,136 @@
+{
+ "key": "gaussians",
+ "number": 21,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "body/21_gaussians.pdf",
+  "body/21_gaussians.png"
+ ],
+ "words": {
+  "caption": "The reconstructions are 3D scenes. Centers of the Gaussians with opacity above 0.5 in OneCurve-GS (`rung2id`, seed 0, final step) for the five LOM scenes, oblique view, colored by each Gaussian's enhanced base color, inside each scene's 1st–99th percentile box; black: training cameras, gray: test cameras. Only the centers are drawn, not each Gaussian's extent or view-dependent color, and at most 60,000 per scene. The photos cover an arc of only 37–59° around each scene.",
+  "does": "It says exactly what is drawn and what is not (centers only, an opacity cut, a crop, a cap on the points), and it gives the captured arc, which limits how far a novel view can go.",
+  "say": [
+   "**What it shows:** the enhanced model is a 3D scene, not a 2D filter: one set of Gaussians renders every view, training and test.",
+   "**A limit of the data:** the photos cover only 37–59° of arc (22–43 training views per scene), so views far outside that arc are not supported.",
+   "**Lead-in:** \"[[fig:gaussians]] shows the reconstructed scenes in 3D.\""
+  ],
+  "limits": [
+   "Centers only, with opacity above 0.5, inside the 1st–99th percentile box, at most 60,000 drawn per scene (a random subset, seed 0).",
+   "One model and one seed; the other models look alike at this scale and are not shown."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "37–59",
+   "value": [
+    43.78161550191325,
+    49.95677222741583,
+    42.26176139450196,
+    37.17908751487789,
+    59.08180500109836
+   ],
+   "source": "Luminance-GS/results/final_figures/v1c/paths.json",
+   "key": "<scene>/P1/azimuth_span_deg"
+  },
+  {
+   "text": "0.5",
+   "value": 0.5,
+   "source": "Luminance-GS/examples/render_3d.py",
+   "key": "SCATTER_OPACITY"
+  },
+  {
+   "text": "1st–99th",
+   "value": [
+    1.0,
+    99.0
+   ],
+   "source": "Luminance-GS/examples/render_3d.py",
+   "key": "SCATTER_PCT"
+  },
+  {
+   "text": "60,000",
+   "value": 60000,
+   "source": "Luminance-GS/examples/render_3d.py",
+   "key": "SCATTER_MAX_POINTS"
+  },
+  {
+   "text": "4,976–142,536",
+   "value": [
+    10521,
+    4976,
+    6601,
+    26557,
+    142536
+   ],
+   "source": "Luminance-GS/results/final_figures/v1c/gaussians.json",
+   "key": "scenes/*/n_opaque"
+  },
+  {
+   "text": "22–43",
+   "value": [
+    22,
+    43,
+    29,
+    36,
+    30
+   ],
+   "source": "each run's Parser",
+   "key": "lentrain"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 9.0,
+   "size_in": [
+    6.5,
+    4.5
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 6
+  },
+  "C6_spelling": "pass",
+  "caption_words": 75,
+  "gaussians": {
+   "buu": {
+    "n_gaussians": 83748,
+    "n_opaque": 10521,
+    "n_drawn": 10094
+   },
+   "chair": {
+    "n_gaussians": 48133,
+    "n_opaque": 4976,
+    "n_drawn": 4736
+   },
+   "sofa": {
+    "n_gaussians": 38393,
+    "n_opaque": 6601,
+    "n_drawn": 6323
+   },
+   "bike": {
+    "n_gaussians": 188160,
+    "n_opaque": 26557,
+    "n_drawn": 25306
+   },
+   "shrub": {
+    "n_gaussians": 888772,
+    "n_opaque": 142536,
+    "n_drawn": 60000
+   }
+  },
+  "panel": "#e3e3e3"
+ },
+ "built": "2026-12-13"
+}

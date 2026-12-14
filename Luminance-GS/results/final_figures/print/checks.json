@@ -5,8 +5,10 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 138,
-  "max_abs_diff": 0.0,
+  "n": 2972,
+  "numbers": 2318,
+  "printed_values": 654,
+  "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
  },
@@ -74,6 +76,263 @@
    },
    "C6_spelling": "pass",
    "caption_words": 107
+  },
+  "gaussians": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 9.0,
+    "size_in": [
+     6.5,
+     4.5
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 6
+   },
+   "C6_spelling": "pass",
+   "caption_words": 75,
+   "gaussians": {
+    "buu": {
+     "n_gaussians": 83748,
+     "n_opaque": 10521,
+     "n_drawn": 10094
+    },
+    "chair": {
+     "n_gaussians": 48133,
+     "n_opaque": 4976,
+     "n_drawn": 4736
+    },
+    "sofa": {
+     "n_gaussians": 38393,
+     "n_opaque": 6601,
+     "n_drawn": 6323
+    },
+    "bike": {
+     "n_gaussians": 188160,
+     "n_opaque": 26557,
+     "n_drawn": 25306
+    },
+    "shrub": {
+     "n_gaussians": 888772,
+     "n_opaque": 142536,
+     "n_drawn": 60000
+    }
+   },
+   "panel": "#e3e3e3"
+  },
+  "h1_lom": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     5.4
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 25
+   },
+   "C6_spelling": "pass",
+   "caption_words": 99
+  },
+  "h2_2x2": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.3
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 13
+   },
+   "C6_spelling": "pass",
+   "caption_words": 86
+  },
+  "hue_bike": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     4.3,
+     3.2
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 28
+   },
+   "C6_spelling": "pass",
+   "caption_words": 110
+  },
+  "params_quality": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     4.3,
+     3.0
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 19
+   },
+   "C6_spelling": "pass",
+   "caption_words": 101
+  },
+  "rung3_contrast": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     4.3,
+     3.0
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 10
+   },
+   "C6_spelling": "pass",
+   "caption_words": 95
+  },
+  "rung3_decomp": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.1
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 37
+   },
+   "C6_spelling": "pass",
+   "caption_words": 99
+  },
+  "scorecard": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     7.21
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 16
+   },
+   "C6_spelling": "pass",
+   "caption_words": 84
+  },
+  "stills_bike": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.141
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 9
+   },
+   "C6_spelling": "pass",
+   "caption_words": 81,
+   "png_check": {
+    "views": 16,
+    "max_abs_d_db": 6.482570604759985e-07,
+    "tol_db": 0.01,
+    "result": "pass",
+    "view": "1.JPG"
+   }
   }
  }
 }

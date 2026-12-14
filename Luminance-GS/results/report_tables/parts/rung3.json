@@ -1,0 +1,162 @@
+{
+ "key": "rung3",
+ "number": 20,
+ "words": {
+  "title": "Rung 3 and Rung 3b: Zone Targets and Curve Freedom",
+  "note": "(a) Mean ± sd over seeds 0–2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R′ combine the four arms (I's noise is the four-arm noise). ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged). Verdicts as in [[tab:scorecard]].",
+  "footnotes": [],
+  "does": "The title names the two factors. Panel (a) gives the four arms, so each reading in (b) can be traced to two of them.",
+  "say": [
+   "**What it shows:** M6's zone curves lose −3.45 dB on LOM and −3.64 dB at ±1 (H4: hurts). With anchored targets, freeing the curves gains +0.35 dB on LOM but −0.00 at ±1 (H4b: mixed).",
+   "**Why:** the interaction I is +3.81 dB on LOM and +3.64 dB at ±1, with R′ 1.10 and 1.00: M6's loss comes from the brightness allocation of its zone targets (H4c: explained; predicted: explained).",
+   "**Lead-in:** \"[[tab:rung3]] decomposes the Rung 3 result.\"",
+   "**Same numbers elsewhere:** [[fig:rung3_decomp]] (per scene) and [[fig:rung3_contrast]] (the targets' lit/shadow ratio)."
+  ],
+  "limits": [
+   "Pooled over the five scenes; the per-scene values are in [[fig:rung3_decomp]].",
+   "`rung2id` doubles as the tied arm with M6's targets (the same gradients), as logged for M6b."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "−3.45",
+   "value": -3.454062160915799,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: L_z = rung3 − rung2id (M6)/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−3.64",
+   "value": -3.6398881255255815,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: L_z = rung3 − rung2id (M6)/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−0.36",
+   "value": -0.35721857494778203,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: A = rung3bt − rung2id/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−0.28",
+   "value": -0.284364585876465,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: A = rung3bt − rung2id/pooled/psnr_gtmean"
+  },
+  {
+   "text": "+0.35",
+   "value": 0.35362526999579674,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: L_a = rung3b − rung3bt (H4b)/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−0.00",
+   "value": -0.0021948581271698706,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: L_a = rung3b − rung3bt (H4b)/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−0.00",
+   "value": -0.003593304951985251,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: rung3b − rung2id/pooled/psnr_gtmean"
+  },
+  {
+   "text": "−0.29",
+   "value": -0.2865594440036349,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: rung3b − rung2id/pooled/psnr_gtmean"
+  },
+  {
+   "text": "1.10",
+   "value": 1.1023795327128791,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "ratios/LOM/pooled/R_prime"
+  },
+  {
+   "text": "1.00",
+   "value": 0.9993969984649314,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "ratios/varying/pooled/R_prime"
+  },
+  {
+   "text": "+3.81",
+   "value": null,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "interaction/LOM/pooled/psnr_gtmean"
+  },
+  {
+   "text": "+3.64",
+   "value": null,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "interaction/varying/pooled/psnr_gtmean"
+  },
+  {
+   "text": "hurts",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/Verdict"
+  },
+  {
+   "text": "none logged",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/Logged prediction"
+  },
+  {
+   "text": "mixed",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/Verdict"
+  },
+  {
+   "text": "none logged",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/Logged prediction"
+  },
+  {
+   "text": "explained",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Verdict"
+  },
+  {
+   "text": "explained",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Logged prediction"
+  }
+ ],
+ "sources": [
+  "results/rung3b/summary/numbers.json",
+  "results/rung3b/summary/cells.csv",
+  "results/rung3/summary/numbers.json",
+  "results/final_tables/T3b.csv"
+ ],
+ "checks": {
+  "C7_determinism": "pass",
+  "C3_words": {
+   "unregistered": [],
+   "numbers": 18
+  },
+  "C14_width": {
+   "columns_pt": [
+    54.6,
+    145.6,
+    64.9,
+    58.9
+   ],
+   "total_pt": 324.0,
+   "with_margin_pt": 356.4,
+   "limit_pt": 468.0,
+   "method": "estimate (no pdflatex on this PC)",
+   "result": "pass"
+  },
+  "C15_text": "pass",
+  "C16_numbering": "pass",
+  "C17_names": "pass (glossary; Table variants not built yet)"
+ },
+ "tex": "% TABLE XX: rung3 (generated by Luminance-GS/examples/report_tables.py, M8)\n\\begin{table}[!t]\n\\centering\n\\begin{threeparttable}\n\\caption{Rung 3 and Rung 3b: Zone Targets and Curve Freedom}\n\\label{tab:rung3}\n\\footnotesize\n\\begin{tabular}{@{}llcc@{}}\n\\toprule\n\\begin{tabular}[b]{@{}l@{}}Arm or\\\\reading\\end{tabular} & Definition & LOM & $\\pm$1 stop \\\\\n\\midrule\n\\multicolumn{4}{@{}l}{\\textit{(a) The four arms: pooled bm PSNR (dB), mean $\\pm$ sd}} \\\\\n\\texttt{rung2id} & M6's zone targets, curves tied (one curve) & 23.67 $\\pm$ 0.07 & 23.71 $\\pm$ 0.14 \\\\\n\\texttt{rung3} & M6's zone targets, curves free & 20.21 $\\pm$ 0.08 & 20.07 $\\pm$ 0.09 \\\\\n\\texttt{rung3bt} & anchored targets, curves tied & 23.31 $\\pm$ 0.13 & 23.43 $\\pm$ 0.05 \\\\\n\\texttt{rung3b} & anchored targets, curves free & 23.66 $\\pm$ 0.01 & 23.43 $\\pm$ 0.07 \\\\\n\\addlinespace[3pt]\n\\multicolumn{4}{@{}l}{\\textit{(b) The readings: pooled bm PSNR effect (dB) and its size in seed noise}} \\\\\nH4: hurts & L\\_z = \\texttt{rung3} $-$ \\texttt{rung2id} & $-$3.45 ($-$45.1$\\times$)* & $-$3.64 ($-$31.2$\\times$)* \\\\\nA & A = \\texttt{rung3bt} $-$ \\texttt{rung2id} & $-$0.36 ($-$3.4$\\times$)* & $-$0.28 ($-$2.7$\\times$)* \\\\\nH4b: mixed & L\\_a = \\texttt{rung3b} $-$ \\texttt{rung3bt} & +0.35 (+3.8$\\times$)* & $-$0.00 ($-$0.0$\\times$) \\\\\n--- & \\texttt{rung3b} $-$ \\texttt{rung2id} & $-$0.00 ($-$0.1$\\times$) & $-$0.29 ($-$2.6$\\times$)* \\\\\nH4c: explained & I = L\\_a $-$ L\\_z (four-arm noise) & +3.81 (+31.7$\\times$)* & +3.64 (+27.8$\\times$)* \\\\\nH4c & R$'$ = 1 $-$ L\\_a/L\\_z & 1.10 & 1.00 \\\\\n\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}[flushleft]\n\\footnotesize\n\\item[] Note: (a) Mean $\\pm$ sd over seeds 0--2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R$'$ combine the four arms (I's noise is the four-arm noise). $\\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\\uparrow$/$\\downarrow$: higher/lower is better. $\\pm$1: LOM's training views with gains of up to $\\pm$1 stop (the test views are unchanged). Verdicts as in [[tab:scorecard]].\n\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n",
+ "html": "<div class=\"tbl\" id=\"tab-rung3\">\n<p class=\"tnum\">TABLE XX</p>\n<p class=\"ttitle\">Rung 3 and Rung 3b: Zone Targets and Curve Freedom</p>\n<table class=\"ieee\" align=\"center\">\n<thead><tr>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;\">Arm or<br>reading</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;\">Definition</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">LOM</th>\n<th style=\"border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;\">±1 stop</th>\n</tr></thead><tbody>\n<tr class=\"grp\"><td colspan=\"4\" style=\"\">(a) The four arms: pooled bm PSNR (dB), mean ± sd</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung2id</span></td><td style=\"text-align:left;\">M6&#x27;s zone targets, curves tied (one curve)</td><td style=\"text-align:center;\">23.67 ± 0.07</td><td style=\"text-align:center;\">23.71 ± 0.14</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung3</span></td><td style=\"text-align:left;\">M6&#x27;s zone targets, curves free</td><td style=\"text-align:center;\">20.21 ± 0.08</td><td style=\"text-align:center;\">20.07 ± 0.09</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung3bt</span></td><td style=\"text-align:left;\">anchored targets, curves tied</td><td style=\"text-align:center;\">23.31 ± 0.13</td><td style=\"text-align:center;\">23.43 ± 0.05</td></tr>\n<tr><td style=\"text-align:left;\"><span class=\"code\">rung3b</span></td><td style=\"text-align:left;\">anchored targets, curves free</td><td style=\"text-align:center;\">23.66 ± 0.01</td><td style=\"text-align:center;\">23.43 ± 0.07</td></tr>\n<tr class=\"grp\"><td colspan=\"4\" style=\"\">(b) The readings: pooled bm PSNR effect (dB) and its size in seed noise</td></tr>\n<tr><td style=\"text-align:left;\">H4: hurts</td><td style=\"text-align:left;\">L_z = <span class=\"code\">rung3</span> − <span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">−3.45 (−45.1×)*</td><td style=\"text-align:center;\">−3.64 (−31.2×)*</td></tr>\n<tr><td style=\"text-align:left;\">A</td><td style=\"text-align:left;\">A = <span class=\"code\">rung3bt</span> − <span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">−0.36 (−3.4×)*</td><td style=\"text-align:center;\">−0.28 (−2.7×)*</td></tr>\n<tr><td style=\"text-align:left;\">H4b: mixed</td><td style=\"text-align:left;\">L_a = <span class=\"code\">rung3b</span> − <span class=\"code\">rung3bt</span></td><td style=\"text-align:center;\">+0.35 (+3.8×)*</td><td style=\"text-align:center;\">−0.00 (−0.0×)</td></tr>\n<tr><td style=\"text-align:left;\">—</td><td style=\"text-align:left;\"><span class=\"code\">rung3b</span> − <span class=\"code\">rung2id</span></td><td style=\"text-align:center;\">−0.00 (−0.1×)</td><td style=\"text-align:center;\">−0.29 (−2.6×)*</td></tr>\n<tr><td style=\"text-align:left;\">H4c: explained</td><td style=\"text-align:left;\">I = L_a − L_z (four-arm noise)</td><td style=\"text-align:center;\">+3.81 (+31.7×)*</td><td style=\"text-align:center;\">+3.64 (+27.8×)*</td></tr>\n<tr><td style=\"text-align:left;border-bottom:1pt solid #000;\">H4c</td><td style=\"text-align:left;border-bottom:1pt solid #000;\">R′ = 1 − L_a/L_z</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">1.10</td><td style=\"text-align:center;border-bottom:1pt solid #000;\">1.00</td></tr>\n</tbody></table>\n<p class=\"tnote\">Note: (a) Mean ± sd over seeds 0–2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R′ combine the four arms (I&#x27;s noise is the four-arm noise). ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged). Verdicts as in [[tab:scorecard]].</p>\n</div>",
+ "built": "2026-12-13"
+}

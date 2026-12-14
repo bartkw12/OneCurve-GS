@@ -1,0 +1,222 @@
+{
+ "key": "hue_bike",
+ "number": 17,
+ "width": "2/3",
+ "kind": "chart",
+ "files": [
+  "body/17_hue_bike.pdf",
+  "body/17_hue_bike.png"
+ ],
+ "words": {
+  "caption": "Hue error on bike. Mean ± sd over seeds 0–2 of the hue error on bike's test views, on LOM (filled) and the ±1-stop set (hollow): the mean circular difference in HSV hue between render and ground truth, over pixels where the ground truth has saturation above 0.3 and value above 0.1 and the render has saturation above 0.05; lower is better. The core models are in their colors; the other variants (black) change how F treats color (E5, E7), make the curve local (M6, M6b) or fix the target (E10). The metric is unreliable on pale renders, so `official`'s low value is not evidence that it keeps bike's hue.",
+  "does": "It defines the metric from the code, including the threshold that makes it unreliable on pale renders, so the reader does not take the official model's low value as the best hue. It names what each variant changes, so the black rows can be read without the text.",
+  "say": [
+   "**What it shows:** the default per-channel curve keeps bike's hue error: 33.6° for `rung2id` and 38.5° for `rung2` on LOM.",
+   "**The fixes:** E5's luminance mode gives 9.6° on LOM and 9.3° at ±1 (\"fixes at a cost\", confirmatory); E7's half blend 16.9° (\"fixes\", pre-registered exploratory); M6's zone curves 23.4° (\"fixes at a cost\", pre-registered exploratory); M6b's free curves 35.0° (\"no fix\" against its tied control, pre-registered exploratory); the Zero-DCE target (E10, exploratory) 8.1°.",
+   "**What each fix costs:** E5 loses bm PSNR on buu and sofa and pooled SSIM; E7 loses pooled SSIM, from shrub; M6 loses bm PSNR in every decision scene ([[fig:rung3_decomp]]).",
+   "**Caveat:** the hue metric skips nearly gray render pixels, so it is unreliable on desaturated renders (Rung 0.5); `official`'s value is low for that reason, not because its hue is right.",
+   "**Lead-in:** \"[[fig:hue_bike]] compares bike's hue error across every variant that targets it.\"",
+   "**Same numbers elsewhere:** [[tab:hue]]."
+  ],
+  "limits": [
+   "Bike only (the scene with the hue flip), and saturated pixels only.",
+   "The metric is unreliable on desaturated renders.",
+   "E10 was run on LOM only."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "21.5",
+   "value": 21.461912790934246,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/official/LOM/mean"
+  },
+  {
+   "text": "16.9",
+   "value": 16.910426378250122,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/official/±1/mean"
+  },
+  {
+   "text": "31.8",
+   "value": 31.782461802164715,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/detach/LOM/mean"
+  },
+  {
+   "text": "12.3",
+   "value": 12.336849133173624,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/detach/±1/mean"
+  },
+  {
+   "text": "38.5",
+   "value": 38.53235721588135,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2/LOM/mean"
+  },
+  {
+   "text": "35.4",
+   "value": 35.369914054870605,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2/±1/mean"
+  },
+  {
+   "text": "33.6",
+   "value": 33.58121299743652,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2id/LOM/mean"
+  },
+  {
+   "text": "27.0",
+   "value": 27.01310706138611,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2id/±1/mean"
+  },
+  {
+   "text": "9.6",
+   "value": 9.599257310231527,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2idlum/LOM/mean"
+  },
+  {
+   "text": "9.3",
+   "value": 9.339201927185059,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2idlum/±1/mean"
+  },
+  {
+   "text": "16.9",
+   "value": 16.94319224357605,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2idmix/LOM/mean"
+  },
+  {
+   "text": "15.3",
+   "value": 15.292575915654501,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung2idmix/±1/mean"
+  },
+  {
+   "text": "23.4",
+   "value": 23.424659729003906,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung3/LOM/mean"
+  },
+  {
+   "text": "23.1",
+   "value": 23.133326371510822,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung3/±1/mean"
+  },
+  {
+   "text": "35.0",
+   "value": 35.02013365427653,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung3b/LOM/mean"
+  },
+  {
+   "text": "27.8",
+   "value": 27.786781787872314,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/rung3b/±1/mean"
+  },
+  {
+   "text": "8.1",
+   "value": 8.130857785542807,
+   "source": "results/final_tables/numbers.json",
+   "key": "T4/T4d/enhfit/LOM/mean"
+  },
+  {
+   "text": "0.3",
+   "value": 0.3,
+   "source": "Luminance-GS/examples/diagnostics.py",
+   "key": "HUE_GT_SAT_MIN"
+  },
+  {
+   "text": "0.1",
+   "value": 0.1,
+   "source": "Luminance-GS/examples/diagnostics.py",
+   "key": "HUE_GT_VAL_MIN"
+  },
+  {
+   "text": "0.05",
+   "value": 0.05,
+   "source": "Luminance-GS/examples/diagnostics.py",
+   "key": "HUE_PRED_SAT_MIN"
+  },
+  {
+   "text": "fixes at a cost",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E5/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E5/Class"
+  },
+  {
+   "text": "fixes",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E7 hue/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E7 hue/Class"
+  },
+  {
+   "text": "fixes at a cost",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "M6 4.2/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "M6 4.2/Class"
+  },
+  {
+   "text": "no fix",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "M6b 4.3/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "M6b 4.3/Class"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    4.3,
+    3.2
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 28
+  },
+  "C6_spelling": "pass",
+  "caption_words": 110
+ },
+ "built": "2026-12-13"
+}

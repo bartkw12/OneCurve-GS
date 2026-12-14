@@ -1,0 +1,186 @@
+{
+ "key": "params_quality",
+ "number": 13,
+ "width": "2/3",
+ "kind": "chart",
+ "files": [
+  "body/13_params_quality.pdf",
+  "body/13_params_quality.png"
+ ],
+ "words": {
+  "caption": "Curve parameters against quality. Pooled brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness), mean ± sd over seeds 0–2 of the five-scene mean, against the number of curve parameters (log scale) of Luminance-GS (`official`), Luminance-GS with a detached pseudo-target (`detach`) and OneCurve-GS with HE-CDF (`rung2`) or identity (`rung2id`) initialization. Filled: LOM; hollow: the ±1-stop varying-exposure set; arrows join each model's two points. The two models of a family share a count and are drawn side by side. OneCurve-GS uses 55–76 curve parameters against 255,343–255,448; the counts cover the curve machinery only, not the Gaussians.",
+  "does": "It defines bm PSNR and what is averaged, and it says that the x axis counts only the curve machinery, so nobody reads it as whole-model size. It explains the side-by-side drawing, so the x offsets are not read as different counts.",
+  "say": [
+   "**What it shows:** pooled bm PSNR on LOM and at ±1: `official` 22.00 and 19.31 dB, `detach` 23.25 and 21.03, `rung2` 23.23 and 23.11, `rung2id` 23.67 and 23.71.",
+   "**What it means:** the headline. One shared curve plus one exposure per view does about as well on LOM with about 3,400–4,600× fewer curve parameters, and better when the exposure varies across the photos (H2: confirmatory, \"supported\").",
+   "**Caveat:** \"about as well\" is not H1's verdict. H1 (confirmatory) is \"not supported\" because of one check on bike ([[fig:h1_lom]]).",
+   "**Cost:** minutes per run on one GPU (measured, LOM means): `official` 12.6, `detach` 7.9, `rung2` 4.6, `rung2id` 4.5.",
+   "**Lead-in:** \"[[fig:params_quality]] sets quality against the number of curve parameters.\"",
+   "**Same numbers elsewhere:** [[tab:main]] gives the means with their sd and the parameter ranges."
+  ],
+  "limits": [
+   "Pooled over the five scenes, so shrub, which never decides, is included.",
+   "Curve parameters only: the Gaussians' own parameters (every model has them) are not counted.",
+   "Hollow markers here mean the ±1 set; in [[fig:h2_2x2]] they mean the exposure-aware dark branch."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "22.00",
+   "value": 21.995612871381976,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "19.31",
+   "value": 19.31110325919257,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/official/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "12.6",
+   "value": 12.599333333333334,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official/pooled/minutes_mean"
+  },
+  {
+   "text": "23.25",
+   "value": 23.251132738325328,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "21.03",
+   "value": 21.027000240749782,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/detach/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "7.9",
+   "value": 7.890000000000001,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/detach/pooled/minutes_mean"
+  },
+  {
+   "text": "23.23",
+   "value": 23.2308209101359,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.11",
+   "value": 23.114747193654377,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "4.6",
+   "value": 4.629333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2/pooled/minutes_mean"
+  },
+  {
+   "text": "23.67",
+   "value": 23.665677528381348,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "23.71",
+   "value": 23.71299790488349,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/±1/rung2id/pooled/psnr_gtmean/mean"
+  },
+  {
+   "text": "4.5",
+   "value": 4.521333333333333,
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2id/pooled/minutes_mean"
+  },
+  {
+   "text": "55–76",
+   "value": [
+    55,
+    76,
+    62,
+    69,
+    63
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/rung2, rung2id/pooled/params"
+  },
+  {
+   "text": "255,343–255,448",
+   "value": [
+    255343,
+    255448,
+    255378,
+    255413,
+    255383
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM/official, detach/pooled/params"
+  },
+  {
+   "text": "3,400–4,600",
+   "value": [
+    4642.6,
+    3361.157894736842,
+    4119.0,
+    3701.6376811594205,
+    4053.6984126984125
+   ],
+   "source": "results/final_tables/numbers.json",
+   "key": "T1/LOM params per scene: official / rung2, rounded to hundreds"
+  },
+  {
+   "text": "supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Class"
+  },
+  {
+   "text": "not supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Class"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    4.3,
+    3.0
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 19
+  },
+  "C6_spelling": "pass",
+  "caption_words": 101
+ },
+ "built": "2026-12-13"
+}

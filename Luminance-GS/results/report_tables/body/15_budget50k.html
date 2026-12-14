@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XV</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-budget50k">
+<p class="tnum">TABLE XV</p>
+<p class="ttitle">Training Budget: 10k Against 50k Steps (E8)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:110pt;">Comparison</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Reading</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">rung2</span> at 50k (R1, Δ50)</td><td style="text-align:center;">−0.06 (−0.7×)</td><td style="text-align:center;">−0.03 (−0.6×)</td><td style="text-align:center;">+0.0024 (+1.0×)</td><td style="text-align:center;">+0.0028 (+1.2×)</td><td style="text-align:left;">closes</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">rung2</span> at 10k (Δ10)</td><td style="text-align:center;">+0.54 (+6.2×)*</td><td style="text-align:center;">+0.28 (+1.5×)</td><td style="text-align:center;">+0.0142 (+15.4×)*</td><td style="text-align:center;">−0.0124 (−5.1×)*</td><td style="text-align:left;">reference</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span> at 50k (R2)</td><td style="text-align:center;">+1.93 (+0.9×)</td><td style="text-align:center;">+2.12 (+1.5×)</td><td style="text-align:center;">+0.0820 (+0.9×)</td><td style="text-align:center;">−0.0851 (−1.1×)</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">detach</span> at 50k (R2)</td><td style="text-align:center;">+1.87 (+0.9×)</td><td style="text-align:center;">+2.09 (+1.5×)</td><td style="text-align:center;">+0.0843 (+0.9×)</td><td style="text-align:center;">−0.0823 (−1.0×)</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span> at 50k, diverged run left out (R2-PH, post hoc)<sup>a</sup></td><td style="text-align:center;">+0.29 (+1.6×)</td><td style="text-align:center;">+0.95 (+7.0×)*</td><td style="text-align:center;">+0.0084 (+3.4×)*</td><td style="text-align:center;">−0.0205 (−8.0×)*</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">detach</span> at 50k, diverged run left out (R2-PH, post hoc)<sup>a</sup></td><td style="text-align:center;">+0.20 (+0.9×)</td><td style="text-align:center;">+0.93 (+7.8×)*</td><td style="text-align:center;">+0.0128 (+5.3×)*</td><td style="text-align:center;">−0.0178 (−18.1×)*</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span>: 50k − 10k (R3)</td><td style="text-align:center;">+0.44 (+5.9×)*</td><td style="text-align:center;">+0.46 (+2.9×)*</td><td style="text-align:center;">−0.0088 (−7.8×)*</td><td style="text-align:center;">−0.0214 (−7.3×)*</td><td style="text-align:left;">reported</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>: 50k − 10k (R3)</td><td style="text-align:center;">−0.16 (−1.6×)</td><td style="text-align:center;">+0.16 (+1.4×)</td><td style="text-align:center;">−0.0206 (−9.6×)*</td><td style="text-align:center;">−0.0061 (−3.3×)*</td><td style="text-align:left;">reported</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;"><span class="code">detach</span>: 50k − 10k (R3)</td><td style="text-align:center;border-bottom:1pt solid #000;">−1.55 (−0.8×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−1.77 (−1.2×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.0911 (−1.0×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0542 (+0.7×)</td><td style="text-align:left;border-bottom:1pt solid #000;">reported</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes (buu, chair, sofa, bike) as E8 logged it; runs of 10k and 50k steps from the same seeds. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. Reading: E8&#x27;s pre-registered reading (R1), the H1 rule&#x27;s checks met (R2, R2-PH) or reported only (R3); Δ10 is the 10k reference for R1.</p>
+<p class="tnote"><sup>a</sup> Post hoc: the <span class="code">detach</span> run that diverged (buu, seed 0; loss not finite from step 30,200) is left out, so buu is paired on two seeds.</p>
+</div>
+</body></html>

@@ -1,0 +1,133 @@
+{
+ "key": "h2_2x2",
+ "number": 15,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/15_h2_2x2.pdf",
+  "body/15_h2_2x2.png"
+ ],
+ "words": {
+  "caption": "H2's 2×2 design on the ±1-stop varying-exposure set. bm PSNR (brightness-matched PSNR; mean ± sd over seeds 0–2) per scene (a–e) and pooled over the five scenes (f) for the two curve models, Luminance-GS with a detached pseudo-target (`detach`, blue) and OneCurve-GS (`rung2`, orange), each with the shared dark branch and with the exposure-aware one (hollow: `detachexp`, `rung2exp`). H2 is the curve model's main effect, averaged over the dark branch: +2.11 dB (5.3× seed noise; confirmatory, \"supported\"). The dark branch's main effect is +0.28 dB (0.7×).",
+  "does": "It names the two factors and which markers belong to which, so the 2×2 can be read without the text. It gives H2's number with its class and verdict, and the other factor's effect for scale.",
+  "say": [
+   "**How to read it:** in each panel the vertical gap between the blue and the orange line is the curve model; the slope of each line is the dark branch.",
+   "**The result:** H2 is \"supported\" (confirmatory): the curve model's main effect is +2.11 dB (5.3×). Pooled, `detach` reaches 21.03 dB and `rung2` 23.11 dB with the shared dark branch.",
+   "**The mechanism:** the pseudo-target leak, the share of each view's applied gain that survives in its pseudo-target (the photo itself: 1.01), is 0.012 for `rung2` and 0.512 for `detach` (pooled, paired by view). The shared curve after an explicit exposure removes the gain; a curve learned per photo passes about half of it on.",
+   "**The dark branch:** it was built to fit the dark renders better (M2, part A); on bm PSNR its main effect is +0.28 dB (0.7×).",
+   "**Lead-in:** \"[[fig:h2_2x2]] shows H2's two factors scene by scene.\"",
+   "**Same numbers elsewhere:** [[tab:h2_scenes]] gives the plain `rung2` − `detach` differences per scene (shared dark branch only); [[tab:main]] the pooled means."
+  ],
+  "limits": [
+   "The ±1 gains are synthetic (applied to 8-bit photos and saved as JPEG, one draw).",
+   "The official code has no exposure-aware variant and is not in the 2×2.",
+   "Pooled over the five scenes; each panel has its own y scale."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "+2.11",
+   "value": 2.1139369805653896,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R4/curve model (H2): ½[(rung2 − detach) + (rung2exp − detachexp)]/pooled/psnr_gtmean"
+  },
+  {
+   "text": "5.3×",
+   "value": 5.268517523964228,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R4/curve model (H2): ½[(rung2 − detach) + (rung2exp − detachexp)]/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+0.28",
+   "value": 0.28356432702806283,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R4/dark branch: ½[(detachexp − detach) + (rung2exp − rung2)]/pooled/psnr_gtmean"
+  },
+  {
+   "text": "0.7×",
+   "value": 0.7067209854661323,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R4/dark branch: ½[(detachexp − detach) + (rung2exp − rung2)]/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+2.11",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Effect"
+  },
+  {
+   "text": "5.3×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/× noise"
+  },
+  {
+   "text": "supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H2/Class"
+  },
+  {
+   "text": "0.012",
+   "value": 0.012182923981104316,
+   "source": "results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/rung2/pseudo_leak_paired (mean of seeds)"
+  },
+  {
+   "text": "0.512",
+   "value": 0.5117214642954072,
+   "source": "results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/detach/pseudo_leak_paired (mean of seeds)"
+  },
+  {
+   "text": "1.01",
+   "value": 1.0060435749731553,
+   "source": "results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/rung2/input_leak_paired"
+  },
+  {
+   "text": "21.03",
+   "value": 21.027000240749782,
+   "source": "results/rung2/summary/R3_2x2_cells.csv",
+   "key": "pooled/detach/psnr_gtmean (mean of seeds)"
+  },
+  {
+   "text": "23.11",
+   "value": 23.114747193654377,
+   "source": "results/rung2/summary/R3_2x2_cells.csv",
+   "key": "pooled/rung2/psnr_gtmean (mean of seeds)"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.3
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 13
+  },
+  "C6_spelling": "pass",
+  "caption_words": 86
+ },
+ "built": "2026-12-13"
+}

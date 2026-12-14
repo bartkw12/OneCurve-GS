@@ -1,0 +1,206 @@
+{
+ "key": "h1_lom",
+ "number": 14,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/14_h1_lom.pdf",
+  "body/14_h1_lom.png"
+ ],
+ "words": {
+  "caption": "H1 on LOM, per scene. (a) bm PSNR (brightness-matched PSNR), (b) raw PSNR and (c) LPIPS of `official`, `detach`, `rung2` and `rung2id` on LOM's five scenes; dots are seeds 0–2 and bars their means; each panel has its own scale. H1's pre-registered rule compares `rung2` with `detach`: on buu, chair, sofa and bike, bm PSNR not below −2× seed noise, and SSIM (not plotted) and LPIPS not worse beyond 2×; shrub (shaded) does not decide. Only bike's bm PSNR fails (−0.15 dB, −3.8×). `rung2id` on these seeds is post hoc; its confirmatory test, H1b, used seeds 3–5 (not plotted).",
+  "does": "It states the rule exactly as it was fixed before the runs, so the reader can check each panel against it, and it names the one failing check with its noise multiple. It warns that `rung2id` is post hoc on these seeds and says where its real test is.",
+  "say": [
+   "**What it shows:** each scene's four models next to the spread of their seeds, on raw and brightness-matched PSNR side by side, and on LPIPS.",
+   "**The result:** H1 is \"not supported\" (confirmatory). Bike's bm PSNR is −0.15 dB (−3.8×) against a seed noise of 0.04 dB, while the pooled difference is −0.02 dB (−0.3×). Every other check meets.",
+   "**The head start:** `rung2id` (F initialized at the identity) beats `rung2` by +0.435 dB (6.2×) on these seeds. It was found after seed 0, so it is post hoc (\"init effect confirmed\").",
+   "**H1b:** on fresh seeds 3–5, `rung2id` − `detach` meets 12 of 12 checks, so H1b is \"supported\" (confirmatory; pooled +0.37 dB, 3.7×).",
+   "**Why it wins at 10k:** with a 50k-step budget the `rung2id` − `rung2` gap closes (−0.064 dB, −0.7×, over the four decision scenes; logged prediction \"closes\", verdict \"closes\", confirmatory): `rung2id`'s gain is early stopping of F, as A1 predicted.",
+   "**Lead-in:** \"[[fig:h1_lom]] shows H1's comparison scene by scene.\"",
+   "**Same numbers elsewhere:** [[tab:h1_checks]] lists the twelve checks with their noise multiples; [[tab:main]] the pooled means."
+  ],
+  "limits": [
+   "SSIM, the rule's third metric, is in [[tab:h1_checks]], not plotted.",
+   "Each panel has its own y scale: compare models within a panel, not across panels.",
+   "`rung2id` on seeds 0–2 is post hoc; H1b (seeds 3–5) is its confirmatory test."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "−0.15",
+   "value": -0.1547861099243164,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R1_rung2_minus_detach/bike/psnr_gtmean/diff"
+  },
+  {
+   "text": "−3.8×",
+   "value": -3.7628042095929617,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R1_rung2_minus_detach/bike/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "0.04",
+   "value": 0.041135839470388035,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R1_rung2_minus_detach/bike/psnr_gtmean/noise"
+  },
+  {
+   "text": "−0.02",
+   "value": -0.020311828189427672,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R1_rung2_minus_detach/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−0.3×",
+   "value": -0.2980676136494268,
+   "source": "results/rung2/summary/numbers.json",
+   "key": "R1_rung2_minus_detach/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−0.15",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Effect"
+  },
+  {
+   "text": "−3.8×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/× noise"
+  },
+  {
+   "text": "not supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Class"
+  },
+  {
+   "text": "+0.435",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "head start/Effect"
+  },
+  {
+   "text": "6.2×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "head start/× noise"
+  },
+  {
+   "text": "init effect confirmed",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "head start/Verdict"
+  },
+  {
+   "text": "post hoc",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "head start/Class"
+  },
+  {
+   "text": "+0.37",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/Effect"
+  },
+  {
+   "text": "3.7×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/× noise"
+  },
+  {
+   "text": "supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1b/Class"
+  },
+  {
+   "text": "12 of 12",
+   "value": 12,
+   "source": "results/h1b/summary/numbers.json",
+   "key": "h1/n_pass (of 4 scenes × 3 metrics)"
+  },
+  {
+   "text": "−0.064",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E8 R1/Effect"
+  },
+  {
+   "text": "−0.7×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E8 R1/× noise"
+  },
+  {
+   "text": "closes",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E8 R1/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E8 R1/Class"
+  },
+  {
+   "text": "closes",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E8 R1/Logged prediction"
+  },
+  {
+   "text": "50k",
+   "value": 50000,
+   "source": "Luminance-GS/results/long50k/bike_rung2id_seed0/cfg.json",
+   "key": "max_steps"
+  },
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "Luminance-GS/examples/rung2_ablation.py",
+   "key": "STEPS"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    5.4
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 25
+  },
+  "C6_spelling": "pass",
+  "caption_words": 99
+ },
+ "built": "2026-12-13"
+}

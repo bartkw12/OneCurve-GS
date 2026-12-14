@@ -4,7 +4,70 @@
 
 \begin{figure}[!t]
 \centering
+\includegraphics[width=0.662\textwidth]{body/13_params_quality.pdf}
+\caption{Curve parameters against quality. Pooled brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness), mean $\pm$ sd over seeds 0--2 of the five-scene mean, against the number of curve parameters (log scale) of Luminance-GS (\texttt{official}), Luminance-GS with a detached pseudo-target (\texttt{detach}) and OneCurve-GS with HE-CDF (\texttt{rung2}) or identity (\texttt{rung2id}) initialization. Filled: LOM; hollow: the $\pm$1-stop varying-exposure set; arrows join each model's two points. The two models of a family share a count and are drawn side by side. OneCurve-GS uses 55--76 curve parameters against 255,343--255,448; the counts cover the curve machinery only, not the Gaussians.}
+\label{fig:params_quality}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/14_h1_lom.pdf}
+\caption{H1 on LOM, per scene. (a) bm PSNR (brightness-matched PSNR), (b) raw PSNR and (c) LPIPS of \texttt{official}, \texttt{detach}, \texttt{rung2} and \texttt{rung2id} on LOM's five scenes; dots are seeds 0--2 and bars their means; each panel has its own scale. H1's pre-registered rule compares \texttt{rung2} with \texttt{detach}: on buu, chair, sofa and bike, bm PSNR not below $-$2$\times$ seed noise, and SSIM (not plotted) and LPIPS not worse beyond 2$\times$; shrub (shaded) does not decide. Only bike's bm PSNR fails ($-$0.15 dB, $-$3.8$\times$). \texttt{rung2id} on these seeds is post hoc; its confirmatory test, H1b, used seeds 3--5 (not plotted).}
+\label{fig:h1_lom}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/15_h2_2x2.pdf}
+\caption{H2's 2$\times$2 design on the $\pm$1-stop varying-exposure set. bm PSNR (brightness-matched PSNR; mean $\pm$ sd over seeds 0--2) per scene (a--e) and pooled over the five scenes (f) for the two curve models, Luminance-GS with a detached pseudo-target (\texttt{detach}, blue) and OneCurve-GS (\texttt{rung2}, orange), each with the shared dark branch and with the exposure-aware one (hollow: \texttt{detachexp}, \texttt{rung2exp}). H2 is the curve model's main effect, averaged over the dark branch: +2.11 dB (5.3$\times$ seed noise; confirmatory, "supported"). The dark branch's main effect is +0.28 dB (0.7$\times$).}
+\label{fig:h2_2x2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
 \includegraphics[width=1.000\textwidth]{body/16_dose.pdf}
 \caption{Dose response to the exposure spread (E9). (a) Brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness) of Luminance-GS with a detached pseudo-target (\texttt{detach}) and of OneCurve-GS initialized at histogram equalization (\texttt{rung2}) or at the identity (\texttt{rung2id}), on LOM and its varying-exposure sets (training-view gains up to $\pm$1 and $\pm$2 stops). Markers: means over seeds 0--2 of the five-scene mean; whiskers: seed standard deviations. (b) Paired advantage over \texttt{detach}, with whiskers at $\pm$2$\times$ seed noise. \texttt{rung2}'s advantage grows from $\pm$1 to $\pm$2 stops (interaction I = +1.98 dB, 3.0$\times$ four-arm seed noise). The official code was not run at $\pm$2 stops.}
 \label{fig:dose}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.662\textwidth]{body/17_hue_bike.pdf}
+\caption{Hue error on bike. Mean $\pm$ sd over seeds 0--2 of the hue error on bike's test views, on LOM (filled) and the $\pm$1-stop set (hollow): the mean circular difference in HSV hue between render and ground truth, over pixels where the ground truth has saturation above 0.3 and value above 0.1 and the render has saturation above 0.05; lower is better. The core models are in their colors; the other variants (black) change how F treats color (E5, E7), make the curve local (M6, M6b) or fix the target (E10). The metric is unreliable on pale renders, so \texttt{official}'s low value is not evidence that it keeps bike's hue.}
+\label{fig:hue_bike}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/18_rung3_decomp.pdf}
+\caption{Where Rung 3's loss comes from (M6b). Paired bm PSNR effects per scene and pooled on (a) LOM and (b) the $\pm$1-stop set, with whiskers at $\pm$2$\times$ seed noise. L\_z = \texttt{rung3} $-$ \texttt{rung2id}: free against tied curves, with M6's zone targets. A = \texttt{rung3bt} $-$ \texttt{rung2id}: anchored against zone targets, curves tied. L\_a = \texttt{rung3b} $-$ \texttt{rung3bt}: free against tied curves, with anchored targets. The interaction I = L\_a $-$ L\_z uses the four-arm seed noise. On LOM, L\_z = $-$3.45 dB ($-$45.1$\times$) and I = +3.81 dB (31.7$\times$): with anchored targets, freeing the curves no longer costs.}
+\label{fig:rung3_decomp}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.662\textwidth]{body/19_rung3_contrast.pdf}
+\caption{Lit/shadow contrast of the pseudo-targets. Per LOM scene, the mean brightness of the lit zone divided by that of the shadow zone (zones from each photo's local brightness), for the dark photos, the ground truth, and the pseudo-targets of \texttt{rung2id} (one curve), \texttt{rung3} (M6's zone targets, two free curves), \texttt{rung3bt} and \texttt{rung3b} (anchored targets, curves tied or free). The targets come from photo-only previews logged before the M6b runs; the ground-truth ratios were computed after M6 (post hoc, two decimals) and decide nothing. \texttt{rung3}'s targets flatten the contrast to 1.12--1.27, below the ground truth's 1.33--1.70.}
+\label{fig:rung3_contrast}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/20_stills_bike.pdf}
+\caption{Bike, first test view, seed 0 (V1's fixed rule, not chosen by eye). Columns: the dark input, \texttt{official}, \texttt{detach}, \texttt{rung2}, \texttt{rung2id} and the ground truth. Top row: as rendered, with each render's PSNR (dB) on this view. Bottom row: brightness-matched (each image scaled to the ground truth's mean brightness and clipped, the bm PSNR definition), with each render's bm PSNR. The bottom row is a display aid, not a correction of the model; the numbers are this view's, not the means.}
+\label{fig:stills_bike}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/21_gaussians.pdf}
+\caption{The reconstructions are 3D scenes. Centers of the Gaussians with opacity above 0.5 in OneCurve-GS (\texttt{rung2id}, seed 0, final step) for the five LOM scenes, oblique view, colored by each Gaussian's enhanced base color, inside each scene's 1st--99th percentile box; black: training cameras, gray: test cameras. Only the centers are drawn, not each Gaussian's extent or view-dependent color, and at most 60,000 per scene. The photos cover an arc of only 37--59$^\circ$ around each scene.}
+\label{fig:gaussians}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/22_scorecard.pdf}
+\caption{Every reading with a seed-noise test. For 27 of the 42 readings, the effect divided by its seed noise (symmetric log scale; sign: first arm minus second), grouped by class. Gray band: within $\pm$2$\times$ noise; filled dots lie beyond it. At the right, each verdict and, where a prediction was logged, whether it came true. H1's dot is bike's check; E10 R0 and R2 read "hurts" from per-scene harm signals while their pooled dots lie in the band; for hue error, negative is better.}
+\label{fig:scorecard}
 \end{figure}

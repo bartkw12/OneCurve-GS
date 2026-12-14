@@ -1,0 +1,276 @@
+{
+ "key": "rung3_decomp",
+ "number": 18,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/18_rung3_decomp.pdf",
+  "body/18_rung3_decomp.png"
+ ],
+ "words": {
+  "caption": "Where Rung 3's loss comes from (M6b). Paired bm PSNR effects per scene and pooled on (a) LOM and (b) the ±1-stop set, with whiskers at ±2× seed noise. L_z = `rung3` − `rung2id`: free against tied curves, with M6's zone targets. A = `rung3bt` − `rung2id`: anchored against zone targets, curves tied. L_a = `rung3b` − `rung3bt`: free against tied curves, with anchored targets. The interaction I = L_a − L_z uses the four-arm seed noise. On LOM, L_z = −3.45 dB (−45.1×) and I = +3.81 dB (31.7×): with anchored targets, freeing the curves no longer costs.",
+  "does": "It defines the three effects in words and symbols and says which noise the interaction uses, so the decomposition can be read without the text. Its last sentence gives the finding with its numbers.",
+  "say": [
+   "**The result:** H4 is \"hurts\" (confirmatory): L_z = −3.45 dB (−45.1×) on LOM and −3.64 dB (−31.2×) at ±1. H4c is \"explained\", as logged (\"explained\"; confirmatory): I = +3.81 dB (31.7×) and +3.64 dB (27.8×); R′ = 1 − L_a/L_z = 1.10 and 1.00.",
+   "**H4b** is \"mixed\" (confirmatory): L_a = +0.35 dB (3.8×) on LOM, but sofa at ±1 loses −0.76 dB (−2.1×).",
+   "**What it means:** M6's loss comes from the brightness its zone targets give each zone, not from having two curves. With anchored targets, `rung3b` is level with `rung2id` on LOM (−0.00 dB, −0.1×) and −0.29 dB (−2.6×) at ±1.",
+   "**Lead-in:** \"[[fig:rung3_decomp]] splits Rung 3's loss into its parts.\"",
+   "**Same numbers elsewhere:** [[tab:rung3]] gives the four arms and the readings; [[fig:rung3_contrast]] shows why the zone targets cost."
+  ],
+  "limits": [
+   "Paired by seed (seeds 0–2); I uses the four-arm noise, as pre-registered.",
+   "Pooled over the five scenes; per-scene whiskers are wide where a scene's seeds disagree."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "−3.45",
+   "value": -3.454062160915799,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM L_z/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−45.1×",
+   "value": -45.0883327306436,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM L_z/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−0.36",
+   "value": -0.35721857494778203,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM A/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−3.4×",
+   "value": -3.3932130662737947,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM A/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+0.35",
+   "value": 0.35362526999579674,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM L_a/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "3.8×",
+   "value": 3.8161983550529106,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM L_a/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+3.81",
+   "value": 3.807687430911596,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM I/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "31.7×",
+   "value": 31.67004840644276,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "LOM I/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "1.10",
+   "value": 1.1023795327128791,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "ratios/LOM/pooled/R_prime"
+  },
+  {
+   "text": "−0.00",
+   "value": -0.003593304951985251,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: rung3b − rung2id"
+  },
+  {
+   "text": "−0.1×",
+   "value": -0.07127400338724152,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/LOM: rung3b − rung2id/x_noise"
+  },
+  {
+   "text": "−3.64",
+   "value": -3.6398881255255815,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_z/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−31.2×",
+   "value": -31.164795012079058,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_z/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−0.28",
+   "value": -0.284364585876465,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying A/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−2.7×",
+   "value": -2.7109581338783704,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying A/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−0.00",
+   "value": -0.0021948581271698706,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_a/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "−0.0×",
+   "value": -0.03717892904062447,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_a/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "+3.64",
+   "value": 3.6376932673984115,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying I/pooled/psnr_gtmean/diff"
+  },
+  {
+   "text": "27.8×",
+   "value": 27.796871390313157,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying I/pooled/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "1.00",
+   "value": 0.9993969984649314,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "ratios/varying/pooled/R_prime"
+  },
+  {
+   "text": "−0.29",
+   "value": -0.2865594440036349,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: rung3b − rung2id"
+  },
+  {
+   "text": "−2.6×",
+   "value": -2.624949267876201,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "effects/varying: rung3b − rung2id/x_noise"
+  },
+  {
+   "text": "−0.76",
+   "value": -0.7552982966105143,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_a/sofa/psnr_gtmean/diff"
+  },
+  {
+   "text": "−2.1×",
+   "value": -2.061936528713186,
+   "source": "results/rung3b/summary/numbers.json",
+   "key": "varying L_a/sofa/psnr_gtmean/x_noise"
+  },
+  {
+   "text": "−3.45",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/Effect"
+  },
+  {
+   "text": "−45.1×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/× noise"
+  },
+  {
+   "text": "hurts",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4/Class"
+  },
+  {
+   "text": "+0.35",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/Effect"
+  },
+  {
+   "text": "3.8×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/× noise"
+  },
+  {
+   "text": "mixed",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4b/Class"
+  },
+  {
+   "text": "+3.81",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Effect"
+  },
+  {
+   "text": "31.7×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/× noise"
+  },
+  {
+   "text": "explained",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Verdict"
+  },
+  {
+   "text": "confirmatory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Class"
+  },
+  {
+   "text": "explained",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H4c/Logged prediction"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.1
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 37
+  },
+  "C6_spelling": "pass",
+  "caption_words": 99
+ },
+ "built": "2026-12-13"
+}

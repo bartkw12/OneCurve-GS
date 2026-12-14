@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XIX</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-hue">
+<p class="tnum">TABLE XIX</p>
+<p class="ttitle">Hue Error on Bike&#x27;s Saturated Pixels</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Model</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LOM (°) ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop (°) ↓</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="3" style="">The main models</td></tr>
+<tr><td style="text-align:left;"><span class="code">official</span></td><td style="text-align:center;">21.5 ± 1.3</td><td style="text-align:center;">16.9 ± 0.8</td></tr>
+<tr><td style="text-align:left;"><span class="code">detach</span></td><td style="text-align:center;">31.8 ± 1.9</td><td style="text-align:center;">12.3 ± 1.0</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2</span></td><td style="text-align:center;">38.5 ± 2.2</td><td style="text-align:center;">35.4 ± 0.7</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2id</span></td><td style="text-align:center;">33.6 ± 0.5</td><td style="text-align:center;">27.0 ± 5.6</td></tr>
+<tr class="grp"><td colspan="3" style="">Variants built on <span class="code">rung2id</span></td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idlum</span> (E5)</td><td style="text-align:center;">9.6 ± 0.8</td><td style="text-align:center;">9.3 ± 0.9</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idmix</span> (E7)</td><td style="text-align:center;">16.9 ± 3.2</td><td style="text-align:center;">15.3 ± 3.3</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3</span> (M6)</td><td style="text-align:center;">23.4 ± 2.0</td><td style="text-align:center;">23.1 ± 2.5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3b</span> (M6b)</td><td style="text-align:center;">35.0 ± 3.2</td><td style="text-align:center;">27.8 ± 5.8</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;"><span class="code">enhfit</span> (E10)</td><td style="text-align:center;border-bottom:1pt solid #000;">8.1 ± 0.2</td><td style="text-align:center;border-bottom:1pt solid #000;">not run<sup>a</sup></td></tr>
+</tbody></table>
+<p class="tnote">Note: Mean ± sd over seeds 0–2 of the hue error on bike&#x27;s test views: the mean circular difference in HSV hue between render and ground truth, over pixels where the ground truth has saturation above 0.3 and value above 0.1 and the render has saturation above 0.05. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged).</p>
+<p class="tnote"><sup>a</sup> E10 was run on LOM only.</p>
+</div>
+</body></html>

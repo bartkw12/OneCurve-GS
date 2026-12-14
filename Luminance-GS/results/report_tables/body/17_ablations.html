@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XVII</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-ablations">
+<p class="tnum">TABLE XVII</p>
+<p class="ttitle">Ablations of the Curve Model on the Rung 2 Base</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Data</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR,<br>no shrub (dB)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="6" style="">no shape prior (E4): <span class="code">rung2noprior</span> − <span class="code">rung2</span>; reading: reported only</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">−6.47 (−130.0×)*</td><td style="text-align:center;">−2.26 (−18.4×)*</td><td style="text-align:center;">−0.1046 (−66.3×)*</td><td style="text-align:center;">+0.0065 (+3.1×)*</td><td style="text-align:center;">−8.48 (−138.7×)*</td></tr>
+<tr class="grp"><td colspan="6" style="">s_k attached to the image loss (E2, H3): <span class="code">rung2att</span> − <span class="code">rung2</span>; reading: no effect</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">+0.08 (+1.5×)</td><td style="text-align:center;">+0.08 (+0.6×)</td><td style="text-align:center;">+0.0007 (+0.7×)</td><td style="text-align:center;">+0.0004 (+0.2×)</td><td style="text-align:center;">+0.09 (+1.4×)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">±1</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.01 (−0.1×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.17 (+1.9×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0004 (+0.1×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0015 (+0.2×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.01 (−0.1×)</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each row: the change minus <span class="code">rung2</span>, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged). Reading: the experiment&#x27;s reading, as fixed before its runs.</p>
+</div>
+</body></html>

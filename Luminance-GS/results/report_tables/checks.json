@@ -5,9 +5,9 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C11_values": {
-  "n": 304,
-  "numbers": 210,
-  "max_abs_diff": 0.0,
+  "n": 959,
+  "numbers": 576,
+  "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
  },
@@ -19,7 +19,208 @@
   "warnings": [],
   "result": "pass"
  },
- "C13_verdicts": "n/a (no built table prints a verdict yet)",
+ "C13_verdicts": {
+  "n": 28,
+  "result": "pass",
+  "checked": [
+   {
+    "table": "scorecard",
+    "id": "H1",
+    "printed": "not supported",
+    "T2": "not supported",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H2",
+    "printed": "supported",
+    "T2": "supported",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H1b",
+    "printed": "supported",
+    "T2": "supported",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H1-over",
+    "printed": "not supported",
+    "T2": "not supported",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H2b(a)",
+    "printed": "confirmed",
+    "T2": "confirmed",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H2b(b)",
+    "printed": "supported",
+    "T2": "supported",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H2 ±2",
+    "printed": "replicates",
+    "T2": "replicates",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "E9 I",
+    "printed": "grows",
+    "T2": "grows",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H3",
+    "printed": "no effect",
+    "T2": "no effect",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "E5",
+    "printed": "fixes at a cost",
+    "T2": "fixes at a cost",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "E5 adopt",
+    "printed": "not adopted",
+    "T2": "not adopted",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H4",
+    "printed": "hurts",
+    "T2": "hurts",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H4b",
+    "printed": "mixed",
+    "T2": "mixed",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "H4c",
+    "printed": "explained",
+    "T2": "explained",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "E8 R1",
+    "printed": "closes",
+    "T2": "closes",
+    "ok": true
+   },
+   {
+    "table": "scorecard",
+    "id": "old H3",
+    "printed": "not supported",
+    "T2": "not supported",
+    "ok": true
+   },
+   {
+    "table": "h1_checks",
+    "id": "H1",
+    "printed": "not supported",
+    "T2": "not supported",
+    "ok": true
+   },
+   {
+    "table": "h1_checks",
+    "id": "H1b",
+    "printed": "supported",
+    "T2": "supported",
+    "ok": true
+   },
+   {
+    "table": "budget50k",
+    "id": "E8 R1",
+    "printed": "closes",
+    "T2": "closes",
+    "ok": true
+   },
+   {
+    "table": "budget50k",
+    "id": "R2-PH",
+    "printed": "11 of 12",
+    "T2": "11 of 12",
+    "ok": true
+   },
+   {
+    "table": "h2_scenes",
+    "id": "H2",
+    "printed": "supported",
+    "T2": "supported",
+    "ok": true
+   },
+   {
+    "table": "ablations",
+    "id": "H3",
+    "printed": "no effect",
+    "T2": "no effect",
+    "ok": true
+   },
+   {
+    "table": "color_variants",
+    "id": "E5",
+    "printed": "fixes at a cost",
+    "T2": "fixes at a cost",
+    "ok": true
+   },
+   {
+    "table": "color_variants",
+    "id": "E7",
+    "printed": "mixed",
+    "T2": "mixed",
+    "ok": true
+   },
+   {
+    "table": "rung3",
+    "id": "H4",
+    "printed": "hurts",
+    "T2": "hurts",
+    "ok": true
+   },
+   {
+    "table": "rung3",
+    "id": "H4b",
+    "printed": "mixed",
+    "T2": "mixed",
+    "ok": true
+   },
+   {
+    "table": "rung3",
+    "id": "H4c",
+    "printed": "explained",
+    "T2": "explained",
+    "ok": true
+   },
+   {
+    "table": "overexp",
+    "id": "H1-over",
+    "printed": "not supported",
+    "T2": "not supported",
+    "ok": true
+   }
+  ]
+ },
  "C16_numbering": "pass",
  "tables": {
   "main": {
@@ -40,6 +241,224 @@
     ],
     "total_pt": 385.4,
     "with_margin_pt": 423.9,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "scorecard": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 11
+   },
+   "C14_width": {
+    "columns_pt": [
+     34.7,
+     112.0,
+     84.0,
+     64.9,
+     55.8,
+     71.5
+    ],
+    "total_pt": 422.8,
+    "with_margin_pt": 465.1,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "h1_checks": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 10
+   },
+   "C14_width": {
+    "columns_pt": [
+     27.8,
+     64.9,
+     64.9,
+     72.9,
+     66.9
+    ],
+    "total_pt": 297.2,
+    "with_margin_pt": 326.9,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "budget50k": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 9
+   },
+   "C14_width": {
+    "columns_pt": [
+     116.0,
+     60.9,
+     60.9,
+     72.9,
+     72.9,
+     35.7
+    ],
+    "total_pt": 419.2,
+    "with_margin_pt": 461.1,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "h2_scenes": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 9
+   },
+   "C14_width": {
+    "columns_pt": [
+     59.6,
+     64.9,
+     64.9,
+     72.0,
+     64.9,
+     58.9
+    ],
+    "total_pt": 385.0,
+    "with_margin_pt": 423.5,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "ablations": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 3
+   },
+   "C14_width": {
+    "columns_pt": [
+     23.8,
+     68.9,
+     64.9,
+     72.9,
+     68.9,
+     62.9
+    ],
+    "total_pt": 362.1,
+    "with_margin_pt": 398.3,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "color_variants": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 7
+   },
+   "C14_width": {
+    "columns_pt": [
+     52.7,
+     64.9,
+     64.9,
+     68.9,
+     72.9,
+     58.9
+    ],
+    "total_pt": 383.0,
+    "with_margin_pt": 421.3,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "hue": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 13
+   },
+   "C14_width": {
+    "columns_pt": [
+     70.2,
+     46.3,
+     46.3
+    ],
+    "total_pt": 162.8,
+    "with_margin_pt": 179.1,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "rung3": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 18
+   },
+   "C14_width": {
+    "columns_pt": [
+     54.6,
+     145.6,
+     64.9,
+     58.9
+    ],
+    "total_pt": 324.0,
+    "with_margin_pt": 356.4,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "overexp": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 6
+   },
+   "C14_width": {
+    "columns_pt": [
+     27.8,
+     68.9,
+     60.9,
+     76.9,
+     66.9
+    ],
+    "total_pt": 301.2,
+    "with_margin_pt": 331.3,
     "limit_pt": 468.0,
     "method": "estimate (no pdflatex on this PC)",
     "result": "pass"

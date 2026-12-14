@@ -53,15 +53,15 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | X | `training` | VI-C | rec | — | not built yet (batch TB) |
 | XI | `index` | VI-G | rec | — | not built yet (batch TB) |
 | XII | `main` | VII-A | core | `body/12_main.tex`, `.html`, `.csv`, `.md` | built |
-| XIII | `scorecard` | VII-A | core | — | not built yet (batch TA) |
-| XIV | `h1_checks` | VII-B | core | — | not built yet (batch TA) |
-| XV | `budget50k` | VII-B | rec | — | not built yet (batch TA) |
-| XVI | `h2_scenes` | VII-C | core | — | not built yet (batch TA) |
-| XVII | `ablations` | VII-D | rec | — | not built yet (batch TA) |
-| XVIII | `color_variants` | VII-E | rec | — | not built yet (batch TA) |
-| XIX | `hue` | VII-E | opt | — | not built yet (batch TA) |
-| XX | `rung3` | VII-F | core | — | not built yet (batch TA) |
-| XXI | `overexp` | VII-G | rec | — | not built yet (batch TA) |
+| XIII | `scorecard` | VII-A | core | `body/13_scorecard.tex`, `.html`, `.csv`, `.md` | built |
+| XIV | `h1_checks` | VII-B | core | `body/14_h1_checks.tex`, `.html`, `.csv`, `.md` | built |
+| XV | `budget50k` | VII-B | rec | `body/15_budget50k.tex`, `.html`, `.csv`, `.md` | built |
+| XVI | `h2_scenes` | VII-C | core | `body/16_h2_scenes.tex`, `.html`, `.csv`, `.md` | built |
+| XVII | `ablations` | VII-D | rec | `body/17_ablations.tex`, `.html`, `.csv`, `.md` | built |
+| XVIII | `color_variants` | VII-E | rec | `body/18_color_variants.tex`, `.html`, `.csv`, `.md` | built |
+| XIX | `hue` | VII-E | opt | `body/19_hue.tex`, `.html`, `.csv`, `.md` | built |
+| XX | `rung3` | VII-F | core | `body/20_rung3.tex`, `.html`, `.csv`, `.md` | built |
+| XXI | `overexp` | VII-G | rec | `body/21_overexp.tex`, `.html`, `.csv`, `.md` | built |
 | XXII | `oracle` | VIII | rec | — | not built yet (batch TD) |
 | XXIII | `enhancers` | X | opt | — | not built yet (batch TD) |
 | XXIV | `e10` | X | rec | — | not built yet (batch TD) |
@@ -225,3 +225,371 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 
 - Pooled over the five scenes, so shrub, which never decides, is included; Appendix B has the version without shrub.
 - Curve parameters count the curve machinery only; the Gaussians' own parameters are not counted (both models have them).
+
+---
+
+#### TABLE XIII: `scorecard` · Section VII-A · core
+
+**Files:** `body/13_scorecard.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Confirmatory Readings and Their Verdicts
+
+**Notes** (below the table):
+
+- Note: The 16 confirmatory readings, each with its rule fixed before its runs. Effect: the first arm minus the second, paired by seed, in dB for PSNR (SSIM unitless, hue error in degrees). ×: in parentheses, the effect divided by its seed noise. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ±1 and ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views are unchanged). Logged prediction: the outcome written in the log before the runs, where one was. The decision rules are in Table VIII; all 42 readings are in Appendix C.
+- <sup>a</sup> Old H3 is judged on the share of `detach`'s bm PSNR gain that the color basis explains in Rung 0.5's 2 × 2, not on a paired effect.
+
+**What the title and notes do:** The title says these are the confirmatory readings only. The note says what an effect and its × mean, where the rules are and where the other readings are.
+
+**What to say about it in the text:**
+
+- **What it shows:** every confirmatory reading with its verdict, the negative ones included: H1 is not supported, H1-over not supported, H4 hurts and old H3 not supported.
+- **What carries the argument:** H2 (supported), H1b (supported) and H4c (explained).
+- **Predictions:** 3 of the 3 confirmatory readings with a logged prediction came out as predicted.
+- **Lead-in:** "Table XIII lists every confirmatory reading and its verdict."
+- **Same numbers elsewhere:** Fig. 22 plots the effects on one scale.
+
+**Numbers used:**
+
+- 42 (= 42): `results/final_tables/T2.csv`, `rows`
+- 16 (= 16): `results/final_tables/T2.csv`, `rows with Class = confirmatory`
+- 3 (= 3): `results/final_tables/T2.csv`, `confirmatory rows with a logged prediction`
+- 3: `results/final_tables/T2.csv`, `confirmatory rows with Matched = yes`
+- not supported: `results/final_tables/T2.csv`, `H1/Verdict`
+- not supported: `results/final_tables/T2.csv`, `H1-over/Verdict`
+- hurts: `results/final_tables/T2.csv`, `H4/Verdict`
+- not supported: `results/final_tables/T2.csv`, `old H3/Verdict`
+- supported: `results/final_tables/T2.csv`, `H2/Verdict`
+- supported: `results/final_tables/T2.csv`, `H1b/Verdict`
+- explained: `results/final_tables/T2.csv`, `H4c/Verdict`
+
+**Sources of the table's values:** `results/final_tables/T2.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- One number per row; several verdicts rest on per-scene rules (H1, H1b, H1-over) or harm signals that the row does not show (Table XIV, Table XXI).
+- Verdicts are copied from the final scorecard and checked against it character by character.
+
+---
+
+#### TABLE XIV: `h1_checks` · Section VII-B · core
+
+**Files:** `body/14_h1_checks.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): H1 and H1b: The Rule's Checks Against the Detached Baseline on LOM
+
+**Notes** (below the table):
+
+- Note: Each cell: the first model minus `detach`, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better.
+- <sup>a</sup> Shrub is shown but never decides; its checks carry no †.
+- <sup>b</sup> The head-start summary records only the rule's three metrics.
+
+**What the title and notes do:** The title names both readings and the baseline. The note states the rule, so each † can be checked by eye, and says which seeds each panel uses, so the post hoc panel is not mistaken for a test.
+
+**What to say about it in the text:**
+
+- **What it shows:** `rung2` meets 11 of 12 checks; bike's bm PSNR fails (−0.15 (−3.8×)* dB), so H1 is not supported. On fresh seeds, `rung2id` meets 12 of 12 (H1b, supported).
+- **Post hoc:** on the original seeds, `rung2id` meets 12 of 12 as well; that panel was not pre-registered and decides nothing.
+- **Lead-in:** "Table XIV shows every check of the H1 rule."
+- **Same numbers elsewhere:** Fig. 14 plots the per-seed values behind panel (a).
+
+**Numbers used:**
+
+- 12 (= 12): `Luminance-GS/examples/report_tables.py`, `DECIDE × the rule's three metrics (M2 plan 6.5)`
+- 11 (= 11): `results/rung2/summary/numbers.json`, `R1_rung2_minus_detach, the rule recomputed`
+- 12 (= 12): `results/h1b/summary/effects.csv`, `h1.n_pass`
+- 12 (= 12): `results/rung2/summary_headstart_seeds012/numbers.json`, `h1_exploratory/n_pass`
+- −0.15 (−3.8×)* (= -0.154786): `results/rung2/summary/numbers.json`, `R1_rung2_minus_detach/bike/psnr_gtmean`
+- not supported: `results/final_tables/T2.csv`, `H1/Verdict`
+- supported: `results/final_tables/T2.csv`, `H1b/Verdict`
+- 11 of 12: `this table's panel headers`, `met_a_t`
+- 12 of 12: `this table's panel headers`, `met_b_t`
+- 12 of 12: `this table's panel headers`, `met_c_t`
+
+**Sources of the table's values:** `results/rung2/summary/numbers.json`, `results/rung2/summary/R1_H1_lom_cells.csv`, `results/h1b/summary/effects.csv`, `results/rung2/summary_headstart_seeds012/numbers.json`
+
+**Limits:**
+
+- Three seeds per arm; each effect's noise is estimated from those three pairs.
+- Bike's failure is small in dB but beyond its very low seed noise.
+
+---
+
+#### TABLE XV: `budget50k` · Section VII-B · rec
+
+**Files:** `body/15_budget50k.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Training Budget: 10k Against 50k Steps (E8)
+
+**Notes** (below the table):
+
+- Note: Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes (buu, chair, sofa, bike) as E8 logged it; runs of 10k and 50k steps from the same seeds. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. Reading: E8's pre-registered reading (R1), the H1 rule's checks met (R2, R2-PH) or reported only (R3); Δ10 is the 10k reference for R1.
+- <sup>a</sup> Post hoc: the `detach` run that diverged (buu, seed 0; loss not finite from step 30,200) is left out, so buu is paired on two seeds.
+
+**What the title and notes do:** The title gives both budgets. The note says the pooling covers four scenes, not five, and what each reading is; the footnote names the run that diverged.
+
+**What to say about it in the text:**
+
+- **What it shows:** `rung2id`'s 10k lead over `rung2` (+0.54 (+6.2×)* dB) closes by 50k (−0.06 (−0.7×)), so E8 R1 reads "closes", as predicted: the gain at 10k is a budget effect.
+- **The longer budget itself:** `rung2` gains +0.44 (+5.9×)* dB from it (R3).
+- **Lead-in:** "Table XV compares the models after the standard and the longer budget."
+
+**Numbers used:**
+
+- 10k (= 10000): `Luminance-GS/examples/rung2_ablation.py`, `STEPS`
+- 50k (= 50000): `results/long50k/bike_rung2id_seed0/cfg.json`, `max_steps`
+- seed 0 (= 0): `results/long50k/summary/numbers.json`, `R2_posthoc/diverged/0/seed`
+- 30,200 (= 30200): `results/long50k/summary/numbers.json`, `R2_posthoc/diverged/0/first_nonfinite_step`
+- two (= 2): `results/long50k/summary/numbers.json`, `R2_posthoc/rung2/short_scenes/buu`
+- −0.06 (−0.7×): `results/long50k/summary/numbers.json`, `effects/rung2id − rung2 @50k (R1)/pooled/psnr_gtmean`
+- +0.54 (+6.2×)*: `results/long50k/summary/numbers.json`, `effects/rung2id − rung2 @10k (Δ10)/pooled/psnr_gtmean`
+- closes: `results/final_tables/T2.csv`, `E8 R1/Verdict`
+- +0.44 (+5.9×)*: `results/long50k/summary/numbers.json`, `effects/rung2: 50k − 10k/pooled/psnr_gtmean`
+
+**Sources of the table's values:** `results/long50k/summary/numbers.json`, `results/final_tables/T3c.csv`
+
+**Limits:**
+
+- Four decision scenes only (shrub left out, as logged), and one longer budget, not a sweep.
+- The R2 rows include the diverged run, which inflates their noise; R2-PH leaves it out.
+
+---
+
+#### TABLE XVI: `h2_scenes` · Section VII-C · core
+
+**Files:** `body/16_h2_scenes.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): H2 per Scene: Rung 2 Against the Detached Baseline Under Varying Exposure
+
+**Notes** (below the table):
+
+- Note: Each effect: `rung2` − `detach`, paired by seed (seeds 0–2), both with the shared dark branch. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1 and ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views are unchanged). H2's confirmatory number at ±1 is the 2 × 2 main effect of the curve model (+2.11 dB, 5.3×), which averages over the dark-branch factor; the plain difference shown here is a different quantity, so its pooled value (+2.09 dB) differs.
+- <sup>a</sup> Pseudo-target leak: the share of each view's applied gain that survives in its pseudo-target, paired by view, mean over seeds; lower is better.
+- <sup>b</sup> The leak was recorded per scene and pooled over all five scenes only.
+
+**What the title and notes do:** The title names the comparison and the condition. The note says why the pooled ±1 value is not H2's confirmatory number, so the two are not read as a discrepancy.
+
+**What to say about it in the text:**
+
+- **What it shows:** pooled, `rung2` gains +2.09 dB bm PSNR over `detach` at ±1 and +4.07 dB at ±2 (H2 supported; at ±2 it replicates). The smallest ±2 gain is bike's (+1.36 dB).
+- **The mechanism:** `rung2`'s pseudo-targets keep 0.012 of the applied gain against 0.512 for `detach` (pooled): the per-view exposure absorbs it.
+- **Lead-in:** "Table XVI breaks H2 down by scene."
+- **Same numbers elsewhere:** Fig. 15 (the ±1 2×2) and Fig. 16 (pooled, by gain range).
+
+**Numbers used:**
+
+- +2.09 (= 2.08775): `results/vexp2/summary/effects.csv`, `±1: rung2 − detach/pooled/psnr_gtmean`
+- +2.11: `results/final_tables/T2.csv`, `H2/Effect`
+- 5.3×: `results/final_tables/T2.csv`, `H2/× noise`
+- replicates: `results/final_tables/T2.csv`, `H2 ±2/Verdict`
+- +4.07 (= 4.07167): `results/vexp2/summary/effects.csv`, `±2: rung2 − detach/pooled/psnr_gtmean`
+- 0.012 (= 0.0121829): `results/rung2/summary/R5a_leak.csv`, `pooled/rung2/pseudo_leak_paired (mean)`
+- 0.512 (= 0.511721): `results/rung2/summary/R5a_leak.csv`, `pooled/detach/pseudo_leak_paired (mean)`
+- supported: `results/final_tables/T2.csv`, `H2/Verdict`
+- +1.36: `results/vexp2/summary/effects.csv`, `±2: rung2 − detach/bike/psnr_gtmean (the smallest scene)`
+
+**Sources of the table's values:** `results/vexp2/summary/effects.csv`, `results/rung2/summary/R3_2x2_cells.csv`, `results/rung2/summary/R5a_leak.csv`, `results/final_tables/T2.csv`
+
+**Limits:**
+
+- Both models use the shared dark branch here; the exposure-aware variants are in Fig. 15.
+- The leak is shown at ±1 only; E9's leak is in its results document.
+
+---
+
+#### TABLE XVII: `ablations` · Section VII-D · rec
+
+**Files:** `body/17_ablations.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Ablations of the Curve Model on the Rung 2 Base
+
+**Notes** (below the table):
+
+- Note: Each row: the change minus `rung2`, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged). Reading: the experiment's reading, as fixed before its runs.
+
+**What the title and notes do:** The title names the base model. The note says what each column pools and where the readings come from.
+
+**What to say about it in the text:**
+
+- **No shape prior** (E4) costs −6.47 dB pooled bm PSNR on LOM (reported only; no reading was set for it).
+- **Attaching s_k** to the image loss (E2, H3) changes little (+0.08 dB on LOM): no effect.
+- **Lead-in:** "Table XVII lists the ablations of the curve model."
+
+**Numbers used:**
+
+- −6.47 (= -6.46929): `results/rung2/summary_noprior/numbers.json`, `effects/rung2noprior − rung2/pooled/psnr_gtmean`
+- +0.08 (= 0.0755433): `results/rung2/summary_h3/numbers.json`, `effects/LOM: rung2att − rung2/pooled/psnr_gtmean`
+- no effect: `results/final_tables/T2.csv`, `H3/Verdict`
+
+**Sources of the table's values:** `results/rung2/summary_noprior/numbers.json`, `results/rung2/summary_h3/numbers.json`, `results/final_tables/T3a.csv`
+
+**Limits:**
+
+- Each ablation changes one thing on the `rung2` base (HE-CDF initialization); the color variants on the `rung2id` base are in Table XVIII.
+
+---
+
+#### TABLE XVIII: `color_variants` · Section VII-E · rec
+
+**Files:** `body/18_color_variants.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Color Handling Variants on the Identity-Initialized Rung 2
+
+**Notes** (below the table):
+
+- Note: Each row: the variant minus `rung2id`, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs.
+- <sup>a</sup> Exploratory: an overexposure check outside E5's reading.
+
+**What the title and notes do:** The title names the base model. The note says what each column pools; the footnote marks the row that is not part of the reading.
+
+**What to say about it in the text:**
+
+- **E5** (F on the luminance only) fixes at a cost: it fixes bike's hue (Table XIX) but costs SSIM (−0.0131 pooled on LOM) and −1.56 dB bm PSNR on overexposure.
+- **E7** (a fixed half blend) is mixed: bm PSNR +0.65 dB on LOM with LPIPS better, but SSIM −0.0034; its bike hue reading is "fixes".
+- **Lead-in:** "Table XVIII compares the two ways of changing how F treats color."
+
+**Numbers used:**
+
+- +0.65: `results/rung2/summary_e7/numbers.json`, `effects/LOM: rung2idmix − rung2id/pooled/psnr_gtmean`
+- −0.0034: `results/rung2/summary_e7/numbers.json`, `effects/LOM: rung2idmix − rung2id/pooled/ssim`
+- −1.56: `results/rung2/summary_e5/numbers.json`, `effects/over_exp: rung2idlum − rung2id (exploratory)/pooled/psnr_gtmean`
+- −0.0131: `results/rung2/summary_e5/numbers.json`, `effects/LOM: rung2idlum − rung2id/pooled/ssim`
+- fixes at a cost: `results/final_tables/T2.csv`, `E5/Verdict`
+- mixed: `results/final_tables/T2.csv`, `E7/Verdict`
+- fixes: `results/final_tables/T2.csv`, `E7 hue/Verdict`
+
+**Sources of the table's values:** `results/rung2/summary_e5/numbers.json`, `results/rung2/summary_e7/numbers.json`, `results/final_tables/T3b.csv`
+
+**Limits:**
+
+- Neither variant was adopted; the default stays per-channel.
+
+---
+
+#### TABLE XIX: `hue` · Section VII-E · opt
+
+**Files:** `body/19_hue.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Hue Error on Bike's Saturated Pixels
+
+**Notes** (below the table):
+
+- Note: Mean ± sd over seeds 0–2 of the hue error on bike's test views: the mean circular difference in HSV hue between render and ground truth, over pixels where the ground truth has saturation above 0.3 and value above 0.1 and the render has saturation above 0.05. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged).
+- <sup>a</sup> E10 was run on LOM only.
+
+**What the title and notes do:** The note defines the metric from the code, including the threshold that makes it unreliable on pale renders.
+
+**What to say about it in the text:**
+
+- **What it shows:** the default per-channel curve keeps bike's hue error (33.6° for `rung2id` on LOM); E5's luminance mode (9.6°, "fixes at a cost"), E7's half blend (16.9°, "fixes") and the Zero-DCE target (8.1°) remove most of it.
+- **Caveat:** `official`'s 21.5° is low because the metric skips nearly gray render pixels, not because its hue is right (`detach`: 31.8°).
+- **Lead-in:** "Table XIX gives bike's hue error for every variant that targets it."
+- **Same numbers elsewhere:** Fig. 17; keep one of the two in the body.
+
+**Numbers used:**
+
+- 0.3 (= 0.3): `Luminance-GS/examples/diagnostics.py`, `HUE_GT_SAT_MIN`
+- 0.1 (= 0.1): `Luminance-GS/examples/diagnostics.py`, `HUE_GT_VAL_MIN`
+- 0.05 (= 0.05): `Luminance-GS/examples/diagnostics.py`, `HUE_PRED_SAT_MIN`
+- 21.5 (= 21.4619): `results/final_tables/numbers.json`, `T4/T4d/official/LOM/mean`
+- 31.8 (= 31.7825): `results/final_tables/numbers.json`, `T4/T4d/detach/LOM/mean`
+- 33.6 (= 33.5812): `results/final_tables/numbers.json`, `T4/T4d/rung2id/LOM/mean`
+- 9.6 (= 9.59926): `results/final_tables/numbers.json`, `T4/T4d/rung2idlum/LOM/mean`
+- 16.9 (= 16.9432): `results/final_tables/numbers.json`, `T4/T4d/rung2idmix/LOM/mean`
+- 8.1 (= 8.13086): `results/final_tables/numbers.json`, `T4/T4d/enhfit/LOM/mean`
+- fixes at a cost: `results/final_tables/T2.csv`, `E5/Verdict`
+- fixes: `results/final_tables/T2.csv`, `E7 hue/Verdict`
+- fixes at a cost: `results/final_tables/T2.csv`, `M6 4.2/Verdict`
+- no fix: `results/final_tables/T2.csv`, `M6b 4.3/Verdict`
+
+**Sources of the table's values:** `results/final_tables/numbers.json`, `results/final_tables/T4d.csv`
+
+**Limits:**
+
+- Bike only, and saturated pixels only.
+- The metric is unreliable on desaturated renders.
+
+---
+
+#### TABLE XX: `rung3` · Section VII-F · core
+
+**Files:** `body/20_rung3.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Rung 3 and Rung 3b: Zone Targets and Curve Freedom
+
+**Notes** (below the table):
+
+- Note: (a) Mean ± sd over seeds 0–2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R′ combine the four arms (I's noise is the four-arm noise). ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged). Verdicts as in Table XIII.
+
+**What the title and notes do:** The title names the two factors. Panel (a) gives the four arms, so each reading in (b) can be traced to two of them.
+
+**What to say about it in the text:**
+
+- **What it shows:** M6's zone curves lose −3.45 dB on LOM and −3.64 dB at ±1 (H4: hurts). With anchored targets, freeing the curves gains +0.35 dB on LOM but −0.00 at ±1 (H4b: mixed).
+- **Why:** the interaction I is +3.81 dB on LOM and +3.64 dB at ±1, with R′ 1.10 and 1.00: M6's loss comes from the brightness allocation of its zone targets (H4c: explained; predicted: explained).
+- **Lead-in:** "Table XX decomposes the Rung 3 result."
+- **Same numbers elsewhere:** Fig. 18 (per scene) and Fig. 19 (the targets' lit/shadow ratio).
+
+**Numbers used:**
+
+- −3.45 (= -3.45406): `results/rung3b/summary/numbers.json`, `effects/LOM: L_z = rung3 − rung2id (M6)/pooled/psnr_gtmean`
+- −3.64 (= -3.63989): `results/rung3b/summary/numbers.json`, `effects/varying: L_z = rung3 − rung2id (M6)/pooled/psnr_gtmean`
+- −0.36 (= -0.357219): `results/rung3b/summary/numbers.json`, `effects/LOM: A = rung3bt − rung2id/pooled/psnr_gtmean`
+- −0.28 (= -0.284365): `results/rung3b/summary/numbers.json`, `effects/varying: A = rung3bt − rung2id/pooled/psnr_gtmean`
+- +0.35 (= 0.353625): `results/rung3b/summary/numbers.json`, `effects/LOM: L_a = rung3b − rung3bt (H4b)/pooled/psnr_gtmean`
+- −0.00 (= -0.00219486): `results/rung3b/summary/numbers.json`, `effects/varying: L_a = rung3b − rung3bt (H4b)/pooled/psnr_gtmean`
+- −0.00 (= -0.0035933): `results/rung3b/summary/numbers.json`, `effects/LOM: rung3b − rung2id/pooled/psnr_gtmean`
+- −0.29 (= -0.286559): `results/rung3b/summary/numbers.json`, `effects/varying: rung3b − rung2id/pooled/psnr_gtmean`
+- 1.10 (= 1.10238): `results/rung3b/summary/numbers.json`, `ratios/LOM/pooled/R_prime`
+- 1.00 (= 0.999397): `results/rung3b/summary/numbers.json`, `ratios/varying/pooled/R_prime`
+- +3.81: `results/rung3b/summary/numbers.json`, `interaction/LOM/pooled/psnr_gtmean`
+- +3.64: `results/rung3b/summary/numbers.json`, `interaction/varying/pooled/psnr_gtmean`
+- hurts: `results/final_tables/T2.csv`, `H4/Verdict`
+- none logged: `results/final_tables/T2.csv`, `H4/Logged prediction`
+- mixed: `results/final_tables/T2.csv`, `H4b/Verdict`
+- none logged: `results/final_tables/T2.csv`, `H4b/Logged prediction`
+- explained: `results/final_tables/T2.csv`, `H4c/Verdict`
+- explained: `results/final_tables/T2.csv`, `H4c/Logged prediction`
+
+**Sources of the table's values:** `results/rung3b/summary/numbers.json`, `results/rung3b/summary/cells.csv`, `results/rung3/summary/numbers.json`, `results/final_tables/T3b.csv`
+
+**Limits:**
+
+- Pooled over the five scenes; the per-scene values are in Fig. 18.
+- `rung2id` doubles as the tied arm with M6's targets (the same gradients), as logged for M6b.
+
+---
+
+#### TABLE XXI: `overexp` · Section VII-G · rec
+
+**Files:** `body/21_overexp.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Overexposure (E6): The H1 Checks on LOM's Overexposed Photos
+
+**Notes** (below the table):
+
+- Note: Each cell: `rung2` − `detach`, paired by seed (seeds 0–2), on LOM's overexposed photos (the same views and ground truth). The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. For reference, `detach` − `official`, pooled bm PSNR: −0.94 (−9.7×)*.
+- <sup>a</sup> Shrub is shown but never decides; its checks carry no †.
+
+**What the title and notes do:** The title says the low-light rule is applied to the overexposed photos; the note gives the baseline's own loss there.
+
+**What to say about it in the text:**
+
+- **What it shows:** `rung2` meets 3 of 12 checks against `detach` on overexposure (H1-over: not supported); pooled bm PSNR −1.26 dB.
+- **The baseline too:** `detach` already trails the official code by −0.94 dB pooled (−9.7×), so detaching the curve costs on overexposure; reported as a limitation.
+- **Lead-in:** "Table XXI applies the H1 rule to overexposed photos."
+
+**Numbers used:**
+
+- 3 of 12 (= 3): `results/overexp/summary/effects.csv`, `the rule recomputed; = h1.n_pass`
+- −0.94 (−9.7×)* (= -0.942664): `results/overexp/summary/effects.csv`, `detach − official/pooled/psnr_gtmean`
+- −9.7×: `results/overexp/summary/effects.csv`, `detach − official/pooled/psnr_gtmean x_noise`
+- −0.94 (= -0.942664): `results/overexp/summary/effects.csv`, `detach − official/pooled/psnr_gtmean`
+- −1.26 (= -1.26356): `results/overexp/summary/effects.csv`, `rung2 − detach/pooled/psnr_gtmean`
+- not supported: `results/final_tables/T2.csv`, `H1-over/Verdict`
+
+**Sources of the table's values:** `results/overexp/summary/effects.csv`, `results/overexp/summary/numbers.json`, `results/final_tables/T2.csv`
+
+**Limits:**
+
+- The H1 rule is applied unchanged; it was set for low light.

@@ -50,4 +50,234 @@ p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
 <p class="tnote"><sup>b</sup> Minutes per 10k-step run on one GPU (measured; the two runs interrupted by the PC sleeping are left out).</p>
 <p class="tnote"><sup>c</sup> The official code was not run at ±2 stops (E9 ran <span class="code">detach</span>, <span class="code">rung2</span> and <span class="code">rung2id</span>).</p>
 </div>
+<div class="tbl" id="tab-scorecard">
+<p class="tnum">TABLE XIII</p>
+<p class="ttitle">Confirmatory Readings and Their Verdicts</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">ID</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:100pt;">Comparison</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:72pt;">Metric</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Effect<br>(× noise)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Verdict</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Logged<br>prediction</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">H1</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span>, LOM</td><td style="text-align:left;vertical-align:top;">bm PSNR, bike (the check that fails)</td><td style="text-align:right;">−0.15 (−3.8×)</td><td style="text-align:left;">not supported</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H2</td><td style="text-align:left;vertical-align:top;">curve-model main effect, ±1 (2×2)</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+2.11 (+5.3×)</td><td style="text-align:left;">supported</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H1b</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">detach</span>, LOM, seeds 3–5</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+0.37 (+3.7×)</td><td style="text-align:left;">supported</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H1-over</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span>, over_exp</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">−1.26 (−17.6×)</td><td style="text-align:left;">not supported</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H2b(a)</td><td style="text-align:left;vertical-align:top;">init main effect, ±1 (2×2)</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+0.61 (+5.1×)</td><td style="text-align:left;">confirmed</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H2b(b)</td><td style="text-align:left;vertical-align:top;">curve-model main effect with <span class="code">rung2id</span>, ±1 (2×2)</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+2.72 (+6.8×)</td><td style="text-align:left;">supported</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H2 ±2</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span>, ±2</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+4.07 (+10.1×)</td><td style="text-align:left;">replicates</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">E9 I</td><td style="text-align:left;vertical-align:top;">(<span class="code">rung2</span> − <span class="code">detach</span>)@±2 − (<span class="code">rung2</span> − <span class="code">detach</span>)@±1</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled (four-arm noise)</td><td style="text-align:right;">+1.98 (+3.0×)</td><td style="text-align:left;">grows</td><td style="text-align:left;">grows (matched)</td></tr>
+<tr><td style="text-align:left;">H3</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2att</span> − <span class="code">rung2</span>, LOM</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+0.08 (+1.5×)</td><td style="text-align:left;">no effect</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">E5</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2idlum</span> − <span class="code">rung2id</span></td><td style="text-align:left;vertical-align:top;">hue error (°), bike, ±1</td><td style="text-align:right;">−17.67 (−4.4×)</td><td style="text-align:left;">fixes at a cost</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">E5 adopt</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2idlum</span> − <span class="code">rung2id</span>, LOM</td><td style="text-align:left;vertical-align:top;">SSIM, pooled</td><td style="text-align:right;">−0.0131 (−6.7×)</td><td style="text-align:left;">not adopted</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H4</td><td style="text-align:left;vertical-align:top;"><span class="code">rung3</span> − <span class="code">rung2id</span>, LOM</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">−3.45 (−45.1×)</td><td style="text-align:left;">hurts</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H4b</td><td style="text-align:left;vertical-align:top;"><span class="code">rung3b</span> − <span class="code">rung3bt</span>, LOM</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled</td><td style="text-align:right;">+0.35 (+3.8×)</td><td style="text-align:left;">mixed</td><td style="text-align:left;">—</td></tr>
+<tr><td style="text-align:left;">H4c</td><td style="text-align:left;vertical-align:top;">interaction (<span class="code">rung3b</span> − <span class="code">rung3bt</span>) − (<span class="code">rung3</span> − <span class="code">rung2id</span>), LOM</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled (four-arm noise)</td><td style="text-align:right;">+3.81 (+31.7×)</td><td style="text-align:left;">explained</td><td style="text-align:left;">explained (matched)</td></tr>
+<tr><td style="text-align:left;">E8 R1</td><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">rung2</span> at 50k (Δ50)</td><td style="text-align:left;vertical-align:top;">bm PSNR, pooled (four decision scenes)</td><td style="text-align:right;">−0.064 (−0.7×)</td><td style="text-align:left;">closes</td><td style="text-align:left;">closes (matched)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">old H3</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">Rung 0.5 2×2 (basis × curve detach), LOM</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">share of the bm detach gain, pooled</td><td style="text-align:right;border-bottom:1pt solid #000;">—<sup>a</sup></td><td style="text-align:left;border-bottom:1pt solid #000;">not supported</td><td style="text-align:left;border-bottom:1pt solid #000;">—</td></tr>
+</tbody></table>
+<p class="tnote">Note: The 16 confirmatory readings, each with its rule fixed before its runs. Effect: the first arm minus the second, paired by seed, in dB for PSNR (SSIM unitless, hue error in degrees). ×: in parentheses, the effect divided by its seed noise. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ±1 and ±2: LOM&#x27;s training views with gains of up to ±1 and ±2 stops (the test views are unchanged). Logged prediction: the outcome written in the log before the runs, where one was. The decision rules are in [[tab:hypotheses]]; all 42 readings are in Appendix C.</p>
+<p class="tnote"><sup>a</sup> Old H3 is judged on the share of <span class="code">detach</span>&#x27;s bm PSNR gain that the color basis explains in Rung 0.5&#x27;s 2 × 2, not on a paired effect.</p>
+</div>
+<div class="tbl" id="tab-h1_checks">
+<p class="tnum">TABLE XIV</p>
+<p class="ttitle">H1 and H1b: The Rule&#x27;s Checks Against the Detached Baseline on LOM</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="5" style="">(a) H1: <span class="code">rung2</span> − <span class="code">detach</span>, seeds 0–2 (11 of 12 checks met; not supported)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">−0.12 (−0.5×)</td><td style="text-align:center;">−1.54 (−3.8×)*</td><td style="text-align:center;">−0.0071 (−2.0×)</td><td style="text-align:center;">−0.0202 (−2.3×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+0.40 (+2.0×)</td><td style="text-align:center;">+1.07 (+4.5×)*</td><td style="text-align:center;">+0.0065 (+7.7×)*</td><td style="text-align:center;">−0.0164 (−7.6×)*</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">−0.39 (−1.1×)</td><td style="text-align:center;">−0.34 (−1.0×)</td><td style="text-align:center;">−0.0002 (−0.1×)</td><td style="text-align:center;">−0.0090 (−1.3×)</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">−0.15 (−3.8×)*†</td><td style="text-align:center;">+0.33 (+4.2×)*</td><td style="text-align:center;">−0.0004 (−0.1×)</td><td style="text-align:center;">+0.0076 (+1.4×)</td></tr>
+<tr><td style="text-align:left;">shrub<sup>a</sup></td><td style="text-align:center;">+0.16 (+0.5×)</td><td style="text-align:center;">+0.15 (+0.3×)</td><td style="text-align:center;">−0.0076 (−2.4×)*</td><td style="text-align:center;">+0.0498 (+1.3×)</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:center;">−0.02 (−0.3×)</td><td style="text-align:center;">−0.07 (−0.5×)</td><td style="text-align:center;">−0.0018 (−1.2×)</td><td style="text-align:center;">+0.0023 (+0.3×)</td></tr>
+<tr class="grp"><td colspan="5" style="">(b) H1b: <span class="code">rung2id</span> − <span class="code">detach</span>, seeds 3–5 (12 of 12 checks met; supported)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">+0.62 (+4.7×)*</td><td style="text-align:center;">−0.96 (−19.2×)*</td><td style="text-align:center;">+0.0046 (+6.7×)*</td><td style="text-align:center;">−0.0380 (−14.6×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+0.48 (+1.8×)</td><td style="text-align:center;">+1.12 (+3.7×)*</td><td style="text-align:center;">+0.0154 (+7.9×)*</td><td style="text-align:center;">−0.0221 (−6.9×)*</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">+0.68 (+1.7×)</td><td style="text-align:center;">+0.31 (+1.0×)</td><td style="text-align:center;">+0.0076 (+1.4×)</td><td style="text-align:center;">−0.0144 (−1.2×)</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">+0.14 (+2.6×)*</td><td style="text-align:center;">+0.22 (+2.3×)*</td><td style="text-align:center;">+0.0270 (+5.3×)*</td><td style="text-align:center;">+0.0062 (+0.9×)</td></tr>
+<tr><td style="text-align:left;">shrub<sup>a</sup></td><td style="text-align:center;">−0.07 (−0.2×)</td><td style="text-align:center;">−0.09 (−0.1×)</td><td style="text-align:center;">−0.0043 (−0.9×)</td><td style="text-align:center;">+0.0261 (+0.7×)</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:center;">+0.37 (+3.7×)*</td><td style="text-align:center;">+0.12 (+0.9×)</td><td style="text-align:center;">+0.0101 (+8.6×)*</td><td style="text-align:center;">−0.0084 (−1.1×)</td></tr>
+<tr class="grp"><td colspan="5" style="">(c) Post hoc: <span class="code">rung2id</span> − <span class="code">detach</span>, seeds 0–2 (12 of 12 checks met)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">+0.52 (+2.3×)*</td><td style="text-align:center;">—<sup>b</sup></td><td style="text-align:center;">+0.0058 (+1.6×)</td><td style="text-align:center;">−0.0451 (−6.4×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+0.41 (+2.4×)*</td><td style="text-align:center;">—<sup>b</sup></td><td style="text-align:center;">+0.0165 (+16.3×)*</td><td style="text-align:center;">−0.0264 (−16.6×)*</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">+0.87 (+2.2×)*</td><td style="text-align:center;">—<sup>b</sup></td><td style="text-align:center;">+0.0087 (+2.2×)*</td><td style="text-align:center;">−0.0274 (−4.8×)*</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">bike</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.10 (+3.1×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">—<sup>b</sup></td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0244 (+8.0×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0111 (+1.7×)</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each cell: the first model minus <span class="code">detach</span>, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), pooled over the scene&#x27;s test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better.</p>
+<p class="tnote"><sup>a</sup> Shrub is shown but never decides; its checks carry no †.</p>
+<p class="tnote"><sup>b</sup> The head-start summary records only the rule&#x27;s three metrics.</p>
+</div>
+<div class="tbl" id="tab-budget50k">
+<p class="tnum">TABLE XV</p>
+<p class="ttitle">Training Budget: 10k Against 50k Steps (E8)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:110pt;">Comparison</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Reading</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">rung2</span> at 50k (R1, Δ50)</td><td style="text-align:center;">−0.06 (−0.7×)</td><td style="text-align:center;">−0.03 (−0.6×)</td><td style="text-align:center;">+0.0024 (+1.0×)</td><td style="text-align:center;">+0.0028 (+1.2×)</td><td style="text-align:left;">closes</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">rung2</span> at 10k (Δ10)</td><td style="text-align:center;">+0.54 (+6.2×)*</td><td style="text-align:center;">+0.28 (+1.5×)</td><td style="text-align:center;">+0.0142 (+15.4×)*</td><td style="text-align:center;">−0.0124 (−5.1×)*</td><td style="text-align:left;">reference</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span> at 50k (R2)</td><td style="text-align:center;">+1.93 (+0.9×)</td><td style="text-align:center;">+2.12 (+1.5×)</td><td style="text-align:center;">+0.0820 (+0.9×)</td><td style="text-align:center;">−0.0851 (−1.1×)</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">detach</span> at 50k (R2)</td><td style="text-align:center;">+1.87 (+0.9×)</td><td style="text-align:center;">+2.09 (+1.5×)</td><td style="text-align:center;">+0.0843 (+0.9×)</td><td style="text-align:center;">−0.0823 (−1.0×)</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span> − <span class="code">detach</span> at 50k, diverged run left out (R2-PH, post hoc)<sup>a</sup></td><td style="text-align:center;">+0.29 (+1.6×)</td><td style="text-align:center;">+0.95 (+7.0×)*</td><td style="text-align:center;">+0.0084 (+3.4×)*</td><td style="text-align:center;">−0.0205 (−8.0×)*</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span> − <span class="code">detach</span> at 50k, diverged run left out (R2-PH, post hoc)<sup>a</sup></td><td style="text-align:center;">+0.20 (+0.9×)</td><td style="text-align:center;">+0.93 (+7.8×)*</td><td style="text-align:center;">+0.0128 (+5.3×)*</td><td style="text-align:center;">−0.0178 (−18.1×)*</td><td style="text-align:left;">11 of 12</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2</span>: 50k − 10k (R3)</td><td style="text-align:center;">+0.44 (+5.9×)*</td><td style="text-align:center;">+0.46 (+2.9×)*</td><td style="text-align:center;">−0.0088 (−7.8×)*</td><td style="text-align:center;">−0.0214 (−7.3×)*</td><td style="text-align:left;">reported</td></tr>
+<tr><td style="text-align:left;vertical-align:top;"><span class="code">rung2id</span>: 50k − 10k (R3)</td><td style="text-align:center;">−0.16 (−1.6×)</td><td style="text-align:center;">+0.16 (+1.4×)</td><td style="text-align:center;">−0.0206 (−9.6×)*</td><td style="text-align:center;">−0.0061 (−3.3×)*</td><td style="text-align:left;">reported</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;"><span class="code">detach</span>: 50k − 10k (R3)</td><td style="text-align:center;border-bottom:1pt solid #000;">−1.55 (−0.8×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−1.77 (−1.2×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.0911 (−1.0×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0542 (+0.7×)</td><td style="text-align:left;border-bottom:1pt solid #000;">reported</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes (buu, chair, sofa, bike) as E8 logged it; runs of 10k and 50k steps from the same seeds. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. Reading: E8&#x27;s pre-registered reading (R1), the H1 rule&#x27;s checks met (R2, R2-PH) or reported only (R3); Δ10 is the 10k reference for R1.</p>
+<p class="tnote"><sup>a</sup> Post hoc: the <span class="code">detach</span> run that diverged (buu, seed 0; loss not finite from step 30,200) is left out, so buu is paired on two seeds.</p>
+</div>
+<div class="tbl" id="tab-h2_scenes">
+<p class="tnum">TABLE XVI</p>
+<p class="ttitle">H2 per Scene: Rung 2 Against the Detached Baseline Under Varying Exposure</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop:<br>bm PSNR (dB)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop:<br>PSNR (dB)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop: leak,<br>`rung2` / `detach`<sup>a</sup></th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±2 stops:<br>bm PSNR (dB)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±2 stops:<br>PSNR (dB)</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">+1.27 (+1.2×)</td><td style="text-align:center;">−3.19 (−4.6×)*</td><td style="text-align:center;">0.001 / 0.653</td><td style="text-align:center;">+4.60 (+9.7×)*</td><td style="text-align:center;">+1.67 (+5.3×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+3.74 (+6.0×)*</td><td style="text-align:center;">+4.54 (+4.6×)*</td><td style="text-align:center;">0.008 / 0.496</td><td style="text-align:center;">+5.27 (+10.7×)*</td><td style="text-align:center;">+3.52 (+7.0×)*</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">+2.94 (+3.7×)*</td><td style="text-align:center;">+1.36 (+0.7×)</td><td style="text-align:center;">−0.003 / 0.547</td><td style="text-align:center;">+7.29 (+4.9×)*</td><td style="text-align:center;">+9.51 (+21.7×)*</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">+0.81 (+3.2×)*</td><td style="text-align:center;">+1.93 (+2.3×)*</td><td style="text-align:center;">0.029 / 0.506</td><td style="text-align:center;">+1.36 (+2.1×)*</td><td style="text-align:center;">−0.93 (−1.0×)</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:center;">+1.68 (+60.6×)*</td><td style="text-align:center;">+2.24 (+16.3×)*</td><td style="text-align:center;">0.026 / 0.357</td><td style="text-align:center;">+1.84 (+15.5×)*</td><td style="text-align:center;">+0.22 (+0.6×)</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:center;">+2.09 (+4.0×)*</td><td style="text-align:center;">+1.38 (+1.7×)</td><td style="text-align:center;">0.012 / 0.512</td><td style="text-align:center;">+4.07 (+10.1×)*</td><td style="text-align:center;">+2.80 (+16.0×)*</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">pooled, no shrub</td><td style="text-align:center;border-bottom:1pt solid #000;">+2.19 (+3.4×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+1.16 (+1.2×)</td><td style="text-align:center;border-bottom:1pt solid #000;">—<sup>b</sup></td><td style="text-align:center;border-bottom:1pt solid #000;">+4.63 (+9.1×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+3.45 (+14.8×)*</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each effect: <span class="code">rung2</span> − <span class="code">detach</span>, paired by seed (seeds 0–2), both with the shared dark branch. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1 and ±2: LOM&#x27;s training views with gains of up to ±1 and ±2 stops (the test views are unchanged). H2&#x27;s confirmatory number at ±1 is the 2 × 2 main effect of the curve model (+2.11 dB, 5.3×), which averages over the dark-branch factor; the plain difference shown here is a different quantity, so its pooled value (+2.09 dB) differs.</p>
+<p class="tnote"><sup>a</sup> Pseudo-target leak: the share of each view&#x27;s applied gain that survives in its pseudo-target, paired by view, mean over seeds; lower is better.</p>
+<p class="tnote"><sup>b</sup> The leak was recorded per scene and pooled over all five scenes only.</p>
+</div>
+<div class="tbl" id="tab-ablations">
+<p class="tnum">TABLE XVII</p>
+<p class="ttitle">Ablations of the Curve Model on the Rung 2 Base</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Data</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR,<br>no shrub (dB)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="6" style="">no shape prior (E4): <span class="code">rung2noprior</span> − <span class="code">rung2</span>; reading: reported only</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">−6.47 (−130.0×)*</td><td style="text-align:center;">−2.26 (−18.4×)*</td><td style="text-align:center;">−0.1046 (−66.3×)*</td><td style="text-align:center;">+0.0065 (+3.1×)*</td><td style="text-align:center;">−8.48 (−138.7×)*</td></tr>
+<tr class="grp"><td colspan="6" style="">s_k attached to the image loss (E2, H3): <span class="code">rung2att</span> − <span class="code">rung2</span>; reading: no effect</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">+0.08 (+1.5×)</td><td style="text-align:center;">+0.08 (+0.6×)</td><td style="text-align:center;">+0.0007 (+0.7×)</td><td style="text-align:center;">+0.0004 (+0.2×)</td><td style="text-align:center;">+0.09 (+1.4×)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">±1</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.01 (−0.1×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.17 (+1.9×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0004 (+0.1×)</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0015 (+0.2×)</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.01 (−0.1×)</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each row: the change minus <span class="code">rung2</span>, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged). Reading: the experiment&#x27;s reading, as fixed before its runs.</p>
+</div>
+<div class="tbl" id="tab-color_variants">
+<p class="tnum">TABLE XVIII</p>
+<p class="ttitle">Color Handling Variants on the Identity-Initialized Rung 2</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Data</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR,<br>no shrub (dB)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="6" style="">F on luminance (E5): <span class="code">rung2idlum</span> − <span class="code">rung2id</span>; reading: fixes at a cost</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">+0.12 (+0.7×)</td><td style="text-align:center;">−0.74 (−4.8×)*</td><td style="text-align:center;">−0.0131 (−6.7×)*</td><td style="text-align:center;">+0.0006 (+0.2×)</td><td style="text-align:center;">+0.08 (+0.4×)</td></tr>
+<tr><td style="text-align:left;">±1</td><td style="text-align:center;">−0.03 (−0.3×)</td><td style="text-align:center;">−0.83 (−7.2×)*</td><td style="text-align:center;">−0.0135 (−9.8×)*</td><td style="text-align:center;">−0.0046 (−2.2×)*</td><td style="text-align:center;">−0.12 (−0.9×)</td></tr>
+<tr><td style="text-align:left;">overexposure<sup>a</sup></td><td style="text-align:center;">−1.56 (−19.2×)*</td><td style="text-align:center;">−0.95 (−10.9×)*</td><td style="text-align:center;">−0.0107 (−5.7×)*</td><td style="text-align:center;">+0.0710 (+25.5×)*</td><td style="text-align:center;">−1.34 (−13.0×)*</td></tr>
+<tr class="grp"><td colspan="6" style="">½ RGB + ½ luminance (E7): <span class="code">rung2idmix</span> − <span class="code">rung2id</span>; reading: mixed</td></tr>
+<tr><td style="text-align:left;">LOM</td><td style="text-align:center;">+0.65 (+7.9×)*</td><td style="text-align:center;">−0.19 (−1.5×)</td><td style="text-align:center;">−0.0034 (−3.5×)*</td><td style="text-align:center;">−0.0113 (−4.3×)*</td><td style="text-align:center;">+0.68 (+6.6×)*</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">±1</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.52 (+2.2×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.18 (−2.3×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.0040 (−3.8×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.0109 (−5.0×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.51 (+1.8×)</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each row: the variant minus <span class="code">rung2id</span>, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged). Overexposure: LOM&#x27;s overexposed photos. Reading: the experiment&#x27;s reading, as fixed before its runs.</p>
+<p class="tnote"><sup>a</sup> Exploratory: an overexposure check outside E5&#x27;s reading.</p>
+</div>
+<div class="tbl" id="tab-hue">
+<p class="tnum">TABLE XIX</p>
+<p class="ttitle">Hue Error on Bike&#x27;s Saturated Pixels</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Model</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LOM (°) ↓</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop (°) ↓</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="3" style="">The main models</td></tr>
+<tr><td style="text-align:left;"><span class="code">official</span></td><td style="text-align:center;">21.5 ± 1.3</td><td style="text-align:center;">16.9 ± 0.8</td></tr>
+<tr><td style="text-align:left;"><span class="code">detach</span></td><td style="text-align:center;">31.8 ± 1.9</td><td style="text-align:center;">12.3 ± 1.0</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2</span></td><td style="text-align:center;">38.5 ± 2.2</td><td style="text-align:center;">35.4 ± 0.7</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2id</span></td><td style="text-align:center;">33.6 ± 0.5</td><td style="text-align:center;">27.0 ± 5.6</td></tr>
+<tr class="grp"><td colspan="3" style="">Variants built on <span class="code">rung2id</span></td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idlum</span> (E5)</td><td style="text-align:center;">9.6 ± 0.8</td><td style="text-align:center;">9.3 ± 0.9</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2idmix</span> (E7)</td><td style="text-align:center;">16.9 ± 3.2</td><td style="text-align:center;">15.3 ± 3.3</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3</span> (M6)</td><td style="text-align:center;">23.4 ± 2.0</td><td style="text-align:center;">23.1 ± 2.5</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3b</span> (M6b)</td><td style="text-align:center;">35.0 ± 3.2</td><td style="text-align:center;">27.8 ± 5.8</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;"><span class="code">enhfit</span> (E10)</td><td style="text-align:center;border-bottom:1pt solid #000;">8.1 ± 0.2</td><td style="text-align:center;border-bottom:1pt solid #000;">not run<sup>a</sup></td></tr>
+</tbody></table>
+<p class="tnote">Note: Mean ± sd over seeds 0–2 of the hue error on bike&#x27;s test views: the mean circular difference in HSV hue between render and ground truth, over pixels where the ground truth has saturation above 0.3 and value above 0.1 and the render has saturation above 0.05. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged).</p>
+<p class="tnote"><sup>a</sup> E10 was run on LOM only.</p>
+</div>
+<div class="tbl" id="tab-rung3">
+<p class="tnum">TABLE XX</p>
+<p class="ttitle">Rung 3 and Rung 3b: Zone Targets and Curve Freedom</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Arm or<br>reading</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Definition</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LOM</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="4" style="">(a) The four arms: pooled bm PSNR (dB), mean ± sd</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung2id</span></td><td style="text-align:left;">M6&#x27;s zone targets, curves tied (one curve)</td><td style="text-align:center;">23.67 ± 0.07</td><td style="text-align:center;">23.71 ± 0.14</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3</span></td><td style="text-align:left;">M6&#x27;s zone targets, curves free</td><td style="text-align:center;">20.21 ± 0.08</td><td style="text-align:center;">20.07 ± 0.09</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3bt</span></td><td style="text-align:left;">anchored targets, curves tied</td><td style="text-align:center;">23.31 ± 0.13</td><td style="text-align:center;">23.43 ± 0.05</td></tr>
+<tr><td style="text-align:left;"><span class="code">rung3b</span></td><td style="text-align:left;">anchored targets, curves free</td><td style="text-align:center;">23.66 ± 0.01</td><td style="text-align:center;">23.43 ± 0.07</td></tr>
+<tr class="grp"><td colspan="4" style="">(b) The readings: pooled bm PSNR effect (dB) and its size in seed noise</td></tr>
+<tr><td style="text-align:left;">H4: hurts</td><td style="text-align:left;">L_z = <span class="code">rung3</span> − <span class="code">rung2id</span></td><td style="text-align:center;">−3.45 (−45.1×)*</td><td style="text-align:center;">−3.64 (−31.2×)*</td></tr>
+<tr><td style="text-align:left;">A</td><td style="text-align:left;">A = <span class="code">rung3bt</span> − <span class="code">rung2id</span></td><td style="text-align:center;">−0.36 (−3.4×)*</td><td style="text-align:center;">−0.28 (−2.7×)*</td></tr>
+<tr><td style="text-align:left;">H4b: mixed</td><td style="text-align:left;">L_a = <span class="code">rung3b</span> − <span class="code">rung3bt</span></td><td style="text-align:center;">+0.35 (+3.8×)*</td><td style="text-align:center;">−0.00 (−0.0×)</td></tr>
+<tr><td style="text-align:left;">—</td><td style="text-align:left;"><span class="code">rung3b</span> − <span class="code">rung2id</span></td><td style="text-align:center;">−0.00 (−0.1×)</td><td style="text-align:center;">−0.29 (−2.6×)*</td></tr>
+<tr><td style="text-align:left;">H4c: explained</td><td style="text-align:left;">I = L_a − L_z (four-arm noise)</td><td style="text-align:center;">+3.81 (+31.7×)*</td><td style="text-align:center;">+3.64 (+27.8×)*</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">H4c</td><td style="text-align:left;border-bottom:1pt solid #000;">R′ = 1 − L_a/L_z</td><td style="text-align:center;border-bottom:1pt solid #000;">1.10</td><td style="text-align:center;border-bottom:1pt solid #000;">1.00</td></tr>
+</tbody></table>
+<p class="tnote">Note: (a) Mean ± sd over seeds 0–2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R′ combine the four arms (I&#x27;s noise is the four-arm noise). ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1: LOM&#x27;s training views with gains of up to ±1 stop (the test views are unchanged). Verdicts as in [[tab:scorecard]].</p>
+</div>
+<div class="tbl" id="tab-overexp">
+<p class="tnum">TABLE XXI</p>
+<p class="ttitle">Overexposure (E6): The H1 Checks on LOM&#x27;s Overexposed Photos</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">bm PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">PSNR<br>(dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">LPIPS ↓</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="5" style=""><span class="code">rung2</span> − <span class="code">detach</span> on LOM&#x27;s overexposure set (3 of 12 checks met; not supported)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">−5.35 (−28.1×)*†</td><td style="text-align:center;">+1.68 (+8.7×)*</td><td style="text-align:center;">−0.0584 (−30.3×)*†</td><td style="text-align:center;">+0.0218 (+8.3×)*†</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">−0.40 (−3.1×)*†</td><td style="text-align:center;">−0.54 (−4.4×)*</td><td style="text-align:center;">−0.0044 (−4.4×)*†</td><td style="text-align:center;">+0.0075 (+5.4×)*†</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">−0.35 (−3.3×)*†</td><td style="text-align:center;">−0.49 (−4.7×)*</td><td style="text-align:center;">−0.0134 (−9.4×)*†</td><td style="text-align:center;">+0.0106 (+3.9×)*†</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">−0.14 (−0.9×)</td><td style="text-align:center;">−0.10 (−0.7×)</td><td style="text-align:center;">−0.0011 (−0.4×)</td><td style="text-align:center;">+0.0050 (+0.7×)</td></tr>
+<tr><td style="text-align:left;">shrub<sup>a</sup></td><td style="text-align:center;">−0.08 (−1.1×)</td><td style="text-align:center;">−0.06 (−0.8×)</td><td style="text-align:center;">−0.0007 (−0.4×)</td><td style="text-align:center;">+0.0010 (+1.2×)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">pooled</td><td style="text-align:center;border-bottom:1pt solid #000;">−1.26 (−17.6×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.09 (+5.5×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">−0.0156 (−34.6×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+0.0092 (+6.1×)*</td></tr>
+</tbody></table>
+<p class="tnote">Note: Each cell: <span class="code">rung2</span> − <span class="code">detach</span>, paired by seed (seeds 0–2), on LOM&#x27;s overexposed photos (the same views and ground truth). The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. For reference, <span class="code">detach</span> − <span class="code">official</span>, pooled bm PSNR: −0.94 (−9.7×)*.</p>
+<p class="tnote"><sup>a</sup> Shrub is shown but never decides; its checks carry no †.</p>
+</div>
 </body></html>

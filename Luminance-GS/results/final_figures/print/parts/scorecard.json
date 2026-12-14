@@ -1,0 +1,150 @@
+{
+ "key": "scorecard",
+ "number": 22,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/22_scorecard.pdf",
+  "body/22_scorecard.png"
+ ],
+ "words": {
+  "caption": "Every reading with a seed-noise test. For 27 of the 42 readings, the effect divided by its seed noise (symmetric log scale; sign: first arm minus second), grouped by class. Gray band: within ±2× noise; filled dots lie beyond it. At the right, each verdict and, where a prediction was logged, whether it came true. H1's dot is bike's check; E10 R0 and R2 read \"hurts\" from per-scene harm signals while their pooled dots lie in the band; for hue error, negative is better.",
+  "does": "It says what the x axis is and what the band and fills mean, and it names the three dots that would otherwise look inconsistent with their verdicts.",
+  "say": [
+   "**What it shows:** 42 readings: 16 confirmatory, 23 pre-registered exploratory and 3 post hoc. 15 have no seed-noise test (deterministic fits, counts of scenes) and are listed in Appendix C.",
+   "**Predictions:** 15 of 22 logged predictions came true. The misses, stated plainly: A3 P4, A3 P5, E10 R0, E10 R1, E10 R1b, E10 R2, E10 R3.",
+   "**What it means:** 13 of the 15 confirmatory dots lie beyond the band, in both directions: the negative results (H1, H1-over, H4) are reported next to the positive ones.",
+   "**Lead-in:** \"[[fig:scorecard]] puts every reading on one scale.\"",
+   "**Same numbers elsewhere:** [[tab:scorecard]] (confirmatory readings)."
+  ],
+  "limits": [
+   "Pooled effects only; rules decided per scene (H1, the harm signals) do not show as dots.",
+   "Readings without a seed-noise test are not plotted.",
+   "For hue error, negative is better."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "42",
+   "value": 42,
+   "source": "results/final_tables/T2.csv",
+   "key": "rows"
+  },
+  {
+   "text": "27",
+   "value": 27,
+   "source": "results/final_tables/T2.csv",
+   "key": "rows with an effect and a seed noise"
+  },
+  {
+   "text": "15",
+   "value": 15,
+   "source": "results/final_tables/T2.csv",
+   "key": "rows without a seed-noise test"
+  },
+  {
+   "text": "22",
+   "value": 22,
+   "source": "results/final_tables/T2.csv",
+   "key": "rows with a logged prediction"
+  },
+  {
+   "text": "15",
+   "value": 15,
+   "source": "results/final_tables/T2.csv",
+   "key": "Matched = yes"
+  },
+  {
+   "text": "16",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "Class = confirmatory"
+  },
+  {
+   "text": "23",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "Class = pre-registered exploratory"
+  },
+  {
+   "text": "3",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "Class = post hoc"
+  },
+  {
+   "text": "not supported",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/Verdict"
+  },
+  {
+   "text": "−3.8×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "H1/× noise"
+  },
+  {
+   "text": "hurts",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R0/Verdict"
+  },
+  {
+   "text": "0.8×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R0/× noise"
+  },
+  {
+   "text": "hurts",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R2/Verdict"
+  },
+  {
+   "text": "−0.3×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R2/× noise"
+  },
+  {
+   "text": "15",
+   "value": 15,
+   "source": "results/final_tables/T2.csv",
+   "key": "confirmatory rows with a seed-noise test"
+  },
+  {
+   "text": "13",
+   "value": 13,
+   "source": "results/final_tables/T2.csv",
+   "key": "of those, |× noise| > 2"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    7.21
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 16
+  },
+  "C6_spelling": "pass",
+  "caption_words": 84
+ },
+ "built": "2026-12-13"
+}

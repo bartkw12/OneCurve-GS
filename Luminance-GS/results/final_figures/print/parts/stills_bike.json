@@ -1,0 +1,112 @@
+{
+ "key": "stills_bike",
+ "number": 20,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "body/20_stills_bike.pdf",
+  "body/20_stills_bike.png"
+ ],
+ "words": {
+  "caption": "Bike, first test view, seed 0 (V1's fixed rule, not chosen by eye). Columns: the dark input, `official`, `detach`, `rung2`, `rung2id` and the ground truth. Top row: as rendered, with each render's PSNR (dB) on this view. Bottom row: brightness-matched (each image scaled to the ground truth's mean brightness and clipped, the bm PSNR definition), with each render's bm PSNR. The bottom row is a display aid, not a correction of the model; the numbers are this view's, not the means.",
+  "does": "It states the fixed selection rule, so the example is not read as cherry-picked. It says what the bottom row does and that it is only for display, and that the numbers belong to this one view.",
+  "say": [
+   "**The numbers on this view** (PSNR / bm PSNR, dB): `official` 17.88 / 18.95, `detach` 15.31 / 20.56, `rung2` 16.02 / 20.42, `rung2id` 15.90 / 20.53.",
+   "**What to point at:** pending (Bart, after looking at the figure): describe what differs between the renders in your own words.",
+   "**Why bike:** it is the scene of the hue flip and the scene where H1 fails, so the example does not flatter OneCurve-GS by choice.",
+   "**Lead-in:** \"[[fig:stills_bike]] shows one test view of bike for the four main models.\""
+  ],
+  "limits": [
+   "One seed (seed 0) and one view; every test view is in the appendix (V1a).",
+   "Each render's PSNR, recomputed from its PNG against the ground truth, matches the re-score within 0.01 dB (checked before drawing)."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "17.88",
+   "value": 17.884626388549805,
+   "source": "Luminance-GS/results/rung0/bike_baseline_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "18.95",
+   "value": 18.949031829833984,
+   "source": "Luminance-GS/results/rung0/bike_baseline_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.31",
+   "value": 15.312390327453613,
+   "source": "Luminance-GS/results/rung0/bike_detach_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.56",
+   "value": 20.561527252197266,
+   "source": "Luminance-GS/results/rung0/bike_detach_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.02",
+   "value": 16.018003463745117,
+   "source": "Luminance-GS/results/rung2/bike_rung2_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.42",
+   "value": 20.42042350769043,
+   "source": "Luminance-GS/results/rung2/bike_rung2_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.90",
+   "value": 15.901690483093262,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.53",
+   "value": 20.530658721923828,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.141
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 9
+  },
+  "C6_spelling": "pass",
+  "caption_words": 81,
+  "png_check": {
+   "views": 16,
+   "max_abs_d_db": 6.482570604759985e-07,
+   "tol_db": 0.01,
+   "result": "pass",
+   "view": "1.JPG"
+  }
+ },
+ "built": "2026-12-13"
+}
