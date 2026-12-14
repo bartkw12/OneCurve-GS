@@ -84,7 +84,7 @@ NUMBER = {k: i + 1 for i, (k, *_) in enumerate(FIGURES)}
 # the existing scripts this one imports: their sha256 goes into the manifest (they must stay unchanged)
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
           "vexp_analyze.py", "paths.py", "final_figures.py", "render_3d.py", "diagnostics.py", "build_vexp.py",
-          "rung2.py", "simple_trainer_ours.py", "readme_media.py"]
+          "rung2.py", "simple_trainer_ours.py", "readme_media.py", "rung05_analyze.py", "utils.py"]
 
 
 # ------------------------------------------------------------------ shared data, read once, every input recorded
@@ -1694,11 +1694,521 @@ def fig_roadmap(ctx, plt, widths):
             "checks": {"roadmap": {"nodes": len(nodes), "chips": len(used), "height_in": round(H, 3)}}}
 
 
+# ------------------------------------------------------------------ batch C: the upstream method (section IV)
+OFF_TINT = "#9db4d4"   # the official per-view curves in Figs. 4 and 5: a tint of official's blue, outside both sets
+R0 = RESULTS / "rung0"
+
+
+def r0_runs(ctx, variant="baseline"):
+    """Rung 0's runs (rung0_analyze.load_run, unchanged), read once; every npz and json recorded as an input."""
+    import rung0_analyze as r0
+
+    def load():
+        out = {}
+        for sc in ft.SCENES:
+            for s in ft.SEEDS:
+                r = r0.load_run(sc, variant, s)
+                ctx.inputs |= set((r["dir"] / "diagnostics").glob("curves_step*.npz"))
+                ctx.inputs.add(r["dir"] / "stats" / "val_step9999.json")
+                out[(sc, s)] = r
+        return out
+    return ctx.memo(f"r0_{variant}", load)
+
+
+def r0_final(run):
+    return run["curves"][max(run["curves"])]
+
+
+def pc1(curves, brightness):
+    """rung0_analyze's PCA (lines 384-396) plus the sign and scale of plan 5: the PC1 score oriented so that positive
+    means the curve sits higher, as an RMS shift in 1/255; its share; Pearson r with the view's mean input level."""
+    X = curves.astype(float)
+    Xc = X - X.mean(0)
+    U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
+    sv = S ** 2
+    score = U[:, 0] * S[0]
+    if Vt[0].sum() < 0:
+        score = -score
+    rms = score / np.sqrt(X.shape[1]) * 255
+    return {"score": rms, "share": float(sv[0] / sv.sum()), "r": float(np.corrcoef(score, brightness)[0, 1]),
+            "abs_r": float(abs(np.corrcoef(U[:, 0] * S[0], brightness)[0, 1]))}
+
+
+# ------------------------------------------------------------------ Fig. 3: method_overview
+def fig_method_overview(ctx, plt, widths):
+    """readme_media.method_diagram redrawn for print: the same two rows, numbers computed (official: the modules built
+    on the CPU, checked against rung2_analyze.OFFICIAL_CURVE_PARAMS; both ranges from T1). One correction to the
+    README version: official's pseudo-target is attached (repo_vs_paper.md #13), only OneCurve-GS's is detached."""
+    import rung2_analyze as ra
+    from utils import CrossAttention, CrossAttention_Curve
+    key, n, names = "method_overview", rs.Numbers(), {}
+    ctx.inputs.add(EXAMPLES / "utils.py")
+    bias = sum(p.numel() for p in CrossAttention().parameters())
+    shape = sum(p.numel() for p in CrossAttention_Curve().parameters())
+    g = int(source_value(ctx, TRAINER, r"curve = torch\.linspace\(0, 1, (\d+)\)\.unsqueeze\(0\)\.cuda\(\)\s+# Luminance "
+                                       r"Curve", "the official global curve"))
+    ctx.cmp(key, "global + bias + shape = OFFICIAL_CURVE_PARAMS", g + bias + shape, ra.OFFICIAL_CURVE_PARAMS)
+    K = int(source_value(ctx, TRAINER, r"^\s*rung2_knots: int = (\d+)", "Config.rung2_knots"))
+    t1 = ctx.J("final_tables")["T1"]["LOM"]
+    p_off, p_one = t1["official"]["pooled"]["params"], t1["rung2id"]["pooled"]["params"]
+    src_t1 = "results/final_tables/numbers.json"
+    names["off"] = n.add(f"{min(p_off):,}–{max(p_off):,}", p_off, src_t1, "T1/LOM/official/pooled/params (five scenes)")
+    names["one"] = n.add(f"{min(p_one)}–{max(p_one)}", p_one, src_t1, "T1/LOM/rung2id/pooled/params (five scenes)")
+    names["bias"] = n.add(f"{bias:,}", bias, "Luminance-GS/examples/utils.py", "CrossAttention, numel")
+    names["shape"] = n.add(f"{shape:,}", shape, "Luminance-GS/examples/utils.py", "CrossAttention_Curve, numel")
+    names["g"] = n.add(str(g), g, "Luminance-GS/examples/simple_trainer_ours.py", "the global curve's length")
+    names["K"] = n.add(str(K), K, "Luminance-GS/examples/simple_trainer_ours.py", "Config.rung2_knots")
+    blue, blue_fill = rs.MODEL_STYLE["official"]["color"], "#e8eef7"
+
+    W, H = widths["full"], 2.72
+    y1, y2 = 1.78, 0.45
+    fig, ax = diagram_axes(plt, W, H)
+    rows = [(y1, "Luminance-GS (official code)", blue, blue_fill,
+             [([r"dark photo $I_k$", "and its pose"], False),
+              (["two networks", f"bias {names['bias']}", f"shape {names['shape']}"], True),
+              ([r"per-view curve $L_k$", f"{g} values on a", "learned color basis"], True)],
+             f"{names['off']} curve parameters",
+             "pseudo-target attached: the image loss also trains the networks, curve and basis"),
+            (y2, "OneCurve-GS (ours)", ORANGE_EDGE, ORANGE_FILL,
+             [([r"dark photo $I_k$", r"mean level $\to s_k$ init"], False),
+              ([r"exposure $\times 2^{s_k}$", "one number per view"], True),
+              (["shared curve F", f"monotone, K = {K},", "F(0) = 0"], True)],
+             f"{names['one']} curve parameters (K + N + 1)",
+             r"pseudo-target $\mathrm{F}(\min(1,\,2^{s_k} I_k))$, detached: only the curve loss trains F, $s_k$, γ")]
+    xs, bw, bh = [0.05, 1.3, 2.75], 1.05, 0.66
+    bws = [1.05, 1.2, 1.35]
+    for y, title, edge, fill, boxes, pnote, gnote in rows:
+        ax.text(0.05, y + bh + 0.14, title, fontsize=rs.LABEL_PT, fontweight="bold", color=edge, va="center")
+        ax.text(5.35, y + bh + 0.14, pnote, fontsize=rs.TICK_PT, ha="right", va="center")
+        x = 0.05
+        ends = []
+        for (lines, bold), w in zip(boxes, bws):
+            diagram_box(ax, x, y, w, bh, lines, edge, fill, bold_first=bold)
+            ends.append((x, x + w))
+            x += w + 0.22
+        diagram_box(ax, x, y, 0.95, bh, ["pseudo-target", r"$P_k$"], edge, fill)
+        ends.append((x, x + 0.95))
+        for (a0, a1), (b0, _) in zip(ends[:-1], ends[1:]):
+            diagram_arrow(ax, (a1, y + bh / 2), (b0, y + bh / 2), color=edge)
+        diagram_arrow(ax, (ends[-1][1], y + bh / 2), (5.55, y + bh / 2), color=edge)
+        ax.text(0.05, y - 0.13, gnote, fontsize=rs.TICK_PT, va="center", color=rs.INK)
+    diagram_box(ax, 5.55, y2, 0.9, y1 + bh - y2, ["3D Gaussians", "", "enhanced", "render", r"vs $P_k$",
+                                                   r"($L_\mathrm{enh}$)", "", "dark render", r"vs $I_k$",
+                                                   r"($L_\mathrm{low}$)"], GRAY_EDGE, GRAY_FILL)
+    ax.text(5.55 + 0.45, y2 - 0.13, "the same for both", fontsize=rs.TICK_PT, ha="center", va="center", color=rs.INK2)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 4: official_curves
+def fig_official_curves(ctx, plt, widths):
+    """F01 in print style: official (runs named baseline), seed 0, step 10k, one panel per scene. Checked against
+    rung0/summary's per-run CSVs (C2): the decreasing steps, the negative mass and the levels used."""
+    key, n, names = "official_curves", rs.Numbers(), {}
+    runs = r0_runs(ctx)
+    mono = {(r["scene"], int(r["seed"])): r for r in ctx.csv("rung0/summary/monotonicity_per_run_step.csv")
+            if r["variant"] == "baseline" and r["step"] == "10000"}
+    cover = {(r["scene"], int(r["seed"])): r for r in ctx.csv("rung0/summary/bin_coverage.csv")
+             if r["variant"] == "baseline"}
+    import rung0_analyze as r0
+    step = {int(r0_final(r)["step"]) for r in runs.values()}
+    if step != {10000}:
+        raise SystemExit(f"[official_curves] final steps {step}")
+    names["step"] = n.add(steps_k(step.pop()), 10000, "rung0/<scene>_baseline_seed<s>/diagnostics/curves_step10000.npz",
+                          "step")
+    L = {r0_final(r)["curve_adj"].shape[1] for r in runs.values()}
+    names["levels"] = n.add(str(L.pop()), 255, "curves_step10000.npz", "curve_adj's length")
+    for (sc, s), r in runs.items():
+        c = r0_final(r)
+        m = [r0.monotonicity(c["curve_adj"][i]) for i in range(len(c["view_names"]))]
+        ctx.cmp(key, f"{sc} seed {s} n_dec_max", max(a for a, _ in m), float(mono[(sc, s)]["n_dec_max"]))
+        ctx.cmp(key, f"{sc} seed {s} neg_mass_max", max(b for _, b in m), float(mono[(sc, s)]["neg_mass_max"]))
+        ctx.cmp(key, f"{sc} seed {s} bins_hit", float((c["bin_hist"] > 0).mean()),
+                float(cover[(sc, s)]["bins_hit_frac_mean"]))
+    src_m, src_c = "results/rung0/summary/monotonicity_per_run_step.csv", "results/rung0/summary/bin_coverage.csv"
+    neg = {k: float(v["neg_mass_max"]) for k, v in mono.items()}
+    worst = max(neg, key=neg.get)
+    if worst[0] != "shrub":
+        raise SystemExit(f"[official_curves] the caption names shrub as the exception; the worst run is {worst}")
+    names["neg"] = n.add(f"{neg[worst] * 255:.0f}/255", neg[worst] * 255, src_m,
+                         f"{worst[0]} seed {worst[1]}, step 10000, neg_mass_max × 255")
+    nd = {k: int(float(v["n_dec_max"])) for k, v in mono.items()}
+    names["n_dec_shrub"] = n.add(str(max(v for k, v in nd.items() if k[0] == "shrub")), None, src_m,
+                                 "shrub, max n_dec_max over seeds")
+    other = {k: v for k, v in nd.items() if k[0] != "shrub" and v > 0}
+    names["other"] = n.add(", ".join(f"{k[0]} seed {k[1]}" for k in sorted(other)), None, src_m,
+                           "the other runs with any decreasing step")
+    names["other_n"] = n.add(", ".join(str(v) for _, v in sorted(other.items())), None, src_m,
+                             "n_dec_max of the other runs with any decreasing step")
+    names["other_mass"] = n.add(", ".join(f"{neg[k] * 255:.2f}/255" for k in sorted(other)), None, src_m,
+                                "neg_mass_max × 255 of those runs")
+    glob = [r0.monotonicity(r0_final(runs[(sc, 0)])["curve_global"])[0] for sc in ft.SCENES]
+    if min(glob) == 0:
+        raise SystemExit("[official_curves] the limits say every global curve has decreasing steps; one has none")
+    hits = [float(v["bins_hit_frac_mean"]) for v in cover.values()]
+    names["used"] = n.add(f"{min(hits) * 100:.0f}–{max(hits) * 100:.0f}%", hits, src_c,
+                          "bins_hit_frac_mean, min-max over 15 runs")
+
+    fig, axes = plt.subplots(2, 3, figsize=(widths["full"], 4.3), sharex=True, sharey=True)
+    x = np.arange(255) / 254.0
+    st_g, st_c, st_p = rs.nonmodel_style(0, "global curve"), rs.nonmodel_style(1, "HE-CDF target"), \
+        rs.nonmodel_style(2, "shape-prior curve")
+    for ax, sc, letter in zip(axes.flat, ft.SCENES, "abcde"):
+        c = r0_final(runs[(sc, 0)])
+        top = max(np.nonzero(h)[0].max() for h in c["bin_hist"]) / 254.0
+        ax.axvspan(0, top, color=rs.BAND, lw=0, zorder=0)
+        for y in c["curve_adj"]:
+            ax.plot(x, y, color=OFF_TINT, lw=0.5, zorder=1)
+        ax.plot(x, x, color=rs.NEUTRAL, lw=0.75, ls=":", zorder=1)
+        ax.plot(x, c["cdf_target"].mean(0), color=st_c["color"], ls=st_c["linestyle"], lw=1.1, zorder=2)
+        ax.plot(x, c["pesdo_curve"].mean(0), color=st_p["color"], ls=st_p["linestyle"], lw=1.1, zorder=2)
+        ax.plot(x, c["curve_global"], color=st_g["color"], lw=1.3, zorder=3)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1.02)
+        ax.grid(True, axis="both", color=rs.GRID, lw=0.4)
+        rs.panel_letter(ax, letter, sc)
+    for ax in axes[1, :2]:
+        ax.set_xlabel("input level (0–1)")
+    axes[0, 2].tick_params(labelbottom=True)
+    axes[0, 2].set_xlabel("input level (0–1)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("curve output")
+    leg = axes[1, 2]
+    leg.set_axis_off()
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    hs = [Line2D([], [], color=OFF_TINT, lw=0.8, label="per-view curves"),
+          Line2D([], [], color=st_g["color"], lw=1.3, label="global curve"),
+          Line2D([], [], color=st_c["color"], ls=st_c["linestyle"], lw=1.1, label="HE-CDF target\n(view mean)"),
+          Line2D([], [], color=st_p["color"], ls=st_p["linestyle"], lw=1.1, label="shape-prior curve\n(view mean)"),
+          Line2D([], [], color=rs.NEUTRAL, ls=":", lw=0.75, label="identity"),
+          Patch(color=rs.BAND, label="levels the pixels use")]
+    leg.legend(handles=hs, loc="center left", frameon=False, handlelength=2.2)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 5: pc1_brightness
+def fig_pc1_brightness(ctx, plt, widths):
+    """(a) sofa's per-view curves over the levels used, colored by the view's mean input level; (b)-(f) each scene's
+    PC1 score against the view's mean input level (official, seed 0, step 10k). Every run's share and |r| equal
+    rung0/summary/pca_per_run.csv (C2); the plan's stop check: shares 99.2-99.8%, |r| 0.97-1.00, all r > 0."""
+    import matplotlib.colors as mcolors
+    key, n, names = "pc1_brightness", rs.Numbers(), {}
+    runs = r0_runs(ctx)
+    pca = {(r["scene"], int(r["seed"])): r for r in ctx.csv("rung0/summary/pca_per_run.csv")
+           if r["variant"] == "baseline"}
+    res = {}
+    for (sc, s), r in runs.items():
+        c = r0_final(r)
+        res[(sc, s)] = p = pc1(c["curve_adj"], c["mean_brightness"])
+        ctx.cmp(key, f"{sc} seed {s} pc1_frac", p["share"], float(pca[(sc, s)]["pc1_frac"]))
+        ctx.cmp(key, f"{sc} seed {s} |r|", p["abs_r"], float(pca[(sc, s)]["abs_r_pc1_brightness"]))
+    shares = [p["share"] for p in res.values()]
+    rr = [p["r"] for p in res.values()]
+    if not (0.992 <= min(shares) and max(shares) <= 0.998 and min(rr) >= 0.97):
+        raise SystemExit(f"[pc1_brightness] stop check (plan 5): shares {min(shares):.4f}-{max(shares):.4f}, "
+                         f"r {min(rr):.3f}-{max(rr):.3f}")
+    src = "results/rung0/summary/pca_per_run.csv"
+    names["share"] = n.add(f"{min(shares) * 100:.1f}–{max(shares) * 100:.1f}%", shares, src,
+                           "pc1_frac, baseline, 15 runs")
+    names["r"] = n.add(f"{min(rr):+.2f} to {max(rr):+.2f}".replace("-", "−"), rr, src,
+                       "abs_r_pc1_brightness, signed from the npz, 15 runs")
+    sofa = r0_final(runs[("sofa", 0)])
+    names["step"] = n.add(steps_k(int(sofa["step"])), int(sofa["step"]), "curves_step10000.npz", "step")
+    names["levels"] = n.add(str(sofa["curve_adj"].shape[1]), sofa["curve_adj"].shape[1], "curves_step10000.npz",
+                            "curve_adj's length")
+    names["n_sofa"] = n.add(str(len(sofa["view_names"])), len(sofa["view_names"]), "rung0/sofa_baseline_seed0",
+                            "views in the npz")
+    span = {sc: float(np.ptp(res[(sc, 0)]["score"])) for sc in ft.SCENES}
+    names["span"] = n.add(f"{min(span.values()):.0f}–{max(span.values()):.0f}", list(span.values()),
+                          "rung0/<scene>_baseline_seed0/diagnostics/curves_step10000.npz",
+                          "range of the PC1 score (RMS shift, 1/255) over views, seed 0")
+
+    fig, axes = plt.subplots(2, 3, figsize=(widths["full"], 4.25))
+    ax = axes[0, 0]
+    top = max(np.nonzero(h)[0].max() for h in sofa["bin_hist"])
+    x = np.arange(255) / 254.0
+    b = sofa["mean_brightness"]
+    cmap = mcolors.LinearSegmentedColormap.from_list("seq", ["#c6dbef", "#08306b"])
+    norm = mcolors.Normalize(b.min(), b.max())
+    for i in np.argsort(b):
+        ax.plot(x[:top + 1], sofa["curve_adj"][i][:top + 1], color=cmap(norm(b[i])), lw=0.7)
+    ax.set_xlim(0, top / 254.0)
+    ax.set_xlabel("input level (levels used)")
+    ax.set_ylabel("curve output")
+    ax.grid(True, axis="both", color=rs.GRID, lw=0.4)
+    rs.panel_letter(ax, "a", "sofa")
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    cax = ax.inset_axes([0.42, 0.13, 0.53, 0.06])
+    cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
+    cb.set_ticks([round(b.min() + 0.002, 3), round(b.max() - 0.002, 3)])
+    cb.ax.tick_params(labelsize=rs.TICK_PT, length=2)
+    cax.set_title("view's mean input level", fontsize=rs.TICK_PT, pad=2)
+    cb.outline.set_visible(False)
+    st = rs.nonmodel_style(0, "PC1 score")
+    for ax, sc, letter in zip(axes.flat[1:], ft.SCENES, "bcdef"):
+        c = r0_final(runs[(sc, 0)])
+        p = res[(sc, 0)]
+        ax.plot(c["mean_brightness"], p["score"], **dots(st, 0.8))
+        ax.text(0.04, 0.95, f"PC1 {p['share'] * 100:.1f}%\nr = {rs.f_num(p['r'], 2, True)}", transform=ax.transAxes,
+                ha="left", va="top", fontsize=rs.TICK_PT)
+        ax.set_xlabel("view's mean input level")
+        ax.grid(True, axis="both", color=rs.GRID, lw=0.4)
+        rs.panel_letter(ax, letter, sc)
+    axes[0, 1].set_ylabel("PC1 score (1/255)")
+    axes[1, 0].set_ylabel("PC1 score (1/255)")
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 6: rung05_effects
+R05_PARTS = [("basis", "freeze basis"), ("curve", "detach curve"), ("interaction", "interaction")]
+
+
+def r05_effects(ctx, key):
+    """Rung 0.5's factorial effects recomputed from the per-run CSV with rung05_analyze.effects (unchanged) and
+    compared with factorial_effects.csv and detach_gain_shares.csv (C2/C11 in the callers)."""
+    import rung05_analyze as r5
+    per_run = ctx.csv("rung0/summary_rung05/val_metrics_per_run.csv")
+    fe = {(r["scene"], r["metric"]): r for r in ctx.csv("rung0/summary_rung05/factorial_effects.csv")}
+    sh = {(r["scene"], r["metric"]): r for r in ctx.csv("rung0/summary_rung05/detach_gain_shares.csv")}
+    groups = ft.SCENES + ["pooled"]
+    out = {}
+    for g in groups:
+        for m in {mm for (_, mm) in fe}:
+            scenes = ft.SCENES if g == "pooled" else [g]
+            vals = {c: [float(np.mean([float(r[m]) for r in per_run if r["scene"] in scenes and r["cell"] == c
+                                       and int(r["seed"]) == s])) for s in ft.SEEDS] for c in r5.CELLS}
+            eff, noise = r5.effects(vals)
+            out[(g, m)] = {"eff": eff, "noise": noise, "vals": vals}
+    return out, fe, sh
+
+
+def fig_rung05_effects(ctx, plt, widths):
+    """F02 body version: the factorial effects of freezing the color basis, detaching the curve and their
+    interaction on bm PSNR (a) and hue error (b), per scene and pooled: bar = mean over seeds, whisker = sd, band =
+    ±2× the pooled per-run seed noise. Recomputed with rung05_analyze.effects and checked against
+    factorial_effects.csv (C2)."""
+    key, n, names = "rung05_effects", rs.Numbers(), {}
+    eff, fe, sh = r05_effects(ctx, key)
+    groups = ft.SCENES + ["pooled"]
+    mets = [("psnr_gtmean", "effect on bm PSNR (dB)"), ("hue_err_sat_deg", "effect on hue error (°)")]
+    for g in groups:
+        for m in ("psnr_gtmean", "hue_err_sat_deg", "lpips"):
+            e, row = eff[(g, m)], fe[(g, m)]
+            ctx.cmp(key, f"{g} {m} noise", e["noise"], float(row["noise"]))
+            for k, _ in R05_PARTS + [("detach_total", "")]:
+                ctx.cmp(key, f"{g} {m} {k} mean", e["eff"][k].mean(), float(row[f"{k}_mean"]))
+                ctx.cmp(key, f"{g} {m} {k} sd", e["eff"][k].std(ddof=1), float(row[f"{k}_std"]))
+    src_f, src_s = "results/rung0/summary_rung05/factorial_effects.csv", \
+        "results/rung0/summary_rung05/detach_gain_shares.csv"
+    # the curve share on bm PSNR where the detach gain is real; the basis share pooled (both orders)
+    real = [g for g in ft.SCENES if sh[(g, "psnr_gtmean")]["detach_gain_real"] == "True"]
+    cs = {g: float(sh[(g, "psnr_gtmean")]["share_curve_first"]) for g in real}
+    names["real"] = ", ".join(real)
+    names["full"] = n.add("100%", 1.0, "definition", "a share equal to the whole detach gain")
+    names["curve_share"] = n.add(f"{min(cs.values()) * 100:.0f}–{max(cs.values()) * 100:.0f}%", list(cs.values()),
+                                 src_s, "share_curve_first, psnr_gtmean, scenes with a real gain")
+    p = sh[("pooled", "psnr_gtmean")]
+    for k, nm in (("share_curve_first", "curve_share_pooled"), ("share_freeze_first", "basis_first"),
+                  ("share_freeze_last", "basis_last")):
+        names[nm] = n.add(f"{float(p[k]) * 100:.0f}%", float(p[k]), src_s, f"pooled/psnr_gtmean/{k}")
+    names["gain_pooled"] = n.add(rs.f_num(float(p["detach_total"]), 2, True), float(p["detach_total"]), src_s,
+                                 "pooled/psnr_gtmean/detach_total")
+    for g in ("bike", "pooled"):
+        r = fe[(g, "psnr_gtmean")]
+        names[f"curve_{g}"] = n.add(rs.f_num(float(r["curve_mean"]), 2, True), float(r["curve_mean"]), src_f,
+                                    f"{g}/psnr_gtmean/curve_mean")
+        names[f"curve_{g}_x"] = n.add(rs.f_mult(float(r["curve_x_noise"])), float(r["curve_x_noise"]), src_f,
+                                      f"{g}/psnr_gtmean/curve_x_noise")
+    r = fe[("buu", "lpips")]
+    names["buu_lpips"] = n.add(rs.f_num(float(r["curve_mean"]), 3, True), float(r["curve_mean"]), src_f,
+                               "buu/lpips/curve_mean")
+    names["buu_lpips_x"] = n.add(rs.f_mult(float(r["curve_x_noise"])), float(r["curve_x_noise"]), src_f,
+                                 "buu/lpips/curve_x_noise")
+    r = fe[("bike", "hue_err_sat_deg")]
+    names["bike_hue"] = n.add(rs.f_num(float(r["detach_total_mean"]), 1, True) + "°", float(r["detach_total_mean"]),
+                              src_f, "bike/hue_err_sat_deg/detach_total_mean")
+    names["bike_hue_curve"] = n.add(rs.f_num(float(r["curve_mean"]), 1, True) + "°", float(r["curve_mean"]), src_f,
+                                    "bike/hue_err_sat_deg/curve_mean")
+
+    fig, axes = plt.subplots(1, 2, figsize=(widths["full"], 2.75))
+    from matplotlib.patches import Patch
+    styles = [rs.nonmodel_style(i, lab) for i, (_, lab) in enumerate(R05_PARTS)]
+    for ax, (m, ylab), letter in zip(axes, mets, "ab"):
+        for j, g in enumerate(groups):
+            e = eff[(g, m)]
+            ax.add_patch(plt.Rectangle((j - 0.42, -2 * e["noise"]), 0.84, 4 * e["noise"], color=rs.BAND, lw=0,
+                                       zorder=1))
+            for q, ((k, _), st) in enumerate(zip(R05_PARTS, styles)):
+                v = e["eff"][k]
+                ax.bar(j + (q - 1) * 0.26, v.mean(), width=0.23, color=st["color"], zorder=3,
+                       yerr=v.std(ddof=1), error_kw={"elinewidth": 0.7, "ecolor": rs.INK2, "capsize": 1.5})
+        ax.axhline(0, color=rs.NEUTRAL, lw=0.75, zorder=2)
+        ax.set_xticks(range(len(groups)), groups)
+        ax.set_ylabel(ylab)
+        rs.panel_letter(ax, letter)
+    hs = [Patch(color=st["color"], label=lab) for st, (_, lab) in zip(styles, R05_PARTS)] + \
+        [Patch(color=rs.BAND, label="±2× seed noise")]
+    fig.legend(handles=hs, loc="outside upper center", ncols=4, handlelength=1.2)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 7: hue_flip
+R05_CELLS = [("baseline", "official", "learned", "attached"), ("frozenbasis", "frozenbasis", "frozen", "attached"),
+             ("detachcurve", "detachcurve", "learned", "detached"), ("detach", "detach", "frozen", "detached")]
+
+
+def fig_hue_flip(ctx, plt, widths):
+    """Rung 0.5's fixed example: bike, training view 29 (diagnostics.RESCORE_EXAMPLES; the middle training view, Rung
+    0's rule), seed 0, one row per cell: input (×4 for display) | pseudo-target | enhanced render | GT, cut from each
+    run's rescore strip. The input and GT columns must be byte-identical across the four strips."""
+    import imageio.v2 as iio
+    import build_vexp as bv
+    import diagnostics as dg
+    key, n, names = "hue_flip", rs.Numbers(), {}
+    view = dg.RESCORE_EXAMPLES["bike"]
+    c0 = r0_final(r0_runs(ctx)[("bike", 0)])
+    vn = [str(v) for v in c0["view_names"]]
+    mid = vn[len(vn) // 2]
+    if Path(mid).stem != view:
+        raise SystemExit(f"[hue_flip] RESCORE_EXAMPLES['bike'] = {view}, but the middle training view is {mid}")
+    names["view"] = n.add(view, None, "Luminance-GS/examples/diagnostics.py", "RESCORE_EXAMPLES['bike']")
+    names["idx"] = n.add(str(len(vn) // 2 + 1), len(vn) // 2 + 1, "rung0/bike_baseline_seed0 npz view_names",
+                         "position of the view, counted from 1")
+    names["N"] = n.add(str(len(vn)), len(vn), "rung0/bike_baseline_seed0 npz view_names", "training views")
+    names["gain"] = n.add(f"{bv.PREVIEW_DISPLAY_GAIN:g}", bv.PREVIEW_DISPLAY_GAIN, "Luminance-GS/examples/build_vexp.py",
+                          "PREVIEW_DISPLAY_GAIN")
+    strips, rows = {}, {}
+    for cell, *_ in R05_CELLS:
+        d = R0 / f"bike_{cell}_seed0" / "rescore"
+        p = d / f"example_{view}_in_pseudo_render_gt.png"
+        ctx.inputs |= {p, d / "pseudo_targets.csv"}
+        strips[cell] = ctx.memo(f"strip_{cell}", lambda p=p: iio.imread(p))
+        rows[cell] = next(r for r in ctx.csv(f"rung0/bike_{cell}_seed0/rescore/pseudo_targets.csv")
+                          if Path(r["view"]).stem == view)
+    h, w4 = strips["baseline"].shape[:2]
+    w = w4 // 4
+    for cell in strips:
+        for j in (0, 3):
+            if not np.array_equal(strips[cell][:, j * w:(j + 1) * w], strips["baseline"][:, j * w:(j + 1) * w]):
+                raise SystemExit(f"[hue_flip] {cell}: column {j} differs from baseline's (not the same view?)")
+    src = "results/rung0/bike_<cell>_seed0/rescore/pseudo_targets.csv"
+    for cell, *_ in R05_CELLS:
+        r = rows[cell]
+        for k, nd, nm in (("pseudo_psnr_gtmean", 2, "p"), ("render_psnr_gtmean", 2, "r"),
+                          ("pseudo_hue_err_sat_deg", 1, "ph")):
+            names[f"{nm}_{cell}"] = n.add(f"{float(r[k]):.{nd}f}", float(r[k]), src.replace("<cell>", cell),
+                                          f"view {view}/{k}")
+
+    W, left, gap, head, lab, rgap = widths["full"], 0.95, 0.04, 0.2, 0.17, 0.05
+    pw = (W - left - 3 * gap) / 4
+    ph = pw * h / w
+    H = head + 4 * (ph + lab) + 3 * rgap
+    fig = fixed_figure(plt, (W, H))
+    heads = [f"input (×{names['gain']} for display)", "pseudo-target", "enhanced render", "ground truth"]
+    for j, t in enumerate(heads):
+        fig.text((left + j * (pw + gap) + pw / 2) / W, (H - head / 2) / H, t, ha="center", va="center",
+                 fontsize=rs.TICK_PT)
+    for i, (cell, label, basis, curve) in enumerate(R05_CELLS):
+        top = H - head - i * (ph + lab + rgap)
+        for j in range(4):
+            img = strips[cell][:, j * w:(j + 1) * w]
+            if j == 0:
+                img = np.clip(img.astype(np.float64) * bv.PREVIEW_DISPLAY_GAIN, 0, 255).astype(np.uint8)
+            x0 = left + j * (pw + gap)
+            ax = fig.add_axes([x0 / W, (top - ph) / H, pw / W, ph / H])
+            ax.imshow(img, interpolation="none")
+            ax.set_axis_off()
+            txt = {1: f"bm PSNR {names['p_' + cell]} · hue {names['ph_' + cell]}°",
+                   2: f"bm PSNR {names['r_' + cell]}"}.get(j)
+            if txt:
+                fig.text((x0 + pw / 2) / W, (top - ph - 0.02) / H, txt, ha="center", va="top", fontsize=rs.TICK_PT)
+        fig.text(0.02 / W, (top - ph / 2) / H, f"{label}\nbasis {basis}\ncurve {curve}", ha="left", va="center",
+                 fontsize=rs.TICK_PT, linespacing=1.3)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names,
+            "checks": {"hue_flip": {"view": view, "middle_view": mid, "input_gt_identical": "pass"}}}
+
+
+# ------------------------------------------------------------------ Fig. 8: m1_varying
+def fig_m1_varying(ctx, plt, widths):
+    """M1's figure in print style: official and detach per scene and pooled, LOM hollow and ±1 filled; (a) bm PSNR,
+    (b) raw PSNR, (c) LPIPS; mean ± sd over seeds 0-2. Data: the T1 runs; checked against vexp/summary's
+    T1_val_varying.csv (±1) and T2_cost_varying_minus_lom.csv (LOM) (C2)."""
+    key, n, names = "m1_varying", rs.Numbers(), {}
+    groups = ft.SCENES + ["pooled"]
+    mets = [("psnr_gtmean", "bm PSNR (dB)", 2), ("psnr", "raw PSNR (dB)", 2), ("lpips", "LPIPS", 4)]
+    vt1 = {(r["scene"], r["variant"]): r for r in ctx.csv("vexp/summary/T1_val_varying.csv")}
+    cost = {(r["scene"], r["variant"], r["metric"]): r for r in ctx.csv("vexp/summary/T2_cost_varying_minus_lom.csv")}
+    ps = {}
+    for s in ("LOM", "±1"):
+        for m in ("official", "detach"):
+            for g in groups:
+                for k, *_ in mets:
+                    x = per_seed(ctx, s, m, k, g)
+                    ps[(s, m, g, k)] = x
+                    if s == "±1":
+                        ctx.cmp(key, f"±1 {m} {g} {k} mean", x.mean(), float(vt1[(g, m)][f"{k}_mean"]))
+                        ctx.cmp(key, f"±1 {m} {g} {k} sd", x.std(ddof=1), float(vt1[(g, m)][f"{k}_sd"]))
+                    else:
+                        ctx.cmp(key, f"LOM {m} {g} {k} mean", x.mean(), float(cost[(g, m, k)]["lom_mean"]))
+    src_c = "results/vexp/summary/T2_cost_varying_minus_lom.csv"
+    for m in ("official", "detach"):
+        r = cost[("pooled", m, "psnr_gtmean")]
+        d = ps[("±1", m, "pooled", "psnr_gtmean")] - ps[("LOM", m, "pooled", "psnr_gtmean")]
+        ctx.cmp(key, f"{m} pooled cost", d.mean(), float(r["diff"]))
+        names[f"cost_{m}"] = n.add(rs.f_num(float(r["diff"]), 2, True), float(r["diff"]), src_c,
+                                   f"pooled/{m}/psnr_gtmean/diff")
+        names[f"cost_{m}_x"] = n.add(rs.f_mult(float(r["x_noise"])), float(r["x_noise"]), src_c,
+                                     f"pooled/{m}/psnr_gtmean/x_noise")
+        for s in ("LOM", "±1"):
+            v = ps[(s, m, "pooled", "psnr_gtmean")].mean()
+            names[f"{m}_{s}"] = n.add(f"{v:.2f}", v, "results/final_tables/numbers.json",
+                                      f"T1/{s}/{m}/pooled/psnr_gtmean/mean")
+        rb = cost[("bike", m, "psnr_gtmean")]
+        names[f"bike_{m}"] = n.add(rs.f_num(float(rb["diff"]), 2, True), float(rb["diff"]), src_c,
+                                   f"bike/{m}/psnr_gtmean/diff")
+        names[f"bike_{m}_x"] = n.add(rs.f_mult(float(rb["x_noise"])), float(rb["x_noise"]), src_c,
+                                     f"bike/{m}/psnr_gtmean/x_noise")
+
+    fig, axes = plt.subplots(1, 3, figsize=(widths["full"], 2.6))
+    x = np.arange(len(groups))
+    off = {("official", "LOM"): -0.27, ("official", "±1"): -0.09, ("detach", "LOM"): 0.09, ("detach", "±1"): 0.27}
+    for ax, (k, ylab, _), letter in zip(axes, mets, "abc"):
+        for m in ("official", "detach"):
+            st = rs.model_style(m)
+            for s in ("LOM", "±1"):
+                mu = np.array([ps[(s, m, g, k)].mean() for g in groups])
+                sd = np.array([ps[(s, m, g, k)].std(ddof=1) for g in groups])
+                ax.errorbar(x + off[(m, s)], mu, yerr=sd, fmt="none", ecolor=st["color"], elinewidth=0.7,
+                            capsize=1.5, capthick=0.7, zorder=2)
+                ax.plot(x + off[(m, s)], mu, **dots(hollow(st) if s == "LOM" else st), zorder=3)
+            for i, g in enumerate(groups):
+                ax.plot([x[i] + off[(m, "LOM")], x[i] + off[(m, "±1")]],
+                        [ps[("LOM", m, g, k)].mean(), ps[("±1", m, g, k)].mean()], color=st["color"], lw=0.7,
+                        zorder=1)
+        ax.set_xlim(-0.5, len(groups) - 0.5)
+        ax.set_xticks(x, groups, rotation=0)
+        ax.tick_params(axis="x", labelsize=rs.TICK_PT)
+        for t in ax.get_xticklabels():
+            t.set_rotation(35)
+            t.set_ha("right")
+        ax.set_ylabel(ylab)
+        rs.panel_letter(ax, letter)
+    hs = [legend_handle(rs.model_style(m), rs.legend_name(m)) for m in ("official", "detach")]
+    hs += [legend_handle({"color": rs.NEUTRAL, "marker": "o", "markersize": 4.5, "markeredgecolor": rs.NEUTRAL,
+                          "markerfacecolor": rs.WHITE, "markeredgewidth": 0.9}, "LOM"),
+           legend_handle({"color": rs.NEUTRAL, "marker": "o", "markersize": 4.5, "markeredgecolor": rs.NEUTRAL,
+                          "markerfacecolor": rs.NEUTRAL}, "±1 (varying exposure)")]
+    fig.legend(handles=hs, loc="outside upper center", ncols=4, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
 BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
             "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
             "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
             "training_step": fig_training_step, "curves_bike": fig_curves_bike, "vexp_examples": fig_vexp_examples,
-            "roadmap": fig_roadmap}
+            "roadmap": fig_roadmap, "method_overview": fig_method_overview, "official_curves": fig_official_curves,
+            "pc1_brightness": fig_pc1_brightness, "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip,
+            "m1_varying": fig_m1_varying}
 
 
 # ------------------------------------------------------------------ words: placeholders, LaTeX
