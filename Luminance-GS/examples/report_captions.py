@@ -10,7 +10,9 @@ mention (report_style.GLOSSARY).
 
 # strings with digits that are part of the design, not data (check C3 removes them before looking for numbers)
 STRUCTURAL = ["seeds 0–2", "seeds 3–5", "seed 0", "±1", "±2", "2×2", "2 × 2", "2×", "8-bit", "K + N + 1", "3DGS",
-              "Δ50", "Δ10", "R′ = 1 − L_a/L_z", "3D", "2D"]
+              "Δ50", "Δ10", "R′ = 1 − L_a/L_z", "3D", "2D",
+              # formulas (batch B)
+              "min(1, 2^(s_k)", "2^(s_k)", "2^(u_k)", "(1 − λ)", "(1 − SSIM)", "F(0) = 0", "F(1) = 1", "log2", "#13"]
 BM = ("brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness)")
 
 
@@ -364,9 +366,147 @@ def fig_scorecard(n):
     }
 
 
+# ------------------------------------------------------------------ batch B
+def fig_training_step(n):
+    return {
+        "caption": (
+            "One training step of OneCurve-GS for view k. Gray: the 3D Gaussian splatting (3DGS) part, unchanged "
+            "from Luminance-GS; its dual rasterizer renders the same Gaussians with their spherical-harmonic (SH) "
+            "color c (enhanced render) and with a per-Gaussian affine color c·k + b (dark render). Orange: the curve "
+            "branch. The pseudo-target P_k = F(min(1, 2^(s_k) I_k)) depends on the photo alone and reaches the "
+            "enhancement loss through a stop-gradient (dashed red), so only the curve loss trains F's "
+            f"K = {n['K']} increments θ, the per-view exposures s_k and the prior exponent γ. The dashed box "
+            "applies only to the exposure-aware dark-branch variants."),
+        "does": (
+            "It says what each color and line style means, and it states the one fact the figure exists to show: the "
+            "pseudo-target is computed from the photo and does not receive the image loss's gradient."),
+        "say": [
+            f"**What it shows:** the loss is L_low + {n['w_enh']}·L_enh + L_spa + {n['w_curve']}·L_curve "
+            "(`simple_trainer_ours.py`, `train()`). L_low and L_enh are each (1 − λ)·L1 + λ·(1 − SSIM) with "
+            f"λ = {n['ssim']}; L_spa compares the enhanced render's local contrast with the photo's.",
+            f"**The curve loss:** w·mse(L_k, T_k) + {n['smooth']}·smoothness + {n['prior_w']}·[mse(p, F) + "
+            f"{n['prior_t']}·mse(p, T_k)], with p = x^γ; w = {n['w0']} before step {n['step_w']}, then {n['w1']}. "
+            f"T_k is the photo's HE-CDF shifted one bin. F has {n['K']} increments on {n['K1']} quadratic knot "
+            "positions, with F(0) = 0 and F(1) = 1. The s_k start at log2(m̄/m_k), m̄ the geometric mean of the "
+            "photos' mean brightness, and their mean is held at zero after every step. Adam learning rates: "
+            f"{n['lr_F']} for θ and γ, {n['lr_s']} for s_k.",
+            f"**Parameters:** K + N + 1 = {n['P_bike']} on bike (N = {n['N_bike']} training views); "
+            "[[fig:curves_bike]] shows them at work.",
+            "**What it means:** with the target detached, the pseudo-targets depend on the photos alone "
+            "(`docs/repo_vs_paper.md #13`), so 3D consistency has to come from the one shared F and the exposure "
+            "alignment. This is close to \"2D enhancement, then 3DGS\" with a shared curve. Letting the image loss "
+            f"reach the s_k is H3, the test of putting 3D information back ({n['H3_class']}: \"{n['H3_verdict']}\"; "
+            "[[tab:ablations]]).",
+            "**Lead-in:** \"[[fig:training_step]] shows one training step, as the code does it.\"",
+        ],
+        "limits": [
+            "Drawn for the `rung2`/`rung2id` path at `v2.0`. `official` and `detach` replace the curve branch with "
+            "per-view curves from two networks and a color basis ([[fig:method_overview]]).",
+            "The dark-branch box is off in every core run (`Config.dark_branch` defaults to `shared`).",
+            "E10's arms replace P_k with a fixed target ([[fig:enhancer_pilot]]).",
+        ],
+    }
+
+
+def fig_curves_bike(n):
+    return {
+        "caption": (
+            f"Per-view curves on bike at step {n['step']} (±1-stop varying-exposure set, seed 0), colored by each "
+            "training view's applied gain u_k (blue: darkened, red: brightened). (a) Luminance-GS (`official`): one "
+            "curve per view, on its color-basis channel (x: that channel, min–max encoded). (b) OneCurve-GS with "
+            "identity initialization (`rung2id`): each view's composed curve F(min(1, 2^(s_k) x)) on the RGB value "
+            f"(x shown up to {n['xmax']}, where the pixels are), with the shared F in black. The official curves move "
+            f"with the gain; OneCurve-GS slides one curve. Curve parameters: {n['p_off']} against {n['p_r2']}."),
+        "does": (
+            "It warns that the two x axes differ, says what the colors encode, and gives the parameter counts, so "
+            "the two panels are not compared point by point."),
+        "say": [
+            f"**What it shows:** the official per-view curves rise with the gain (r = {n['r_off']} between u_k and "
+            f"each curve's mean level, over the {n['N']} views); in `rung2id` the exposures take the gain instead "
+            f"(slope of s_k on u_k: {n['s_slope']}).",
+            "**The leak:** the slope of log2 of the pseudo-target's mean brightness (varying set over LOM, same "
+            "view) on u_k; zero means compensated, one means passed straight through. Pooled over the five scenes "
+            f"and seeds 0–2: `official` {n['leak_official_pooled']}, `detach` {n['leak_detach_pooled']}, `rung2` "
+            f"{n['leak_rung2_pooled']}, `rung2id` {n['leak_rung2id_pooled']}. On bike, seed 0 (the runs shown): "
+            f"`official` {n['leak_official_bike']}, `rung2id` {n['leak_rung2id_bike']}.",
+            "**What it means:** this is H2's mechanism. A learned per-view curve passes part of each exposure change "
+            "into its target; one shared curve after an explicit exposure removes it ([[fig:dose]]).",
+            "**Lead-in:** \"[[fig:curves_bike]] shows the curves the two models learn on the same photos.\"",
+        ],
+        "limits": [
+            "One scene and one seed; the leak numbers cover all five scenes and three seeds.",
+            "The x axes differ, so the panels are not comparable point by point.",
+            "Colors encode the applied gain u_k, not the photo's own brightness.",
+        ],
+    }
+
+
+def fig_vexp_examples(n):
+    return {
+        "caption": (
+            "Training photos of bike on LOM and on the two varying-exposure sets (top to bottom: original; gains up "
+            f"to ±1 and ±2 stops). Six of the {n['n_views']} training views, chosen by the build script's preview rule "
+            f"(sorted by u_k, evenly spaced), all shown at display gain ×{n['gain']}. Each set multiplies view k by "
+            f"2^(u_k), rounds and clips to 8-bit, and saves a JPEG (quality {n['q']}, {n['sub']}). The u_k are a "
+            f"stratified grid shuffled with seed {n['seed']}; the ±2 set doubles the ±1 draw. Test views and ground "
+            f"truth are unchanged. Largest realized gain error: {n['err_±1']} and {n['err_±2']} stops."),
+        "does": (
+            "It says how the gains were made and what was left unchanged, so the reader knows the test is the same "
+            "as LOM's, and it gives the display gain so the photos are not read as the real brightness."),
+        "say": [
+            f"**What it shows:** the same views at three exposure spreads; u_k runs from {n['u_lo']} to {n['u_hi']} "
+            "stops in the ±1 row, and doubles in the ±2 row.",
+            "**How the gains were drawn:** for N views, N evenly spaced values on the range (mean exactly zero) in "
+            f"a random order; the stream comes from seed {n['seed']} and the scene's name.",
+            f"**Checks:** the build script's `draw_gains` reproduces both manifests; ±2's u_k are exactly twice ±1's; "
+            f"the {n['n_same']} files in `high/` and the {n['n_test']} test views in `low/` are byte-identical to "
+            f"LOM's. Largest realized errors: {n['err_±1']} stops at ±1 ({n['err_±1_scene']}) and {n['err_±2']} at "
+            f"±2 ({n['err_±2_scene']}), under the verify tolerances of {n['tol_±1']} and {n['tol_±2']} stops.",
+            "**Lead-in:** \"[[fig:vexp_examples]] shows what the varying-exposure sets look like.\"",
+        ],
+        "limits": [
+            "The gains are synthetic: applied to 8-bit low-light JPEGs, so they change brightness but not noise.",
+            "One draw of the gains, shared by every training seed.",
+            "The display gain is for print only; the models see the photos as stored.",
+        ],
+    }
+
+
+def fig_roadmap(n):
+    return {
+        "caption": (
+            f"The experiments in time order, from {n['first']} to the freeze on {n['freeze']}. Each row gives the "
+            "dates of its log entries, its question, its training runs (CPU: no training) and one chip per scorecard "
+            "reading, printed with its verdict; the chip's border gives the reading's class (solid: confirmatory; "
+            "dashed: exploratory, pre-registered; dotted: post hoc). Arrows mark what led to what. In all, "
+            f"{n['runs']} training runs in the experiment index, about {n['gpu']} GPU-hours ({n['gpu_log']} as "
+            f"logged, including {n['slept']} sleep-interrupted runs), plus the {n['n_rep']}-run reproduction."),
+        "does": (
+            "It defines nodes, chips, borders and arrows, and it gives the total compute with both ways of counting "
+            "it, so the two numbers in the text do not look inconsistent."),
+        "say": [
+            f"**What it shows:** {n['n_nodes']} experiments and all {n['n_chips']} scorecard readings, each on the "
+            "experiment that produced it.",
+            "**The story:** Rung 0 and Rung 0.5 led to OneCurve-GS's design (M2); the head start led to H1b in M5; "
+            "Rung 3's negative result (M6) led to M6b and the oracle budget (A3), and A3 led to the enhancer pilot "
+            "(A4, then E10).",
+            "**Lead-in:** \"[[fig:roadmap]] lays out every experiment and what each found.\"",
+            "**Same numbers elsewhere:** [[tab:index]] (runs and GPU-hours per experiment) and [[tab:scorecard]].",
+        ],
+        "limits": [
+            "Dates are those of the log entries, from planning to results, not GPU time.",
+            "The questions are short paraphrases; the plans and results documents have the exact wording.",
+            f"GPU-hours are wall-clock hours on one GPU; the logged total counts {n['slept']} runs interrupted by "
+            "the PC sleeping.",
+        ],
+    }
+
+
 FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
                 "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
-                "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard}
+                "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
+                "training_step": fig_training_step, "curves_bike": fig_curves_bike,
+                "vexp_examples": fig_vexp_examples, "roadmap": fig_roadmap}
 
 
 # ------------------------------------------------------------------ tables
@@ -672,6 +812,131 @@ def tab_overexp(n):
     }
 
 
+# ------------------------------------------------------------------ batch TB
+def tab_params(n):
+    return {
+        "title": "Curve Parameters and Cost per Model",
+        "note": (
+            "Counts of the parameters that make the curves, built from the code: Luminance-GS's modules as the "
+            "trainer creates them; OneCurve-GS's from each run's saved state (K + N + 1). N: the number of training "
+            "views. The Gaussians' own parameters are not counted; every model has them. Minutes: wall-clock time per "
+            "run on one GPU, the mean of the LOM runs, listed in the order of the column heading."),
+        "footnotes": [],
+        "does": "The note says what is counted and what is not, so the totals are not read as model size.",
+        "say": [
+            f"**What it shows:** Luminance-GS's curve machinery has {n['fixed']} parameters plus {n['basis']} per "
+            f"training view ({n['lom']} on LOM); OneCurve-GS has K + N + 1 ({n['one']}), about {n['ratio']}× fewer.",
+            f"**Cost:** minutes per run, `official` {n['min_official']}, `detach` {n['min_detach']}, `rung2` "
+            f"{n['min_rung2']}, `rung2id` {n['min_rung2id']}.",
+            "**Lead-in:** \"[[tab:params]] counts the curve parameters of each model.\"",
+            "**Same numbers elsewhere:** [[fig:params_quality]] and [[tab:main]].",
+        ],
+        "limits": ["Wall-clock minutes on one PC, measured during the batches; not a controlled timing."],
+    }
+
+
+def tab_variants(n):
+    return {
+        "title": "Model Variants",
+        "note": (
+            "Every variant with runs, by its code name as in the figures and tables, with its readable name. \"What "
+            "it changes\" is relative to the variant named in it, or to the official code. The exact flags are in "
+            "Appendix A."),
+        "footnotes": [],
+        "does": "It is the glossary for every code name in the report.",
+        "say": [
+            f"**What it shows:** the {n['n']} variants, grouped by family, and the experiments that used each.",
+            "**Lead-in:** \"[[tab:variants]] lists every variant; the text refers to them by these names.\"",
+        ],
+        "limits": ["One phrase per change; the plans hold the full designs."],
+    }
+
+
+def tab_hypotheses(n):
+    return {
+        "title": "Hypotheses and Pre-Registered Decision Rules",
+        "note": (
+            "The confirmatory readings, each with the rule and any prediction fixed before its runs, grouped by the "
+            "plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the paired spread over the "
+            "seeds; \"beyond 2×\": larger than twice that noise. ±1, ±2: the varying-exposure sets (training-view "
+            "gains up to ±1 and ±2 stops). The outcomes are in [[tab:scorecard]]; the "
+            "exploratory readings are in Appendix C."),
+        "footnotes": [],
+        "does": "It shows what was decided before any result, separately from the outcomes.",
+        "say": [
+            f"**What it shows:** the {n['n']} confirmatory readings and their rules; {n['n_pred']} of them also "
+            "carry a logged prediction.",
+            "**Lead-in:** \"[[tab:hypotheses]] lists each hypothesis with the rule fixed before its runs.\"",
+            "**Check:** the rule sentences are short paraphrases; the script confirms that each source text exists, "
+            "and Bart confirms the wording.",
+        ],
+        "limits": ["The rules are paraphrased; the cited plan section or log entry is the binding text."],
+    }
+
+
+def tab_datasets(n):
+    return {
+        "title": "Scenes and Data Sets",
+        "note": (
+            "LOM's five scenes. Views: the training and test splits the loader reads. Mean input level: the training "
+            f"photos' mean on a {n['scale']} scale, before any gain. Azimuth span: the training cameras' range around "
+            "the scene. u_k: the gain in stops applied to training view k in the ±1 and ±2 sets (a stratified draw, "
+            f"seed {n['seed']}, the ±2 set doubling the ±1 draw; JPEG quality {n['q']}, {n['sub']}); the test views "
+            "and ground truth are unchanged. Max error: the largest "
+            "realized |log2 ratio − u_k| over both sets. The overexposure set uses the same views. Photos are "
+            f"{n['photo']} pixels; the loader trains and scores at {n['render']} (height × width)."),
+        "footnotes": [],
+        "does": "It gives every fact about the data a reader needs to judge the splits and the synthetic gains.",
+        "say": [
+            f"**What it shows:** {n['tr']} training and {n['te']} test views in all; shrub never decides.",
+            "**Lead-in:** \"[[tab:datasets]] summarizes the scenes and the varying-exposure sets.\"",
+            "**Same data elsewhere:** [[fig:vexp_examples]].",
+        ],
+        "limits": ["The gains are synthetic, applied to 8-bit low-light JPEGs."],
+    }
+
+
+def tab_training(n):
+    return {
+        "title": "Training Settings",
+        "note": (
+            "Read from the trainer's defaults and checked against each model's saved configuration (buu, seed 0). "
+            f"Every run trains for {n['steps']} steps. Loss weights from `train()` (line {n['line']} of "
+            "`simple_trainer_ours.py`). Learning rates are Adam's. Every other setting is the official default "
+            "(Appendix F)."),
+        "footnotes": [],
+        "does": "It shows that the models differ only in the curve, with everything else shared.",
+        "say": [
+            "**What it shows:** the 3DGS settings are the same for all four models; only the curve part differs.",
+            "**Lead-in:** \"[[tab:training]] lists the settings; only the curve part differs between the models.\"",
+            "**Same content elsewhere:** [[fig:training_step]] draws the loss.",
+        ],
+        "limits": ["The seeds 3–5 runs (H1b) use the same settings."],
+    }
+
+
+def tab_index(n):
+    return {
+        "title": "Experiment Index",
+        "note": (
+            "Every experiment, its question, its training runs (CPU: no training) and GPU-hours (wall-clock, one "
+            "GPU), and the report section where it appears. ±2: the varying-exposure set with gains up to ±2 "
+            "stops."),
+        "footnotes": [("a", "Leaves out one run interrupted by the PC sleeping."),
+                      ("b", f"{n['gpu']} GPU-hours without the sleep-interrupted runs; {n['logged']} as logged, "
+                            f"including the {n['slept']} interrupted runs.")],
+        "does": "It gives the size and cost of the whole study and points to where each part is reported.",
+        "say": [
+            f"**What it shows:** {n['runs']} training runs, about {n['gpu']} GPU-hours ({n['logged']} as logged).",
+            "**Lead-in:** \"[[tab:index]] lists every experiment and where it is reported.\"",
+            "**Same content elsewhere:** [[fig:roadmap]] (in time order, with the verdicts).",
+        ],
+        "limits": ["Not counted: the reproduction runs, smoke tests and CPU replays."],
+    }
+
+
 TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
               "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
-              "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp}
+              "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
+              "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
+              "training": tab_training, "index": tab_index}
