@@ -169,3 +169,87 @@
 \caption{Future-work pilot (A4): 2D enhancers' outputs as targets for our curve classes. Pseudo-target bm PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars). (a) Zero-DCE's output, anchored to \texttt{rung2id}'s brightness without the ground truth (T\_a), as is and through each curve class fitted to it, with \texttt{rung2id}'s own pseudo-targets (mean over seeds 0--2; dashed line: pooled) and O-R2 fitted to the ground truth. (b) O-R2 fitted to each enhancer's anchored output. Pseudo-target scores, not 3D renders; deterministic.}
 \label{fig:enhancer_pilot}
 \end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/25_rung05_all.pdf}
+\caption{Rung 0.5's 2 $\times$ 2 on all 7 validation metrics: the effects of freezing the color basis, detaching the curve and their interaction, per scene and pooled. Bar: mean over seeds 0--2; whisker: sd; gray band: $\pm$2$\times$ the pooled per-run seed noise. For LPIPS and the two color errors, negative is better; a saturation ratio of 1 matches the ground truth. Fig.~\ref{fig:rung05_effects} shows bm PSNR and hue error.}
+\label{fig:rung05_all}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/26_leak_scenes.pdf}
+\caption{Pseudo-target leak per scene, seed 0: for each training view, the change of its mean pseudo-target brightness (log₂, $\pm$1 against LOM, same view) against the gain u\_k applied to its photo, for the four core models. Slope 1 (dashed) passes the gain into the target; slope 0 (dotted) compensates it. Legend: the paired leak (the slope), pooled over the five scenes, mean over seeds 0--2.}
+\label{fig:leak_scenes}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/27_s_recovery.pdf}
+\caption{Learned exposures against the applied gains, seed 0: for each training view, s\_k on the varying set minus s\_k on LOM (same view, centered) against u\_k, on (a) $\pm$1 and (b) $\pm$2, for \texttt{rung2} and \texttt{rung2id}. The dotted line is the ideal, $-$u\_k.}
+\label{fig:s_recovery}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/28_sofa_curves.pdf}
+\caption{Sofa, seed 0, on (a) LOM and (b) the $\pm$1 set: each training view's HE-CDF (gray), \texttt{detach}'s per-view curves (blue), \texttt{rung2id}'s per-view curves F(min(1, 2\textasciicircum{}(s\_k) x)) (thin orange) and its one shared F (thick orange). The x axis runs to 1.25 times the highest level at which a view's HE-CDF reaches 0.995.}
+\label{fig:sofa_curves}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/29_dose_scenes.pdf}
+\caption{E9's dose response per scene and pooled: bm PSNR (mean $\pm$ sd over seeds 0--2) of \texttt{detach}, \texttt{rung2} and \texttt{rung2id} trained on LOM and on the sets with training-view gains of up to $\pm$1 and $\pm$2 stops. Each panel has its own y range.}
+\label{fig:dose_scenes}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/30_stills_all_buu.pdf}
+\caption{Every test view of buu (3; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
+\label{fig:stills_all_buu}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/31_stills_all_chair.pdf}
+\caption{Every test view of chair (5; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
+\label{fig:stills_all_chair}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/32_stills_all_sofa.pdf}
+\caption{Every test view of sofa (4; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
+\label{fig:stills_all_sofa}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/33_stills_all_bike.pdf}
+\caption{Every test view of bike (4; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
+\label{fig:stills_all_bike}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/34_stills_all_shrub.pdf}
+\caption{Every test view of shrub (5; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
+\label{fig:stills_all_shrub}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/35_keyframes_rung2id.pdf}
+\caption{Bike, \texttt{rung2id}, seed 0, along camera path P1 through the 40 captured cameras (312 frames, azimuth span 37$^\circ$): four keyframes (frames 1, 105, 208, 312) of the dark render multiplied by 22.2 for display, the enhanced render and the depth (turbo colormap from 5.34 to 9.88, scene units). Cut from the V1c keyframe sheet (sha256 7bee5d1c548eddb5); its baked-in labels are cropped off and set again.}
+\label{fig:keyframes_rung2id}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/36_keyframes_compare.pdf}
+\caption{Bike, seed 0, along camera path P1 (312 frames): three keyframes (frames 1, 157, 312) of the four core models' enhanced renders. Cut from the V1c comparison sheet (sha256 aceacd1ccda66ec4), whose two-by-two layout is set as one row per keyframe; its baked-in labels are cropped off.}
+\label{fig:keyframes_compare}
+\end{figure}

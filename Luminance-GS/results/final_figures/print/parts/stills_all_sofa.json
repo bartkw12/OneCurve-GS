@@ -1,0 +1,277 @@
+{
+ "key": "stills_all_sofa",
+ "number": 32,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "appendix/32_stills_all_sofa.pdf",
+  "appendix/32_stills_all_sofa.png"
+ ],
+ "words": {
+  "caption": "Every test view of sofa (4; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",
+  "does": "It gives the selection (all test views, seed 0), the display gain and the two numbers.",
+  "say": [
+   "**What to point at:** `rung2id` has the highest bm PSNR of the four in 3 of the 4 views.",
+   "**Lead-in:** \"[[fig:stills_all_sofa]] shows every test view of sofa.\""
+  ],
+  "limits": [
+   "Only seed 0.",
+   "PSNR is recomputed from the saved PNGs and agrees with the re-score within 0.01 dB."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "23.47",
+   "value": 23.471302032470703,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "26.49",
+   "value": 26.487951278686523,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "24.16",
+   "value": 24.160472869873047,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "29.80",
+   "value": 29.803314208984375,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.05",
+   "value": 25.054306030273438,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "29.11",
+   "value": 29.105533599853516,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.42",
+   "value": 25.420658111572266,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "30.09",
+   "value": 30.088882446289062,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.16",
+   "value": 18.155105590820312,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "19.25",
+   "value": 19.250452041625977,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.75",
+   "value": 19.752277374267578,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "20.96",
+   "value": 20.958768844604492,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.35",
+   "value": 19.35019874572754,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "21.09",
+   "value": 21.086971282958984,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.42",
+   "value": 18.424692153930664,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "20.11",
+   "value": 20.114055633544922,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.60",
+   "value": 25.60029411315918,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "26.30",
+   "value": 26.300134658813477,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "27.63",
+   "value": 27.6269588470459,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "29.55",
+   "value": 29.54815673828125,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.24",
+   "value": 25.23593521118164,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "29.49",
+   "value": 29.492704391479492,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.93",
+   "value": 25.929485321044922,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "30.49",
+   "value": 30.485443115234375,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "23.51",
+   "value": 23.505809783935547,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "26.88",
+   "value": 26.883989334106445,
+   "source": "results/official/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "23.70",
+   "value": 23.699060440063477,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "30.26",
+   "value": 30.26335334777832,
+   "source": "results/detach/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "24.76",
+   "value": 24.759761810302734,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "29.64",
+   "value": 29.640193939208984,
+   "source": "results/rung2/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.05",
+   "value": 25.052143096923828,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "30.60",
+   "value": 30.60248565673828,
+   "source": "results/rung2id/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "4",
+   "value": 4,
+   "source": "final_figures.scene_views(\"sofa\")",
+   "key": "test views"
+  },
+  {
+   "text": "1.JPG, 17.JPG, 24.JPG, 31.JPG",
+   "value": null,
+   "source": "final_figures.scene_views(\"sofa\")",
+   "key": "the test views' file names"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  },
+  {
+   "text": "3",
+   "value": 3,
+   "source": "results/<run>/rescore/val_metrics.csv (sofa, seed 0)",
+   "key": "views where rung2id's bm PSNR is the highest of the four"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.988
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 37
+  },
+  "C6_spelling": "pass",
+  "caption_words": 41,
+  "png_check": {
+   "views": 16,
+   "max_abs_d_db": 1.0922201099106132e-06,
+   "tol_db": 0.01,
+   "result": "pass"
+  }
+ },
+ "built": "2026-12-14"
+}

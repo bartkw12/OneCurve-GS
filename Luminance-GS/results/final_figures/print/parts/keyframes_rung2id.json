@@ -1,0 +1,103 @@
+{
+ "key": "keyframes_rung2id",
+ "number": 35,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "appendix/35_keyframes_rung2id.pdf",
+  "appendix/35_keyframes_rung2id.png"
+ ],
+ "words": {
+  "caption": "Bike, `rung2id`, seed 0, along camera path P1 through the 40 captured cameras (312 frames, azimuth span 37°): four keyframes (frames 1, 105, 208, 312) of the dark render multiplied by 22.2 for display, the enhanced render and the depth (turbo colormap from 5.34 to 9.88, scene units). Cut from the V1c keyframe sheet (sha256 7bee5d1c548eddb5); its baked-in labels are cropped off and set again.",
+  "does": "It states the path, the frames, the display gain, the depth scale and the crop.",
+  "say": [
+   "**What it shows:** the enhanced render stays consistent along the path, and the depth shows the geometry behind it.",
+   "**Lead-in:** \"[[fig:keyframes_rung2id]] follows one model along a camera path.\""
+  ],
+  "limits": [
+   "No ground truth on a novel path: the frames show consistency, not accuracy.",
+   "The display gain is one number per scene, from `rung2id`'s path."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "22.2",
+   "value": 22.215727907389564,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/display/dark_gain"
+  },
+  {
+   "text": "312",
+   "value": 312,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/P1/n_frames"
+  },
+  {
+   "text": "40",
+   "value": 40,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/P1/n_cameras"
+  },
+  {
+   "text": "37°",
+   "value": 37.17908751487789,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/P1/azimuth_span_deg"
+  },
+  {
+   "text": "1, 105, 208, 312",
+   "value": [
+    0,
+    104,
+    207,
+    311
+   ],
+   "source": "render_3d.keyframes_png",
+   "key": "linspace(0, n_frames − 1, 4), counted from 1"
+  },
+  {
+   "text": "5.34",
+   "value": 5.343745212554931,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/display/depth_lo"
+  },
+  {
+   "text": "9.88",
+   "value": 9.877396240234376,
+   "source": "results/final_figures/v1c/paths.json",
+   "key": "bike/display/depth_hi"
+  },
+  {
+   "text": "7bee5d1c548eddb5",
+   "value": null,
+   "source": "results/final_figures/v1c/bike_rung2id_P1_keyframes.png",
+   "key": "sha256, first 16"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    6.316
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 8
+  },
+  "C6_spelling": "pass",
+  "caption_words": 65,
+  "source_sha256": "7bee5d1c548eddb56db8ddbed1cee656d35b4458921407cefaaaab4ac513964b"
+ },
+ "built": "2026-12-14"
+}

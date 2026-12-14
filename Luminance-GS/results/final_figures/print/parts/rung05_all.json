@@ -1,0 +1,93 @@
+{
+ "key": "rung05_all",
+ "number": 25,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "appendix/25_rung05_all.pdf",
+  "appendix/25_rung05_all.png"
+ ],
+ "words": {
+  "caption": "Rung 0.5's 2 × 2 on all 7 validation metrics: the effects of freezing the color basis, detaching the curve and their interaction, per scene and pooled. Bar: mean over seeds 0–2; whisker: sd; gray band: ±2× the pooled per-run seed noise. For LPIPS and the two color errors, negative is better; a saturation ratio of 1 matches the ground truth. [[fig:rung05_effects]] shows bm PSNR and hue error.",
+  "does": "It names the three effects, the band and the direction of each metric.",
+  "say": [
+   "**Pooled:** detaching the curve moves bm PSNR by +0.93 dB (5.1×), SSIM by −0.0049 (−1.4×) and the saturation ratio by +0.081 (1.4×).",
+   "**Lead-in:** \"[[fig:rung05_all]] gives every metric of the Rung 0.5 factorial.\"",
+   "**Same numbers elsewhere:** [[tab:rung05_factorial]]."
+  ],
+  "limits": [
+   "LOM only; the two factors were not crossed on the varying set.",
+   "Hue error is unreliable where renders are desaturated ([[fig:hue_flip]])."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "7",
+   "value": 7,
+   "source": "Luminance-GS/examples/rung05_analyze.py",
+   "key": "VAL_METRICS"
+  },
+  {
+   "text": "+0.93",
+   "value": 0.9316976398891867,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/psnr_gtmean/curve_mean"
+  },
+  {
+   "text": "5.1×",
+   "value": 5.052651229966218,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/psnr_gtmean/curve_x_noise"
+  },
+  {
+   "text": "−0.0049",
+   "value": -0.004947711163097002,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/ssim/curve_mean"
+  },
+  {
+   "text": "−1.4×",
+   "value": -1.4408057554638618,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/ssim/curve_x_noise"
+  },
+  {
+   "text": "+0.081",
+   "value": 0.08147867946161165,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/sat_ratio/curve_mean"
+  },
+  {
+   "text": "1.4×",
+   "value": 1.3673486177434746,
+   "source": "results/rung0/summary_rung05/factorial_effects.csv",
+   "key": "pooled/sat_ratio/curve_x_noise"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    6.9
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 7
+  },
+  "C6_spelling": "pass",
+  "caption_words": 69
+ },
+ "built": "2026-12-14"
+}

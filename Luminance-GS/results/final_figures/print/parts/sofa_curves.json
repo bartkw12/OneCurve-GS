@@ -1,0 +1,75 @@
+{
+ "key": "sofa_curves",
+ "number": 28,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "appendix/28_sofa_curves.pdf",
+  "appendix/28_sofa_curves.png"
+ ],
+ "words": {
+  "caption": "Sofa, seed 0, on (a) LOM and (b) the ±1 set: each training view's HE-CDF (gray), `detach`'s per-view curves (blue), `rung2id`'s per-view curves F(min(1, 2^(s_k) x)) (thin orange) and its one shared F (thick orange). The x axis runs to 1.25 times the highest level at which a view's HE-CDF reaches 0.995.",
+  "does": "It names the four kinds of curve and how the x range is set.",
+  "say": [
+   "**What it shows:** on ±1 the views' HE-CDFs spread apart; `rung2id` follows them by sliding one F (32 pieces) with one exposure per view (29 views), while `detach` keeps one curve per view.",
+   "**Lead-in:** \"[[fig:sofa_curves]] shows the curves of one scene in full.\""
+  ],
+  "limits": [
+   "One scene, one seed.",
+   "The HE-CDFs are the raw targets, before the one-bin shift."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "29",
+   "value": 29,
+   "source": "Luminance-GS/results/rung2/sofa_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "N"
+  },
+  {
+   "text": "32",
+   "value": 32,
+   "source": "rung2_state.json",
+   "key": "K"
+  },
+  {
+   "text": "1.25",
+   "value": 1.25,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "fig6_curves: x limit = 1.25 × the highest level where a view's HE-CDF reaches 0.995"
+  },
+  {
+   "text": "0.995",
+   "value": 0.995,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "fig6_curves: cdf >= 0.995"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.8
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 4
+  },
+  "C6_spelling": "pass",
+  "caption_words": 52
+ },
+ "built": "2026-12-14"
+}

@@ -1,0 +1,229 @@
+{
+ "key": "stills_all_buu",
+ "number": 30,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "appendix/30_stills_all_buu.pdf",
+  "appendix/30_stills_all_buu.png"
+ ],
+ "words": {
+  "caption": "Every test view of buu (3; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",
+  "does": "It gives the selection (all test views, seed 0), the display gain and the two numbers.",
+  "say": [
+   "**What to point at:** `rung2id` has the highest bm PSNR of the four in 2 of the 3 views.",
+   "**Lead-in:** \"[[fig:stills_all_buu]] shows every test view of buu.\""
+  ],
+  "limits": [
+   "Only seed 0.",
+   "PSNR is recomputed from the saved PNGs and agrees with the re-score within 0.01 dB."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "24.42",
+   "value": 24.420324325561523,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "26.07",
+   "value": 26.071779251098633,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "25.88",
+   "value": 25.87765121459961,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "27.09",
+   "value": 27.09166145324707,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.58",
+   "value": 20.581544876098633,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "26.91",
+   "value": 26.906766891479492,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.76",
+   "value": 20.764766693115234,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "27.59",
+   "value": 27.59020233154297,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.72",
+   "value": 20.715312957763672,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr"
+  },
+  {
+   "text": "26.75",
+   "value": 26.749502182006836,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.86",
+   "value": 20.862192153930664,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr"
+  },
+  {
+   "text": "27.04",
+   "value": 27.038894653320312,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr_gtmean"
+  },
+  {
+   "text": "21.74",
+   "value": 21.737504959106445,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr"
+  },
+  {
+   "text": "27.26",
+   "value": 27.264623641967773,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr_gtmean"
+  },
+  {
+   "text": "22.18",
+   "value": 22.17524528503418,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr"
+  },
+  {
+   "text": "28.04",
+   "value": 28.037561416625977,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 13.JPG/psnr_gtmean"
+  },
+  {
+   "text": "17.91",
+   "value": 17.914060592651367,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr"
+  },
+  {
+   "text": "25.25",
+   "value": 25.251853942871094,
+   "source": "results/official/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.50",
+   "value": 18.497608184814453,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr"
+  },
+  {
+   "text": "25.36",
+   "value": 25.362451553344727,
+   "source": "results/detach/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.35",
+   "value": 18.353307723999023,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr"
+  },
+  {
+   "text": "24.04",
+   "value": 24.04013442993164,
+   "source": "results/rung2/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.70",
+   "value": 18.70206069946289,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr"
+  },
+  {
+   "text": "24.99",
+   "value": 24.991180419921875,
+   "source": "results/rung2id/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "view 19.JPG/psnr_gtmean"
+  },
+  {
+   "text": "3",
+   "value": 3,
+   "source": "final_figures.scene_views(\"buu\")",
+   "key": "test views"
+  },
+  {
+   "text": "1.JPG, 13.JPG, 19.JPG",
+   "value": null,
+   "source": "final_figures.scene_views(\"buu\")",
+   "key": "the test views' file names"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  },
+  {
+   "text": "2",
+   "value": 2,
+   "source": "results/<run>/rescore/val_metrics.csv (buu, seed 0)",
+   "key": "views where rung2id's bm PSNR is the highest of the four"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.036
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 29
+  },
+  "C6_spelling": "pass",
+  "caption_words": 41,
+  "png_check": {
+   "views": 12,
+   "max_abs_d_db": 1.4586672598682071e-06,
+   "tol_db": 0.01,
+   "result": "pass"
+  }
+ },
+ "built": "2026-12-14"
+}

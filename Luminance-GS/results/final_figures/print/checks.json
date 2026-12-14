@@ -5,10 +5,10 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 556,
-  "numbers": 556,
-  "printed_values": 0,
-  "max_abs_diff": 0.0,
+  "n": 5238,
+  "numbers": 4584,
+  "printed_values": 654,
+  "max_abs_diff": 3.3306690738754696e-16,
   "tol": 1e-09,
   "result": "pass"
  },
@@ -134,6 +134,31 @@
    },
    "C6_spelling": "pass",
    "caption_words": 107
+  },
+  "dose_scenes": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.2
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 4
+   },
+   "C6_spelling": "pass",
+   "caption_words": 44
   },
   "enhancer_pilot": {
    "C4_legibility": {
@@ -317,6 +342,82 @@
     "input_gt_identical": "pass"
    }
   },
+  "keyframes_compare": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.63
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 3
+   },
+   "C6_spelling": "pass",
+   "caption_words": 46,
+   "source_sha256": "aceacd1ccda66ec4dc4b2e2eaf49e635a97da474f5cad7ca9d1e86464a2245b7"
+  },
+  "keyframes_rung2id": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     6.316
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C6_spelling": "pass",
+   "caption_words": 65,
+   "source_sha256": "7bee5d1c548eddb56db8ddbed1cee656d35b4458921407cefaaaab4ac513964b"
+  },
+  "leak_scenes": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.4
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 4
+   },
+   "C6_spelling": "pass",
+   "caption_words": 65
+  },
   "m1_varying": {
    "C4_legibility": {
     "problems": [],
@@ -497,6 +598,31 @@
     "height_in": 7.456
    }
   },
+  "rung05_all": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     6.9
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 7
+   },
+   "C6_spelling": "pass",
+   "caption_words": 69
+  },
   "rung05_effects": {
    "C4_legibility": {
     "problems": [],
@@ -572,6 +698,32 @@
    "C6_spelling": "pass",
    "caption_words": 99
   },
+  "s_recovery": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.6
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 2
+   },
+   "C6_spelling": "pass",
+   "caption_words": 43
+  },
   "scorecard": {
    "C4_legibility": {
     "problems": [],
@@ -596,6 +748,182 @@
    },
    "C6_spelling": "pass",
    "caption_words": 84
+  },
+  "sofa_curves": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.8
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 4
+   },
+   "C6_spelling": "pass",
+   "caption_words": 52
+  },
+  "stills_all_bike": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.988
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 37
+   },
+   "C6_spelling": "pass",
+   "caption_words": 41,
+   "png_check": {
+    "views": 16,
+    "max_abs_d_db": 6.482570604759985e-07,
+    "tol_db": 0.01,
+    "result": "pass"
+   }
+  },
+  "stills_all_buu": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.036
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 29
+   },
+   "C6_spelling": "pass",
+   "caption_words": 41,
+   "png_check": {
+    "views": 12,
+    "max_abs_d_db": 1.4586672598682071e-06,
+    "tol_db": 0.01,
+    "result": "pass"
+   }
+  },
+  "stills_all_chair": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.94
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 45
+   },
+   "C6_spelling": "pass",
+   "caption_words": 41,
+   "png_check": {
+    "views": 20,
+    "max_abs_d_db": 7.801766805926036e-07,
+    "tol_db": 0.01,
+    "result": "pass"
+   }
+  },
+  "stills_all_shrub": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     4.94
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 45
+   },
+   "C6_spelling": "pass",
+   "caption_words": 41,
+   "png_check": {
+    "views": 20,
+    "max_abs_d_db": 5.348093203849658e-07,
+    "tol_db": 0.01,
+    "result": "pass"
+   }
+  },
+  "stills_all_sofa": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     3.988
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 37
+   },
+   "C6_spelling": "pass",
+   "caption_words": 41,
+   "png_check": {
+    "views": 16,
+    "max_abs_d_db": 1.0922201099106132e-06,
+    "tol_db": 0.01,
+    "result": "pass"
+   }
   },
   "stills_bike": {
    "C4_legibility": {

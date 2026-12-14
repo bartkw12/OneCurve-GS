@@ -1,0 +1,85 @@
+{
+ "key": "s_recovery",
+ "number": 27,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "appendix/27_s_recovery.pdf",
+  "appendix/27_s_recovery.png"
+ ],
+ "words": {
+  "caption": "Learned exposures against the applied gains, seed 0: for each training view, s_k on the varying set minus s_k on LOM (same view, centered) against u_k, on (a) ±1 and (b) ±2, for `rung2` and `rung2id`. The dotted line is the ideal, −u_k.",
+  "does": "It defines the paired, centered exposure change and the ideal line.",
+  "say": [
+   "**What it shows:** the per-panel paired slopes run from −1.03 to −0.95 for `rung2` and −1.02 to −0.99 for `rung2id`: the exposures undo the applied gains almost exactly, at both spreads.",
+   "**Lead-in:** \"[[fig:s_recovery]] checks that the learned exposures track the gains.\""
+  ],
+  "limits": [
+   "Only seed 0.",
+   "Tracking is not the H2 criterion: the initialization already tracks the gains (the plan's note)."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "−1.03 to −0.95",
+   "value": [
+    -1.0110735433647606,
+    -1.0093022833839846,
+    -1.0067437691547514,
+    -0.9515192577396933,
+    -1.0049593153034644,
+    -1.0227733329191564,
+    -1.0256314865897818,
+    -1.0039682116958182,
+    -0.9477681263190384,
+    -1.0089900168340062
+   ],
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "mechanism/<scene>/<set>/rung2/slope_paired, seed 0, min and max"
+  },
+  {
+   "text": "−1.02 to −0.99",
+   "value": [
+    -1.0088405231424602,
+    -1.0122318862258555,
+    -1.0029994933699664,
+    -0.9864888824136503,
+    -1.0028710546991368,
+    -1.0138063043289425,
+    -1.0212652761842178,
+    -1.0016994649062068,
+    -0.9862389797655224,
+    -1.0101633578159732
+   ],
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "mechanism/<scene>/<set>/rung2id/slope_paired, seed 0, min and max"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.6
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 2
+  },
+  "C6_spelling": "pass",
+  "caption_words": 43
+ },
+ "built": "2026-12-14"
+}

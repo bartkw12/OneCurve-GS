@@ -1,0 +1,277 @@
+{
+ "key": "stills_all_bike",
+ "number": 33,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "appendix/33_stills_all_bike.pdf",
+  "appendix/33_stills_all_bike.png"
+ ],
+ "words": {
+  "caption": "Every test view of bike (4; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",
+  "does": "It gives the selection (all test views, seed 0), the display gain and the two numbers.",
+  "say": [
+   "**What to point at:** `rung2id` has the highest bm PSNR of the four in 3 of the 4 views.",
+   "**Lead-in:** \"[[fig:stills_all_bike]] shows every test view of bike.\""
+  ],
+  "limits": [
+   "Only seed 0.",
+   "PSNR is recomputed from the saved PNGs and agrees with the re-score within 0.01 dB."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "17.88",
+   "value": 17.884626388549805,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "18.95",
+   "value": 18.949031829833984,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.31",
+   "value": 15.312390327453613,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.56",
+   "value": 20.561527252197266,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.02",
+   "value": 16.018003463745117,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.42",
+   "value": 20.42042350769043,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.90",
+   "value": 15.901690483093262,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.53",
+   "value": 20.530658721923828,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.76",
+   "value": 18.760517120361328,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "19.73",
+   "value": 19.725353240966797,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.73",
+   "value": 15.732789039611816,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "21.44",
+   "value": 21.444358825683594,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.12",
+   "value": 16.115779876708984,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "21.35",
+   "value": 21.353355407714844,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.04",
+   "value": 16.040645599365234,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "21.60",
+   "value": 21.601369857788086,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.06",
+   "value": 19.057785034179688,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "19.78",
+   "value": 19.78162956237793,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.46",
+   "value": 16.458024978637695,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "21.28",
+   "value": 21.283613204956055,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.88",
+   "value": 16.880319595336914,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "21.19",
+   "value": 21.185277938842773,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.73",
+   "value": 16.729103088378906,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "21.59",
+   "value": 21.59480094909668,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.02",
+   "value": 19.01914405822754,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr"
+  },
+  {
+   "text": "19.64",
+   "value": 19.637208938598633,
+   "source": "results/official/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.34",
+   "value": 16.344974517822266,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr"
+  },
+  {
+   "text": "21.80",
+   "value": 21.80413818359375,
+   "source": "results/detach/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.44",
+   "value": 16.44038200378418,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr"
+  },
+  {
+   "text": "21.69",
+   "value": 21.6884765625,
+   "source": "results/rung2/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.25",
+   "value": 16.25495147705078,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr"
+  },
+  {
+   "text": "21.93",
+   "value": 21.934001922607422,
+   "source": "results/rung2id/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "view 39.JPG/psnr_gtmean"
+  },
+  {
+   "text": "4",
+   "value": 4,
+   "source": "final_figures.scene_views(\"bike\")",
+   "key": "test views"
+  },
+  {
+   "text": "1.JPG, 17.JPG, 24.JPG, 39.JPG",
+   "value": null,
+   "source": "final_figures.scene_views(\"bike\")",
+   "key": "the test views' file names"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  },
+  {
+   "text": "3",
+   "value": 3,
+   "source": "results/<run>/rescore/val_metrics.csv (bike, seed 0)",
+   "key": "views where rung2id's bm PSNR is the highest of the four"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    3.988
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 37
+  },
+  "C6_spelling": "pass",
+  "caption_words": 41,
+  "png_check": {
+   "views": 16,
+   "max_abs_d_db": 6.482570604759985e-07,
+   "tol_db": 0.01,
+   "result": "pass"
+  }
+ },
+ "built": "2026-12-14"
+}

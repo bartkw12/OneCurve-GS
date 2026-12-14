@@ -1,0 +1,75 @@
+{
+ "key": "leak_scenes",
+ "number": 26,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "appendix/26_leak_scenes.pdf",
+  "appendix/26_leak_scenes.png"
+ ],
+ "words": {
+  "caption": "Pseudo-target leak per scene, seed 0: for each training view, the change of its mean pseudo-target brightness (log₂, ±1 against LOM, same view) against the gain u_k applied to its photo, for the four core models. Slope 1 (dashed) passes the gain into the target; slope 0 (dotted) compensates it. Legend: the paired leak (the slope), pooled over the five scenes, mean over seeds 0–2.",
+  "does": "It defines the axes, the two reference slopes and the pooled number in the legend.",
+  "say": [
+   "**What it shows:** the per-view curves pass about half the gain into their targets (`official` 0.405, `detach` 0.512); the shared curve compensates it (`rung2` 0.012, `rung2id` 0.009).",
+   "**Lead-in:** \"[[fig:leak_scenes]] shows the leak view by view.\""
+  ],
+  "limits": [
+   "The points are seed 0; the legend's numbers are means over seeds 0–2.",
+   "The leak measures the pseudo-targets, not the renders."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "0.405",
+   "value": 0.40482171769397746,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/official/pseudo_leak_paired, mean of seeds 0–2"
+  },
+  {
+   "text": "0.512",
+   "value": 0.5117214642954072,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/detach/pseudo_leak_paired, mean of seeds 0–2"
+  },
+  {
+   "text": "0.012",
+   "value": 0.012182923981104316,
+   "source": "Luminance-GS/results/rung2/summary/R5a_leak.csv",
+   "key": "pooled/rung2/pseudo_leak_paired, mean of seeds 0–2"
+  },
+  {
+   "text": "0.009",
+   "value": 0.008518875794144247,
+   "source": "Luminance-GS/results/rung2/summary_rung2id/R5a_leak.csv",
+   "key": "pooled/rung2id/pseudo_leak_paired, mean of seeds 0–2"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.4
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 4
+  },
+  "C6_spelling": "pass",
+  "caption_words": 65
+ },
+ "built": "2026-12-14"
+}

@@ -1,0 +1,75 @@
+{
+ "key": "dose_scenes",
+ "number": 29,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "appendix/29_dose_scenes.pdf",
+  "appendix/29_dose_scenes.png"
+ ],
+ "words": {
+  "caption": "E9's dose response per scene and pooled: bm PSNR (mean ± sd over seeds 0–2) of `detach`, `rung2` and `rung2id` trained on LOM and on the sets with training-view gains of up to ±1 and ±2 stops. Each panel has its own y range.",
+  "does": "It names the arms and sets and warns that the y ranges differ.",
+  "say": [
+   "**Where the interaction comes from:** `detach` collapses at ±2 in buu (26.37 to 19.64 dB) and sofa (27.41 to 17.81).",
+   "**Lead-in:** \"[[fig:dose_scenes]] breaks [[fig:dose]] down by scene.\"",
+   "**Same numbers elsewhere:** [[tab:dose_scenes]]."
+  ],
+  "limits": [
+   "The ±2 set has no official runs.",
+   "Shrub does not decide any reading."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "26.37",
+   "value": 26.373046663072373,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "three_point_bm/buu/detach/LOM, mean"
+  },
+  {
+   "text": "19.64",
+   "value": 19.64482890235053,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "three_point_bm/buu/detach/±2, mean"
+  },
+  {
+   "text": "27.41",
+   "value": 27.413495540618896,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "three_point_bm/sofa/detach/LOM, mean"
+  },
+  {
+   "text": "17.81",
+   "value": 17.809620936711628,
+   "source": "results/vexp2/summary/numbers.json",
+   "key": "three_point_bm/sofa/detach/±2, mean"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.2
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 4
+  },
+  "C6_spelling": "pass",
+  "caption_words": 44
+ },
+ "built": "2026-12-14"
+}

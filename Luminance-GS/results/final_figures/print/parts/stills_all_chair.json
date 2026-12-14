@@ -1,0 +1,325 @@
+{
+ "key": "stills_all_chair",
+ "number": 31,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "appendix/31_stills_all_chair.pdf",
+  "appendix/31_stills_all_chair.png"
+ ],
+ "words": {
+  "caption": "Every test view of chair (5; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",
+  "does": "It gives the selection (all test views, seed 0), the display gain and the two numbers.",
+  "say": [
+   "**What to point at:** `rung2id` has the highest bm PSNR of the four in 2 of the 5 views.",
+   "**Lead-in:** \"[[fig:stills_all_chair]] shows every test view of chair.\""
+  ],
+  "limits": [
+   "Only seed 0.",
+   "PSNR is recomputed from the saved PNGs and agrees with the re-score within 0.01 dB."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "16.86",
+   "value": 16.856285095214844,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "21.65",
+   "value": 21.65314292907715,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "17.53",
+   "value": 17.534671783447266,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "24.89",
+   "value": 24.891984939575195,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.14",
+   "value": 20.144454956054688,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "24.93",
+   "value": 24.927513122558594,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.27",
+   "value": 20.268447875976562,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "24.83",
+   "value": 24.82569122314453,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.99",
+   "value": 18.98609733581543,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "21.04",
+   "value": 21.037235260009766,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "21.58",
+   "value": 21.584945678710938,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "23.39",
+   "value": 23.394405364990234,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "21.87",
+   "value": 21.866071701049805,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "23.85",
+   "value": 23.846324920654297,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "21.89",
+   "value": 21.893110275268555,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr"
+  },
+  {
+   "text": "24.14",
+   "value": 24.144548416137695,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 17.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.84",
+   "value": 15.844342231750488,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "19.67",
+   "value": 19.671649932861328,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "16.23",
+   "value": 16.233551025390625,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "20.18",
+   "value": 20.176145553588867,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.32",
+   "value": 18.315702438354492,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "22.52",
+   "value": 22.516910552978516,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "18.42",
+   "value": 18.422752380371094,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr"
+  },
+  {
+   "text": "22.22",
+   "value": 22.222389221191406,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 24.JPG/psnr_gtmean"
+  },
+  {
+   "text": "17.87",
+   "value": 17.870031356811523,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "20.73",
+   "value": 20.7302303314209,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.88",
+   "value": 19.87700653076172,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "23.89",
+   "value": 23.887256622314453,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.81",
+   "value": 20.81011962890625,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "23.88",
+   "value": 23.876625061035156,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "20.87",
+   "value": 20.869001388549805,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr"
+  },
+  {
+   "text": "23.94",
+   "value": 23.94399070739746,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 31.JPG/psnr_gtmean"
+  },
+  {
+   "text": "17.25",
+   "value": 17.250720977783203,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr"
+  },
+  {
+   "text": "20.69",
+   "value": 20.68956184387207,
+   "source": "results/official/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.01",
+   "value": 19.007980346679688,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr"
+  },
+  {
+   "text": "23.26",
+   "value": 23.264863967895508,
+   "source": "results/detach/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.81",
+   "value": 19.8096866607666,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr"
+  },
+  {
+   "text": "23.61",
+   "value": 23.60795021057129,
+   "source": "results/rung2/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr_gtmean"
+  },
+  {
+   "text": "19.85",
+   "value": 19.84964942932129,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr"
+  },
+  {
+   "text": "23.60",
+   "value": 23.603004455566406,
+   "source": "results/rung2id/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "view 46.JPG/psnr_gtmean"
+  },
+  {
+   "text": "5",
+   "value": 5,
+   "source": "final_figures.scene_views(\"chair\")",
+   "key": "test views"
+  },
+  {
+   "text": "1.JPG, 17.JPG, 24.JPG, 31.JPG, 46.JPG",
+   "value": null,
+   "source": "final_figures.scene_views(\"chair\")",
+   "key": "the test views' file names"
+  },
+  {
+   "text": "4",
+   "value": 4.0,
+   "source": "Luminance-GS/examples/build_vexp.py",
+   "key": "PREVIEW_DISPLAY_GAIN"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  },
+  {
+   "text": "2",
+   "value": 2,
+   "source": "results/<run>/rescore/val_metrics.csv (chair, seed 0)",
+   "key": "views where rung2id's bm PSNR is the highest of the four"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    4.94
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 45
+  },
+  "C6_spelling": "pass",
+  "caption_words": 41,
+  "png_check": {
+   "views": 20,
+   "max_abs_d_db": 7.801766805926036e-07,
+   "tol_db": 0.01,
+   "result": "pass"
+  }
+ },
+ "built": "2026-12-14"
+}
