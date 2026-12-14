@@ -83,17 +83,24 @@ NUMBER = {k: i + 1 for i, (k, *_) in enumerate(FIGURES)}
 
 # the existing scripts this one imports: their sha256 goes into the manifest (they must stay unchanged)
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
-          "vexp_analyze.py", "paths.py"]
+          "vexp_analyze.py", "paths.py", "final_figures.py", "render_3d.py", "diagnostics.py"]
 
 
 # ------------------------------------------------------------------ shared data, read once, every input recorded
+# arms that final_tables.load_t1 does not load: (set label, model) -> (rung2_ablation set, root)
+EXTRA_ARMS = {("±1", "detachexp"): ("vexp", ft.VEXP), ("±1", "rung2exp"): ("vexp", ft.VEXP),
+              ("LOM", "rung3bt"): ("lom", ft.RUNG3B), ("±1", "rung3bt"): ("vexp", ft.VEXP)}
+
+
 class Ctx:
     def __init__(self):
         self.inputs = set()
-        self.c2 = []          # check C2: (figure, what, mine, theirs, |Δ|)
+        self.c2 = []          # check C2: (figure, what, mine, theirs, |Δ|) for numbers; (…, ok) for printed strings
         self._runs = None
+        self._extra = {}
         self._j = {}
         self._t2 = None
+        self._memo = {}
 
     def runs(self):
         """final_tables' T1 runs (its check 1 runs inside rung2_ablation.load_arm: flags, data, seed, steps)."""
@@ -105,6 +112,24 @@ class Ctx:
             self.inputs |= {Path(p) for p in ft.INPUTS}
         return self._runs
 
+    def cells(self, label, model):
+        """A runs dict that holds (label, model): T1's, or an extra arm loaded (and checked) by rung2_ablation."""
+        runs = self.runs()
+        if (label, model) in runs:
+            return runs
+        if (label, model) not in self._extra:
+            set_, root = EXTRA_ARMS[(label, model)]
+            problems = []
+            got = ab.load_arm(ab.arm(model, model, [root], set_=set_), ft.SCENES, ft.SEEDS, problems)
+            if problems or len(got) != len(ft.SCENES) * len(ft.SEEDS):
+                raise SystemExit(f"[report_print_figures] {label} {model}: run checks failed:\n  " + "\n  ".join(problems))
+            for r in got.values():
+                for f in ("cfg.json", "rescore/val_summary.json", "diagnostics/rung2_state.json"):
+                    if (r["dir"] / f).exists():
+                        self.inputs.add(r["dir"] / f)
+            self._extra[(label, model)] = got
+        return self._extra
+
     def J(self, rel):
         if rel not in self._j:
             p = RESULTS / rel / "numbers.json"
@@ -112,21 +137,54 @@ class Ctx:
             self.inputs.add(p)
         return self._j[rel]
 
-    def t2(self, rid):
+    def csv(self, rel):
+        p = RESULTS / rel
+        self.inputs.add(p)
+        with open(p, encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+
+    def t2(self, rid=None):
         if self._t2 is None:
-            p = RESULTS / "final_tables" / "T2.csv"
-            with open(p, encoding="utf-8-sig", newline="") as f:
-                self._t2 = {r["ID"]: r for r in csv.DictReader(f)}
-            self.inputs.add(p)
-        return self._t2[rid]
+            self._t2 = {r["ID"]: r for r in self.csv("final_tables/T2.csv")}
+        return self._t2 if rid is None else self._t2[rid]
+
+    def memo(self, key, fn):
+        """Heavy inputs (checkpoints, photos) are read once, though each figure is built twice (check C7)."""
+        if key not in self._memo:
+            self._memo[key] = fn()
+        return self._memo[key]
 
     def cmp(self, fig, what, mine, theirs):
+        if isinstance(mine, str) or isinstance(theirs, str):
+            self.c2.append({"figure": fig, "what": what, "mine": mine, "theirs": theirs, "abs_diff": None,
+                            "ok": mine == theirs})
+            return
         d = abs(float(mine) - float(theirs))
-        self.c2.append({"figure": fig, "what": what, "mine": float(mine), "theirs": float(theirs), "abs_diff": d})
+        self.c2.append({"figure": fig, "what": what, "mine": float(mine), "theirs": float(theirs), "abs_diff": d,
+                        "ok": d <= TOL})
 
 
 def per_seed(ctx, label, model, key="psnr_gtmean", g="pooled"):
-    return ft.per_seed(ctx.runs(), (label, model), key, g)
+    return ft.per_seed(ctx.cells(label, model), (label, model), key, g)
+
+
+def t2_words(ctx, n, names, rid, prefix, fields=("Effect", "× noise", "Verdict", "Class")):
+    """Register T2's printed fields for one reading (verdicts and classes are copied, never retyped: check C13)."""
+    row = ctx.t2(rid)
+    short = {"Effect": "eff", "× noise": "x", "Verdict": "verdict", "Class": "class", "Logged prediction": "pred",
+             "Matched": "matched", "Note": "note", "Noise": "noise"}
+    for f in fields:
+        txt = row[f].lstrip("+") if f == "× noise" else row[f]
+        names[f"{prefix}_{short[f]}"] = n.add(txt, None, "results/final_tables/T2.csv", f"{rid}/{f}")
+    return row
+
+
+def check_t2_effect(fig, row, e, nd):
+    """T2 prints the same effect the figure computes (diff and × noise, as T2 formats them)."""
+    for want, got, what in ((row["Effect"], ft.fnd(e["diff"], nd), "Effect"), (row["× noise"], ft.fx(e["x_noise"]),
+                                                                              "× noise")):
+        if want != got:
+            raise SystemExit(f"[{fig}] T2 {row['ID']} {what}: T2 prints {want}, the figure computes {got}")
 
 
 class _Book:
@@ -259,7 +317,779 @@ def fig_dose(ctx, plt, widths):
     return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
 
 
-BUILDERS = {"dose": fig_dose}
+# ------------------------------------------------------------------ batch A helpers
+# Legends whose handles are markers only: RC's handlelength (2.6) leaves room for a dash pattern, which spreads a
+# marker-only legend's entries too far apart (C10, 2026-12-13).
+MARKER_LEGEND = {"handlelength": 1.0, "handletextpad": 0.5, "columnspacing": 1.4}
+
+
+def fixed_figure(plt, size):
+    """A figure laid out by hand. layout="none" is not enough under RC's constrained layout: savefig restores an
+    engine of None by re-reading the RC, so the next save would run constrained layout. A placeholder engine stays."""
+    from matplotlib.layout_engine import PlaceHolderLayoutEngine
+    fig = plt.figure(figsize=size, layout="none")
+    fig.set_layout_engine(PlaceHolderLayoutEngine(adjust_compatible=True, colorbar_gridspec=True))
+    return fig
+
+
+def legend_handle(style, label, hollow=False):
+    from matplotlib.lines import Line2D
+    st = {**style, "linestyle": "none"}
+    if hollow:
+        st.update(markerfacecolor=rs.WHITE, markeredgewidth=0.9)
+    return Line2D([], [], label=label, **st)
+
+
+def hollow(style):
+    return {**style, "markerfacecolor": rs.WHITE, "markeredgewidth": 0.9}
+
+
+def dots(style, scale=1.0):
+    """A style for markers only (no line)."""
+    return {**style, "linestyle": "none", "markersize": style["markersize"] * scale}
+
+
+def rng(values, nd, sep="–"):
+    lo, hi = min(values), max(values)
+    return f"{lo:.{nd}f}{sep}{hi:.{nd}f}"
+
+
+def steps_k(steps):
+    return f"{steps // 1000}k"
+
+
+# ------------------------------------------------------------------ Fig. 13: params_quality
+def fig_params_quality(ctx, plt, widths):
+    """F21 redrawn: pooled bm PSNR (mean ± sd over seeds) against curve parameters (log x) for the four core models,
+    LOM filled and ±1 hollow, an arrow from each LOM point to its ±1 point. The two models of a family share a
+    parameter count and are drawn side by side (×0.78, ×1.28 of the mean count; ±1 at ×1.09 of its LOM point)."""
+    key, k, n, names = "params_quality", "psnr_gtmean", rs.Numbers(), {}
+    ftj, runs = ctx.J("final_tables"), ctx.runs()
+    src_t1 = "results/final_tables/numbers.json"
+    sets = ["LOM", "±1"]
+    params, ps = {}, {}
+    for m in ft.MODELS:
+        params[m] = [int(ft.run_value(runs[("LOM", m)][(sc, 0)], "params")) for sc in ft.SCENES]
+        for s in sets:
+            for i, (a, b) in enumerate(zip(params[m], ftj["T1"][s][m]["pooled"]["params"])):
+                ctx.cmp(key, f"T1 {s} {m} params {ft.SCENES[i]}", a, b)
+            x = per_seed(ctx, s, m)
+            cell = ftj["T1"][s][m]["pooled"][k]
+            ctx.cmp(key, f"T1 {s} {m} mean", x.mean(), cell["mean"])
+            ctx.cmp(key, f"T1 {s} {m} sd", x.std(ddof=1), cell["sd"])
+            ps[(s, m)] = x
+            names[f"{m}_{s}"] = n.add(f"{x.mean():.2f}", x.mean(), src_t1, f"T1/{s}/{m}/pooled/{k}/mean")
+        mins = ftj["T1"]["LOM"][m]["pooled"]["minutes_mean"]
+        names[f"{m}_min"] = n.add(f"{mins:.1f}", mins, src_t1, f"T1/LOM/{m}/pooled/minutes_mean")
+    if params["rung2"] != params["rung2id"] or params["official"] != params["detach"]:
+        raise SystemExit("[params_quality] the two models of a family should have the same counts")
+    one, lum = params["rung2"], params["official"]
+    names["one_params"] = n.add(f"{min(one):,}–{max(one):,}", one, src_t1, "T1/LOM/rung2, rung2id/pooled/params")
+    names["lum_params"] = n.add(f"{min(lum):,}–{max(lum):,}", lum, src_t1, "T1/LOM/official, detach/pooled/params")
+    ratio = [a / b for a, b in zip(lum, one)]
+    names["ratio"] = n.add(f"{round(min(ratio), -2):,.0f}–{round(max(ratio), -2):,.0f}", ratio, src_t1,
+                           "T1/LOM params per scene: official / rung2, rounded to hundreds")
+    for rid, p in (("H2", "H2"), ("H1", "H1")):
+        t2_words(ctx, n, names, rid, p, fields=("Verdict", "Class"))
+
+    fig, ax = plt.subplots(figsize=(widths["2/3"], 3.0))
+    dodge = {"official": 0.78, "detach": 1.28, "rung2": 0.78, "rung2id": 1.28}
+    handles, pos = [], {}
+    for m in ft.MODELS:
+        st = rs.model_style(m)
+        x0 = float(np.mean(params[m])) * dodge[m]
+        xs = {"LOM": x0, "±1": x0 * 1.09}
+        mu = {s: float(ps[(s, m)].mean()) for s in sets}
+        for s in sets:
+            ax.errorbar(xs[s], mu[s], yerr=ps[(s, m)].std(ddof=1), fmt="none", ecolor=st["color"], elinewidth=0.8,
+                        capsize=2, capthick=0.8, zorder=2)
+            ax.plot([xs[s]], [mu[s]], zorder=3, **dots(st if s == "LOM" else hollow(st)))
+        ax.annotate("", xy=(xs["±1"], mu["±1"]), xytext=(xs["LOM"], mu["LOM"]), zorder=1,
+                    arrowprops={"arrowstyle": "-|>", "color": st["color"], "lw": 0.75, "shrinkA": 3.5,
+                                "shrinkB": 3.5, "mutation_scale": 6})
+        handles.append(legend_handle(st, rs.legend_name(m)))
+        pos[m] = (xs, mu)
+    xs, mu = pos["official"]
+    for s, txt in (("LOM", "LOM"), ("±1", "±1 stop")):
+        ax.annotate(txt, (xs[s], mu[s]), xytext=(-7, 0), textcoords="offset points", ha="right", va="center",
+                    fontsize=rs.TICK_PT, color=rs.INK2)
+    import matplotlib.transforms as mtrans
+    tr = mtrans.blended_transform_factory(ax.transData, ax.transAxes)
+    ax.text(float(np.mean(one)), 0.04, f"{names['one_params']} parameters", transform=tr, ha="center", va="bottom",
+            fontsize=rs.TICK_PT, color=rs.INK2)
+    ax.text(float(np.mean(lum)), 0.04, f"{names['lum_params']} parameters", transform=tr, ha="center", va="bottom",
+            fontsize=rs.TICK_PT, color=rs.INK2)
+    lo = min(float(ps[(s, m)].mean() - ps[(s, m)].std(ddof=1)) for s in sets for m in ft.MODELS)
+    hi = max(float(ps[(s, m)].mean() + ps[(s, m)].std(ddof=1)) for s in sets for m in ft.MODELS)
+    ax.set_ylim(lo - 0.25 * (hi - lo), hi + 0.08 * (hi - lo))
+    ax.set_xscale("log")
+    ax.set_xlim(12, 3e6)
+    ax.set_xlabel("curve parameters (log scale)")
+    ax.set_ylabel("bm PSNR (dB)")
+    fig.legend(handles=handles, loc="outside upper center", ncols=4, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 14: h1_lom
+def h1_fails(eff):
+    """M2 plan 6.5: a decision scene fails if bm PSNR is below −2× noise, or SSIM worse (lower) or LPIPS worse
+    (higher) beyond 2× noise. eff: metric -> effect dict (a − b)."""
+    out = []
+    if eff["psnr_gtmean"]["diff"] < 0 and eff["psnr_gtmean"]["real"]:
+        out.append("bm PSNR")
+    if eff["ssim"]["diff"] < 0 and eff["ssim"]["real"]:
+        out.append("SSIM")
+    if eff["lpips"]["diff"] > 0 and eff["lpips"]["real"]:
+        out.append("LPIPS")
+    return out
+
+
+def fig_h1_lom(ctx, plt, widths):
+    """F03 and F04 merged: LOM per scene, the four core models, seed dots and a bar at the mean; rows bm PSNR, raw PSNR,
+    LPIPS. Means checked against T1's scene cells; the paired effects against rung2/summary's R1 (C2)."""
+    from matplotlib.ticker import MaxNLocator
+    key, n, names = "h1_lom", rs.Numbers(), {}
+    ftj = ctx.J("final_tables")
+    src_r1 = "results/rung2/summary/numbers.json"
+    r1 = ctx.J("rung2/summary")["R1_rung2_minus_detach"]
+    r1id = ctx.J("rung2/summary_rung2id")["R1_rung2_minus_detach"]
+    metrics = [("psnr_gtmean", "bm PSNR (dB)"), ("psnr", "PSNR (dB)"), ("lpips", "LPIPS (↓ better)")]
+    vals = {}
+    for k in ab.VAL:
+        for sc in ft.SCENES:
+            for m in ft.MODELS:
+                x = per_seed(ctx, "LOM", m, k, sc)
+                c = ftj["T1"]["LOM"][m][sc][k]
+                ctx.cmp(key, f"T1 LOM {sc} {m} {k} mean", x.mean(), c["mean"])
+                ctx.cmp(key, f"T1 LOM {sc} {m} {k} sd", x.std(ddof=1), c["sd"])
+                vals[(k, sc, m)] = x
+        for g in ft.GROUPS:
+            for a, ref in (("rung2", r1), ("rung2id", r1id)):
+                e = ab.effect(per_seed(ctx, "LOM", a, k, g), per_seed(ctx, "LOM", "detach", k, g))
+                ctx.cmp(key, f"R1 {a} − detach {g} {k} diff", e["diff"], ref[g][k]["diff"])
+                ctx.cmp(key, f"R1 {a} − detach {g} {k} noise", e["noise"], ref[g][k]["noise"])
+    # the rule, recomputed, against the summary's decision line (H1) and h1b's per-scene result (H1b)
+    dec = " ".join(ctx.J("rung2/summary")["decisions"])
+    fails = {sc: h1_fails(r1[sc]) for sc in ab.H1_SCENES}
+    for sc, f in fails.items():
+        want = f"{sc}: fails: {', '.join(f)}" if f else f"{sc}: meets"
+        if want not in dec:
+            raise SystemExit(f"[h1_lom] the H1 rule gives {want!r}; rung2/summary's decision line does not")
+    if [sc for sc, f in fails.items() if f] != ["bike"] or fails["bike"] != ["bm PSNR"]:
+        raise SystemExit(f"[h1_lom] the caption says only bike's bm PSNR fails; the rule gives {fails}")
+    eb, ep = r1["bike"]["psnr_gtmean"], r1["pooled"]["psnr_gtmean"]
+    names["bike_eff"] = n.add(rs.f_num(eb["diff"], 2, True), eb["diff"], src_r1,
+                              "R1_rung2_minus_detach/bike/psnr_gtmean/diff")
+    names["bike_x"] = n.add(rs.f_mult(eb["x_noise"]), eb["x_noise"], src_r1,
+                            "R1_rung2_minus_detach/bike/psnr_gtmean/x_noise")
+    names["bike_noise"] = n.add(f"{eb['noise']:.2f}", eb["noise"], src_r1, "R1_rung2_minus_detach/bike/psnr_gtmean/noise")
+    names["pooled_eff"] = n.add(rs.f_num(ep["diff"], 2, True), ep["diff"], src_r1,
+                                "R1_rung2_minus_detach/pooled/psnr_gtmean/diff")
+    names["pooled_x"] = n.add(rs.f_mult(ep["x_noise"]), ep["x_noise"], src_r1,
+                              "R1_rung2_minus_detach/pooled/psnr_gtmean/x_noise")
+    check_t2_effect(key, t2_words(ctx, n, names, "H1", "H1"), eb, 2)
+    d, noise, x = ctx.J("rung2/summary_headstart_seeds012")["decisions"]["pooled"]["bm"]  # as final_tables.headstart
+    hs = {"diff": d, "noise": noise, "x_noise": x, "real": abs(d) > 2 * noise}
+    check_t2_effect(key, t2_words(ctx, n, names, "head start", "hs"), hs, 3)
+    h1b = ctx.J("h1b/summary")
+    check_t2_effect(key, t2_words(ctx, n, names, "H1b", "H1b"),
+                    ft.norm(h1b["effects"]["rung2id − detach"]["pooled"]["psnr_gtmean"]), 2)
+    n_checks = len(ab.H1_SCENES) * 3
+    names["H1b_n"] = n.add(f"{h1b['h1']['n_pass']} of {n_checks}", h1b["h1"]["n_pass"],
+                           "results/h1b/summary/numbers.json", "h1/n_pass (of 4 scenes × 3 metrics)")
+    long = ctx.J("long50k/summary")
+    check_t2_effect(key, t2_words(ctx, n, names, "E8 R1", "E8", fields=("Effect", "× noise", "Verdict", "Class",
+                                                                        "Logged prediction")),
+                    ft.norm(long["R1"]["delta50"]), 3)
+    cfg50 = RESULTS / "long50k" / "bike_rung2id_seed0" / "cfg.json"
+    ctx.inputs.add(cfg50)
+    s50 = int(json.loads(cfg50.read_text(encoding="utf-8"))["max_steps"])
+    names["k50"] = n.add(steps_k(s50), s50, rel(cfg50), "max_steps")
+    names["k10"] = n.add(steps_k(ab.STEPS), ab.STEPS, "Luminance-GS/examples/rung2_ablation.py", "STEPS")
+
+    fig, axs = plt.subplots(3, 5, figsize=(widths["full"], 5.4))
+    jit = np.array([-0.15, 0.0, 0.15])
+    for i, (k, lab) in enumerate(metrics):
+        for j, sc in enumerate(ft.SCENES):
+            ax = axs[i, j]
+            if sc == "shrub":
+                ax.set_facecolor(rs.SHADE)
+            for xi, m in enumerate(ft.MODELS):
+                st = rs.model_style(m)
+                x = vals[(k, sc, m)]
+                ax.plot(xi + jit, x, zorder=3, **dots(st, 0.75))
+                ax.plot([xi - 0.34, xi + 0.34], [x.mean()] * 2, color=st["color"], lw=1.5, solid_capstyle="butt",
+                        zorder=2)
+            ax.set_xlim(-0.6, 3.6)
+            ax.set_xticks([])
+            ax.yaxis.set_major_locator(MaxNLocator(4))
+            if j == 0:
+                ax.set_ylabel(lab)
+            heading = sc if i == 0 else None
+            if j == 0:
+                rs.panel_letter(ax, "abc"[i], heading)
+            elif heading:
+                ax.set_title(heading, loc="center", fontsize=rs.LABEL_PT, pad=4)
+            if sc == "shrub" and i == len(metrics) - 1:
+                ax.set_xlabel("does not decide", fontsize=rs.TICK_PT, color=rs.INK2)
+    fig.legend(handles=[legend_handle(rs.model_style(m), rs.legend_name(m)) for m in ft.MODELS],
+               loc="outside upper center", ncols=4, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 15: h2_2x2
+def fig_h2_2x2(ctx, plt, widths):
+    """F05 redrawn: ±1, per scene and pooled, bm PSNR (mean ± sd) of detach and rung2 with the shared (x = 0) and the
+    exposure-aware dark branch (x = 1). Cells checked against R3_2x2_cells.csv; the main effects against R4 (C2)."""
+    key, k, n, names = "h2_2x2", "psnr_gtmean", rs.Numbers(), {}
+    r2 = ctx.J("rung2/summary")
+    src_r2 = "results/rung2/summary/numbers.json"
+    cells = ["detach", "detachexp", "rung2", "rung2exp"]
+    csvc = {(r["scene"], r["cell"]): r for r in ctx.csv("rung2/summary/R3_2x2_cells.csv")}
+    r4 = {(row["effect"].split(":")[0].split(" (")[0], row["scene"], row["metric"]): row for row in r2["R4"]}
+    groups = list(ft.SCENES) + ["pooled"]
+    vals = {}
+    for g in groups + ["pooled_no_shrub"]:
+        for kk in ab.VAL:
+            for c in cells:
+                x = per_seed(ctx, "±1", c, kk, g)
+                for i, s in enumerate(ft.SEEDS):
+                    ctx.cmp(key, f"R3 cells {g} {c} {kk} seed {s}", x[i], float(csvc[(g, c)][f"{kk}_seed{s}"]))
+                vals[(g, c, kk)] = x
+            d, de, r, rx = (vals[(g, c, kk)] for c in cells)
+            for lab, x in (("curve model", 0.5 * ((r - d) + (rx - de))), ("dark branch", 0.5 * ((de - d) + (rx - r)))):
+                if (lab, g, kk) in r4:
+                    ctx.cmp(key, f"R4 {lab} {g} {kk}", x.mean(), r4[(lab, g, kk)]["mean"])
+    for lab, nm in (("curve model", "curve"), ("dark branch", "dark")):
+        row = r4[(lab, "pooled", k)]
+        names[f"{nm}_eff"] = n.add(rs.f_num(row["mean"], 2, True), row["mean"], src_r2, f"R4/{row['effect']}/pooled/{k}")
+        names[f"{nm}_x"] = n.add(rs.f_mult(row["x_noise"]), row["x_noise"], src_r2,
+                                 f"R4/{row['effect']}/pooled/{k}/x_noise")
+    check_t2_effect(key, t2_words(ctx, n, names, "H2", "H2"), ft.norm(r4[("curve model", "pooled", k)]), 2)
+    # the pseudo-target leak (pooled, paired; R5a): rung2 against detach, and the photo itself
+    leak = {r["row"]: np.array([float(r[f"seed{s}"]) for s in ft.SEEDS]) for r in ctx.csv("rung2/summary/R5a_leak.csv")
+            if r["scene"] == "pooled" and r["metric"] == "pseudo_leak_paired"}
+    inp = [np.array([float(r[f"seed{s}"]) for s in ft.SEEDS]) for r in ctx.csv("rung2/summary/R5a_leak.csv")
+           if r["scene"] == "pooled" and r["metric"] == "input_leak_paired" and r["row"] == "rung2"][0]
+    ref = r2["R5a_leak_rung2_minus_detach"]["pooled"]
+    ctx.cmp(key, "R5a pooled leak rung2 − detach", leak["rung2"].mean() - leak["detach"].mean(), ref["diff"])
+    src_leak = "results/rung2/summary/R5a_leak.csv"
+    for m in ("rung2", "detach"):
+        names[f"leak_{m}"] = n.add(f"{leak[m].mean():.3f}", leak[m].mean(), src_leak,
+                                   f"pooled/{m}/pseudo_leak_paired (mean of seeds)")
+    names["leak_photo"] = n.add(f"{inp.mean():.2f}", inp.mean(), src_leak, "pooled/rung2/input_leak_paired")
+    for m in ("detach", "rung2"):
+        names[f"{m}_pooled"] = n.add(f"{vals[('pooled', m, k)].mean():.2f}", vals[("pooled", m, k)].mean(),
+                                     "results/rung2/summary/R3_2x2_cells.csv", f"pooled/{m}/{k} (mean of seeds)")
+
+    fig, axs = plt.subplots(2, 3, figsize=(widths["full"], 4.3))
+    off = {"detach": -0.04, "rung2": 0.04}
+    for idx, (ax, g) in enumerate(zip(axs.flat, groups)):
+        for base, exp in (("detach", "detachexp"), ("rung2", "rung2exp")):
+            sb, se = rs.model_style(base), rs.model_style(exp)
+            mb, me = vals[(g, base, k)].mean(), vals[(g, exp, k)].mean()
+            ax.plot([off[base], 1 + off[base]], [mb, me], color=sb["color"], linestyle=sb["linestyle"], lw=1.0,
+                    zorder=2)
+            for xi, c, st in ((0, base, sb), (1, exp, se)):
+                x = vals[(g, c, k)]
+                ax.errorbar(xi + off[base], x.mean(), yerr=x.std(ddof=1), fmt="none", ecolor=st["color"],
+                            elinewidth=0.8, capsize=2.5, capthick=0.8, zorder=3)
+                ax.plot([xi + off[base]], [x.mean()], zorder=4, **dots(st))
+        ax.set_xticks([0, 1], ["shared", "exposure-aware"])
+        ax.set_xlim(-0.45, 1.45)
+        rs.panel_letter(ax, "abcdef"[idx], "pooled (five scenes)" if g == "pooled" else g)
+        if idx % 3 == 0:
+            ax.set_ylabel("bm PSNR (dB)")
+    for ax in axs[1]:
+        ax.set_xlabel("dark branch")
+    fig.legend(handles=[legend_handle(rs.model_style(c), rs.legend_name(c)) for c in cells],
+               loc="outside upper center", ncols=4, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 17: hue_bike
+def fig_hue_bike(ctx, plt, widths):
+    """F20 redrawn: bike's hue error per model (mean ± sd over seeds), LOM filled and ±1 hollow. The core four in their
+    styles; the other variants in the non-model black, named on the axis (no legend mixes the groups)."""
+    from diagnostics import HUE_GT_SAT_MIN, HUE_GT_VAL_MIN, HUE_PRED_SAT_MIN
+    key, n, names = "hue_bike", rs.Numbers(), {}
+    ftj, runs = ctx.J("final_tables"), ctx.runs()
+    t4, t4csv = ftj["T4"]["T4d"], {r["Model"]: r for r in ctx.csv("final_tables/T4d.csv")}
+    src = "results/final_tables/numbers.json"
+    data = {}
+    for m, label in ft.HUE_ARMS:
+        for s in ("LOM", "±1"):
+            if (s, m) not in runs:
+                ctx.cmp(key, f"T4d.csv {label} {s}", "not run", t4csv[label][s])
+                continue
+            x = ft.per_seed(runs, (s, m), "hue_err_sat_deg", "bike")
+            ctx.cmp(key, f"T4d {m} {s} mean", x.mean(), t4[m][s]["mean"])
+            ctx.cmp(key, f"T4d {m} {s} sd", x.std(ddof=1), t4[m][s]["sd"])
+            ctx.cmp(key, f"T4d.csv {label} {s}", ft.pm(x.mean(), x.std(ddof=1), 1), t4csv[label][s])
+            data[(m, s)] = x
+            names[f"{m}_{s}"] = n.add(f"{x.mean():.1f}", x.mean(), src, f"T4/T4d/{m}/{s}/mean")
+    src_d = "Luminance-GS/examples/diagnostics.py"
+    names["sat"] = n.add(f"{HUE_GT_SAT_MIN:g}", HUE_GT_SAT_MIN, src_d, "HUE_GT_SAT_MIN")
+    names["val"] = n.add(f"{HUE_GT_VAL_MIN:g}", HUE_GT_VAL_MIN, src_d, "HUE_GT_VAL_MIN")
+    names["pred_sat"] = n.add(f"{HUE_PRED_SAT_MIN:g}", HUE_PRED_SAT_MIN, src_d, "HUE_PRED_SAT_MIN")
+    for rid, p in (("E5", "E5"), ("E7 hue", "E7"), ("M6 4.2", "M6"), ("M6b 4.3", "M6b")):
+        t2_words(ctx, n, names, rid, p, fields=("Verdict", "Class"))
+
+    fig, ax = plt.subplots(figsize=(widths["2/3"], 3.2))
+    n_core = sum(m in ft.MODELS for m, _ in ft.HUE_ARMS)
+    ys = [i if i < n_core else i + 0.6 for i in range(len(ft.HUE_ARMS))]
+    for (m, label), y in zip(ft.HUE_ARMS, ys):
+        st = rs.model_style(m) if m in ft.MODELS else rs.nonmodel_style(0, m)
+        for s, dy in (("LOM", -0.16), ("±1", 0.16)):
+            if (m, s) not in data:
+                continue
+            x = data[(m, s)]
+            ax.errorbar(x.mean(), y + dy, xerr=x.std(ddof=1), fmt="none", ecolor=st["color"], elinewidth=0.8,
+                        capsize=2, capthick=0.8, zorder=2)
+            ax.plot([x.mean()], [y + dy], zorder=3, **dots(st if s == "LOM" else hollow(st)))
+    ax.set_yticks(ys, [label for _, label in ft.HUE_ARMS])
+    ax.set_ylim(max(ys) + 0.6, -0.6)
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    ax.xaxis.grid(True, color=rs.GRID, lw=0.4)
+    ax.set_xlim(0, None)
+    ax.set_xlabel("hue error on bike's saturated pixels (°)")
+    base = rs.nonmodel_style(0, "LOM/±1 key")
+    fig.legend(handles=[legend_handle({**base, "marker": "o", "markersize": 4.5}, "LOM"),
+                        legend_handle({**base, "marker": "o", "markersize": 4.5}, "±1 stop", hollow=True)],
+               loc="outside upper center", ncols=2, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 18: rung3_decomp
+M6B_EFFS = [("L_z", "rung3", "rung2id", "L_z = rung3 − rung2id (M6)", r"$L_z$ = rung3 − rung2id"),
+            ("A", "rung3bt", "rung2id", "A = rung3bt − rung2id", r"$A$ = rung3bt − rung2id"),
+            ("L_a", "rung3b", "rung3bt", "L_a = rung3b − rung3bt (H4b)", r"$L_a$ = rung3b − rung3bt")]
+M6B_SETS = [("LOM", "LOM"), ("±1", "varying")]  # (final_tables' set label, the summary's tag)
+
+
+class _TagBook:
+    """rung2_ablation.interaction's Book: 'LOM rung3b' or 'varying rung3b' -> per-seed group means from the runs."""
+
+    def __init__(self, ctx):
+        self.ctx, self.label = ctx, {tag: lab for lab, tag in M6B_SETS}
+
+    def vals(self, name, k, g):
+        tag, v = name.split(" ")
+        return per_seed(self.ctx, self.label[tag], v, k, g)
+
+
+def m6b_effects(ctx, key, k="psnr_gtmean"):
+    """L_z, A, L_a and the interaction per set and group, from the runs with rung2_ablation's own effect and
+    interaction; checked against rung3b/summary (effects, interaction) and its cells.csv (per seed)."""
+    b = ctx.J("rung3b/summary")
+    cells = {(r["scene"], r["arm"], r["metric"]): np.array([float(r[f"seed{s}"]) for s in ft.SEEDS])
+             for r in ctx.csv("rung3b/summary/cells.csv")}
+    book, out = _TagBook(ctx), {}
+    for lab, tag in M6B_SETS:
+        for g in ft.GROUPS:
+            for v in ab.M6B_ARMS:
+                x = per_seed(ctx, lab, v, k, g)
+                for i, s in enumerate(ft.SEEDS):
+                    ctx.cmp(key, f"cells {tag} {v} {g} seed {s}", x[i], cells[(g, f"{tag} {v}", k)][i])
+            for nm, a, bb, slab, _ in M6B_EFFS:
+                e = ab.effect(per_seed(ctx, lab, a, k, g), per_seed(ctx, lab, bb, k, g))
+                ref = b["effects"][f"{tag}: {slab}"][g][k]
+                ctx.cmp(key, f"{tag} {nm} {g} diff", e["diff"], ref["diff"])
+                ctx.cmp(key, f"{tag} {nm} {g} noise", e["noise"], ref["noise"])
+                out[(tag, nm, g)] = e
+            e = ab.interaction(book, tag, k, g)
+            ref = b["interaction"][tag][g][k]
+            ctx.cmp(key, f"{tag} I {g} diff", e["diff"], ref["diff"])
+            ctx.cmp(key, f"{tag} I {g} noise", e["noise"], ref["noise"])
+            out[(tag, "I", g)] = e
+    return out
+
+
+def fig_rung3_decomp(ctx, plt, widths):
+    """F10 redrawn: L_z, A, L_a and I = L_a − L_z (bm PSNR, dB) per scene and pooled, LOM (a) and ±1 (b), whiskers
+    ±2× seed noise (four-arm noise for I). Non-model colors."""
+    key, k, n, names = "rung3_decomp", "psnr_gtmean", rs.Numbers(), {}
+    eff = m6b_effects(ctx, key, k)
+    b = ctx.J("rung3b/summary")
+    src = "results/rung3b/summary/numbers.json"
+    for lab, tag in M6B_SETS:
+        for nm in ("L_z", "A", "L_a", "I"):
+            e = eff[(tag, nm, "pooled")]
+            names[f"{nm}_{lab}"] = n.add(rs.f_num(e["diff"], 2, True), e["diff"], src, f"{tag} {nm}/pooled/{k}/diff")
+            names[f"{nm}_{lab}_x"] = n.add(rs.f_mult(e["x_noise"]), e["x_noise"], src,
+                                           f"{tag} {nm}/pooled/{k}/x_noise")
+        rp = b["ratios"][tag]["pooled"]["R_prime"]
+        names[f"Rp_{lab}"] = n.add(f"{rp:.2f}", rp, src, f"ratios/{tag}/pooled/R_prime")
+        e = ft.norm(b["effects"][f"{tag}: rung3b − rung2id"]["pooled"][k])
+        names[f"b2id_{lab}"] = n.add(rs.f_num(e["diff"], 2, True), e["diff"], src, f"effects/{tag}: rung3b − rung2id")
+        names[f"b2id_{lab}_x"] = n.add(rs.f_mult(e["x_noise"]), e["x_noise"], src,
+                                       f"effects/{tag}: rung3b − rung2id/x_noise")
+    sofa = eff[("varying", "L_a", "sofa")]
+    names["sofa"] = n.add(rs.f_num(sofa["diff"], 2, True), sofa["diff"], src, "varying L_a/sofa/psnr_gtmean/diff")
+    names["sofa_x"] = n.add(rs.f_mult(sofa["x_noise"]), sofa["x_noise"], src, "varying L_a/sofa/psnr_gtmean/x_noise")
+    check_t2_effect(key, t2_words(ctx, n, names, "H4", "H4"), eff[("LOM", "L_z", "pooled")], 2)
+    check_t2_effect(key, t2_words(ctx, n, names, "H4b", "H4b"), eff[("LOM", "L_a", "pooled")], 2)
+    check_t2_effect(key, t2_words(ctx, n, names, "H4c", "H4c", fields=("Effect", "× noise", "Verdict", "Class",
+                                                                        "Logged prediction")),
+                    eff[("LOM", "I", "pooled")], 2)
+
+    groups = list(ft.SCENES) + ["pooled"]
+    series = [(nm, lab) for nm, *_, lab in M6B_EFFS] + [("I", r"$I = L_a - L_z$")]
+    off = [-0.27, -0.09, 0.09, 0.27]
+    fig, axs = plt.subplots(1, 2, figsize=(widths["full"], 3.1), sharey=True)
+    x = np.arange(len(groups))
+    handles = []
+    for ax, (lab, tag), letter in zip(axs, M6B_SETS, "ab"):
+        ax.axhline(0, color=rs.NEUTRAL, lw=0.75, zorder=1)
+        for i, (nm, label) in enumerate(series):
+            st = rs.nonmodel_style(i, nm)
+            d = np.array([eff[(tag, nm, g)]["diff"] for g in groups])
+            w = np.array([2 * eff[(tag, nm, g)]["noise"] for g in groups])
+            ax.errorbar(x + off[i], d, yerr=w, fmt="none", ecolor=st["color"], elinewidth=0.8, capsize=2,
+                        capthick=0.8, zorder=2)
+            h, = ax.plot(x + off[i], d, zorder=3, label=label, **dots(st))
+            if letter == "a":
+                handles.append(h)
+        ax.set_xticks(x, groups)
+        ax.set_xlim(-0.55, len(groups) - 0.45)
+        rs.panel_letter(ax, letter, "LOM" if lab == "LOM" else "±1 stop")
+    axs[0].set_ylabel("bm PSNR effect (dB)")
+    fig.legend(handles=handles, loc="outside upper center", ncols=2, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 19: rung3_contrast
+def md_table_after(text, marker):
+    """The first Markdown table after the line that contains `marker`: a list of {header: cell}."""
+    lines = text.splitlines()
+    i = next(j for j, x in enumerate(lines) if marker in x)
+    rows = []
+    for x in lines[i + 1:]:
+        if x.startswith("|"):
+            rows.append([c.strip() for c in x.strip().strip("|").split("|")])
+        elif rows:
+            break
+    head = rows[0]
+    return [dict(zip(head, r)) for r in rows[2:]]
+
+
+def fig_rung3_contrast(ctx, plt, widths):
+    """F11 redrawn: the lit/shadow brightness ratio per LOM scene of the photos, the GT (M6, post hoc), and the
+    photo-only preview pseudo-targets of rung2id, rung3, rung3bt and rung3b. Data: the M6b preview (sha256 as logged,
+    rung2_ablation.load_preview_predictions); checked against rung3b/summary's printed table (C2)."""
+    key, n, names = "rung3_contrast", rs.Numbers(), {}
+    pred = ab.load_preview_predictions(ab.PREVIEW_M6B, ab.PREVIEW_M6B_SHA256, "M6b plan 4.4")
+    ctx.inputs.add(ab.PREVIEW_M6B)
+    prev = {r["scene"]: r for r in pred["lom"]}
+    md_p = RESULTS / "rung3b" / "summary" / "tables.md"
+    ctx.inputs.add(md_p)
+    table = {r["scene"]: r for r in md_table_after(md_p.read_text(encoding="utf-8"), "Lit/shadow brightness ratio")}
+    series = [("photo", "photo", lambda sc: prev[sc]["photo_lit_over_sh"], 3),
+              ("GT", "GT (M6)", lambda sc: ab.GT_RATIO_M6[sc], 2),
+              ("rung2id", "rung2id", lambda sc: prev[sc]["rung2id_lit_over_sh"], 3),
+              ("rung3", "rung3", lambda sc: prev[sc]["rung3_lit_over_sh"], 3),
+              ("rung3bt", "rung3bt", lambda sc: prev[sc]["rung3bt_lit_over_sh"], 3),
+              ("rung3b", "rung3b", lambda sc: prev[sc]["rung3b_lit_over_sh"], 3)]
+    vals = {}
+    for nm, col, f, nd in series:
+        for sc in ft.SCENES:
+            v = float(f(sc))
+            ctx.cmp(key, f"rung3b/summary tables.md {sc} {col}", f"{v:.{nd}f}", table[sc][col])
+            vals[(nm, sc)] = v
+    src_p = rel(ab.PREVIEW_M6B)
+    for nm, *_ in series:
+        v = [vals[(nm, sc)] for sc in ft.SCENES]
+        src = "Luminance-GS/examples/rung2_ablation.py" if nm == "GT" else src_p
+        kk = "GT_RATIO_M6 (from M6_results.md section 2)" if nm == "GT" else f"lom/*/{nm}_lit_over_sh"
+        names[f"{nm}_rng"] = n.add(rng(v, 2), v, src, kk + " (min–max over scenes)")
+    rl = ctx.J("rung3/replay_long")["rows"]
+    move = [r["ratio_rung3_long"] - r["ratio_rung3_short"] for r in rl]
+    for r in rl:
+        ctx.cmp(key, f"A2 {r['scene']} rung3 ratio at 10k = preview", r["ratio_rung3_short"],
+                vals[("rung3", r["scene"])])
+    src_a2 = "results/rung3/replay_long/numbers.json"
+    names["a2_move"] = n.add(rs.f_num(max(move), 2, True), max(move), src_a2,
+                             "rows/*: ratio_rung3_long − ratio_rung3_short (max)")
+    names["a2_rng"] = n.add(rng([r["ratio_rung3_long"] for r in rl], 2), [r["ratio_rung3_long"] for r in rl],
+                            src_a2, "rows/*/ratio_rung3_long (min–max)")
+    names["k10"] = n.add(steps_k(ab.STEPS), ab.STEPS, "Luminance-GS/examples/rung2_ablation.py", "STEPS")
+    long = int(rl[0]["long"])
+    if any(int(r["long"]) != long for r in rl):
+        raise SystemExit("[rung3_contrast] A2's long replays differ in length")
+    names["k50"] = n.add(steps_k(long), long, src_a2, "rows/*/long")
+
+    sty = {"photo": hollow(rs.nonmodel_style(0, "photo")),
+           "GT": {**rs.nonmodel_style(0, "GT"), "marker": "_", "markersize": 9, "markeredgewidth": 1.6},
+           "rung2id": rs.model_style("rung2id"), "rung3": rs.nonmodel_style(1, "rung3"),
+           "rung3bt": rs.nonmodel_style(2, "rung3bt"), "rung3b": rs.nonmodel_style(3, "rung3b")}
+    label = {"photo": "dark photo", "GT": "ground truth (post hoc)", "rung2id": "rung2id", "rung3": "rung3",
+             "rung3bt": "rung3bt", "rung3b": "rung3b"}
+    fig, ax = plt.subplots(figsize=(widths["2/3"], 3.0))
+    x = np.arange(len(ft.SCENES))
+    offs = np.linspace(-0.3, 0.3, len(series))
+    hs = {}
+    for (nm, *_), o in zip(series, offs):
+        h, = ax.plot(x + o, [vals[(nm, sc)] for sc in ft.SCENES], label=label[nm], zorder=3, **dots(sty[nm]))
+        hs[nm] = h
+    ax.set_xticks(x, ft.SCENES)
+    ax.set_xlim(-0.55, len(ft.SCENES) - 0.45)
+    ax.set_ylabel("lit / shadow brightness ratio")
+    leg = fig.legend(handles=[hs[k] for k in ("photo", "GT", "rung3", "rung3bt", "rung3b")],
+                     loc="outside right upper", **MARKER_LEGEND)
+    # The core model gets its own legend (legend_mix), set right under the first once the layout has placed it.
+    fig.canvas.draw()
+    bb = leg.get_window_extent().transformed(fig.transFigure.inverted())
+    fig.legend(handles=[hs["rung2id"]], loc="upper left", bbox_to_anchor=(bb.x0, bb.y0), borderaxespad=0,
+               **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 20: stills_bike
+def fig_stills_bike(ctx, plt, widths):
+    """F12 recomposed: bike, seed 0, the first test view (V1's fixed rule): input, the four core models and the GT;
+    row 1 as rendered, row 2 brightness-matched (the bm PSNR scaling). Data: final_figures.scene_views, which also
+    recomputes each render's PSNR from its PNG against the GT (stop if any differs by more than 0.01 dB)."""
+    import final_figures as ff
+    key, n, names = "stills_bike", rs.Numbers(), {}
+    labels, views, checks = ctx.memo("bike_views", lambda: ff.scene_views("bike", ff.MAIN))
+    bad = [c for c in checks if not c["pass"]]
+    if bad or labels != list(ff.MAIN):
+        raise SystemExit(f"[stills_bike] the PNG check failed or a model is missing: {bad or labels}")
+    v = views[0]
+    if v["i"] != 0:
+        raise SystemExit("[stills_bike] not the first test view")
+    for m in labels:
+        rd = ff.run_dir("bike", m, ff.MAIN)
+        ctx.inputs |= {rd / "renders" / "val_0000_enh.png", rd / "rescore" / "val_metrics.csv", rd / "cfg.json"}
+        src = rel(rd / "rescore" / "val_metrics.csv")
+        p, b = v["labels"][m]
+        names[f"{m}_psnr"] = n.add(f"{p:.2f}", p, src, f"view {v['name']}/psnr")
+        names[f"{m}_bm"] = n.add(f"{b:.2f}", b, src, f"view {v['name']}/psnr_gtmean")
+    worst = max(c["abs_d"] for c in checks)
+    out_checks = {"png_check": {"views": len(checks), "max_abs_d_db": worst, "tol_db": ff.PNG_TOL, "result": "pass",
+                                "view": v["name"]}}
+    names["tol"] = n.add(f"{ff.PNG_TOL:g}", ff.PNG_TOL, "Luminance-GS/examples/final_figures.py", "PNG_TOL")
+
+    h_img, w_img = v["gt"].shape[:2]
+    W, left, gap, head, lab, rgap = widths["full"], 0.2, 0.05, 0.22, 0.17, 0.05
+    ncol = len(labels) + 2
+    pw = (W - left - gap * (ncol - 1)) / ncol
+    ph = pw * h_img / w_img
+    H = head + 2 * (ph + lab) + rgap + 0.02
+    fig = fixed_figure(plt, (W, H))
+    cols = [("input", [v["input"], ff.bm(v["input"], v["gt"])], None)]
+    cols += [(m, [v["renders"][m], ff.bm(v["renders"][m], v["gt"])], v["labels"][m]) for m in labels]
+    cols += [("ground truth", [v["gt"], v["gt"]], None)]
+    for j, (title, imgs, lb) in enumerate(cols):
+        x0 = left + j * (pw + gap)
+        fig.text((x0 + pw / 2) / W, (H - head / 2) / H, title, ha="center", va="center", fontsize=rs.LABEL_PT)
+        for i, img in enumerate(imgs):
+            top = H - head - i * (ph + lab + rgap)
+            ax = fig.add_axes([x0 / W, (top - ph) / H, pw / W, ph / H])
+            ax.imshow(img, interpolation="none")
+            ax.set_axis_off()
+            if lb:
+                txt = f"PSNR {names[f'{title}_psnr']}" if i == 0 else f"bm PSNR {names[f'{title}_bm']}"
+                fig.text((x0 + pw / 2) / W, (top - ph - 0.025) / H, txt, ha="center", va="top", fontsize=rs.TICK_PT)
+    for i, txt in enumerate(("as rendered", "brightness-matched")):
+        top = H - head - i * (ph + lab + rgap)
+        fig.text(left / 2 / W, (top - ph / 2) / H, txt, rotation=90, ha="center", va="center", fontsize=rs.TICK_PT)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names, "checks": out_checks}
+
+
+# ------------------------------------------------------------------ Fig. 21: gaussians
+# The panel (C10, 2026-12-13): on white, pale Gaussians (chair's and sofa's walls) vanish; a dark panel (V1c's) would
+# hide the black training cameras and dark points and costs ink. A light gray keeps both pale and dark points.
+GAUSS_PANEL = "#e3e3e3"
+
+
+def fig_gaussians(ctx, plt, widths):
+    """F14 redrawn: rung2id (seed 0, final step) Gaussian centers with opacity above 0.5 in each scene, oblique view,
+    colored by their enhanced base color; training cameras black, test cameras gray. Data: render_3d.gaussian_cloud
+    on the CPU (unchanged); its counts and box checked against V1c's gaussians.json (C2)."""
+    import final_figures as ff
+    import render_3d as r3
+    from matplotlib.lines import Line2D
+    from mpl_toolkits.mplot3d.art3d import Line3DCollection
+    key, n, names = "gaussians", rs.Numbers(), {}
+    g_p, p_p = RESULTS / "final_figures" / "v1c" / "gaussians.json", RESULTS / "final_figures" / "v1c" / "paths.json"
+    ctx.inputs |= {g_p, p_p}
+    g_log = json.loads(g_p.read_text(encoding="utf-8"))["scenes"]
+    paths = json.loads(p_p.read_text(encoding="utf-8"))
+
+    def load(sc):
+        run = r3.Run(ff.run_dir(sc, "rung2id", ff.MAIN), device="cpu")
+        run.load(run.last_step)
+        return (run, *r3.gaussian_cloud(run))
+
+    clouds = {sc: ctx.memo(("cloud", sc), lambda sc=sc: load(sc)) for sc in ft.SCENES}
+    for sc, (run, pts, rgb, cam_t, cam_R, info) in clouds.items():
+        ctx.inputs |= {run.ckpt, run.dir / "cfg.json"}
+        for f in ("n_gaussians", "n_opaque", "n_opaque_in_box", "n_drawn"):
+            ctx.cmp(key, f"v1c {sc} {f}", info[f], g_log[sc][f])
+        for f in ("box_lo", "box_hi"):
+            for i, (a, b) in enumerate(zip(info[f], g_log[sc][f])):
+                ctx.cmp(key, f"v1c {sc} {f}[{i}]", a, b)
+        if not info["check_cameras_face_centre"]:
+            raise SystemExit(f"[gaussians] {sc}: a camera does not face the scene center")
+    spans = [paths[sc]["P1"]["azimuth_span_deg"] for sc in ft.SCENES]
+    names["arc"] = n.add(f"{min(spans):.0f}–{max(spans):.0f}", spans, rel(p_p), "<scene>/P1/azimuth_span_deg")
+    src_r3 = "Luminance-GS/examples/render_3d.py"
+    names["opacity"] = n.add(f"{r3.SCATTER_OPACITY:g}", r3.SCATTER_OPACITY, src_r3, "SCATTER_OPACITY")
+    lo, hi = r3.SCATTER_PCT
+    names["pct"] = n.add(f"{lo:.0f}st–{hi:.0f}th", r3.SCATTER_PCT, src_r3, "SCATTER_PCT")
+    names["max_pts"] = n.add(f"{r3.SCATTER_MAX_POINTS:,}", r3.SCATTER_MAX_POINTS, src_r3, "SCATTER_MAX_POINTS")
+    drawn = [clouds[sc][-1]["n_drawn"] for sc in ft.SCENES]
+    opaque = [clouds[sc][-1]["n_opaque"] for sc in ft.SCENES]
+    names["opaque_rng"] = n.add(f"{min(opaque):,}–{max(opaque):,}", opaque, rel(g_p), "scenes/*/n_opaque")
+    ntr = [clouds[sc][0].parser.lentrain for sc in ft.SCENES]
+    names["ntrain_rng"] = n.add(f"{min(ntr)}–{max(ntr)}", ntr, "each run's Parser", "lentrain")
+    view = r3.SCATTER_VIEWS[0]
+
+    W, H = widths["full"], 4.5
+    fig = fixed_figure(plt, (W, H))
+    cw, ch, head = W / 3, (H - 0.05) / 2, 0.22
+    for idx, sc in enumerate(ft.SCENES):
+        run, pts, rgb, cam_t, cam_R, info = clouds[sc]
+        r, c = divmod(idx, 3)
+        y0 = H - (r + 1) * ch
+        ax = fig.add_axes([c * cw / W, y0 / H, cw / W, (ch - head) / H], projection="3d")
+        p = run.parser
+        depth = r3.FRUSTUM_DEPTH * float(np.median(np.linalg.norm(cam_t, axis=1)))
+        ax.computed_zorder = False
+        ax.scatter(pts[:, 0], pts[:, 1], pts[:, 2], c=rgb, s=0.5, linewidths=0, depthshade=False, rasterized=True,
+                   zorder=1)
+        for z, (ids, col, lw) in enumerate(((range(p.lentrain), rs.INK, 0.5),
+                                            (range(p.lentrain, p.lentrain + p.lenval), rs.NEUTRAL, 0.9)), start=2):
+            ax.add_collection3d(Line3DCollection(r3.frustum_segments(run, cam_t, cam_R, ids, depth), colors=col,
+                                                 linewidths=lw, zorder=z))
+        blo, bhi = np.array(info["box_lo"]), np.array(info["box_hi"])
+        ax.set_xlim(blo[0], bhi[0])
+        ax.set_ylim(blo[1], bhi[1])
+        ax.set_zlim(blo[2], bhi[2])
+        ax.set_box_aspect(tuple(bhi - blo), zoom=1.15)
+        ax.view_init(elev=view[1], azim=view[2])
+        ax.set_axis_off()
+        ax.set_facecolor(GAUSS_PANEL)
+        fig.text((c * cw + 0.08) / W, (y0 + ch - head / 2) / H, f"({'abcde'[idx]})", ha="left", va="center",
+                 fontsize=rs.LETTER_PT, fontweight="bold")
+        fig.text((c * cw + cw / 2) / W, (y0 + ch - head / 2) / H, sc, ha="center", va="center", fontsize=rs.LABEL_PT)
+    fig.legend(handles=[Line2D([], [], color=rs.INK, lw=1.0, label="training cameras"),
+                        Line2D([], [], color=rs.NEUTRAL, lw=1.2, label="test cameras")],
+               loc="center", bbox_to_anchor=((2 * cw + cw / 2) / W, ch / 2 / H), frameon=False)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names,
+            "checks": {"gaussians": {sc: {f: clouds[sc][-1][f] for f in ("n_gaussians", "n_opaque", "n_drawn")}
+                                     for sc in ft.SCENES}, "panel": GAUSS_PANEL}}
+
+
+# ------------------------------------------------------------------ Fig. 22: scorecard
+SCORE_METRIC_CUT = (" (the check that fails)", " (four decision scenes)", " (four-arm noise)")
+
+
+def fig_scorecard(ctx, plt, widths):
+    """F19 redrawn: every T2 reading with a seed-noise test as effect ÷ noise (symmetric log x), grouped by class,
+    the ±2× band, filled = beyond it; at the right, each verdict and how it compares with the logged prediction.
+    Data: final_tables' numbers.json T2 (its effects), checked against T2.csv's printed fields (C2, C13)."""
+    key, n, names = "scorecard", rs.Numbers(), {}
+    ftj, t2 = ctx.J("final_tables"), ctx.t2()
+    src_t2 = "results/final_tables/T2.csv"
+    for r in ftj["T2"]:
+        for f in ("Class", "Effect", "× noise", "Verdict", "Logged prediction", "Matched"):
+            ctx.cmp(key, f"T2 {r['ID']} {f}", r[f], t2[r["ID"]][f])
+        if r["effect"] is not None:
+            ctx.cmp(key, f"T2 {r['ID']} × noise printed", ft.fx(r["effect"]["x_noise"]), t2[r["ID"]]["× noise"])
+    rows = [r for r in ftj["T2"] if r["effect"] is not None]
+    order = [ft.C, ft.X, ft.P]
+    rows = sorted(rows, key=lambda r: order.index(r["Class"]))
+    allr = ftj["T2"]
+    n_pred = sum(r["Logged prediction"] != "none logged" for r in allr)
+    n_match = sum(r["Matched"] == "yes" for r in allr)
+    misses = [r["ID"] for r in allr if r["Matched"] == "no"]
+    if n_pred != sum(r["Matched"] in ("yes", "no") for r in allr):
+        raise SystemExit("[scorecard] every logged prediction should be marked matched or not")
+    names["n_all"] = n.add(str(len(allr)), len(allr), src_t2, "rows")
+    names["n_plot"] = n.add(str(len(rows)), len(rows), src_t2, "rows with an effect and a seed noise")
+    names["n_none"] = n.add(str(len(allr) - len(rows)), len(allr) - len(rows), src_t2, "rows without a seed-noise test")
+    names["n_pred"] = n.add(str(n_pred), n_pred, src_t2, "rows with a logged prediction")
+    names["n_match"] = n.add(str(n_match), n_match, src_t2, "Matched = yes")
+    names["misses"] = ", ".join(misses)
+    for c in order:
+        names[f"n_{c.split()[0]}"] = n.add(str(sum(r["Class"] == c for r in allr)), None, src_t2, f"Class = {c}")
+    for rid in ("H1", "E10 R0", "E10 R2"):
+        t2_words(ctx, n, names, rid, rid.replace(" ", ""), fields=("Verdict", "× noise"))
+    if names["E10R0_verdict"] != names["E10R2_verdict"]:
+        raise SystemExit("[scorecard] the caption gives E10 R0 and R2 one verdict; T2 gives two")
+    conf = [r for r in rows if r["Class"] == ft.C]
+    out = [r for r in conf if abs(r["effect"]["x_noise"]) > 2]
+    names["conf_plot"] = n.add(str(len(conf)), len(conf), src_t2, "confirmatory rows with a seed-noise test")
+    names["conf_out"] = n.add(str(len(out)), len(out), src_t2, "of those, |× noise| > 2")
+    if not (any(r["effect"]["x_noise"] > 2 for r in conf) and any(r["effect"]["x_noise"] < -2 for r in conf)):
+        raise SystemExit("[scorecard] the talking point says beyond the band in both directions")
+
+    def metric(r):
+        m = r["Metric"]
+        for cut in SCORE_METRIC_CUT:
+            m = m.replace(cut, "")
+        return m
+
+    def verdict(r):
+        if r["Matched"] == "yes":
+            return f"{r['Verdict']} (as predicted)"
+        if r["Matched"] == "no":
+            return f"{r['Verdict']} (predicted: {r['Logged prediction']})"
+        return r["Verdict"]
+
+    slot = 0.19
+    n_slots = len(rows) + 2 * (len(order) - 1) + len(order)
+    fig, ax = plt.subplots(figsize=(widths["full"], slot * n_slots + 0.75))
+    lin, lim = 5.0, 60
+    ax.set_xscale("symlog", linthresh=lin, linscale=1.6)
+    ax.set_xlim(-lim, lim)
+    ax.axvspan(-2, 2, color=rs.BAND, lw=0, zorder=0)
+    ax.axvline(0, color=rs.NEUTRAL, lw=0.75, zorder=1)
+    y, ticks, left, right, prev = 0, [], [], [], None
+    for r in rows:
+        if r["Class"] != prev:
+            if prev is not None:
+                y += 2
+            ax.text(-lim * 0.97, -y, r["Class"], ha="left", va="center", fontsize=rs.TICK_PT, fontweight="bold",
+                    color=rs.INK2)
+            y += 1
+            prev = r["Class"]
+        xv = r["effect"]["x_noise"]
+        xc = float(np.clip(xv, -lim * 0.97, lim * 0.97))
+        real = abs(xv) > 2
+        ax.plot([xc], [-y], marker="o", markersize=4.5, linestyle="none", color=rs.INK, markeredgecolor=rs.INK,
+                markerfacecolor=rs.INK if real else rs.WHITE, markeredgewidth=0.9, zorder=3)
+        ticks.append(-y)
+        left.append(f"{r['ID']} · {metric(r)}")
+        right.append(verdict(r))
+        y += 1
+    ax.set_ylim(-(y - 0.4), 0.6)
+    ax.set_yticks(ticks, left)
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    ax.xaxis.grid(True, color=rs.GRID, lw=0.4)
+    ax.spines["left"].set_visible(False)
+    xt = [-40, -20, -10, -5, -2, 0, 2, 5, 10, 20, 40]
+    shown = {-40, -10, -2, 0, 2, 10, 40}  # ±5 and ±20 keep a tick and grid line; their labels crowd on the left
+    ax.set_xticks(xt, [rs.uminus(str(t)) if t in shown else "" for t in xt])
+    ax.minorticks_off()
+    ax.set_xlabel("effect ÷ seed noise (symmetric log scale)")
+    ax2 = ax.twinx()
+    ax2.set_ylim(ax.get_ylim())
+    ax2.set_yticks(ticks, right)
+    ax2.tick_params(axis="y", length=0)
+    ax2.grid(False)
+    for s in ("left", "right", "top"):
+        ax2.spines[s].set_visible(False)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
+            "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
+            "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard}
 
 
 # ------------------------------------------------------------------ words: placeholders, LaTeX
@@ -302,8 +1132,8 @@ def build(key, ctx, widths):
         with rs.style() as plt:
             res = BUILDERS[key](ctx, plt, widths)
             fig = res["fig"]
+            c4, min_pt = rs.legibility(fig, widths[WIDTH_KEY[key]])  # both builds draw once before saving (C7)
             if attempt == 0:
-                c4, min_pt = rs.legibility(fig, widths[WIDTH_KEY[key]])
                 checks["C4_legibility"] = {"problems": c4, "min_pt": min_pt,
                                            "size_in": [round(v, 3) for v in fig.get_size_inches()]}
                 probs += [f"C4 {p}" for p in c4]
@@ -343,8 +1173,10 @@ def build(key, ctx, widths):
             resolve(x)
         except KeyError as e:
             probs.append(f"C9 {e}")
+    checks.update(first.get("checks", {}))       # a builder's own checks (the PNG check, checkpoint counts, …)
+    probs += first.get("problems", [])
     return {"key": key, "pdf": renders[0][0], "png": renders[0][1], "words": words, "numbers": first["numbers"],
-            "checks": checks, "problems": probs}
+            "checks": checks, "problems": probs, "kind": first["kind"]}
 
 
 # ------------------------------------------------------------------ assembly
@@ -408,7 +1240,8 @@ def captions_md(parts, width_in):
             if tag in seen:
                 continue
             seen.add(tag)
-            val = "" if x["value"] is None else f" (= {x['value']:.6g})"
+            v = x["value"]
+            val = "" if v is None or isinstance(v, (list, tuple)) else f" (= {v:.6g})"
             out.append(f"- {x['text']}{val}: `{x['source']}`, `{x['key']}`")
         out += ["", "**Limits:**", ""] + [f"- {resolve(s)}" for s in p["words"]["limits"]]
     return "\n".join(out) + "\n"
@@ -451,7 +1284,7 @@ def contact_sheet(out, parts, widths):
                     if page is not None:
                         pdf.savefig(page)
                         plt.close(page)
-                    page = plt.figure(figsize=(8.5, 11), layout="none")
+                    page = fixed_figure(plt, (8.5, 11))
                     y = 10.0
                 ax = page.add_axes([1.0 / 8.5, (y - hi) / 11, wi / 8.5, hi / 11])
                 ax.imshow(np.asarray(img), interpolation="none")
@@ -515,12 +1348,14 @@ def main():
         print(f"[report_print_figures] Fig. {NUMBER[k]} {k}: built; min text "
               f"{built[k]['checks']['C4_legibility']['min_pt']} pt, {built[k]['checks']['caption_words']} caption "
               "words")
-    worst = max((x["abs_diff"] for x in ctx.c2), default=0.0)
-    bad2 = [x for x in ctx.c2 if not x["abs_diff"] <= TOL]
-    print(f"[report_print_figures] C2: {len(ctx.c2)} comparisons with the summaries, max |Δ| {worst:.1e}")
+    nums = [x for x in ctx.c2 if x["abs_diff"] is not None]
+    worst = max((x["abs_diff"] for x in nums), default=0.0)
+    bad2 = [x for x in ctx.c2 if not x["ok"]]
+    print(f"[report_print_figures] C2: {len(ctx.c2)} comparisons with the summaries ({len(nums)} numbers, max |Δ| "
+          f"{worst:.1e}; {len(ctx.c2) - len(nums)} printed values); {len(bad2)} differ")
     palette = rs.palette_report()
     problems = [f"{k}: {p}" for k in built for p in built[k]["problems"]]
-    problems += [f"C2 {x['figure']} {x['what']}: |Δ| {x['abs_diff']:.2e}" for x in bad2]
+    problems += [f"C2 {x['figure']} {x['what']}: {x['mine']!r} vs {x['theirs']!r}" for x in bad2]
     problems += [f"C8 palette: {p}" for p in palette["fails"]]
     if problems:
         raise SystemExit("[report_print_figures] checks failed; nothing written:\n  " + "\n  ".join(problems))
@@ -530,7 +1365,7 @@ def main():
         pdf, png = fig_files(k)
         write_bytes(out / pdf, b["pdf"])
         write_bytes(out / png, b["png"])
-        part = {"key": k, "number": NUMBER[k], "width": WIDTH_KEY[k], "kind": "chart", "files": [pdf, png],
+        part = {"key": k, "number": NUMBER[k], "width": WIDTH_KEY[k], "kind": b["kind"], "files": [pdf, png],
                 "words": b["words"], "numbers": b["numbers"].items, "checks": b["checks"],
                 "built": time.strftime("%Y-%m-%d")}
         write_text(out / "parts" / f"{k}.json", json.dumps(part, indent=1, ensure_ascii=False, default=float))
@@ -570,7 +1405,8 @@ def main():
         "C1_protected_unchanged": {"result": c1, "files": len(snap0),
                                    "method": "size and mtime of every file in protected.FINISHED, before and after; "
                                              "sha256 of every input in manifest.json"},
-        "C2_numbers": {"n": len(ctx.c2), "max_abs_diff": worst, "tol": TOL, "result": "pass"},
+        "C2_numbers": {"n": len(ctx.c2), "numbers": len(nums), "printed_values": len(ctx.c2) - len(nums),
+                       "max_abs_diff": worst, "tol": TOL, "result": "pass"},
         "C8_palette": {k: v for k, v in palette.items() if k != "pairs"},
         "C9_numbering": c9 or "pass",
         "C10_look": "manual: Claude Code views every PNG at print size (recorded in the research log)",
