@@ -3312,3 +3312,36 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Bart looks at Fig. 16 (PNG and PDF), Table XII in Word (from `tables_word.html`) and the two captions files.
   - Then batch A with batch TA.
+
+### 2026-12-13: M8 step 2: batch A (Figs. 13–22) and batch TA (Tables XIII–XXI); every check passes
+
+- **Rung / type:** M8 (report) · new code and outputs. CPU only; no training. The 40 pre-existing `examples/` scripts are byte-identical (sha256 against the pre-M8 snapshot).
+- **Why:** plan step 2, after Bart approved the pilot's look ("The look is fine, go ahead with batch A and TA").
+- **What was done:**
+  - **Figures** (`report_print_figures.py`): `params_quality`, `h1_lom`, `h2_2x2`, `dose`, `hue_bike`, `rung3_decomp`, `rung3_contrast`, `stills_bike`, `gaussians` and `scorecard`, each with its words in `report_captions.py`.
+  - **Tables** (`report_tables.py`): `scorecard`, `h1_checks`, `budget50k`, `h2_scenes`, `ablations`, `color_variants`, `hue`, `rung3` and `overexp` (XIII–XXI), with their words in `report_captions.TABLE_TEXT`.
+  - **New table machinery:** wrapped columns, inline code in group rows, and the decimals check ignoring "(…×)". C13 now checks every printed verdict against T2, and C17 every code name in the cells, group rows and notes.
+- **Reproduce:** branch `main`, commit `0ebfba9` plus uncommitted changes to `report_captions.py`, `report_print_figures.py`, `report_style.py` and `report_tables.py`. From `Luminance-GS/examples`, run `python report_print_figures.py --batch A` (about 30–50 s; loads five checkpoints on the CPU), `python report_tables.py --batch TA` and `python report_tables.py --selftest`.
+- **Results (measured):**
+  - **Figures:** C2 made 2,972 comparisons with the summaries (2,318 numbers, max |Δ| 5.6e-17; 654 printed values), and none differ. C1, C3–C9 pass; the smallest text is 8 pt; captions run 75–110 words.
+  - **Tables:** C11 made 959 comparisons (576 numbers, max |Δ| 5.6e-17; 383 printed cells against the protected CSVs), and none differ. C13 checked 28 verdicts, and none differ. C1, C3, C12, C14–C17 pass. `--selftest` makes C11 fail, as it must.
+  - **C10 (Claude looked at every PNG):**
+    - Legends with markers only get `handlelength` 1.0 (`MARKER_LEGEND`).
+    - Fig. 19: the `rung2id` legend now sits right under the non-model legend.
+    - Fig. 22 labels only ±2, ±10 and ±40; ±5 and ±20 keep their grid lines.
+    - Fig. 21: the panel is light gray `#e3e3e3`. On white, the pale Gaussians (chair's and sofa's walls) vanished; a dark panel would hide the black cameras.
+- **Deviations from the plan:**
+  1. **Fig. 20** puts PSNR under the top row and bm PSNR under the bottom row.
+  2. **`scorecard`** merges "Logged prediction" and "Matched" into one column, for width.
+  3. **`h1_checks`** adds the optional post hoc panel (c) from `rung2/summary_headstart_seeds012`. That summary has no raw PSNR, which a footnote says.
+  4. **`ablations` and `color_variants`** group rows by change, with the reading in the group row, for width. The E5 overexposure row is footnoted as exploratory.
+  5. **`rung3`** uses four columns, with each verdict in its reading's label.
+- **Code finding:** in matplotlib 3.9, `savefig` restores a figure's layout engine afterwards. Restoring `None` re-reads the RC, which turns constrained layout on, so the PNG save after the PDF save warned on the hand-laid photo figures. Those figures now pin a `PlaceHolderLayoutEngine` (`fixed_figure`).
+- **Notes for the text (measured):**
+  - `h2_scenes`' pooled ±1 value is the plain `rung2` − `detach` difference, +2.09 dB, not H2's 2×2 main effect, +2.11 dB; the table note says so.
+  - One leak cell is negative: sofa `rung2` −0.003 (`R5a_leak.csv`, mean over seeds).
+- **Takeaway:** batches A and TA are done, with every automatic check passing.
+- **Next:**
+  - Bart looks at Figs. 13–22 and Tables XIII–XXI.
+  - The stills' "What to point at" bullet is still pending for Bart.
+  - Then batches B and TB.
