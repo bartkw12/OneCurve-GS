@@ -1,0 +1,21 @@
+﻿Group,Code name,Script,Flags
+Luminance-GS and its cells,official,simple_trainer_ours.py,(none)
+Luminance-GS and its cells,detach,simple_trainer_ours.py,--detach_pseudo_target
+Luminance-GS and its cells,frozenbasis,simple_trainer_ours.py,--freeze_color_basis
+Luminance-GS and its cells,detachcurve,simple_trainer_ours.py,--detach_curve_in_target
+Luminance-GS and its cells,detachexp,simple_trainer_ours.py,--detach_pseudo_target --dark_branch measured
+OneCurve-GS (Rung 2) and its ablations,rung2,simple_trainer_ours.py,--curve_model rung2
+OneCurve-GS (Rung 2) and its ablations,rung2exp,simple_trainer_ours.py,--curve_model rung2 --dark_branch model
+OneCurve-GS (Rung 2) and its ablations,rung2id,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity
+OneCurve-GS (Rung 2) and its ablations,rung2idexp,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --dark_branch model
+OneCurve-GS (Rung 2) and its ablations,rung2att,simple_trainer_ours.py,--curve_model rung2 --rung2_attach s
+OneCurve-GS (Rung 2) and its ablations,rung2noprior,simple_trainer_ours.py,--curve_model rung2 --rung2_prior none
+OneCurve-GS (Rung 2) and its ablations,rung2idlum,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --rung2_color luminance
+OneCurve-GS (Rung 2) and its ablations,rung2idmix,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --rung2_color mix
+Two-zone curves (Rung 3 and 3b),rung3,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --rung3_zones 2
+Two-zone curves (Rung 3 and 3b),rung3b,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --rung3_zones 2 --rung3_target anchored
+Two-zone curves (Rung 3 and 3b),rung3bt,simple_trainer_ours.py,--curve_model rung2 --rung2_F_init identity --rung3_zones 2 --rung3_target anchored --rung3_curves tied
+Future-work pilot (E10): fixed targets on rung2id,enhraw,e10_train.py,--pseudo_target_dir results/enhfit/targets --e10_kind raw --curve_model rung2 --rung2_F_init identity
+Future-work pilot (E10): fixed targets on rung2id,enhfit,e10_train.py,--pseudo_target_dir results/enhfit/targets --e10_kind fit --curve_model rung2 --rung2_F_init identity
+Future-work pilot (E10): fixed targets on rung2id,enhfitrgb,e10_train.py,--pseudo_target_dir results/enhfit/targets --e10_kind fitrgb --curve_model rung2 --rung2_F_init identity
+Future-work pilot (E10): fixed targets on rung2id,r2idfix,e10_train.py,--pseudo_target_dir results/enhfit/targets --e10_kind r2idfix_seedS --curve_model rung2 --rung2_F_init identity

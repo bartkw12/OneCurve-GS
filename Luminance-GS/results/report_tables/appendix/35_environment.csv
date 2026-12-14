@@ -1,0 +1,11 @@
+﻿Group,Component,Version,Also checked against
+Hardware and OS,operating system,Windows 10 Pro 10.0.19045,—
+Hardware and OS,GPU,"1 × NVIDIA GeForce RTX 3080 Ti, 12 GB",—
+Hardware and OS,GPU driver,621.24 (supports CUDA up to 13.5),—
+Software (one conda environment),Python,3.9.25,this run
+Software (one conda environment),PyTorch,1.13.1,pip freeze; this run
+Software (one conda environment),CUDA (PyTorch's build),11.7,this run
+Software (one conda environment),gsplat (built from source),1.0.0,pip freeze
+Software (one conda environment),NumPy,1.24.3,pip freeze; this run
+Software (one conda environment),Matplotlib (the figures),3.9.4,pip freeze; this run
+Software (one conda environment),"torchmetrics (SSIM, LPIPS)",1.4.0,pip freeze

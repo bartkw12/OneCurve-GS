@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XXXII</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-dose_scenes">
+<p class="tnum">TABLE XXXII</p>
+<p class="ttitle">Dose Response per Scene (E9)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±1 stop</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">±2 stops</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">I = ±2 − ±1<sup>a</sup></th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="4" style="">(a) <span class="code">rung2</span> − <span class="code">detach</span></td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">+1.27 (+1.2×)</td><td style="text-align:center;">+4.60 (+9.7×)*</td><td style="text-align:center;">+3.33 (+2.8×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+3.74 (+6.0×)*</td><td style="text-align:center;">+5.27 (+10.7×)*</td><td style="text-align:center;">+1.53 (+1.9×)</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">+2.94 (+3.7×)*</td><td style="text-align:center;">+7.29 (+4.9×)*</td><td style="text-align:center;">+4.35 (+2.6×)*</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">+0.81 (+3.2×)*</td><td style="text-align:center;">+1.36 (+2.1×)*</td><td style="text-align:center;">+0.55 (+0.8×)</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:center;">+1.68 (+60.6×)*</td><td style="text-align:center;">+1.84 (+15.5×)*</td><td style="text-align:center;">+0.16 (+1.3×)</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:center;">+2.09 (+4.0×)*</td><td style="text-align:center;">+4.07 (+10.1×)*</td><td style="text-align:center;">+1.98 (+3.0×)*</td></tr>
+<tr><td style="text-align:left;">pooled, no shrub</td><td style="text-align:center;">+2.19 (+3.4×)*</td><td style="text-align:center;">+4.63 (+9.1×)*</td><td style="text-align:center;">+2.44 (+3.0×)*</td></tr>
+<tr class="grp"><td colspan="4" style="">(b) <span class="code">rung2id</span> − <span class="code">detach</span></td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:center;">+1.70 (+1.5×)</td><td style="text-align:center;">+5.14 (+6.6×)*</td><td style="text-align:center;">+3.44 (+2.6×)*</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:center;">+4.13 (+6.7×)*</td><td style="text-align:center;">+5.73 (+12.8×)*</td><td style="text-align:center;">+1.61 (+2.1×)*</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:center;">+4.82 (+5.2×)*</td><td style="text-align:center;">+8.97 (+8.8×)*</td><td style="text-align:center;">+4.15 (+3.0×)*</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:center;">+1.12 (+4.5×)*</td><td style="text-align:center;">+2.12 (+3.3×)*</td><td style="text-align:center;">+1.00 (+1.4×)</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:center;">+1.66 (+55.5×)*</td><td style="text-align:center;">+1.81 (+15.3×)*</td><td style="text-align:center;">+0.14 (+1.2×)</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:center;">+2.69 (+5.2×)*</td><td style="text-align:center;">+4.75 (+16.5×)*</td><td style="text-align:center;">+2.07 (+3.5×)*</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">pooled, no shrub</td><td style="text-align:center;border-bottom:1pt solid #000;">+2.94 (+4.5×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+5.49 (+14.9×)*</td><td style="text-align:center;border-bottom:1pt solid #000;">+2.55 (+3.4×)*</td></tr>
+</tbody></table>
+<p class="tnote">Note: bm PSNR effect (dB) of each OneCurve-GS model over <span class="code">detach</span>: the paired difference of seed means, seeds 0–2. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. ↑/↓: higher/lower is better. ±1, ±2: LOM&#x27;s training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged).</p>
+<p class="tnote"><sup>a</sup> I: the ±2 effect minus the ±1 effect, paired by seed; its noise combines the four arms.</p>
+</div>
+</body></html>

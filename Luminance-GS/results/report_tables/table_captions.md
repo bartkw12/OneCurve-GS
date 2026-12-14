@@ -65,19 +65,19 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | XXII | `oracle` | VIII | rec | `body/22_oracle.tex`, `.html`, `.csv`, `.md` | built |
 | XXIII | `enhancers` | X | opt | `body/23_enhancers.tex`, `.html`, `.csv`, `.md` | built |
 | XXIV | `e10` | X | rec | `body/24_e10.tex`, `.html`, `.csv`, `.md` | built |
-| XXV | `diffs_full` | App. A | appendix | — | not built yet (batch TE) |
-| XXVI | `variants_flags` | App. A | appendix | — | not built yet (batch TE) |
-| XXVII | `main_scenes` | App. B | appendix | — | not built yet (batch TE) |
-| XXVIII | `main_no_shrub` | App. B | appendix | — | not built yet (batch TE) |
-| XXIX | `scorecard_full_a` | App. C | appendix | — | not built yet (batch TE) |
-| XXX | `scorecard_full_b` | App. C | appendix | — | not built yet (batch TE) |
-| XXXI | `t3t4_rest` | App. D | appendix | — | not built yet (batch TE) |
-| XXXII | `dose_scenes` | App. D | appendix | — | not built yet (batch TE) |
-| XXXIII | `rung05_factorial` | App. D | appendix | — | not built yet (batch TE) |
-| XXXIV | `hyper_full` | App. F | appendix | — | not built yet (batch TE) |
-| XXXV | `environment` | App. F | appendix | — | not built yet (batch TE) |
-| XXXVI | `release` | App. G | appendix | — | not built yet (batch TE) |
-| XXXVII | `prereg` | App. H | appendix | — | not built yet (batch TE) |
+| XXV | `diffs_full` | App. A | appendix | `appendix/25_diffs_full.tex`, `.html`, `.csv`, `.md` | built |
+| XXVI | `variants_flags` | App. A | appendix | `appendix/26_variants_flags.tex`, `.html`, `.csv`, `.md` | built |
+| XXVII | `main_scenes` | App. B | appendix | `appendix/27_main_scenes.tex`, `.html`, `.csv`, `.md` | built |
+| XXVIII | `main_no_shrub` | App. B | appendix | `appendix/28_main_no_shrub.tex`, `.html`, `.csv`, `.md` | built |
+| XXIX | `scorecard_full_a` | App. C | appendix | `appendix/29_scorecard_full_a.tex`, `.html`, `.csv`, `.md` | built |
+| XXX | `scorecard_full_b` | App. C | appendix | `appendix/30_scorecard_full_b.tex`, `.html`, `.csv`, `.md` | built |
+| XXXI | `t3t4_rest` | App. D | appendix | `appendix/31_t3t4_rest.tex`, `.html`, `.csv`, `.md` | built |
+| XXXII | `dose_scenes` | App. D | appendix | `appendix/32_dose_scenes.tex`, `.html`, `.csv`, `.md` | built |
+| XXXIII | `rung05_factorial` | App. D | appendix | `appendix/33_rung05_factorial.tex`, `.html`, `.csv`, `.md` | built |
+| XXXIV | `hyper_full` | App. F | appendix | `appendix/34_hyper_full.tex`, `.html`, `.csv`, `.md` | built |
+| XXXV | `environment` | App. F | appendix | `appendix/35_environment.tex`, `.html`, `.csv`, `.md` | built |
+| XXXVI | `release` | App. G | appendix | `appendix/36_release.tex`, `.html`, `.csv`, `.md` | built |
+| XXXVII | `prereg` | App. H | appendix | `appendix/37_prereg.tex`, `.html`, `.csv`, `.md` | built |
 
 ---
 
@@ -1096,3 +1096,419 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 
 - Post hoc future work; it changes no default or verdict.
 - One enhancer (Zero-DCE) and LOM only.
+
+---
+
+#### TABLE XXV: `diffs_full` · Section App. A · appendix
+
+**Files:** `appendix/25_diffs_full.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Differences Between the Paper and the Released Code
+
+**Notes** (below the table):
+
+- Note: All 14 differences we found between the paper [1] and the authors' released code, with where each one is in the code: functions and classes of `simple_trainer_ours.py`, `losses.py` and `tools.py`. Every run in this report uses the released code. L_low, L_enh: the losses on the dark and the enhanced render.
+- <sup>a</sup> One of the 6 rows in Table II, which gives its consequence here.
+
+**What the title and notes do:** It is the full record behind Table II, with the code location of each difference.
+
+**What to say about it in the text:**
+
+- **What it shows:** all 14 differences; the marked ones matter for a result in the report.
+- **Lead-in:** "Table XXV lists every difference between the paper and the released code."
+- **Wording:** "differs from", not "bug".
+
+**Numbers used:**
+
+- 14 (= 14): `docs/repo_vs_paper.md`, `rows in the differences table`
+- 6 (= 6): `docs/repo_vs_paper.md`, `rows in Table diffs_key`
+
+**Sources of the table's values:** `docs/repo_vs_paper.md`
+
+**Limits:**
+
+- The paper's side is our reading of its method section; the code's side is what runs.
+
+---
+
+#### TABLE XXVI: `variants_flags` · Section App. A · appendix
+
+**Files:** `appendix/26_variants_flags.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Every Variant and Its Exact Flags
+
+**Notes** (below the table):
+
+- Note: The flags each of the 20 variants adds to the training command, verbatim from `run_rung0.py` (`VARIANTS`) and, for E10's four arms, from `e10_runs.py`. Every run also gets `--data_dir`, `--exp_name`, `--result_dir`, `--seed`, `--max_steps`, `--diagnostics`. E10's arms run `e10_train.py`, a wrapper around the unchanged trainer that swaps in fixed pseudo-targets; S: the run's seed. What each variant changes: Table VII.
+
+**What the title and notes do:** It lets a reader rerun any variant from the code names used in the report.
+
+**What to say about it in the text:**
+
+- **What it shows:** each variant is the official trainer plus a few flags; every default reproduces the official code.
+- **Lead-in:** "Table XXVI gives the exact flags of every variant."
+- **Same content elsewhere:** Table VII (what each changes), Table XXXIV (every default).
+
+**Numbers used:**
+
+- 20 (= 20): `Luminance-GS/examples/final_tables.py`, `EXPERIMENTS: distinct variants`
+
+**Sources of the table's values:** `Luminance-GS/examples/run_rung0.py (VARIANTS)`, `Luminance-GS/examples/e10_runs.py (KIND, BASE)`
+
+**Limits:**
+
+- The data and result folders are set per run by `run_rung0.py`.
+
+---
+
+#### TABLE XXVII: `main_scenes` · Section App. B · appendix
+
+**Files:** `appendix/27_main_scenes.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Per-Scene Results of the Four Main Models
+
+**Notes** (below the table):
+
+- Note: Each cell: mean ± sd over seeds 0–2 (sd: the sample standard deviation over the seeds). bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged). Curve params: the curve's parameters for that scene. Min/run: wall-clock minutes per run, mean over the seeds. Not run: the official code was not trained at ±2 stops.
+
+**What the title and notes do:** It gives the per-scene numbers behind Table XII, one panel per data set.
+
+**What to say about it in the text:**
+
+- **What it shows:** the 80 scene × model × data-set cells of Table XII, unpooled.
+- **Lead-in:** "Table XXVII breaks Table XII down by scene."
+
+**Numbers used:**
+
+- 80 (= 80): `results/final_tables/T1_scenes.csv`, `rows`
+
+**Sources of the table's values:** `results/final_tables/T1_scenes.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- Shrub never decides a reading; its rows are shown for completeness.
+- The sd is over three seeds of one scene, so it is larger than the pooled sd in Table XII.
+
+---
+
+#### TABLE XXVIII: `main_no_shrub` · Section App. B · appendix
+
+**Files:** `appendix/28_main_no_shrub.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): The Main Results Without Shrub
+
+**Notes** (below the table):
+
+- Note: As Table XII, pooled over the four decision scenes only (buu, chair, sofa, bike). Each cell: mean ± sd over seeds 0–2 (sd: the sample standard deviation over the seeds). bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged). Curve params: the range over the four scenes. Min/run: wall-clock minutes per run. Not run: the official code was not trained at ±2 stops.
+
+**What the title and notes do:** It shows that the main comparison does not hinge on shrub, the scene that never decides.
+
+**What to say about it in the text:**
+
+- **What it shows:** without shrub, the models rank the same by bm PSNR on every data set.
+- **Lead-in:** "Table XXVIII repeats Table XII without shrub."
+
+**Numbers used:**
+
+
+**Sources of the table's values:** `results/final_tables/T1_no_shrub.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- Four scenes, three seeds: the pooled sd is over the seeds' four-scene means.
+
+---
+
+#### TABLE XXIX: `scorecard_full_a` · Section App. C · appendix
+
+**Files:** `appendix/29_scorecard_full_a.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Every Reading: Results
+
+**Notes** (below the table):
+
+- Note: All 42 readings, by class: 16 confirmatory, 23 pre-registered exploratory and 3 post hoc. Effect: the reading's number (mostly a paired difference of seed means, in the metric's units); Noise: its seed noise; ×: Effect divided by Noise. The verdict follows the rule fixed before the runs (after them, for post hoc readings). bm PSNR: brightness-matched PSNR. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged). Claims, predictions and sources: Table XXX.
+
+**What the title and notes do:** It is the complete outcome list behind Table XIII.
+
+**What to say about it in the text:**
+
+- **What it shows:** every reading's outcome; the 16 confirmatory ones are also in Table XIII.
+- **Lead-in:** "Table XXIX lists the outcome of every reading."
+
+**Numbers used:**
+
+- 42 (= 42): `results/final_tables/T2.csv`, `rows`
+- 16 (= 16): `results/final_tables/T2.csv`, `rows with Class = confirmatory`
+- 23 (= 23): `results/final_tables/T2.csv`, `rows with Class = pre-registered exploratory`
+- 3 (= 3): `results/final_tables/T2.csv`, `rows with Class = post hoc`
+
+**Sources of the table's values:** `results/final_tables/T2.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- A dash means the reading is not one number (a count of checks, or a sign pattern); its note in Table XXX says what it is.
+
+---
+
+#### TABLE XXX: `scorecard_full_b` · Section App. C · appendix
+
+**Files:** `appendix/30_scorecard_full_b.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Every Reading: Claims, Predictions and Provenance
+
+**Notes** (below the table):
+
+- Note: The readings of Table XXIX, in the same order, grouped by the summary file each number comes from. Logged prediction: the outcome logged before the runs, and whether it matched. Note: a second number or a caveat (×: divided by the seed noise; *: beyond 2× noise). Pre-registered: where the rule was fixed, a plan section or a research-log entry, with its date. bm PSNR: brightness-matched PSNR. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged).
+
+**What the title and notes do:** It shows where each reading's rule, prediction and number come from.
+
+**What to say about it in the text:**
+
+- **What it shows:** 15 of the 22 logged predictions matched.
+- **Lead-in:** "Table XXX gives each reading's claim, prediction and source."
+
+**Numbers used:**
+
+- 22 (= 22): `results/final_tables/T2.csv`, `rows with a logged prediction`
+- 15: `results/final_tables/T2.csv`, `rows with Matched = yes`
+
+**Sources of the table's values:** `results/final_tables/T2.csv`, `results/final_tables/numbers.json`
+
+**Limits:**
+
+- The claims are one-line summaries; the cited plan or log entry is the binding text.
+
+---
+
+#### TABLE XXXI: `t3t4_rest` · Section App. D · appendix
+
+**Files:** `appendix/31_t3t4_rest.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Color Variants and Zone Curves on the Identity Base, in Full
+
+**Notes** (below the table):
+
+- Note: Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in Table XX). Each row: variant minus base, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, no shrub: the same effect over the four decision scenes. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Every other ablation table is in the body.
+- <sup>a</sup> Exploratory: a data set outside the reading named in the group row.
+
+**What the title and notes do:** It gives all four metrics for every color and zone-curve comparison.
+
+**What to say about it in the text:**
+
+- **What it shows:** the 14 rows of T3b; Rung 3 hurts, the tied-versus-free comparison is mixed, E5 fixes at a cost and E7 mixed.
+- **Lead-in:** "Table XXXI gives these comparisons on every metric."
+
+**Numbers used:**
+
+- 14 (= 14): `results/final_tables/T3b.csv`, `rows`
+- hurts: `results/final_tables/T2.csv`, `H4/Verdict`
+- mixed: `results/final_tables/T2.csv`, `H4b/Verdict`
+- fixes at a cost: `results/final_tables/T2.csv`, `E5/Verdict`
+- mixed: `results/final_tables/T2.csv`, `E7/Verdict`
+
+**Sources of the table's values:** `results/rung2/summary_e5/numbers.json`, `results/rung2/summary_e7/numbers.json`, `results/rung3/summary/numbers.json`, `results/rung3b/summary/numbers.json`, `results/final_tables/T3b.csv`
+
+**Limits:**
+
+- The readings are fixed per experiment; a row marked (a) is not part of one.
+
+---
+
+#### TABLE XXXII: `dose_scenes` · Section App. D · appendix
+
+**Files:** `appendix/32_dose_scenes.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Dose Response per Scene (E9)
+
+**Notes** (below the table):
+
+- Note: bm PSNR effect (dB) of each OneCurve-GS model over `detach`: the paired difference of seed means, seeds 0–2. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. ±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are unchanged).
+- <sup>a</sup> I: the ±2 effect minus the ±1 effect, paired by seed; its noise combines the four arms.
+
+**What the title and notes do:** It shows which scenes drive E9's interaction.
+
+**What to say about it in the text:**
+
+- **What it shows:** pooled I = +1.98 dB (3.0×), grows; the largest scene is sofa (+4.35 dB).
+- **Lead-in:** "Table XXXII gives E9 per scene."
+- **Same content elsewhere:** Fig. 16, Fig. 29.
+
+**Numbers used:**
+
+- +1.98 (= 1.98393): `results/vexp2/summary/effects.csv`, `I[rung2] ±2 − ±1/pooled/psnr_gtmean`
+- 3.0×: `results/final_tables/T2.csv`, `E9 I/× noise`
+- +4.35: `results/vexp2/summary/effects.csv`, `I[rung2]/sofa/psnr_gtmean (the largest scene)`
+
+**Sources of the table's values:** `results/vexp2/summary/effects.csv`, `results/final_tables/T2.csv`
+
+**Limits:**
+
+- Per-scene effects use three seeds; read the pooled row for the verdict.
+
+---
+
+#### TABLE XXXIII: `rung05_factorial` · Section App. D · appendix
+
+**Files:** `appendix/33_rung05_factorial.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Rung 0.5: Factorial Effects on Every Metric
+
+**Notes** (below the table):
+
+- Note: Rung 0.5's 2 × 2 on LOM with the official code: the color basis learned or frozen × the curve attached or detached in the pseudo-target. Freeze basis and detach curve: the main effects (each averaged over the other factor); interaction: the curve's effect with the basis frozen minus with it learned; detach total: `detach` − `official`. Each cell: mean over seeds 0–2 (×: divided by the seed noise, the root-mean-square seed sd of the four cells; *: beyond 2× noise). bm PSNR: brightness-matched PSNR. Hue and RGB angle errors are in degrees on the ground truth's saturated pixels; saturation ratio: the render's saturation over the ground truth's.
+
+**What the title and notes do:** It gives all the metrics behind the Rung 0.5 shares in Table V.
+
+**What to say about it in the text:**
+
+- **What it shows:** pooled, detaching the curve moves bm PSNR by +0.93 dB of the +1.26 dB detach total; old H3 is not supported.
+- **Lead-in:** "Table XXXIII gives Rung 0.5's factorial effects on every metric."
+- **Same content elsewhere:** Fig. 25.
+
+**Numbers used:**
+
+- 7 (= 7): `Luminance-GS/examples/rung05_analyze.py`, `VAL_METRICS`
+- +0.93 (= 0.931698): `results/rung0/summary_rung05/factorial_effects.csv`, `pooled/psnr_gtmean/curve_mean`
+- +1.26 (= 1.25552): `results/rung0/summary_rung05/factorial_effects.csv`, `pooled/psnr_gtmean/detach_total_mean`
+- not supported: `results/final_tables/T2.csv`, `old H3/Verdict`
+
+**Sources of the table's values:** `results/rung0/summary_rung05/factorial_effects.csv`, `results/rung0/summary_rung05/val_metrics_per_run.csv`
+
+**Limits:**
+
+- The hue metric is unreliable on desaturated renders (Rung 0.5, Q5).
+
+---
+
+#### TABLE XXXIV: `hyper_full` · Section App. F · appendix
+
+**Files:** `appendix/34_hyper_full.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Every Training Configuration Field
+
+**Notes** (below the table):
+
+- Note: All 73 fields of the trainer's `Config`, with the default and the values our runs set, read from the saved configuration of every LOM run of the four main models (60 runs). Default: every run uses the default; per run: the data and result folders and the seed. Meaning: the field's comment in the code, as written (upstream comments included, spelling made American); in a comment, rung2_*: every flag whose name starts with rung2_.
+- <sup>a</sup> Not in the saved configuration of the `official` and `detach` runs, whose code predated the flag; the default is the official code's behavior.
+- <sup>b</sup> Added after these runs (for the color variants and the zone curves); not in any of the four models' saved configurations, so all of them ran with the default behavior.
+
+**What the title and notes do:** It documents every setting, so nothing else differs between the models.
+
+**What to say about it in the text:**
+
+- **What it shows:** apart from the curve flags, every field is the same for all models; 21 fields were added during the project.
+- **Lead-in:** "Table XXXIV lists every configuration field."
+- **Same content elsewhere:** Table X (the settings that matter).
+
+**Numbers used:**
+
+- 73 (= 73): `Luminance-GS/examples/simple_trainer_ours.py`, `Config: annotated fields`
+- 60 (= 60): `results/{rung0,rung2}/<scene>_<variant>_seed<s>/cfg.json`, `LOM runs of the four main models`
+- 21 (= 21): `Luminance-GS/examples/simple_trainer_ours.py`, `fields absent from the Rung 0 runs' cfg.json`
+
+**Sources of the table's values:** `Luminance-GS/examples/simple_trainer_ours.py`, `results/{rung0,rung2}/<scene>_<variant>_seed<s>/cfg.json`
+
+**Limits:**
+
+- Upstream comments are quoted as written, so some are terse or out of date.
+
+---
+
+#### TABLE XXXV: `environment` · Section App. F · appendix
+
+**Files:** `appendix/35_environment.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Hardware and Software
+
+**Notes** (below the table):
+
+- Note: The one PC that trained every run, as measured on 2026-12-08 (`environment/system.md`). "Also checked against": the version also equals the pip freeze of the same environment and, where loaded, the interpreter that built these tables.
+
+**What the title and notes do:** It lets a reader rebuild the environment.
+
+**What to say about it in the text:**
+
+- **What it shows:** one GPU and one conda environment for every run.
+- **Lead-in:** "Table XXXV gives the hardware and software."
+
+**Numbers used:**
+
+- 2026-12-08: `environment/system.md`, `measured on`
+
+**Sources of the table's values:** `environment/system.md`, `environment/pip_freeze_windows.txt`
+
+**Limits:**
+
+- Measured after the experiments froze: a component updated during the project cannot be ruled out.
+
+---
+
+#### TABLE XXXVI: `release` · Section App. G · appendix
+
+**Files:** `appendix/36_release.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Released Checkpoints
+
+**Notes** (below the table):
+
+- Note: The 20 checkpoints of seed 0 in the Release `v2.0` (commit ca1bd09), one per scene and main model, saved at step 9,999: file name, size in MiB, the first 16 hex digits of the file's sha256, and the run's bm PSNR on LOM's test views. bm PSNR: brightness-matched PSNR. ↑/↓: higher/lower is better. `download_pretrained.py` puts each file in its run folder and checks the full hash.
+
+**What the title and notes do:** It identifies each released file and ties it to a reported number.
+
+**What to say about it in the text:**
+
+- **What it shows:** every main model on every scene can be re-scored from the Release.
+- **Lead-in:** "The trained models are released (Table XXXVI)."
+
+**Numbers used:**
+
+- 20 (= 20): `Luminance-GS/examples/download_pretrained.py`, `CKPTS`
+- v2.0: `Luminance-GS/examples/download_pretrained.py`, `TAG`
+- ca1bd09: `docs/release_notes_v2.0.md`, `the tag's commit`
+- 9,999 (= 9999): `Luminance-GS/examples/download_pretrained.py`, `STEP`
+- 16 (= 16): `Luminance-GS/examples/report_tables.py`, `tab_release: sha[:16]`
+
+**Sources of the table's values:** `Luminance-GS/examples/download_pretrained.py (CKPTS)`, `docs/release_notes_v2.0.md`
+
+**Limits:**
+
+- Only seed 0 is released; the other seeds' checkpoints are not.
+
+---
+
+#### TABLE XXXVII: `prereg` · Section App. H · appendix
+
+**Files:** `appendix/37_prereg.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): When Each Confirmatory Rule Was Fixed
+
+**Notes** (below the table):
+
+- Note: For each confirmatory reading: where its rule was fixed (T2's "Pre-registered"), the oldest commit whose change adds the rule's text (`git log -S`, local time), and when the first training run the reading uses started (each results root's `runs.csv`: finish time minus run time, every attempt counted). Runs reused from earlier experiments, such as the baselines, are not counted. ±2: the varying-exposure set with gains of up to ±2 stops.
+- <sup>a</sup> The text reached a commit only after the first run started. A commit dates when the text was committed, not when it was written.
+- <sup>b</sup> The same rule is in `E5_luminance_plan.md`, section 4, committed first; the order column uses the earlier of the two commits.
+
+**What the title and notes do:** It checks the pre-registration against the record, and shows any reading where the record cannot prove the order.
+
+**What to say about it in the text:**
+
+- **What it shows:** every rule was committed before its first run.
+- **E5 and E5 adopt:** the log entry T2 cites was committed at 2026-11-26 11:48, after E5's first run (2026-11-25 13:53); the same rules are in `E5_luminance_plan.md` section 4, committed at 2026-11-25 13:25, before it. Say both.
+- **Lead-in:** "Table XXXVII dates each rule against the first run it governs."
+- **Bart:** the plan asks that any reading committed after its first run be reported, not fixed; say what the log shows for it.
+
+**Numbers used:**
+
+- 16: `results/final_tables/T2.csv`, `confirmatory rows`
+- 0 (= 0): `git log -S; results/<root>/runs.csv`, `readings committed after their first run`
+- 4: `Luminance-GS/Implementation_guides/E5_luminance_plan.md`, `the section heading`
+- 2026-11-25 13:25: `git log -S`, `the plan's first commit`
+- 2026-11-26 11:48: `git log -S`, `the log entry's first commit`
+- 2026-11-25 13:53: `results/<root>/runs.csv`, `the first run's start`
+
+**Sources of the table's values:** `results/final_tables/T2.csv`, `docs/RESEARCH_LOG.md (git log -S)`, `results/<root>/runs.csv`
+
+**Limits:**
+
+- A log entry's own date is when it was written down; git only bounds when it was committed.
