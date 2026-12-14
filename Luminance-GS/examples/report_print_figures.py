@@ -77,9 +77,23 @@ FIGURES = [
     ("scorecard", "VII-I", "A", "full"),
     ("oracle", "VIII", "D", "full"),
     ("enhancer_pilot", "X", "D", "full"),
+    # the appendix (batch E): IEEE numbers it on from the body
+    ("rung05_all", "App. D", "E", "full"),
+    ("leak_scenes", "App. D", "E", "full"),
+    ("s_recovery", "App. D", "E", "full"),
+    ("sofa_curves", "App. D", "E", "full"),
+    ("dose_scenes", "App. D", "E", "full"),
+    ("stills_all_buu", "App. E", "E", "full"),
+    ("stills_all_chair", "App. E", "E", "full"),
+    ("stills_all_sofa", "App. E", "E", "full"),
+    ("stills_all_bike", "App. E", "E", "full"),
+    ("stills_all_shrub", "App. E", "E", "full"),
+    ("keyframes_rung2id", "App. E", "E", "full"),
+    ("keyframes_compare", "App. E", "E", "full"),
 ]
 WIDTH_KEY = {k: w for k, _, _, w in FIGURES}
 NUMBER = {k: i + 1 for i, (k, *_) in enumerate(FIGURES)}
+FIG_BATCH = {k: b for k, _, b, _ in FIGURES}
 
 # the existing scripts this one imports: their sha256 goes into the manifest (they must stay unchanged)
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
@@ -2550,6 +2564,480 @@ def fig_enhancer_pilot(ctx, plt, widths):
     return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
 
 
+# ------------------------------------------------------------------ batch E: the appendix
+R05_METRICS = [("psnr_gtmean", "bm PSNR (dB)"), ("psnr", "raw PSNR (dB)"), ("ssim", "SSIM"), ("lpips", "LPIPS"),
+               ("hue_err_sat_deg", "hue error (°)"), ("ang_err_deg", "RGB angle error (°)"),
+               ("sat_ratio", "saturation ratio")]
+
+
+def fig_rung05_all(ctx, plt, widths):
+    """F02 in full: Rung 0.5's factorial effects on all seven validation metrics (rung05_analyze.VAL_METRICS), per
+    scene and pooled; bar = mean over seeds, whisker = sd, band = ±2× noise. Checked against factorial_effects.csv."""
+    import rung05_analyze as r5
+    key, n, names = "rung05_all", rs.Numbers(), {}
+    if sorted(m for m, _ in R05_METRICS) != sorted(r5.VAL_METRICS):
+        raise SystemExit(f"[rung05_all] metrics {r5.VAL_METRICS}")
+    eff, fe, _ = r05_effects(ctx, key)
+    groups = ft.SCENES + ["pooled"]
+    n_real = 0
+    for g in groups:
+        for m, _ in R05_METRICS:
+            e, row = eff[(g, m)], fe[(g, m)]
+            ctx.cmp(key, f"{g} {m} noise", e["noise"], float(row["noise"]))
+            for k, _ in R05_PARTS:
+                ctx.cmp(key, f"{g} {m} {k} mean", e["eff"][k].mean(), float(row[f"{k}_mean"]))
+                ctx.cmp(key, f"{g} {m} {k} sd", e["eff"][k].std(ddof=1), float(row[f"{k}_std"]))
+                n_real += abs(e["eff"][k].mean()) > 2 * e["noise"]
+    src_f = "results/rung0/summary_rung05/factorial_effects.csv"
+    names["n_metrics"] = n.add(str(len(R05_METRICS)), len(R05_METRICS), "Luminance-GS/examples/rung05_analyze.py",
+                               "VAL_METRICS")
+    for m in ("psnr_gtmean", "ssim"):
+        r = fe[("pooled", m)]
+        nd = 2 if m == "psnr_gtmean" else 4
+        names[f"curve_{m}"] = n.add(rs.f_num(float(r["curve_mean"]), nd, True), float(r["curve_mean"]), src_f,
+                                    f"pooled/{m}/curve_mean")
+        names[f"curve_{m}_x"] = n.add(rs.f_mult(float(r["curve_x_noise"])), float(r["curve_x_noise"]), src_f,
+                                      f"pooled/{m}/curve_x_noise")
+    r = fe[("pooled", "sat_ratio")]
+    names["sat"] = n.add(rs.f_num(float(r["curve_mean"]), 3, True), float(r["curve_mean"]), src_f,
+                         "pooled/sat_ratio/curve_mean")
+    names["sat_x"] = n.add(rs.f_mult(float(r["curve_x_noise"])), float(r["curve_x_noise"]), src_f,
+                           "pooled/sat_ratio/curve_x_noise")
+
+    fig, axes = plt.subplots(4, 2, figsize=(widths["full"], 6.9))
+    from matplotlib.patches import Patch
+    styles = [rs.nonmodel_style(i, lab) for i, (_, lab) in enumerate(R05_PARTS)]
+    for ax, (m, ylab), letter in zip(axes.flat, R05_METRICS, "abcdefg"):
+        for j, g in enumerate(groups):
+            e = eff[(g, m)]
+            ax.add_patch(plt.Rectangle((j - 0.42, -2 * e["noise"]), 0.84, 4 * e["noise"], color=rs.BAND, lw=0,
+                                       zorder=1))
+            for q, ((k, _), st) in enumerate(zip(R05_PARTS, styles)):
+                v = e["eff"][k]
+                ax.bar(j + (q - 1) * 0.26, v.mean(), width=0.23, color=st["color"], zorder=3,
+                       yerr=v.std(ddof=1), error_kw={"elinewidth": 0.7, "ecolor": rs.INK2, "capsize": 1.5})
+        ax.axhline(0, color=rs.NEUTRAL, lw=0.75, zorder=2)
+        ax.set_xticks(range(len(groups)), groups)
+        ax.set_ylabel(f"effect on {ylab}" if len(ylab) < 16 else f"effect on\n{ylab}")
+        rs.panel_letter(ax, letter)
+    leg = axes.flat[-1]
+    leg.set_axis_off()
+    hs = [Patch(color=st["color"], label=lab) for st, (_, lab) in zip(styles, R05_PARTS)] + \
+        [Patch(color=rs.BAND, label="±2× seed noise")]
+    leg.legend(handles=hs, loc="center", handlelength=1.2)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+LEAK_MODELS = ["official", "detach", "rung2", "rung2id"]
+
+
+def vexp_gains(ctx, st="±1"):
+    p = RESULTS / ("vexp" if st == "±1" else "vexp2") / "dataset" / "gains.json"
+    ctx.inputs.add(p)
+    rows = json.loads(p.read_text(encoding="utf-8"))["rows"]
+    return {sc: {r["view"]: r["u"] for r in rows if r["scene"] == sc} for sc in ft.SCENES}
+
+
+def under_results(p):
+    return Path(p).resolve().relative_to(RESULTS.resolve()).as_posix()
+
+
+def fig_leak_scenes(ctx, plt, widths):
+    """F06 as a 2×3 grid: per scene, seed 0, the change of each training view's mean pseudo-target brightness (log2,
+    ±1 against LOM, same view) against its applied gain u_k, for the four core models; the slope is the paired leak.
+    C2: each seed-0 slope against R5a_leak.csv (rung2/summary; rung2id from summary_rung2id)."""
+    from build_vexp import slope_r
+    key, n, names = "leak_scenes", rs.Numbers(), {}
+    u_by = vexp_gains(ctx)
+    runs = ctx.runs()
+    ref = {}
+    for rel_p in ("rung2/summary/R5a_leak.csv", "rung2/summary_rung2id/R5a_leak.csv"):
+        for r in ctx.csv(rel_p):
+            if r["metric"] == "pseudo_leak_paired":
+                ref.setdefault((r["row"], r["scene"]), (r, rel_p))
+    pts = {}
+    for m in LEAK_MODELS:
+        for sc in ft.SCENES:
+            rv, rl = runs[("±1", m)][(sc, 0)]["dir"], runs[("LOM", m)][(sc, 0)]["dir"]
+            a = {r["view"]: float(r["mean_pseudo"]) for r in ctx.csv(under_results(rv / "rescore" / "pseudo_targets.csv"))}
+            b = {r["view"]: float(r["mean_pseudo"]) for r in ctx.csv(under_results(rl / "rescore" / "pseudo_targets.csv"))}
+            if set(a) != set(b) or set(a) != set(u_by[sc]):
+                raise SystemExit(f"[leak_scenes] {m} {sc}: the views do not join")
+            vn = sorted(a)
+            u = np.array([u_by[sc][v] for v in vn])
+            y = np.log2(np.array([a[v] / b[v] for v in vn]))
+            slope = slope_r(y, u)[0]
+            r, _ = ref[(m, sc)]
+            ctx.cmp(key, f"{m} {sc} seed-0 paired leak vs R5a", slope, float(r["seed0"]))
+            pts[(m, sc)] = (u, y, slope)
+    pooled = {}
+    for m in LEAK_MODELS:
+        r, rel_p = ref[(m, "pooled")]
+        v = np.array([float(r[f"seed{s}"]) for s in ft.SEEDS])
+        pooled[m] = v.mean()
+        names[f"pooled_{m}"] = n.add(f"{v.mean():.3f}", v.mean(), f"Luminance-GS/results/{rel_p}",
+                                     f"pooled/{m}/pseudo_leak_paired, mean of seeds 0–2")
+
+    fig, axes = plt.subplots(2, 3, figsize=(widths["full"], 4.4), sharex=True, sharey=True)
+    for ax, sc, letter in zip(axes.flat, ft.SCENES, "abcde"):
+        ax.plot([-1, 1], [-1, 1], color=rs.NEUTRAL, lw=0.75, ls="--", zorder=1)
+        ax.axhline(0, color=rs.NEUTRAL, lw=0.75, ls=":", zorder=1)
+        for m in LEAK_MODELS:
+            st = rs.model_style(m)
+            u, y, _ = pts[(m, sc)]
+            ax.plot(u, y, ls="none", marker=st["marker"], ms=2.6, color=st["color"], mec=st["color"], mew=0.3,
+                    zorder=3)
+        ax.set_xlim(-1.08, 1.08)
+        ax.set_ylim(-1.08, 1.08)
+        ax.grid(True, color=rs.GRID, lw=0.4)
+        rs.panel_letter(ax, letter, sc)
+    for ax in axes[1, :2]:
+        ax.set_xlabel("applied gain $u_k$ (stops)")
+    axes[0, 2].tick_params(labelbottom=True)
+    axes[0, 2].set_xlabel("applied gain $u_k$ (stops)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("log$_2$ pseudo-target\nbrightness, ±1 / LOM")
+    leg = axes[1, 2]
+    leg.set_axis_off()
+    from matplotlib.lines import Line2D
+    hs = [legend_handle(rs.model_style(m), f"{rs.legend_name(m)} ({names[f'pooled_{m}']})") for m in LEAK_MODELS]
+    leg.legend(handles=hs, loc="upper left", title="paired leak, pooled", alignment="left", **MARKER_LEGEND)
+    hs2 = [Line2D([], [], color=rs.NEUTRAL, lw=0.75, ls="--", label="passes the gain (slope 1)"),
+           Line2D([], [], color=rs.NEUTRAL, lw=0.75, ls=":", label="compensates it (slope 0)")]
+    leg.add_artist(leg.get_legend())
+    leg.legend(handles=hs2, loc="lower left", handlelength=2.0)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+def fig_s_recovery(ctx, plt, widths):
+    """F08 redrawn: seed 0, per scene, the learned exposure change s(varying) − s(LOM) of each view against its
+    applied gain, on ±1 (row 1) and ±2 (row 2), for rung2 and rung2id; ideal −u_k. Centered as rung2_ablation
+    draws it. C2: each panel's paired slope against vexp2/summary's mechanism (seed 0)."""
+    from build_vexp import slope_r
+    key, n, names = "s_recovery", rs.Numbers(), {}
+    vx = ctx.J("vexp2/summary")
+    runs = ctx.runs()
+    pts, slopes = {}, {}
+    for st in ("±1", "±2"):
+        u_by = vexp_gains(ctx, st)
+        for m in ("rung2", "rung2id"):
+            for sc in ft.SCENES:
+                pv, sv = rung2_state(runs[(st, m)][(sc, 0)]["dir"])
+                pl, sl = rung2_state(runs[("LOM", m)][(sc, 0)]["dir"])
+                ctx.inputs |= {pv, pl}
+                if sv["view_names"] != sl["view_names"]:
+                    raise SystemExit(f"[s_recovery] {st} {m} {sc}: view order differs from LOM's")
+                u = np.array([u_by[sc][v] for v in sv["view_names"]])
+                d = np.array(sv["s_final"]) - np.array(sl["s_final"])
+                sp = slope_r(d, u)[0]
+                ctx.cmp(key, f"{st} {m} {sc} slope_paired seed 0", sp, vx["mechanism"][sc][st][m]["slope_paired"][0])
+                pts[(st, m, sc)] = (u, d - d.mean() - (-u).mean())
+                slopes[(st, m, sc)] = sp
+    src = "results/vexp2/summary/numbers.json"
+    for m in ("rung2", "rung2id"):
+        v = [slopes[k] for k in slopes if k[1] == m]
+        names[f"slope_{m}"] = n.add(f"{rs.f_num(min(v), 2)} to {rs.f_num(max(v), 2)}", v, src,
+                                    f"mechanism/<scene>/<set>/{m}/slope_paired, seed 0, min and max")
+    fig, axes = plt.subplots(2, 5, figsize=(widths["full"], 3.6))
+    for i, st in enumerate(("±1", "±2")):
+        um = 1 if st == "±1" else 2
+        for j, sc in enumerate(ft.SCENES):
+            ax = axes[i, j]
+            ax.plot([-um, um], [um, -um], color=rs.NEUTRAL, lw=0.75, ls=":", zorder=1)
+            for m in ("rung2", "rung2id"):
+                s = rs.model_style(m)
+                u, y = pts[(st, m, sc)]
+                ax.plot(u, y, ls="none", marker=s["marker"], ms=2.4, color=s["color"], mec=s["color"], mew=0.3,
+                        zorder=3 if m == "rung2id" else 2)
+            ax.set_xlim(-um * 1.1, um * 1.1)
+            ax.set_ylim(-um * 1.1, um * 1.1)
+            ax.set_xticks([-um, 0, um])
+            ax.set_yticks([-um, 0, um])
+            ax.set_title(f"{sc}, {st}", loc="center", fontsize=rs.TICK_PT, pad=3)
+            if j == 0:
+                ax.set_title(f"({'ab'[i]})", loc="left", fontsize=rs.LETTER_PT, fontweight="bold", pad=3)
+            ax.grid(True, color=rs.GRID, lw=0.4)
+            if i == 1:
+                ax.set_xlabel("$u_k$ (stops)")
+        axes[i, 0].set_ylabel("Δ$s_k$, centered\n(stops)")
+    from matplotlib.lines import Line2D
+    hs = [legend_handle(rs.model_style(m), rs.legend_name(m)) for m in ("rung2", "rung2id")]
+    fig.legend(handles=hs, loc="outside upper center", ncols=2, **MARKER_LEGEND)
+    hs2 = [Line2D([], [], color=rs.NEUTRAL, lw=0.75, ls=":", label=r"ideal: $-u_k$")]
+    fig.legend(handles=hs2, loc="outside upper right", handlelength=2.0)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+def fig_sofa_curves(ctx, plt, widths):
+    """F09 redrawn: sofa, seed 0, LOM (a) and ±1 (b): each training view's HE-CDF (gray), detach's per-view curves,
+    rung2id's composed curves F(min(1, 2^{s_k} x)) and its one F. Check: the npz's curve_adj equals F(min(1, 2^s x))
+    recomputed from rung2_state.json (stop if not)."""
+    import rung2
+    import torch
+    key, n, names = "sofa_curves", rs.Numbers(), {}
+    runs = ctx.runs()
+    data = {}
+    for st in ("LOM", "±1"):
+        zs = {}
+        for m in ("detach", "rung2id"):
+            p = runs[(st, m)][("sofa", 0)]["dir"] / "diagnostics" / "curves_step10000.npz"
+            ctx.inputs.add(p)
+            zz = np.load(p)
+            zs[m] = {k: zz[k] for k in zz.files}
+        sp, s = rung2_state(runs[(st, "rung2id")][("sofa", 0)]["dir"])
+        ctx.inputs.add(sp)
+        kt, ht = torch.tensor(s["knots"], dtype=torch.float64), torch.tensor(s["heights"], dtype=torch.float64)
+        grid = np.arange(255) / 254.0
+        comp = np.stack([rung2.interp(torch.from_numpy(np.minimum(1.0, 2.0 ** sk * grid)), kt, ht).numpy()
+                         for sk in s["s_final"]])
+        d = float(np.abs(comp - zs["rung2id"]["curve_adj"]).max())
+        if d > 1e-5 or [str(v) for v in zs["rung2id"]["view_names"]] != s["view_names"]:
+            raise SystemExit(f"[sofa_curves] {st}: curve_adj differs from F(min(1, 2^s x)) by {d}, or the views differ")
+        cdf = zs["rung2id"]["cdf_target"]
+        xmax = min(1.0, 1.25 * float(np.argmax(cdf >= 0.995, axis=1).max()) / 254.0)
+        data[st] = (zs, s, xmax)
+    names["N"] = n.add(str(len(data["LOM"][1]["view_names"])), len(data["LOM"][1]["view_names"]),
+                       rel(runs[("LOM", "rung2id")][("sofa", 0)]["dir"] / "diagnostics" / "rung2_state.json"), "N")
+    names["K"] = n.add(str(data["LOM"][1]["K"]), data["LOM"][1]["K"], "rung2_state.json", "K")
+    names["xmax"] = n.add("1.25", 1.25, "Luminance-GS/examples/rung2_analyze.py",
+                          "fig6_curves: x limit = 1.25 × the highest level where a view's HE-CDF reaches 0.995")
+    n.add("0.995", 0.995, "Luminance-GS/examples/rung2_analyze.py", "fig6_curves: cdf >= 0.995")
+
+    fig, axes = plt.subplots(1, 2, figsize=(widths["full"], 2.8), sharey=True)
+    x = np.arange(255) / 254.0
+    cd, cr = rs.MODEL_STYLE["detach"]["color"], rs.MODEL_STYLE["rung2id"]["color"]
+    for ax, st, letter in zip(axes, ("LOM", "±1"), "ab"):
+        zs, s, xmax = data[st]
+        for c in zs["rung2id"]["cdf_target"]:
+            ax.plot(x, c, color="#b5b5b5", lw=0.5, zorder=1)
+        for c in zs["detach"]["curve_adj"]:
+            ax.plot(x, c, color=cd, lw=0.55, alpha=0.8, zorder=2)
+        for c in zs["rung2id"]["curve_adj"]:
+            ax.plot(x, c, color=cr, lw=0.55, alpha=0.6, zorder=3)
+        ax.plot(x, zs["rung2id"]["curve_global"], color=cr, lw=2.0, zorder=4, path_effects=[
+            __import__("matplotlib.patheffects", fromlist=["x"]).withStroke(linewidth=3.2, foreground=rs.WHITE)])
+        ax.set_xlim(0, xmax)
+        ax.set_ylim(0, 1.02)
+        ax.set_xlabel("input level x")
+        ax.grid(True, color=rs.GRID, lw=0.4)
+        rs.panel_letter(ax, letter, "LOM" if st == "LOM" else "±1 (varying exposure)")
+    axes[0].set_ylabel("curve output")
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], color="#b5b5b5", lw=0.8, label="views' HE-CDFs"),
+          Line2D([], [], color=cd, lw=0.8, label="detach: per-view curves"),
+          Line2D([], [], color=cr, lw=0.8, alpha=0.6, label=r"rung2id: $F(\min(1,\,2^{s_k}x))$"),
+          Line2D([], [], color=cr, lw=2.0, label="rung2id: shared F")]
+    fig.legend(handles=hs, loc="outside upper center", ncols=4, handlelength=1.6)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+def fig_dose_scenes(ctx, plt, widths):
+    """A01 redrawn: E9's dose response per scene and pooled, bm PSNR mean ± sd over seeds 0-2, detach, rung2 and
+    rung2id on LOM, ±1, ±2. C2: every per-seed value against vexp2/summary's three_point_bm."""
+    key, n, names = "dose_scenes", rs.Numbers(), {}
+    vx = ctx.J("vexp2/summary")
+    sets, arms = ["LOM", "±1", "±2"], ["detach", "rung2", "rung2id"]
+    groups = ft.SCENES + ["pooled"]
+    ps = {}
+    for g in groups:
+        for a in arms:
+            for s in sets:
+                x = per_seed(ctx, s, a, "psnr_gtmean", g)
+                for i, v in enumerate(vx["three_point_bm"][g][a][s]):
+                    ctx.cmp(key, f"{g} {a} {s} seed {i}", x[i], v)
+                ps[(g, a, s)] = x
+    src = "results/vexp2/summary/numbers.json"
+    for g in ("buu", "sofa"):
+        for s in ("LOM", "±2"):
+            v = ps[(g, "detach", s)].mean()
+            names[f"detach_{g}_{s}"] = n.add(f"{v:.2f}", v, src, f"three_point_bm/{g}/detach/{s}, mean")
+    fig, axes = plt.subplots(2, 3, figsize=(widths["full"], 4.2))
+    xs = np.arange(3)
+    off = {"detach": -0.08, "rung2": 0.0, "rung2id": 0.08}
+    for ax, g, letter in zip(axes.flat, groups, "abcdef"):
+        for a in arms:
+            st = rs.model_style(a)
+            m = np.array([ps[(g, a, s)].mean() for s in sets])
+            sd = np.array([ps[(g, a, s)].std(ddof=1) for s in sets])
+            ax.errorbar(xs + off[a], m, yerr=sd, fmt="none", ecolor=st["color"], elinewidth=0.7, capsize=2,
+                        capthick=0.7, zorder=2)
+            ax.plot(xs + off[a], m, zorder=3, lw=1.0, **{k: v for k, v in st.items() if k != "markersize"},
+                    markersize=3.6)
+        ax.set_xticks(xs, ["LOM", "±1", "±2"])
+        ax.set_xlim(-0.35, 2.35)
+        ax.grid(True, axis="y", color=rs.GRID, lw=0.4)
+        rs.panel_letter(ax, letter, g)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("bm PSNR (dB)")
+    hs = [legend_handle(rs.model_style(a), rs.legend_name(a)) for a in arms]
+    fig.legend(handles=hs, loc="outside upper center", ncols=3, **MARKER_LEGEND)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+def fig_stills_scene(ctx, plt, widths, scene):
+    """Every test view of one scene, seed 0: input (×4 for display) | official | detach | rung2 | rung2id | GT, as
+    rendered, each render with that view's PSNR / bm PSNR. Data: final_figures.scene_views with its PNG check."""
+    import build_vexp as bv
+    import final_figures as ff
+    key, n, names = f"stills_all_{scene}", rs.Numbers(), {}
+    labels, views, checks = ctx.memo(f"{scene}_views", lambda: ff.scene_views(scene, ff.MAIN))
+    bad = [c for c in checks if not c["pass"]]
+    if bad or labels != list(ff.MAIN):
+        raise SystemExit(f"[{key}] the PNG check failed or a model is missing: {bad or labels}")
+    for m in labels:
+        rd = ff.run_dir(scene, m, ff.MAIN)
+        ctx.inputs |= {rd / "rescore" / "val_metrics.csv", rd / "cfg.json"}
+        ctx.inputs |= {rd / "renders" / f"val_{v['i']:04d}_enh.png" for v in views}
+    src = f"results/<run>/rescore/val_metrics.csv ({scene}, seed 0)"
+    for v in views:
+        for m in labels:
+            p, b = v["labels"][m]
+            n.add(f"{p:.2f}", p, src.replace("<run>", m), f"view {v['name']}/psnr")
+            n.add(f"{b:.2f}", b, src.replace("<run>", m), f"view {v['name']}/psnr_gtmean")
+    names["n_views"] = n.add(str(len(views)), len(views), f"final_figures.scene_views(\"{scene}\")", "test views")
+    names["views"] = ", ".join(v["name"] for v in views)
+    n.add(names["views"], None, f"final_figures.scene_views(\"{scene}\")", "the test views' file names")
+    names["gain"] = n.add(f"{bv.PREVIEW_DISPLAY_GAIN:g}", bv.PREVIEW_DISPLAY_GAIN, "Luminance-GS/examples/build_vexp.py",
+                          "PREVIEW_DISPLAY_GAIN")
+    names["tol"] = n.add(f"{ff.PNG_TOL:g}", ff.PNG_TOL, "Luminance-GS/examples/final_figures.py", "PNG_TOL")
+    best = {m: sum(v["labels"][m][1] >= max(v["labels"][q][1] for q in labels) for v in views) for m in labels}
+    names["best_rung2id"] = n.add(str(best["rung2id"]), best["rung2id"], src, "views where rung2id's bm PSNR is the "
+                                  "highest of the four")
+
+    h_img, w_img = views[0]["gt"].shape[:2]
+    W, left, gap, head, lab, rgap = widths["full"], 0.2, 0.04, 0.2, 0.15, 0.04
+    ncol = len(labels) + 2
+    pw = (W - left - gap * (ncol - 1)) / ncol
+    ph = pw * h_img / w_img
+    H = head + len(views) * (ph + lab) + (len(views) - 1) * rgap + 0.02
+    fig = fixed_figure(plt, (W, H))
+    heads = [f"input (×{names['gain']})"] + labels + ["ground truth"]
+    for j, t in enumerate(heads):
+        fig.text((left + j * (pw + gap) + pw / 2) / W, (H - head / 2) / H, t, ha="center", va="center",
+                 fontsize=rs.TICK_PT)
+    for i, v in enumerate(views):
+        top = H - head - i * (ph + lab + rgap)
+        inp = np.clip(v["input"].astype(np.float64) * bv.PREVIEW_DISPLAY_GAIN, 0, 255).astype(np.uint8)
+        imgs = [(inp, None)] + [(v["renders"][m], m) for m in labels] + [(v["gt"], None)]
+        for j, (img, m) in enumerate(imgs):
+            x0 = left + j * (pw + gap)
+            ax = fig.add_axes([x0 / W, (top - ph) / H, pw / W, ph / H])
+            ax.imshow(img, interpolation="none")
+            ax.set_axis_off()
+            if m:
+                p, b = v["labels"][m]
+                fig.text((x0 + pw / 2) / W, (top - ph - 0.02) / H, f"{p:.2f} / {b:.2f}", ha="center", va="top",
+                         fontsize=rs.TICK_PT)
+        fig.text(left / 2 / W, (top - ph / 2) / H, Path(v["name"]).stem, rotation=90, ha="center", va="center",
+                 fontsize=rs.TICK_PT)
+    worst = max(c["abs_d"] for c in checks)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names,
+            "checks": {"png_check": {"views": len(checks), "max_abs_d_db": worst, "tol_db": ff.PNG_TOL,
+                                     "result": "pass"}}}
+
+
+def stills_builder(scene):
+    return lambda ctx, plt, widths: fig_stills_scene(ctx, plt, widths, scene)
+
+
+V1C = RESULTS / "final_figures" / "v1c"
+TILE_W, TILE_H, HEAD_H = 499, 374, 34   # render_3d's frame: a 34 px label strip (_header) over a 499 × 374 frame
+
+
+def keyframe_tiles(ctx, name, n_rows, n_cols):
+    """Cut V1c's keyframe sheet into its frames (render_3d.mode_v1c: each row = a 34 px header strip, then the
+    frames side by side). Checks: the sheet's size; every header strip is mostly white (text only); no frame row is."""
+    from PIL import Image
+    p = V1C / name
+    ctx.inputs.add(p)
+    a = np.asarray(Image.open(p).convert("RGB"))
+    if a.shape[:2] != (n_rows * (HEAD_H + TILE_H), n_cols * TILE_W):
+        raise SystemExit(f"[keyframes] {name}: size {a.shape[:2]}, not {n_rows} × {n_cols} frames")
+    tiles = {}
+    for r in range(n_rows):
+        y0 = r * (HEAD_H + TILE_H)
+        strip = a[y0:y0 + HEAD_H]
+        if (strip.min(axis=2) >= 245).mean() < 0.9:
+            raise SystemExit(f"[keyframes] {name}: row {r}'s header strip is not white")
+        fr = a[y0 + HEAD_H:y0 + HEAD_H + TILE_H]
+        if ((fr.min(axis=2) >= 250).mean(axis=1) > 0.98).any():
+            raise SystemExit(f"[keyframes] {name}: a white row inside frame row {r} (geometry off)")
+        for c in range(n_cols):
+            tiles[(r, c)] = fr[:, c * TILE_W:(c + 1) * TILE_W]
+    return tiles, rs.sha256_file(p)
+
+
+def v1c_paths(ctx):
+    p = V1C / "paths.json"
+    ctx.inputs.add(p)
+    return json.loads(p.read_text(encoding="utf-8"))["bike"]
+
+
+def keyframe_grid(plt, widths, tiles, rows, cols, col_heads, row_heads):
+    W, left, gap, head = widths["full"], 0.42, 0.04, 0.2
+    pw = (W - left - gap * (len(cols) - 1)) / len(cols)
+    ph = pw * TILE_H / TILE_W
+    H = head + len(rows) * ph + (len(rows) - 1) * gap
+    fig = fixed_figure(plt, (W, H))
+    for j, t in enumerate(col_heads):
+        fig.text((left + j * (pw + gap) + pw / 2) / W, (H - head / 2) / H, t, ha="center", va="center",
+                 fontsize=rs.TICK_PT)
+    for i, (r, rh) in enumerate(zip(rows, row_heads)):
+        top = H - head - i * (ph + gap)
+        for j, c in enumerate(cols):
+            ax = fig.add_axes([(left + j * (pw + gap)) / W, (top - ph) / H, pw / W, ph / H])
+            ax.imshow(tiles[r(c)] if callable(r) else tiles[(r, c)], interpolation="none")
+            ax.set_axis_off()
+        fig.text(left / 2 / W, (top - ph / 2) / H, rh, rotation=90, ha="center", va="center", fontsize=rs.TICK_PT)
+    return fig
+
+
+def fig_keyframes_rung2id(ctx, plt, widths):
+    """F15 recomposed: bike rung2id, seed 0, path P1: four keyframes (rows) of the dark render × the display gain,
+    the enhanced render and the depth, cut from V1c's sheet (sha256 recorded) without its baked-in labels."""
+    key, n, names = "keyframes_rung2id", rs.Numbers(), {}
+    tiles, sha = keyframe_tiles(ctx, "bike_rung2id_P1_keyframes.png", 4, 3)
+    P = v1c_paths(ctx)
+    nf = int(P["P1"]["n_frames"])
+    idx = np.linspace(0, nf - 1, 4).round().astype(int)   # render_3d.keyframes_png's rule
+    src = "results/final_figures/v1c/paths.json"
+    names["gain"] = n.add(f"{P['display']['dark_gain']:.1f}", P["display"]["dark_gain"], src, "bike/display/dark_gain")
+    names["nf"] = n.add(str(nf), nf, src, "bike/P1/n_frames")
+    names["ncam"] = n.add(str(P["P1"]["n_cameras"]), P["P1"]["n_cameras"], src, "bike/P1/n_cameras")
+    names["span"] = n.add(f"{P['P1']['azimuth_span_deg']:.0f}°", P["P1"]["azimuth_span_deg"], src,
+                          "bike/P1/azimuth_span_deg")
+    names["frames"] = n.add(", ".join(str(i + 1) for i in idx), [int(i) for i in idx],
+                            "render_3d.keyframes_png", "linspace(0, n_frames − 1, 4), counted from 1")
+    names["lo"] = n.add(f"{P['display']['depth_lo']:.2f}", P["display"]["depth_lo"], src, "bike/display/depth_lo")
+    names["hi"] = n.add(f"{P['display']['depth_hi']:.2f}", P["display"]["depth_hi"], src, "bike/display/depth_hi")
+    names["sha"] = n.add(sha[:16], None, "results/final_figures/v1c/bike_rung2id_P1_keyframes.png", "sha256, first 16")
+    fig = keyframe_grid(plt, widths, tiles, range(4), range(3),
+                        [f"dark render × {names['gain']}", "enhanced render (rung2id)", "depth"],
+                        [f"frame {i + 1}" for i in idx])
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names, "checks": {"source_sha256": sha}}
+
+
+def fig_keyframes_compare(ctx, plt, widths):
+    """F16 recomposed: bike, seed 0, path P1, three keyframes (rows) of the four core models' enhanced renders
+    (columns), cut from V1c's 2 × 2 sheet (sha256 recorded) without its baked-in labels."""
+    import final_figures as ff
+    key, n, names = "keyframes_compare", rs.Numbers(), {}
+    tiles, sha = keyframe_tiles(ctx, "bike_compare_P1_keyframes.png", 6, 2)
+    P = v1c_paths(ctx)
+    nf = int(P["P1"]["n_frames"])
+    idx = np.linspace(0, nf - 1, 3).round().astype(int)
+    models = list(ff.MAIN)
+    src = "results/final_figures/v1c/paths.json"
+    names["nf"] = n.add(str(nf), nf, src, "bike/P1/n_frames")
+    names["frames"] = n.add(", ".join(str(i + 1) for i in idx), [int(i) for i in idx],
+                            "render_3d.keyframes_png", "linspace(0, n_frames − 1, 3), counted from 1")
+    names["sha"] = n.add(sha[:16], None, "results/final_figures/v1c/bike_compare_P1_keyframes.png", "sha256, first 16")
+    # the sheet: per keyframe, row 1 = models 1-2, row 2 = models 3-4 (render_3d.mode_v1c)
+    fig = keyframe_grid(plt, widths, tiles, [lambda c, k=k: (2 * k + c // 2, c % 2) for k in range(3)], range(4),
+                        models, [f"frame {i + 1}" for i in idx])
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names, "checks": {"source_sha256": sha}}
+
+
 BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
             "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
             "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
@@ -2557,13 +3045,16 @@ BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fi
             "roadmap": fig_roadmap, "method_overview": fig_method_overview, "official_curves": fig_official_curves,
             "pc1_brightness": fig_pc1_brightness, "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip,
             "m1_varying": fig_m1_varying, "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
-            "enhancer_pilot": fig_enhancer_pilot}
+            "enhancer_pilot": fig_enhancer_pilot, "rung05_all": fig_rung05_all, "leak_scenes": fig_leak_scenes,
+            "s_recovery": fig_s_recovery, "sofa_curves": fig_sofa_curves, "dose_scenes": fig_dose_scenes,
+            "keyframes_rung2id": fig_keyframes_rung2id, "keyframes_compare": fig_keyframes_compare,
+            **{f"stills_all_{sc}": stills_builder(sc) for sc in ("buu", "chair", "sofa", "bike", "shrub")}}
 
 
 # ------------------------------------------------------------------ words: placeholders, LaTeX
 def resolve(text, md=True):
     import report_tables as rt
-    tnum = {k: rs.roman(i + 1) for i, (k, *_) in enumerate(rt.TABLES)}
+    tnum = {k: rs.roman(i + 1) for i, k in enumerate(rt.ORDER)}  # body, then the appendix
 
     def sub(m):
         kind, k = m.group(1), m.group(2)
@@ -2653,7 +3144,7 @@ def rel(p):
 
 
 def fig_files(key):
-    stem = f"body/{NUMBER[key]:02d}_{key}"
+    stem = f"{'appendix' if FIG_BATCH[key] == 'E' else 'body'}/{NUMBER[key]:02d}_{key}"
     return f"{stem}.pdf", f"{stem}.png"
 
 
@@ -2771,7 +3262,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="+", metavar="KEY")
     ap.add_argument("--batch", choices=list("ABCDE"))
-    ap.add_argument("--appendix", action="store_true", help="the appendix figures (batch E; none built yet)")
+    ap.add_argument("--appendix", action="store_true", help="the appendix figures (batch E)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--width", type=float, default=rs.TEXT_WIDTH_IN, help="text width in inches (default 6.5)")
     ap.add_argument("--out", type=Path, default=OUT)
@@ -2795,7 +3286,7 @@ def main():
     elif a.batch:
         keys = [k for k, _, b, _ in FIGURES if b == a.batch]
     elif a.appendix:
-        keys = []
+        keys = [k for k, _, b, _ in FIGURES if b == "E"]
     else:
         keys = [k for k, *_ in FIGURES]
     unknown = [k for k in keys if k not in NUMBER]
