@@ -1,0 +1,108 @@
+{
+ "key": "teaser",
+ "number": 1,
+ "width": "full",
+ "kind": "photo",
+ "files": [
+  "body/01_teaser.pdf",
+  "body/01_teaser.png"
+ ],
+ "words": {
+  "caption": "One test view of the bike scene (LOM): the low-light training input as captured, the upstream method (`official`), our shared-curve model (`rung2id`) and the normal-light ground truth. Under each render: PSNR and bm PSNR (dB) for this view only. Bottom line: the curve parameters each method learns for this scene. The view is fixed by rule, not chosen: bike, seed 0, the first test view, as in every still in this report.",
+  "does": "It names the four panels, says the numbers are this one view's, and states the selection rule.",
+  "say": [
+   "**What it shows:** on this view, `official` scores 17.88 dB PSNR (18.95 bm) and `rung2id` 15.90 (20.53 bm), with 69 curve parameters instead of 255,413.",
+   "**The question:** can one shared monotone curve plus one exposure per view replace the per-view curve networks? The rest of the report answers it with seed-averaged numbers.",
+   "**Lead-in:** \"[[fig:teaser]] shows the task and the two models on one view.\"",
+   "**Same scene elsewhere:** [[fig:stills_bike]] adds `detach`, `rung2` and the brightness-matched row."
+  ],
+  "limits": [
+   "One view and one seed: the scores are not the scene's means ([[tab:main]] has those).",
+   "The PSNR values are recomputed from the saved PNGs and agree with the re-score within 0.01 dB (the built-in check).",
+   "The input is shown as captured, without brightening, so it looks almost black."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "17.88",
+   "value": 17.884626388549805,
+   "source": "Luminance-GS/results/rung0/bike_baseline_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "18.95",
+   "value": 18.949031829833984,
+   "source": "Luminance-GS/results/rung0/bike_baseline_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "15.90",
+   "value": 15.901690483093262,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr"
+  },
+  {
+   "text": "20.53",
+   "value": 20.530658721923828,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/rescore/val_metrics.csv",
+   "key": "view 1.JPG/psnr_gtmean"
+  },
+  {
+   "text": "1.JPG",
+   "value": null,
+   "source": "final_figures.scene_views(\"bike\")",
+   "key": "the first test view's file name"
+  },
+  {
+   "text": "0.01",
+   "value": 0.01,
+   "source": "Luminance-GS/examples/final_figures.py",
+   "key": "PNG_TOL"
+  },
+  {
+   "text": "255,413",
+   "value": 255413,
+   "source": "Luminance-GS/examples/rung2_analyze.py",
+   "key": "OFFICIAL_CURVE_PARAMS + 5 × 36 views"
+  },
+  {
+   "text": "69",
+   "value": 69,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "n_params"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    1.87
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 8
+  },
+  "C6_spelling": "pass",
+  "caption_words": 72,
+  "png_check": {
+   "views": 16,
+   "max_abs_d_db": 6.482570604759985e-07,
+   "tol_db": 0.01,
+   "result": "pass",
+   "view": "1.JPG"
+  }
+ },
+ "built": "2026-12-13"
+}

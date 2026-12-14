@@ -41,7 +41,7 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 
 | Table | Key | Section | Priority | Files | Status |
 |---|---|---|---|---|---|
-| I | `related_reported` | III | opt | — | not built yet (batch TD) |
+| I | `related_reported` | III | opt | `body/01_related_reported.tex`, `.html`, `.csv`, `.md` | built |
 | II | `diffs_key` | IV-B | core | `body/02_diffs_key.tex`, `.html`, `.csv`, `.md` | built |
 | III | `reproduction` | IV-C | core | `body/03_reproduction.tex`, `.html`, `.csv`, `.md` | built |
 | IV | `rung0_diag` | IV-D | rec | `body/04_rung0_diag.tex`, `.html`, `.csv`, `.md` | built |
@@ -62,9 +62,9 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | XIX | `hue` | VII-E | opt | `body/19_hue.tex`, `.html`, `.csv`, `.md` | built |
 | XX | `rung3` | VII-F | core | `body/20_rung3.tex`, `.html`, `.csv`, `.md` | built |
 | XXI | `overexp` | VII-G | rec | `body/21_overexp.tex`, `.html`, `.csv`, `.md` | built |
-| XXII | `oracle` | VIII | rec | — | not built yet (batch TD) |
-| XXIII | `enhancers` | X | opt | — | not built yet (batch TD) |
-| XXIV | `e10` | X | rec | — | not built yet (batch TD) |
+| XXII | `oracle` | VIII | rec | `body/22_oracle.tex`, `.html`, `.csv`, `.md` | built |
+| XXIII | `enhancers` | X | opt | `body/23_enhancers.tex`, `.html`, `.csv`, `.md` | built |
+| XXIV | `e10` | X | rec | `body/24_e10.tex`, `.html`, `.csv`, `.md` | built |
 | XXV | `diffs_full` | App. A | appendix | — | not built yet (batch TE) |
 | XXVI | `variants_flags` | App. A | appendix | — | not built yet (batch TE) |
 | XXVII | `main_scenes` | App. B | appendix | — | not built yet (batch TE) |
@@ -78,6 +78,43 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | XXXV | `environment` | App. F | appendix | — | not built yet (batch TE) |
 | XXXVI | `release` | App. G | appendix | — | not built yet (batch TE) |
 | XXXVII | `prereg` | App. H | appendix | — | not built yet (batch TE) |
+
+---
+
+#### TABLE I: `related_reported` · Section III · opt
+
+**Files:** `body/01_related_reported.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Reported LOM Low-Light Results of Prior Methods
+
+**Notes** (below the table):
+
+- Note: Values as reported in [1], Table 6 (mean over the five LOM scenes); not rerun here. "A + 3DGS" enhances the training photos with method A first; "3DGS + A" enhances the renders, as [1] names them. ↑/↓: higher/lower is better. These numbers and ours come from different code versions and seeds; Table III is the like-for-like comparison.
+- <sup></sup> *: the mark is [1]'s, copied as printed. The value in parentheses after Aleth-NeRF is also as printed in [1].
+
+**What the title and notes do:** It says where the numbers come from, that they were not rerun, and how to read the approach names.
+
+**What to say about it in the text:**
+
+- **What it shows:** in [1]'s own table, Luminance-GS reaches 18.34 dB PSNR, ahead of the best other entry (Aleth-NeRF (0.45), 19.87 dB). Our rerun of the official code gives 18.47 dB on the same data.
+- **Lead-in:** "Table I lists the low-light results [1] reports for prior methods."
+
+**Numbers used:**
+
+- 13 (= 13): `report/paper_reported.csv`, `table 6, scene mean: rows`
+- 6 (= 6): `report/paper_reported.csv`, `table`
+- 14: `report/paper_reported.csv`, `page of table 6`
+- 18.34 (= 18.34): `report/paper_reported.csv`, `table 6/Luminance-GS/mean/psnr`
+- Aleth-NeRF (0.45): `report/paper_reported.csv`, `table 6: the best PSNR after Luminance-GS's`
+- 19.87 (= 19.87): `report/paper_reported.csv`, `table 6/Aleth-NeRF (0.45)/mean/psnr`
+- 18.47 (= 18.4666): `results/final_tables/numbers.json`, `T1/LOM/official/pooled/psnr/mean`
+
+**Sources of the table's values:** `report/paper_reported.csv`
+
+**Limits:**
+
+- Copied from [1] (13 rows); the 2D-enhancer pipelines were not rerun.
+- Raw PSNR only, as [1] reports; it moves with the renders' overall brightness.
 
 ---
 
@@ -957,3 +994,105 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 **Limits:**
 
 - The H1 rule is applied unchanged; it was set for low light.
+
+---
+
+#### TABLE XXII: `oracle` · Section VIII · rec
+
+**Files:** `body/22_oracle.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Oracle Error Budget (A3): Curve Classes Fitted to the Ground Truth
+
+**Notes** (below the table):
+
+- Note: Pseudo-target bm PSNR (dB) against the ground truth of the training views. bm PSNR: brightness-matched PSNR (PSNR after scaling the image to the ground truth's mean brightness). (a) CPU least-squares fits of each curve class to the ground truth: bounds, not methods. (b) The final pseudo-targets of the trained `rung2id` runs, mean over seeds 0–2. These are 2D images, not renders; the fits in (a) are deterministic, so they have no seed noise.
+
+**What the title and notes do:** It says what each row is fitted to, that rows in (a) are bounds, and that no noise applies.
+
+**What to say about it in the text:**
+
+- **What it shows:** P1 holds, P2 holds, P3 holds; P4 fails, P5 fails (pre-registered exploratory). Two zone curves could add only +0.30 dB pooled over one curve plus exposure, while the target costs `rung2id` 2.29 dB against O-R2.
+- **Lead-in:** "Table XXII gives the oracle error budget."
+- **Same numbers elsewhere:** Fig. 23.
+
+**Numbers used:**
+
+- pre-registered exploratory: `results/final_tables/T2.csv`, `A3 P1/Class`
+- 2.29 (= 2.2866): `results/oracle/summary/numbers.json`, `gaps_bm/O-R2 − actual/pooled`
+- +0.30 (= 0.301628): `results/oracle/summary/numbers.json`, `gaps_bm/O-R3 − O-R2/pooled`
+
+**Sources of the table's values:** `results/oracle/summary/numbers.json`, `results/final_tables/T4a.csv`
+
+**Limits:**
+
+- The oracle fits see the ground truth, which no method can.
+- P1–P5 decide nothing; they locate the remaining error.
+
+---
+
+#### TABLE XXIII: `enhancers` · Section X · opt
+
+**Files:** `body/23_enhancers.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): 2D Enhancers as Targets Through the Shared Curve (A4, A4+)
+
+**Notes** (below the table):
+
+- Note: Pseudo-target bm PSNR gaps (dB), pooled over the five LOM scenes unless marked chair; deterministic, so a gap of ±0.5 dB decides. bm PSNR: brightness-matched PSNR. T_a: the enhancer's output anchored to `rung2id`'s brightness without the ground truth. Q1: O-R2 fitted to T_a minus `rung2id`'s own targets. Q2a: O-R2 of T_a minus T_a as is. Q2b: O-R2 minus one curve per view (O-view), both of T_a. Q3: per-channel curves (O-RGB) minus O-R2, chair. S1: O-R2 of T_a minus Zero-DCE's. Year: the enhancer's publication year.
+
+**What the title and notes do:** It defines each gap, the anchor and the decision threshold.
+
+**What to say about it in the text:**
+
+- **What it shows:** only Zero-DCE and MBLLEN beat `rung2id`'s own targets through one shared curve (Q1); the three other enhancers are worse (all three) than Zero-DCE (S1). Readings: pre-registered exploratory.
+- **Lead-in:** "Table XXIII scores six 2D enhancers as targets."
+- **Same content elsewhere:** Fig. 24.
+
+**Numbers used:**
+
+- pre-registered exploratory: `results/final_tables/T2.csv`, `A4 Q1/Class`
+- 0.5 (= 0.5): `A4_enhancer_target_plan.md`, `±0.5 dB decides Q1, Q2a, Q2b, Q3`
+- 2020: `results/final_tables/T4b.csv`, `Zero-DCE/Year`
+- 2022: `results/final_tables/T4b.csv`, `SCI/Year`
+- 2018: `results/final_tables/T4b.csv`, `MBLLEN/Year`
+- 2022: `results/final_tables/T4b.csv`, `IAT/Year`
+- 2021: `results/final_tables/T4b.csv`, `LLVE/Year`
+- 2018: `results/final_tables/T4b.csv`, `RetinexNet/Year`
+
+**Sources of the table's values:** `results/enhfit/summary/numbers.json`, `results/enhfit/summary_more/numbers.json`, `results/final_tables/T4b.csv`
+
+**Limits:**
+
+- 2D scores on training views; only E10 trains 3D models (Table XXIV).
+- Post hoc future work; nothing here changes a default or a verdict.
+
+---
+
+#### TABLE XXIV: `e10` · Section X · rec
+
+**Files:** `body/24_e10.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Enhancer Targets Trained Into 3DGS (E10)
+
+**Notes** (below the table):
+
+- Note: LOM, pooled over the five scenes, seeds 0–2. Each cell: the paired difference A − B, mean over seeds (×: divided by the pooled seed noise; *: beyond 2× noise, taken as real). bm PSNR: brightness-matched PSNR. `enhfit`: `rung2id` trained on Zero-DCE's anchored output through O-R2; `enhraw`: on that output as is; `r2idfix`: on `rung2id`'s own targets, fixed (the control); `enhfitrgb`: through per-channel curves. Logged guess: the outcome logged before the runs. Class: pre-registered exploratory, future-work pilot.
+
+**What the title and notes do:** It defines the effect format, the four arms and the class.
+
+**What to say about it in the text:**
+
+- **What it shows:** R1, the Zero-DCE target through one shared curve, gains bm PSNR and LPIPS beyond noise but loses raw PSNR and SSIM (mixed); R1b against the fixed-target control shows the gain comes from the target's content.
+- **Lead-in:** "Table XXIV trains the best 2D target into 3DGS."
+- **Same content elsewhere:** Fig. 24.
+
+**Numbers used:**
+
+- pre-registered exploratory: `results/final_tables/T2.csv`, `E10 R1/Class`
+
+**Sources of the table's values:** `results/enhfit/summary_e10/numbers.json`, `results/final_tables/T4c.csv`, `results/final_tables/T2.csv`
+
+**Limits:**
+
+- Post hoc future work; it changes no default or verdict.
+- One enhancer (Zero-DCE) and LOM only.

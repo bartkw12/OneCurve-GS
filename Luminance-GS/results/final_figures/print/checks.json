@@ -5,8 +5,8 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 696,
-  "numbers": 696,
+  "n": 556,
+  "numbers": 556,
   "printed_values": 0,
   "max_abs_diff": 0.0,
   "tol": 1e-09,
@@ -52,6 +52,38 @@
  "C9_numbering": "pass",
  "C10_look": "manual: Claude Code views every PNG at print size (recorded in the research log)",
  "figures": {
+  "background": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     4.3,
+     2.35
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 11
+   },
+   "C6_spelling": "pass",
+   "caption_words": 102,
+   "background": {
+    "view": "29",
+    "s_k": 0.13637413084506989,
+    "curve_adj_max_abs_d": 4.548281862248871e-08,
+    "top_level": 0.14960629921259844
+   }
+  },
   "curves_bike": {
    "C4_legibility": {
     "problems": [],
@@ -102,6 +134,32 @@
    },
    "C6_spelling": "pass",
    "caption_words": 107
+  },
+  "enhancer_pilot": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.75
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 22
+   },
+   "C6_spelling": "pass",
+   "caption_words": 85
   },
   "gaussians": {
    "C4_legibility": {
@@ -335,6 +393,31 @@
    "C6_spelling": "pass",
    "caption_words": 81
   },
+  "oracle": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     2.75
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 21
+   },
+   "C6_spelling": "pass",
+   "caption_words": 105
+  },
   "params_quality": {
    "C4_legibility": {
     "problems": [],
@@ -537,6 +620,38 @@
    },
    "C6_spelling": "pass",
    "caption_words": 81,
+   "png_check": {
+    "views": 16,
+    "max_abs_d_db": 6.482570604759985e-07,
+    "tol_db": 0.01,
+    "result": "pass",
+    "view": "1.JPG"
+   }
+  },
+  "teaser": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     1.87
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C6_spelling": "pass",
+   "caption_words": 72,
    "png_check": {
     "views": 16,
     "max_abs_d_db": 6.482570604759985e-07,

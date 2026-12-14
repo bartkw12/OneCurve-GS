@@ -1,0 +1,124 @@
+{
+ "key": "background",
+ "number": 2,
+ "width": "2/3",
+ "kind": "chart",
+ "files": [
+  "body/02_background.pdf",
+  "body/02_background.png"
+ ],
+ "words": {
+  "caption": "How the shared curve works, on bike (`rung2id`, seed 0, step 10k). (a) For training view 29: the target the curve is fitted to (T_k, the histogram-equalization CDF of the photo, shifted one bin), the learned curve L_k(x) = F(min(1, 2^(s_k) x)) with s_k = +0.14, the identity and the view's histogram (gray), from 0 to 0.15, the level below which 99.9% of the photos' values lie. (b) The same F under exposures s = −1, 0 and +1 stops on a log₂ input axis. One stop multiplies the light by 2; on this axis an exposure change is a horizontal shift.",
+  "does": "It defines the target, the curve and a stop, and says why a log axis makes exposure a shift.",
+  "say": [
+   "**What it shows:** the target brightens the dark levels steeply, and F follows it with a smooth monotone curve of 32 pieces; the exposure s_k slides the same curve along the input axis.",
+   "**Why a log axis:** multiplying x by 2^s adds s to log₂ x, so each extra stop moves the curve 1 stop to the left without changing its shape (until the gained input clips at the top of the range).",
+   "**Lead-in:** \"[[fig:background]] illustrates the two ingredients: a monotone tone curve and an exposure gain in stops.\""
+  ],
+  "limits": [
+   "One view of one run, for illustration; [[fig:curves_bike]] shows every view.",
+   "On LOM the learned exposures are small: the photos have similar brightness."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "29",
+   "value": null,
+   "source": "Luminance-GS/examples/diagnostics.py",
+   "key": "RESCORE_EXAMPLES['bike']"
+  },
+  {
+   "text": "+0.14",
+   "value": 0.13637413084506989,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/curves_step10000.npz",
+   "key": "s[18] (view 29)"
+  },
+  {
+   "text": "0.15",
+   "value": 0.14960629921259844,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/curves_step10000.npz",
+   "key": "bin_hist over all views: the level (bin / 254) at or below which 99.9% of the values lie"
+  },
+  {
+   "text": "99.9%",
+   "value": 0.999,
+   "source": "figure setting",
+   "key": "the share of values below panel (a)'s x limit"
+  },
+  {
+   "text": "32",
+   "value": 32,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/rung2_state.json",
+   "key": "K"
+  },
+  {
+   "text": "10k",
+   "value": 10000,
+   "source": "Luminance-GS/results/rung2/bike_rung2id_seed0/diagnostics/curves_step10000.npz",
+   "key": "step"
+  },
+  {
+   "text": "−1",
+   "value": -1,
+   "source": "figure setting",
+   "key": "the exposures drawn in (b)"
+  },
+  {
+   "text": "0",
+   "value": 0,
+   "source": "figure setting",
+   "key": "the exposures drawn in (b)"
+  },
+  {
+   "text": "+1",
+   "value": 1,
+   "source": "figure setting",
+   "key": "the exposures drawn in (b)"
+  },
+  {
+   "text": "2",
+   "value": 2.0,
+   "source": "definition",
+   "key": "one stop multiplies the light by 2"
+  },
+  {
+   "text": "1 stop",
+   "value": 1,
+   "source": "definition",
+   "key": "the arrow's length on the log2 axis"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    4.3,
+    2.35
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 11
+  },
+  "C6_spelling": "pass",
+  "caption_words": 102,
+  "background": {
+   "view": "29",
+   "s_k": 0.13637413084506989,
+   "curve_adj_max_abs_d": 4.548281862248871e-08,
+   "top_level": 0.14960629921259844
+  }
+ },
+ "built": "2026-12-13"
+}

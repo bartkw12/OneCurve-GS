@@ -4,6 +4,20 @@
 
 \begin{figure}[!t]
 \centering
+\includegraphics[width=1.000\textwidth]{body/01_teaser.pdf}
+\caption{One test view of the bike scene (LOM): the low-light training input as captured, the upstream method (\texttt{official}), our shared-curve model (\texttt{rung2id}) and the normal-light ground truth. Under each render: PSNR and bm PSNR (dB) for this view only. Bottom line: the curve parameters each method learns for this scene. The view is fixed by rule, not chosen: bike, seed 0, the first test view, as in every still in this report.}
+\label{fig:teaser}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.662\textwidth]{body/02_background.pdf}
+\caption{How the shared curve works, on bike (\texttt{rung2id}, seed 0, step 10k). (a) For training view 29: the target the curve is fitted to (T\_k, the histogram-equalization CDF of the photo, shifted one bin), the learned curve L\_k(x) = F(min(1, 2\textasciicircum{}(s\_k) x)) with s\_k = +0.14, the identity and the view's histogram (gray), from 0 to 0.15, the level below which 99.9\% of the photos' values lie. (b) The same F under exposures s = $-$1, 0 and +1 stops on a log₂ input axis. One stop multiplies the light by 2; on this axis an exposure change is a horizontal shift.}
+\label{fig:background}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
 \includegraphics[width=1.000\textwidth]{body/03_method_overview.pdf}
 \caption{One training step for view k in the two models. Top: Luminance-GS (official code): two networks predict a per-view curve L\_k of 255 values on a learned color basis, and the pseudo-target is attached, so the image loss also trains the curve. Bottom: OneCurve-GS: one exposure s\_k per view and one shared monotone curve F (K = 32 increments, F(0) = 0) give P\_k = F(min(1, 2\textasciicircum{}(s\_k) I\_k)), detached from the image loss. Gray: the 3D Gaussians and their two renders, the same in both. Curve parameters on LOM's five scenes: 255,343--255,448 against 55--76.}
 \label{fig:method_overview}
@@ -140,4 +154,18 @@
 \includegraphics[width=1.000\textwidth]{body/22_scorecard.pdf}
 \caption{Every reading with a seed-noise test. For 27 of the 42 readings, the effect divided by its seed noise (symmetric log scale; sign: first arm minus second), grouped by class. Gray band: within $\pm$2$\times$ noise; filled dots lie beyond it. At the right, each verdict and, where a prediction was logged, whether it came true. H1's dot is bike's check; E10 R0 and R2 read "hurts" from per-scene harm signals while their pooled dots lie in the band; for hue error, negative is better.}
 \label{fig:scorecard}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/23_oracle.pdf}
+\caption{Oracle error budget (A3): how well each curve class could do with perfect targets. Pseudo-target bm PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars, with values). (a) Curve classes fitted by least squares to the ground truth: one shared curve plus exposure (O-R2), one curve per view (O-view), two zone curves (O-R3), a curve on luminance (O-lum) and per-channel curves (O-RGB), with \texttt{rung2id}'s own pseudo-targets (mean over seeds 0--2; dashed line: pooled). (b) LOM's 2D enhancers' outputs. The fits use the ground truth, so they are bounds, not methods; they are deterministic, with no seed noise.}
+\label{fig:oracle}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{body/24_enhancer_pilot.pdf}
+\caption{Future-work pilot (A4): 2D enhancers' outputs as targets for our curve classes. Pseudo-target bm PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars). (a) Zero-DCE's output, anchored to \texttt{rung2id}'s brightness without the ground truth (T\_a), as is and through each curve class fitted to it, with \texttt{rung2id}'s own pseudo-targets (mean over seeds 0--2; dashed line: pooled) and O-R2 fitted to the ground truth. (b) O-R2 fitted to each enhancer's anchored output. Pseudo-target scores, not 3D renders; deterministic.}
+\label{fig:enhancer_pilot}
 \end{figure}

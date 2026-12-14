@@ -1,0 +1,191 @@
+{
+ "key": "oracle",
+ "number": 23,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/23_oracle.pdf",
+  "body/23_oracle.png"
+ ],
+ "words": {
+  "caption": "Oracle error budget (A3): how well each curve class could do with perfect targets. Pseudo-target bm PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars, with values). (a) Curve classes fitted by least squares to the ground truth: one shared curve plus exposure (O-R2), one curve per view (O-view), two zone curves (O-R3), a curve on luminance (O-lum) and per-channel curves (O-RGB), with `rung2id`'s own pseudo-targets (mean over seeds 0–2; dashed line: pooled). (b) LOM's 2D enhancers' outputs. The fits use the ground truth, so they are bounds, not methods; they are deterministic, with no seed noise.",
+  "does": "It says what is fitted to what, that the fits are bounds using the GT, and that there is no noise.",
+  "say": [
+   "**P1–P3 (holds, holds, holds):** with perfect targets, free per-view curves gain only +0.01 to +0.21 dB over one curve plus exposure in the decision scenes; two zones could gain +0.30 dB pooled. But the target itself costs 1.28–3.09 dB (+2.29 pooled: 24.31 against 26.59).",
+   "**P4 and P5 (fails, fails):** color is where the curve class matters: a luminance curve changes buu by −5.85 dB and chair by +0.74; per-channel curves gain +5.13 in chair.",
+   "**2D enhancers (b):** the best of the 6, MBLLEN, scores 25.30 dB pooled; above `rung2id`'s own targets: MBLLEN, Zero-DCE.",
+   "**Takeaway:** the remaining error is in the target, not in the curve model.",
+   "**Lead-in:** \"[[fig:oracle]] asks where the remaining error lies.\"",
+   "**Same numbers elsewhere:** [[tab:oracle]]."
+  ],
+  "limits": [
+   "These are 2D scores of pseudo-targets on the training views, not renders of trained models.",
+   "The readings are pre-registered exploratory; they decide nothing.",
+   "The oracle fits see the ground truth, which no method can."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "+0.01 to +0.21",
+   "value": [
+    0.21494397250088682,
+    0.06138508818870392,
+    0.060032022410425157,
+    0.008378240797256353
+   ],
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-view − O-R2, decision scenes, min and max"
+  },
+  {
+   "text": "+0.30",
+   "value": 0.301627662393539,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-R3 − O-R2/pooled"
+  },
+  {
+   "text": "1.28–3.09",
+   "value": [
+    3.0901875640406757,
+    1.5918411284454095,
+    2.167017903821222,
+    1.2761367868494098
+   ],
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-R2 − actual, decision scenes, min and max"
+  },
+  {
+   "text": "+2.29",
+   "value": 2.286604890200138,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-R2 − actual/pooled"
+  },
+  {
+   "text": "−5.85",
+   "value": -5.846100893887606,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-lum − O-R2/buu"
+  },
+  {
+   "text": "+0.74",
+   "value": 0.7379054579623912,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-lum − O-R2/chair"
+  },
+  {
+   "text": "+5.13",
+   "value": 5.126854785653048,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "gaps_bm/O-RGB − O-R2/chair"
+  },
+  {
+   "text": "24.31",
+   "value": 24.30706323127439,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "bm/actual/pooled"
+  },
+  {
+   "text": "26.59",
+   "value": 26.59366812147453,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "bm/O-R2/pooled"
+  },
+  {
+   "text": "holds",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P1/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P1/Class"
+  },
+  {
+   "text": "holds",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P2/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P2/Class"
+  },
+  {
+   "text": "holds",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P3/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P3/Class"
+  },
+  {
+   "text": "fails",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P4/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P4/Class"
+  },
+  {
+   "text": "fails",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P5/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A3 P5/Class"
+  },
+  {
+   "text": "25.30",
+   "value": 25.3013264145636,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "low_light_enhancers_bm/enh_MBLLEN/pooled"
+  },
+  {
+   "text": "6",
+   "value": 6,
+   "source": "results/oracle/summary/numbers.json",
+   "key": "low_light_enhancers_bm: entries"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.75
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 21
+  },
+  "C6_spelling": "pass",
+  "caption_words": 105
+ },
+ "built": "2026-12-13"
+}

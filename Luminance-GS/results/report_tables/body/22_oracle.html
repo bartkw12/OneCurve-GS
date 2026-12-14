@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE XXII</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-oracle">
+<p class="tnum">TABLE XXII</p>
+<p class="ttitle">Oracle Error Budget (A3): Curve Classes Fitted to the Ground Truth</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Class</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">What</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">buu</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">chair</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">sofa</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">bike</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">shrub</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Pooled</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">W/o<br>shrub</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="9" style="">(a) Fitted to the ground truth (bounds)</td></tr>
+<tr><td style="text-align:left;">O-R2</td><td style="text-align:left;">one shared curve + exposure (Rung 2&#x27;s class)</td><td style="text-align:right;">30.66</td><td style="text-align:right;">25.35</td><td style="text-align:right;">31.82</td><td style="text-align:right;">24.11</td><td style="text-align:right;">21.03</td><td style="text-align:right;">26.59</td><td style="text-align:right;">27.98</td></tr>
+<tr><td style="text-align:left;">O-view</td><td style="text-align:left;">one curve per view</td><td style="text-align:right;">30.87</td><td style="text-align:right;">25.41</td><td style="text-align:right;">31.88</td><td style="text-align:right;">24.12</td><td style="text-align:right;">21.06</td><td style="text-align:right;">26.67</td><td style="text-align:right;">28.07</td></tr>
+<tr><td style="text-align:left;">O-R3</td><td style="text-align:left;">two zone curves (Rung 3&#x27;s class)</td><td style="text-align:right;">31.15</td><td style="text-align:right;">25.97</td><td style="text-align:right;">32.08</td><td style="text-align:right;">24.21</td><td style="text-align:right;">21.06</td><td style="text-align:right;">26.90</td><td style="text-align:right;">28.35</td></tr>
+<tr><td style="text-align:left;">O-lum</td><td style="text-align:left;">one curve on luminance</td><td style="text-align:right;">24.81</td><td style="text-align:right;">26.09</td><td style="text-align:right;">28.46</td><td style="text-align:right;">24.60</td><td style="text-align:right;">20.77</td><td style="text-align:right;">24.95</td><td style="text-align:right;">25.99</td></tr>
+<tr><td style="text-align:left;">O-RGB</td><td style="text-align:left;">one curve per channel</td><td style="text-align:right;">31.68</td><td style="text-align:right;">30.48</td><td style="text-align:right;">32.06</td><td style="text-align:right;">24.30</td><td style="text-align:right;">21.41</td><td style="text-align:right;">27.98</td><td style="text-align:right;">29.63</td></tr>
+<tr class="grp"><td colspan="9" style="">(b) Trained model (no ground truth)</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">actual</td><td style="text-align:left;border-bottom:1pt solid #000;"><span class="code">rung2id</span>&#x27;s own pseudo-targets</td><td style="text-align:right;border-bottom:1pt solid #000;">27.57</td><td style="text-align:right;border-bottom:1pt solid #000;">23.76</td><td style="text-align:right;border-bottom:1pt solid #000;">29.65</td><td style="text-align:right;border-bottom:1pt solid #000;">22.83</td><td style="text-align:right;border-bottom:1pt solid #000;">17.73</td><td style="text-align:right;border-bottom:1pt solid #000;">24.31</td><td style="text-align:right;border-bottom:1pt solid #000;">25.95</td></tr>
+</tbody></table>
+<p class="tnote">Note: Pseudo-target bm PSNR (dB) against the ground truth of the training views. bm PSNR: brightness-matched PSNR (PSNR after scaling the image to the ground truth&#x27;s mean brightness). (a) CPU least-squares fits of each curve class to the ground truth: bounds, not methods. (b) The final pseudo-targets of the trained <span class="code">rung2id</span> runs, mean over seeds 0–2. These are 2D images, not renders; the fits in (a) are deterministic, so they have no seed noise.</p>
+</div>
+</body></html>

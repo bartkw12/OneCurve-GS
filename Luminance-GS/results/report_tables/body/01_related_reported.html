@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE I</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-related_reported">
+<p class="tnum">TABLE I</p>
+<p class="ttitle">Reported LOM Low-Light Results of Prior Methods</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Method</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Approach</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">PSNR (dB) ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">SSIM ↑</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">LPIPS ↓</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">Luminance-GS</td><td style="text-align:left;">3DGS with per-view curves</td><td style="text-align:right;">18.34</td><td style="text-align:right;">0.799</td><td style="text-align:right;">0.294</td></tr>
+<tr><td style="text-align:left;">3DGS</td><td style="text-align:left;">3DGS on the dark photos</td><td style="text-align:right;">6.88</td><td style="text-align:right;">0.157</td><td style="text-align:right;">0.662</td></tr>
+<tr><td style="text-align:left;">3DGS + Z-DCE</td><td style="text-align:left;">enhance the renders</td><td style="text-align:right;">13.64</td><td style="text-align:right;">0.672</td><td style="text-align:right;">0.408</td></tr>
+<tr><td style="text-align:left;">Z-DCE + 3DGS</td><td style="text-align:left;">enhance the photos first</td><td style="text-align:right;">13.45</td><td style="text-align:right;">0.702</td><td style="text-align:right;">0.349</td></tr>
+<tr><td style="text-align:left;">3DGS + SCI</td><td style="text-align:left;">enhance the renders</td><td style="text-align:right;">15.22</td><td style="text-align:right;">0.748</td><td style="text-align:right;">0.430</td></tr>
+<tr><td style="text-align:left;">SCI + 3DGS</td><td style="text-align:left;">enhance the photos first</td><td style="text-align:right;">11.73</td><td style="text-align:right;">0.692</td><td style="text-align:right;">0.407</td></tr>
+<tr><td style="text-align:left;">3DGS + NeRCo</td><td style="text-align:left;">enhance the renders</td><td style="text-align:right;">17.21</td><td style="text-align:right;">0.712</td><td style="text-align:right;">0.421</td></tr>
+<tr><td style="text-align:left;">NeRCo + 3DGS</td><td style="text-align:left;">enhance the photos first</td><td style="text-align:right;">17.59</td><td style="text-align:right;">0.727</td><td style="text-align:right;">0.345</td></tr>
+<tr><td style="text-align:left;">LLVE + 3DGS</td><td style="text-align:left;">enhance the photos first</td><td style="text-align:right;">16.43</td><td style="text-align:right;">0.728</td><td style="text-align:right;">0.399</td></tr>
+<tr><td style="text-align:left;">SGZ + 3DGS</td><td style="text-align:left;">enhance the photos first</td><td style="text-align:right;">14.14</td><td style="text-align:right;">0.706</td><td style="text-align:right;">0.353</td></tr>
+<tr><td style="text-align:left;">AME-NeRF*</td><td style="text-align:left;">NeRF-based</td><td style="text-align:right;">17.65</td><td style="text-align:right;">0.729</td><td style="text-align:right;">0.405</td></tr>
+<tr><td style="text-align:left;">Aleth-NeRF (0.45)</td><td style="text-align:left;">NeRF-based</td><td style="text-align:right;">19.87</td><td style="text-align:right;">0.754</td><td style="text-align:right;">0.417</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">Aleth-NeRF (0.4)</td><td style="text-align:left;border-bottom:1pt solid #000;">NeRF-based</td><td style="text-align:right;border-bottom:1pt solid #000;">17.64</td><td style="text-align:right;border-bottom:1pt solid #000;">0.736</td><td style="text-align:right;border-bottom:1pt solid #000;">0.415</td></tr>
+</tbody></table>
+<p class="tnote">Note: Values as reported in [1], Table 6 (mean over the five LOM scenes); not rerun here. &quot;A + 3DGS&quot; enhances the training photos with method A first; &quot;3DGS + A&quot; enhances the renders, as [1] names them. ↑/↓: higher/lower is better. These numbers and ours come from different code versions and seeds; Table III is the like-for-like comparison.</p>
+<p class="tnote">*: the mark is [1]&#x27;s, copied as printed. The value in parentheses after Aleth-NeRF is also as printed in [1].</p>
+</div>
+</body></html>

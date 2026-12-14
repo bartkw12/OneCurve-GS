@@ -5,8 +5,8 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C11_values": {
-  "n": 1233,
-  "numbers": 762,
+  "n": 1474,
+  "numbers": 867,
   "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
@@ -20,7 +20,7 @@
   "result": "pass"
  },
  "C13_verdicts": {
-  "n": 28,
+  "n": 43,
   "result": "pass",
   "checked": [
    {
@@ -218,11 +218,140 @@
     "printed": "not supported",
     "T2": "not supported",
     "ok": true
+   },
+   {
+    "table": "oracle",
+    "id": "A3 P1",
+    "printed": "holds",
+    "T2": "holds",
+    "ok": true
+   },
+   {
+    "table": "oracle",
+    "id": "A3 P2",
+    "printed": "holds",
+    "T2": "holds",
+    "ok": true
+   },
+   {
+    "table": "oracle",
+    "id": "A3 P3",
+    "printed": "holds",
+    "T2": "holds",
+    "ok": true
+   },
+   {
+    "table": "oracle",
+    "id": "A3 P4",
+    "printed": "fails",
+    "T2": "fails",
+    "ok": true
+   },
+   {
+    "table": "oracle",
+    "id": "A3 P5",
+    "printed": "fails",
+    "T2": "fails",
+    "ok": true
+   },
+   {
+    "table": "enhancers",
+    "id": "A4 Q1",
+    "printed": "beats",
+    "T2": "beats",
+    "ok": true
+   },
+   {
+    "table": "enhancers",
+    "id": "A4 Q2a",
+    "printed": "level",
+    "T2": "level",
+    "ok": true
+   },
+   {
+    "table": "enhancers",
+    "id": "A4 Q2b",
+    "printed": "level",
+    "T2": "level",
+    "ok": true
+   },
+   {
+    "table": "enhancers",
+    "id": "A4 Q3",
+    "printed": "carries",
+    "T2": "carries",
+    "ok": true
+   },
+   {
+    "table": "enhancers",
+    "id": "A4+ S1",
+    "printed": "worse (all three)",
+    "T2": "worse (all three)",
+    "ok": true
+   },
+   {
+    "table": "e10",
+    "id": "E10 R0",
+    "printed": "hurts",
+    "T2": "hurts",
+    "ok": true
+   },
+   {
+    "table": "e10",
+    "id": "E10 R1",
+    "printed": "mixed",
+    "T2": "mixed",
+    "ok": true
+   },
+   {
+    "table": "e10",
+    "id": "E10 R1b",
+    "printed": "mixed",
+    "T2": "mixed",
+    "ok": true
+   },
+   {
+    "table": "e10",
+    "id": "E10 R2",
+    "printed": "hurts",
+    "T2": "hurts",
+    "ok": true
+   },
+   {
+    "table": "e10",
+    "id": "E10 R3",
+    "printed": "no effect",
+    "T2": "no effect",
+    "ok": true
    }
   ]
  },
  "C16_numbering": "pass",
  "tables": {
+  "related_reported": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 7
+   },
+   "C14_width": {
+    "columns_pt": [
+     66.9,
+     101.5,
+     54.7,
+     36.7,
+     32.9
+    ],
+    "total_pt": 292.7,
+    "with_margin_pt": 321.9,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
   "diffs_key": {
    "C7_determinism": "pass",
    "C3_words": {
@@ -704,6 +833,87 @@
     ],
     "total_pt": 301.2,
     "with_margin_pt": 331.3,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "oracle": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 3
+   },
+   "C14_width": {
+    "columns_pt": [
+     30.9,
+     156.4,
+     30.0,
+     30.0,
+     30.0,
+     30.0,
+     30.0,
+     34.2,
+     24.0
+    ],
+    "total_pt": 395.5,
+    "with_margin_pt": 435.0,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "enhancers": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C14_width": {
+    "columns_pt": [
+     42.4,
+     28.0,
+     51.6,
+     48.9,
+     48.1,
+     59.4,
+     45.6
+    ],
+    "total_pt": 324.1,
+    "with_margin_pt": 356.5,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "e10": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 1
+   },
+   "C14_width": {
+    "columns_pt": [
+     19.3,
+     62.0,
+     64.9,
+     60.9,
+     68.9,
+     72.9,
+     40.2,
+     35.8
+    ],
+    "total_pt": 424.8,
+    "with_margin_pt": 467.2,
     "limit_pt": 468.0,
     "method": "estimate (no pdflatex on this PC)",
     "result": "pass"

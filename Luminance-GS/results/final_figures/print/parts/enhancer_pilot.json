@@ -1,0 +1,187 @@
+{
+ "key": "enhancer_pilot",
+ "number": 24,
+ "width": "full",
+ "kind": "chart",
+ "files": [
+  "body/24_enhancer_pilot.pdf",
+  "body/24_enhancer_pilot.png"
+ ],
+ "words": {
+  "caption": "Future-work pilot (A4): 2D enhancers' outputs as targets for our curve classes. Pseudo-target bm PSNR against the ground truth of the training views, per scene (gray markers) and pooled (black bars). (a) Zero-DCE's output, anchored to `rung2id`'s brightness without the ground truth (T_a), as is and through each curve class fitted to it, with `rung2id`'s own pseudo-targets (mean over seeds 0–2; dashed line: pooled) and O-R2 fitted to the ground truth. (b) O-R2 fitted to each enhancer's anchored output. Pseudo-target scores, not 3D renders; deterministic.",
+  "does": "It says what is anchored and how, that no GT enters the targets, and that these are 2D scores.",
+  "say": [
+   "**Q1 (beats):** Zero-DCE through one shared curve beats `rung2id`'s own targets by +0.72 dB pooled (25.03 against 24.31), though not on bike (−0.44). Q2a and Q2b are level and level; Q3 carries (+1.22 dB in chair, white balance).",
+   "**Trained into 3DGS (E10):** the gain carries over: R1 +1.02 dB (13.4×, mixed); the control R1b (+0.97, 16.1×) shows the gain is the target's content, not the fixed-target training.",
+   "**Other enhancers (A4+, worse (all three)):** IAT −2.90, LLVE −4.34 and RetinexNet −4.85 dB pooled against Zero-DCE.",
+   "**Lead-in:** \"[[fig:enhancer_pilot]] tests whether a 2D enhancer could supply a better target.\"",
+   "**Same numbers elsewhere:** [[tab:enhancers]], [[tab:e10]]."
+  ],
+  "limits": [
+   "Post hoc future work: the readings are pre-registered exploratory and change no default or verdict.",
+   "The enhancers were trained on other data; their outputs here are LOM's released files.",
+   "2D scores on training views; only E10 trains 3D models ([[tab:e10]])."
+  ]
+ },
+ "numbers": [
+  {
+   "text": "+0.72",
+   "value": 0.719301392196428,
+   "source": "results/enhfit/summary/numbers.json",
+   "key": "readings/by_enhancer/enh_zerodce/gaps/Q1/pooled"
+  },
+  {
+   "text": "−0.44",
+   "value": -0.4445083759449133,
+   "source": "results/enhfit/summary/numbers.json",
+   "key": "readings/by_enhancer/enh_zerodce/gaps/Q1/bike"
+  },
+  {
+   "text": "+1.22",
+   "value": 1.215486260347589,
+   "source": "results/enhfit/summary/numbers.json",
+   "key": "readings/by_enhancer/enh_zerodce/gaps/Q3/chair"
+  },
+  {
+   "text": "beats",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4 Q1/Verdict"
+  },
+  {
+   "text": "level",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4 Q2a/Verdict"
+  },
+  {
+   "text": "level",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4 Q2b/Verdict"
+  },
+  {
+   "text": "carries",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4 Q3/Verdict"
+  },
+  {
+   "text": "−2.90",
+   "value": -2.8951381825043043,
+   "source": "results/enhfit/summary_more/numbers.json",
+   "key": "S1/enh_IAT/gaps/pooled"
+  },
+  {
+   "text": "−4.34",
+   "value": -4.33966281833704,
+   "source": "results/enhfit/summary_more/numbers.json",
+   "key": "S1/enh_LLVE/gaps/pooled"
+  },
+  {
+   "text": "−4.85",
+   "value": -4.848016549199301,
+   "source": "results/enhfit/summary_more/numbers.json",
+   "key": "S1/enh_RetiNexNet/gaps/pooled"
+  },
+  {
+   "text": "worse (all three)",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4+ S1/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "A4+ S1/Class"
+  },
+  {
+   "text": "+1.02",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1/Effect"
+  },
+  {
+   "text": "13.4×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1/× noise"
+  },
+  {
+   "text": "mixed",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1/Class"
+  },
+  {
+   "text": "+0.97",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1b/Effect"
+  },
+  {
+   "text": "16.1×",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1b/× noise"
+  },
+  {
+   "text": "mixed",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1b/Verdict"
+  },
+  {
+   "text": "pre-registered exploratory",
+   "value": null,
+   "source": "results/final_tables/T2.csv",
+   "key": "E10 R1b/Class"
+  },
+  {
+   "text": "25.03",
+   "value": 25.02636462347082,
+   "source": "results/enhfit/summary/numbers.json",
+   "key": "bm/enh_zerodce:a:O-R2/pooled"
+  },
+  {
+   "text": "24.31",
+   "value": 24.30706323127439,
+   "source": "results/enhfit/summary/numbers.json",
+   "key": "bm/actual/pooled"
+  }
+ ],
+ "checks": {
+  "C4_legibility": {
+   "problems": [],
+   "min_pt": 8.0,
+   "size_in": [
+    6.5,
+    2.75
+   ]
+  },
+  "C8_legend_mix": "pass",
+  "C7_determinism": "pass",
+  "C5_fonts": {
+   "problems": [],
+   "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+   ]
+  },
+  "C3_captions": {
+   "unregistered": [],
+   "numbers": 22
+  },
+  "C6_spelling": "pass",
+  "caption_words": 85
+ },
+ "built": "2026-12-13"
+}
