@@ -3373,3 +3373,43 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - Bart looks at Figs. 9–12 and Tables VI–XI, and checks the `hypotheses` rule wording.
   - The stills' "What to point at" bullet is still pending.
   - Then batches C and TC.
+
+### 2026-12-13: M8 step 4: batch C (Figs. 3–8) and batch TC (Tables II–V)
+
+- **Rung / type:** M8 (report) · new code and outputs. CPU only; no training. The 40 pre-existing `examples/` scripts are byte-identical (sha256 against the pre-M8 snapshot).
+- **Why:** plan step 4; Bart: "go ahead with batch C and TC". Bart will write the stills' "What to point at" bullet himself at the end.
+- **What was done:**
+  - **Figures** (`report_print_figures.py`):
+    - `method_overview` (Fig. 3): the README diagram redrawn; the counts are computed, from the modules built on the CPU and from T1.
+    - `official_curves` (Fig. 4): F01, the five scenes at seed 0.
+    - `pc1_brightness` (Fig. 5): `rung0_analyze`'s PCA, plus the sign and the RMS scaling.
+    - `rung05_effects` (Fig. 6): the factorial effects, recomputed with `rung05_analyze.effects`, unchanged.
+    - `hue_flip` (Fig. 7): all four Rung 0.5 cells on bike's training view 29.
+    - `m1_varying` (Fig. 8).
+  - **Tables** (`report_tables.py`): `diffs_key` (II, parsed from `docs/repo_vs_paper.md`), `reproduction` (III, `paper_reported.csv` against T1), `rung0_diag` (IV) and `rung05_shares` (V). The words for all of these are in `report_captions.py`.
+- **Reproduce:** branch `main`, commit `5be8190` plus uncommitted changes to `report_captions.py`, `report_print_figures.py` and `report_tables.py`. From `Luminance-GS/examples`, run `python report_print_figures.py --batch C` (about 27 s), `python report_tables.py` and `python report_tables.py --selftest`.
+- **Results (measured):**
+  - **Figures:** C2 made 696 comparisons, and none differ. C1 and C9 pass; the smallest text is 8 pt; captions run 76–94 words. 20 of 24 figures are assembled.
+  - **Tables:** C11 made 1,233 comparisons (762 numbers, max |Δ| 5.6e-17), and none differ. C13 checked 28 verdicts, and none differ. C12 passes; C1 and C14–C17 pass. 20 of 37 tables are assembled. `--selftest` makes C11 fail, as it must.
+  - **Checks inside the builders:**
+    - Fig. 5's stop check passes: PC1 share 99.3–99.8% and r from +0.98 to +1.00 over all 15 baseline runs, every r positive.
+    - Fig. 7: view 29 is the middle training view; the input and GT columns are byte-identical across the four strips.
+    - Table IV reproduces `rung0/summary/numbers.json` exactly.
+- **Notes for the text (measured):**
+  - **Table III, the official code:** low light, mean raw PSNR 18.47 dB against the paper's 18.34 (LPIPS 0.294 in both). Per scene, ours minus the paper's runs from −3.27 to +3.10 dB. Overexposure: 20.12 against 20.71.
+  - **Fig. 8:** official loses −2.68 dB pooled bm PSNR from LOM to ±1 (−8.2×), `detach` −2.22 (−4.3×). Bike's official change is −0.21 (−1.5×), within noise.
+  - **Table V:** sofa's LPIPS curve share is 210%. Bike's basis-first share rounds to 0 (printed "0", not "−0").
+- **Rule 8 / corrections:**
+  - **Fig. 3:** the README's `method_diagram` says "its target is detached" for both rows. In the official code the pseudo-target is attached (`repo_vs_paper.md` #13). The print version says so, and its caption notes the correction.
+  - **Fig. 4:** the global curve on its own is not monotone in any scene at seed 0 (checked: it has decreasing steps in every scene). The monotonicity claims are about the per-view curves the code applies; the caption and limits say so.
+  - **Fig. 6 and Table V:** bike's hue error rises by +10.3° with `detach` (curve effect +11.2°), although Fig. 7 shows the red-wheel flip removed. The caption explains this with plan finding 8: the metric is unreliable on desaturated renders.
+- **C10 (Claude looked at every PNG):**
+  - Fig. 3 was tightened to 2.72 in tall.
+  - Fig. 4 draws the official curves in non-model colors, with the per-view curves in a light-blue tint `#9db4d4`, so no legend mixes the two color sets (C8).
+  - Fig. 5's colorbar sits inside panel (a).
+  - Fig. 8 offsets LOM and ±1 sideways, joined by a slanted line, so the error bars stay readable.
+  - Table IV prints the negative mass to 2 decimals, so bike's single step (0.05/255) is not "0.0".
+- **Takeaway:** batches C and TC are done, with every automatic check passing.
+- **Next:**
+  - Bart looks at Figs. 3–8 and Tables II–V.
+  - Then batches D and TD (teaser, background, oracle and enhancer pilot; related work, oracle, enhancers, E10).
