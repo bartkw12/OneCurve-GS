@@ -9,7 +9,9 @@ mention (report_style.GLOSSARY).
 """
 
 # strings with digits that are part of the design, not data (check C3 removes them before looking for numbers)
-STRUCTURAL = ["seeds 0–2", "seeds 3–5", "±1", "±2", "2×", "8-bit", "K + N + 1", "3DGS"]
+STRUCTURAL = ["seeds 0–2", "seeds 3–5", "seed 0", "±1", "±2", "2×2", "2 × 2", "2×", "8-bit", "K + N + 1", "3DGS",
+              "Δ50", "Δ10", "R′ = 1 − L_a/L_z", "3D", "2D"]
+BM = ("brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness)")
 
 
 # ------------------------------------------------------------------ figures
@@ -61,7 +63,310 @@ def fig_dose(n):
     }
 
 
-FIG_CAPTIONS = {"dose": fig_dose}
+def fig_params_quality(n):
+    return {
+        "caption": (
+            f"Curve parameters against quality. Pooled {BM}, mean ± sd over seeds 0–2 of the five-scene mean, against "
+            "the number of curve parameters (log scale) of Luminance-GS (`official`), Luminance-GS with a detached "
+            "pseudo-target (`detach`) and OneCurve-GS with HE-CDF (`rung2`) or identity (`rung2id`) initialization. "
+            "Filled: LOM; hollow: the ±1-stop varying-exposure set; arrows join each model's two points. The two "
+            f"models of a family share a count and are drawn side by side. OneCurve-GS uses {n['one_params']} curve "
+            f"parameters against {n['lum_params']}; the counts cover the curve machinery only, not the Gaussians."),
+        "does": (
+            "It defines bm PSNR and what is averaged, and it says that the x axis counts only the curve machinery, so "
+            "nobody reads it as whole-model size. It explains the side-by-side drawing, so the x offsets are not read "
+            "as different counts."),
+        "say": [
+            f"**What it shows:** pooled bm PSNR on LOM and at ±1: `official` {n['official_LOM']} and "
+            f"{n['official_±1']} dB, `detach` {n['detach_LOM']} and {n['detach_±1']}, `rung2` {n['rung2_LOM']} and "
+            f"{n['rung2_±1']}, `rung2id` {n['rung2id_LOM']} and {n['rung2id_±1']}.",
+            f"**What it means:** the headline. One shared curve plus one exposure per view does about as well on LOM "
+            f"with about {n['ratio']}× fewer curve parameters, and better when the exposure varies across the photos "
+            f"(H2: {n['H2_class']}, \"{n['H2_verdict']}\").",
+            f"**Caveat:** \"about as well\" is not H1's verdict. H1 ({n['H1_class']}) is \"{n['H1_verdict']}\" "
+            "because of one check on bike ([[fig:h1_lom]]).",
+            f"**Cost:** minutes per run on one GPU (measured, LOM means): `official` {n['official_min']}, `detach` "
+            f"{n['detach_min']}, `rung2` {n['rung2_min']}, `rung2id` {n['rung2id_min']}.",
+            "**Lead-in:** \"[[fig:params_quality]] sets quality against the number of curve parameters.\"",
+            "**Same numbers elsewhere:** [[tab:main]] gives the means with their sd and the parameter ranges.",
+        ],
+        "limits": [
+            "Pooled over the five scenes, so shrub, which never decides, is included.",
+            "Curve parameters only: the Gaussians' own parameters (every model has them) are not counted.",
+            "Hollow markers here mean the ±1 set; in [[fig:h2_2x2]] they mean the exposure-aware dark branch.",
+        ],
+    }
+
+
+def fig_h1_lom(n):
+    return {
+        "caption": (
+            "H1 on LOM, per scene. (a) bm PSNR (brightness-matched PSNR), (b) raw PSNR and (c) LPIPS of `official`, "
+            "`detach`, `rung2` and `rung2id` on LOM's five scenes; dots are seeds 0–2 and bars their means; each "
+            "panel has its own scale. H1's pre-registered rule compares `rung2` with `detach`: on buu, chair, sofa "
+            "and bike, bm PSNR not below −2× seed noise, and SSIM (not plotted) and LPIPS not worse beyond 2×; shrub "
+            f"(shaded) does not decide. Only bike's bm PSNR fails ({n['bike_eff']} dB, {n['bike_x']}). `rung2id` on "
+            "these seeds is post hoc; its confirmatory test, H1b, used seeds 3–5 (not plotted)."),
+        "does": (
+            "It states the rule exactly as it was fixed before the runs, so the reader can check each panel against "
+            "it, and it names the one failing check with its noise multiple. It warns that `rung2id` is post hoc on "
+            "these seeds and says where its real test is."),
+        "say": [
+            "**What it shows:** each scene's four models next to the spread of their seeds, on raw and "
+            "brightness-matched PSNR side by side, and on LPIPS.",
+            f"**The result:** H1 is \"{n['H1_verdict']}\" ({n['H1_class']}). Bike's bm PSNR is {n['bike_eff']} dB "
+            f"({n['bike_x']}) against a seed noise of {n['bike_noise']} dB, while the pooled difference is "
+            f"{n['pooled_eff']} dB ({n['pooled_x']}). Every other check meets.",
+            f"**The head start:** `rung2id` (F initialized at the identity) beats `rung2` by {n['hs_eff']} dB "
+            f"({n['hs_x']}) on these seeds. It was found after seed 0, so it is {n['hs_class']} "
+            f"(\"{n['hs_verdict']}\").",
+            f"**H1b:** on fresh seeds 3–5, `rung2id` − `detach` meets {n['H1b_n']} checks, so H1b is "
+            f"\"{n['H1b_verdict']}\" ({n['H1b_class']}; pooled {n['H1b_eff']} dB, {n['H1b_x']}).",
+            f"**Why it wins at {n['k10']}:** with a {n['k50']}-step budget the `rung2id` − `rung2` gap closes "
+            f"({n['E8_eff']} dB, {n['E8_x']}, over the four decision scenes; logged prediction \"{n['E8_pred']}\", "
+            f"verdict \"{n['E8_verdict']}\", {n['E8_class']}): `rung2id`'s gain is early stopping of F, as A1 "
+            "predicted.",
+            "**Lead-in:** \"[[fig:h1_lom]] shows H1's comparison scene by scene.\"",
+            "**Same numbers elsewhere:** [[tab:h1_checks]] lists the twelve checks with their noise multiples; "
+            "[[tab:main]] the pooled means.",
+        ],
+        "limits": [
+            "SSIM, the rule's third metric, is in [[tab:h1_checks]], not plotted.",
+            "Each panel has its own y scale: compare models within a panel, not across panels.",
+            "`rung2id` on seeds 0–2 is post hoc; H1b (seeds 3–5) is its confirmatory test.",
+        ],
+    }
+
+
+def fig_h2_2x2(n):
+    return {
+        "caption": (
+            "H2's 2×2 design on the ±1-stop varying-exposure set. bm PSNR (brightness-matched PSNR; mean ± sd over "
+            "seeds 0–2) per scene (a–e) and pooled over the five scenes (f) for the two curve models, Luminance-GS "
+            "with a detached pseudo-target (`detach`, blue) and OneCurve-GS (`rung2`, orange), each with the shared "
+            "dark branch and with the exposure-aware one (hollow: `detachexp`, `rung2exp`). H2 is the curve model's "
+            f"main effect, averaged over the dark branch: {n['curve_eff']} dB ({n['curve_x']} seed noise; "
+            f"{n['H2_class']}, \"{n['H2_verdict']}\"). The dark branch's main effect is {n['dark_eff']} dB "
+            f"({n['dark_x']})."),
+        "does": (
+            "It names the two factors and which markers belong to which, so the 2×2 can be read without the text. It "
+            "gives H2's number with its class and verdict, and the other factor's effect for scale."),
+        "say": [
+            "**How to read it:** in each panel the vertical gap between the blue and the orange line is the curve "
+            "model; the slope of each line is the dark branch.",
+            f"**The result:** H2 is \"{n['H2_verdict']}\" ({n['H2_class']}): the curve model's main effect is "
+            f"{n['curve_eff']} dB ({n['curve_x']}). Pooled, `detach` reaches {n['detach_pooled']} dB and `rung2` "
+            f"{n['rung2_pooled']} dB with the shared dark branch.",
+            f"**The mechanism:** the pseudo-target leak, the share of each view's applied gain that survives in its "
+            f"pseudo-target (the photo itself: {n['leak_photo']}), is {n['leak_rung2']} for `rung2` and "
+            f"{n['leak_detach']} for `detach` (pooled, paired by view). The shared curve after an explicit exposure "
+            "removes the gain; a curve learned per photo passes about half of it on.",
+            f"**The dark branch:** it was built to fit the dark renders better (M2, part A); on bm PSNR its main "
+            f"effect is {n['dark_eff']} dB ({n['dark_x']}).",
+            "**Lead-in:** \"[[fig:h2_2x2]] shows H2's two factors scene by scene.\"",
+            "**Same numbers elsewhere:** [[tab:h2_scenes]] gives the plain `rung2` − `detach` differences per scene "
+            "(shared dark branch only); [[tab:main]] the pooled means.",
+        ],
+        "limits": [
+            "The ±1 gains are synthetic (applied to 8-bit photos and saved as JPEG, one draw).",
+            "The official code has no exposure-aware variant and is not in the 2×2.",
+            "Pooled over the five scenes; each panel has its own y scale.",
+        ],
+    }
+
+
+def fig_hue_bike(n):
+    return {
+        "caption": (
+            "Hue error on bike. Mean ± sd over seeds 0–2 of the hue error on bike's test views, on LOM (filled) and "
+            "the ±1-stop set (hollow): the mean circular difference in HSV hue between render and ground truth, over "
+            f"pixels where the ground truth has saturation above {n['sat']} and value above {n['val']} and the "
+            f"render has saturation above {n['pred_sat']}; lower is better. The core models are in their colors; the "
+            "other variants (black) change how F treats color (E5, E7), make the curve local (M6, M6b) or fix the "
+            "target (E10). The metric is unreliable on pale renders, so `official`'s low value is not evidence that "
+            "it keeps bike's hue."),
+        "does": (
+            "It defines the metric from the code, including the threshold that makes it unreliable on pale renders, "
+            "so the reader does not take the official model's low value as the best hue. It names what each "
+            "variant changes, so the black rows can be read without the text."),
+        "say": [
+            f"**What it shows:** the default per-channel curve keeps bike's hue error: {n['rung2id_LOM']}° for "
+            f"`rung2id` and {n['rung2_LOM']}° for `rung2` on LOM.",
+            f"**The fixes:** E5's luminance mode gives {n['rung2idlum_LOM']}° on LOM and {n['rung2idlum_±1']}° at ±1 "
+            f"(\"{n['E5_verdict']}\", {n['E5_class']}); E7's half blend {n['rung2idmix_LOM']}° (\"{n['E7_verdict']}\", "
+            f"{n['E7_class']}); M6's zone curves {n['rung3_LOM']}° (\"{n['M6_verdict']}\", {n['M6_class']}); M6b's "
+            f"free curves {n['rung3b_LOM']}° (\"{n['M6b_verdict']}\" against its tied control, {n['M6b_class']}); "
+            f"the Zero-DCE target (E10, exploratory) {n['enhfit_LOM']}°.",
+            "**What each fix costs:** E5 loses bm PSNR on buu and sofa and pooled SSIM; E7 loses pooled SSIM, from "
+            "shrub; M6 loses bm PSNR in every decision scene ([[fig:rung3_decomp]]).",
+            "**Caveat:** the hue metric skips nearly gray render pixels, so it is unreliable on desaturated renders "
+            "(Rung 0.5); `official`'s value is low for that reason, not because its hue is right.",
+            "**Lead-in:** \"[[fig:hue_bike]] compares bike's hue error across every variant that targets it.\"",
+            "**Same numbers elsewhere:** [[tab:hue]].",
+        ],
+        "limits": [
+            "Bike only (the scene with the hue flip), and saturated pixels only.",
+            "The metric is unreliable on desaturated renders.",
+            "E10 was run on LOM only.",
+        ],
+    }
+
+
+def fig_rung3_decomp(n):
+    return {
+        "caption": (
+            "Where Rung 3's loss comes from (M6b). Paired bm PSNR effects per scene and pooled on (a) LOM and (b) the "
+            "±1-stop set, with whiskers at ±2× seed noise. L_z = `rung3` − `rung2id`: free against tied curves, with "
+            "M6's zone targets. A = `rung3bt` − `rung2id`: anchored against zone targets, curves tied. L_a = `rung3b` "
+            "− `rung3bt`: free against tied curves, with anchored targets. The interaction I = L_a − L_z uses the "
+            f"four-arm seed noise. On LOM, L_z = {n['L_z_LOM']} dB ({n['L_z_LOM_x']}) and I = {n['I_LOM']} dB "
+            f"({n['I_LOM_x']}): with anchored targets, freeing the curves no longer costs."),
+        "does": (
+            "It defines the three effects in words and symbols and says which noise the interaction uses, so the "
+            "decomposition can be read without the text. Its last sentence gives the finding with its numbers."),
+        "say": [
+            f"**The result:** H4 is \"{n['H4_verdict']}\" ({n['H4_class']}): L_z = {n['L_z_LOM']} dB "
+            f"({n['L_z_LOM_x']}) on LOM and {n['L_z_±1']} dB ({n['L_z_±1_x']}) at ±1. H4c is "
+            f"\"{n['H4c_verdict']}\", as logged (\"{n['H4c_pred']}\"; {n['H4c_class']}): I = {n['I_LOM']} dB "
+            f"({n['I_LOM_x']}) and {n['I_±1']} dB ({n['I_±1_x']}); R′ = 1 − L_a/L_z = {n['Rp_LOM']} and "
+            f"{n['Rp_±1']}.",
+            f"**H4b** is \"{n['H4b_verdict']}\" ({n['H4b_class']}): L_a = {n['L_a_LOM']} dB ({n['L_a_LOM_x']}) on "
+            f"LOM, but sofa at ±1 loses {n['sofa']} dB ({n['sofa_x']}).",
+            f"**What it means:** M6's loss comes from the brightness its zone targets give each zone, not from "
+            f"having two curves. With anchored targets, `rung3b` is level with `rung2id` on LOM ({n['b2id_LOM']} dB, "
+            f"{n['b2id_LOM_x']}) and {n['b2id_±1']} dB ({n['b2id_±1_x']}) at ±1.",
+            "**Lead-in:** \"[[fig:rung3_decomp]] splits Rung 3's loss into its parts.\"",
+            "**Same numbers elsewhere:** [[tab:rung3]] gives the four arms and the readings; [[fig:rung3_contrast]] "
+            "shows why the zone targets cost.",
+        ],
+        "limits": [
+            "Paired by seed (seeds 0–2); I uses the four-arm noise, as pre-registered.",
+            "Pooled over the five scenes; per-scene whiskers are wide where a scene's seeds disagree.",
+        ],
+    }
+
+
+def fig_rung3_contrast(n):
+    return {
+        "caption": (
+            "Lit/shadow contrast of the pseudo-targets. Per LOM scene, the mean brightness of the lit zone divided by "
+            "that of the shadow zone (zones from each photo's local brightness), for the dark photos, the ground "
+            "truth, and the pseudo-targets of `rung2id` (one curve), `rung3` (M6's zone targets, two free curves), "
+            "`rung3bt` and `rung3b` (anchored targets, curves tied or free). The targets come from photo-only "
+            "previews logged before the M6b runs; the ground-truth ratios were computed after M6 (post hoc, two "
+            f"decimals) and decide nothing. `rung3`'s targets flatten the contrast to {n['rung3_rng']}, below the "
+            f"ground truth's {n['GT_rng']}."),
+        "does": (
+            "It says where each series comes from and which one was computed after the fact, so the figure is read "
+            "as an explanation, not a test. Its last sentence gives the finding with its range."),
+        "say": [
+            f"**What it shows:** the photos have the strongest contrast ({n['photo_rng']}); one global curve gives "
+            f"{n['rung2id_rng']}; M6's zone targets flatten it to {n['rung3_rng']}; the anchored targets give "
+            f"{n['rung3bt_rng']} (tied) and {n['rung3b_rng']} (free); the ground truth has {n['GT_rng']}.",
+            "**What it means:** this was M6's post hoc explanation of its loss; M6b then tested it with a "
+            "pre-registered prediction, which came true (H4c, [[fig:rung3_decomp]]).",
+            f"**Not a budget effect:** A2 replayed the curves to {n['k50']} steps; `rung3`'s ratio moves by at most "
+            f"{n['a2_move']} ({n['a2_rng']}), so the flattening is not an artifact of the {n['k10']}-step budget.",
+            "**Lead-in:** \"[[fig:rung3_contrast]] shows what M6's zone targets do to the scene's contrast.\"",
+        ],
+        "limits": [
+            "Photo-only previews (curve fits without 3D training), not the trained runs' targets.",
+            "The ground-truth ratios are post hoc (from M6's results document), with two decimals.",
+            "LOM only.",
+        ],
+    }
+
+
+def fig_stills_bike(n):
+    return {
+        "caption": (
+            "Bike, first test view, seed 0 (V1's fixed rule, not chosen by eye). Columns: the dark input, "
+            "`official`, `detach`, `rung2`, `rung2id` and the ground truth. Top row: as rendered, with each render's "
+            "PSNR (dB) on this view. Bottom row: brightness-matched (each image scaled to the ground truth's mean "
+            "brightness and clipped, the bm PSNR definition), with each render's bm PSNR. The bottom row is a "
+            "display aid, not a correction of the model; the numbers are this view's, not the means."),
+        "does": (
+            "It states the fixed selection rule, so the example is not read as cherry-picked. It says what the "
+            "bottom row does and that it is only for display, and that the numbers belong to this one view."),
+        "say": [
+            f"**The numbers on this view** (PSNR / bm PSNR, dB): `official` {n['official_psnr']} / "
+            f"{n['official_bm']}, `detach` {n['detach_psnr']} / {n['detach_bm']}, `rung2` {n['rung2_psnr']} / "
+            f"{n['rung2_bm']}, `rung2id` {n['rung2id_psnr']} / {n['rung2id_bm']}.",
+            "**What to point at:** pending (Bart, after looking at the figure): describe what differs between the "
+            "renders in your own words.",
+            "**Why bike:** it is the scene of the hue flip and the scene where H1 fails, so the example does not "
+            "flatter OneCurve-GS by choice.",
+            "**Lead-in:** \"[[fig:stills_bike]] shows one test view of bike for the four main models.\"",
+        ],
+        "limits": [
+            "One seed (seed 0) and one view; every test view is in the appendix (V1a).",
+            f"Each render's PSNR, recomputed from its PNG against the ground truth, matches the re-score within "
+            f"{n['tol']} dB (checked before drawing).",
+        ],
+    }
+
+
+def fig_gaussians(n):
+    return {
+        "caption": (
+            f"The reconstructions are 3D scenes. Centers of the Gaussians with opacity above {n['opacity']} in "
+            "OneCurve-GS (`rung2id`, seed 0, final step) for the five LOM scenes, oblique view, colored by each "
+            f"Gaussian's enhanced base color, inside each scene's {n['pct']} percentile box; black: training "
+            "cameras, gray: test cameras. Only the centers are drawn, not each Gaussian's extent or view-dependent "
+            f"color, and at most {n['max_pts']} per scene. The photos cover an arc of only {n['arc']}° around each "
+            "scene."),
+        "does": (
+            "It says exactly what is drawn and what is not (centers only, an opacity cut, a crop, a cap on the "
+            "points), and it gives the captured arc, which limits how far a novel view can go."),
+        "say": [
+            "**What it shows:** the enhanced model is a 3D scene, not a 2D filter: one set of Gaussians renders "
+            "every view, training and test.",
+            f"**A limit of the data:** the photos cover only {n['arc']}° of arc ({n['ntrain_rng']} training views per "
+            "scene), so views far outside that arc are not supported.",
+            "**Lead-in:** \"[[fig:gaussians]] shows the reconstructed scenes in 3D.\"",
+        ],
+        "limits": [
+            f"Centers only, with opacity above {n['opacity']}, inside the {n['pct']} percentile box, at most "
+            f"{n['max_pts']} drawn per scene (a random subset, seed 0).",
+            "One model and one seed; the other models look alike at this scale and are not shown.",
+        ],
+    }
+
+
+def fig_scorecard(n):
+    return {
+        "caption": (
+            f"Every reading with a seed-noise test. For {n['n_plot']} of the {n['n_all']} readings, the effect "
+            "divided by its seed noise (symmetric log scale; sign: first arm minus second), grouped by class. Gray "
+            "band: within ±2× noise; filled dots lie beyond it. At the right, each verdict and, where a prediction "
+            f"was logged, whether it came true. H1's dot is bike's check; E10 R0 and R2 read \"{n['E10R0_verdict']}\" "
+            "from per-scene harm signals while their pooled dots lie in the band; for hue error, negative is "
+            "better."),
+        "does": (
+            "It says what the x axis is and what the band and fills mean, and it names the three dots that would "
+            "otherwise look inconsistent with their verdicts."),
+        "say": [
+            f"**What it shows:** {n['n_all']} readings: {n['n_confirmatory']} confirmatory, "
+            f"{n['n_pre-registered']} pre-registered exploratory and {n['n_post']} post hoc. {n['n_none']} have no "
+            "seed-noise test (deterministic fits, counts of scenes) and are listed in Appendix C.",
+            f"**Predictions:** {n['n_match']} of {n['n_pred']} logged predictions came true. The misses, stated "
+            f"plainly: {n['misses']}.",
+            f"**What it means:** {n['conf_out']} of the {n['conf_plot']} confirmatory dots lie beyond the band, in "
+            "both directions: the negative results (H1, H1-over, H4) are reported next to the positive ones.",
+            "**Lead-in:** \"[[fig:scorecard]] puts every reading on one scale.\"",
+            "**Same numbers elsewhere:** [[tab:scorecard]] (confirmatory readings).",
+        ],
+        "limits": [
+            "Pooled effects only; rules decided per scene (H1, the harm signals) do not show as dots.",
+            "Readings without a seed-noise test are not plotted.",
+            "For hue error, negative is better.",
+        ],
+    }
+
+
+FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
+                "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
+                "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard}
 
 
 # ------------------------------------------------------------------ tables
@@ -113,4 +418,260 @@ def tab_main(n):
     }
 
 
-TABLE_TEXT = {"main": tab_main}
+EFFECT_NOTE = ("×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken "
+               "as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: "
+               "higher/lower is better.")
+SET_1 = "±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged)."
+SET_12 = "±1 and ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views are unchanged)."
+RULE = ("The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is "
+        "lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown "
+        "beside bm PSNR but is not part of the rule.")
+
+
+def tab_scorecard(n):
+    return {
+        "title": "Confirmatory Readings and Their Verdicts",
+        "note": (
+            f"The {n['n_conf']} confirmatory readings, each with its rule fixed before its runs. Effect: the first arm "
+            "minus the second, paired by seed, in dB for PSNR (SSIM unitless, hue error in degrees). ×: in "
+            "parentheses, the effect divided by its seed noise. bm PSNR: PSNR after scaling the render to the "
+            f"ground truth's mean brightness. {SET_12} Logged prediction: the outcome written in the log before the "
+            f"runs, where one was. The decision rules are in [[tab:hypotheses]]; all {n['n_all']} readings are in "
+            "Appendix C."),
+        "footnotes": [
+            ("a", "Old H3 is judged on the share of `detach`'s bm PSNR gain that the color basis explains in Rung 0.5's "
+                  "2 × 2, not on a paired effect."),
+        ],
+        "does": (
+            "The title says these are the confirmatory readings only. The note says what an effect and its × mean, "
+            "where the rules are and where the other readings are."),
+        "say": [
+            f"**What it shows:** every confirmatory reading with its verdict, the negative ones included: H1 is "
+            f"{n['H1_verdict']}, H1-over {n['H1over_verdict']}, H4 {n['H4_verdict']} and old H3 "
+            f"{n['oldH3_verdict']}.",
+            f"**What carries the argument:** H2 ({n['H2_verdict']}), H1b ({n['H1b_verdict']}) and H4c "
+            f"({n['H4c_verdict']}).",
+            f"**Predictions:** {n['n_match']} of the {n['n_pred']} confirmatory readings with a logged prediction "
+            "came out as predicted.",
+            "**Lead-in:** \"[[tab:scorecard]] lists every confirmatory reading and its verdict.\"",
+            "**Same numbers elsewhere:** [[fig:scorecard]] plots the effects on one scale.",
+        ],
+        "limits": [
+            "One number per row; several verdicts rest on per-scene rules (H1, H1b, H1-over) or harm signals that the "
+            "row does not show ([[tab:h1_checks]], [[tab:overexp]]).",
+            "Verdicts are copied from the final scorecard and checked against it character by character.",
+        ],
+    }
+
+
+def tab_h1_checks(n):
+    return {
+        "title": "H1 and H1b: The Rule's Checks Against the Detached Baseline on LOM",
+        "note": (
+            "Each cell: the first model minus `detach`, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), "
+            f"pooled over the scene's test views. {RULE} H1 holds only if all {n['total']} checks are met. Pooled: "
+            f"the mean over the five scenes; it decides nothing. {EFFECT_NOTE}"),
+        "footnotes": [
+            ("a", "Shrub is shown but never decides; its checks carry no †."),
+            ("b", "The head-start summary records only the rule's three metrics."),
+        ],
+        "does": (
+            "The title names both readings and the baseline. The note states the rule, so each † can be checked by "
+            "eye, and says which seeds each panel uses, so the post hoc panel is not mistaken for a test."),
+        "say": [
+            f"**What it shows:** `rung2` meets {n['met_a_t']} checks; bike's bm PSNR fails ({n['bike_a']} dB), so H1 "
+            f"is {n['H1_verdict']}. On fresh seeds, `rung2id` meets {n['met_b_t']} (H1b, {n['H1b_verdict']}).",
+            f"**Post hoc:** on the original seeds, `rung2id` meets {n['met_c_t']} as well; that panel was not "
+            "pre-registered and decides nothing.",
+            "**Lead-in:** \"[[tab:h1_checks]] shows every check of the H1 rule.\"",
+            "**Same numbers elsewhere:** [[fig:h1_lom]] plots the per-seed values behind panel (a).",
+        ],
+        "limits": [
+            "Three seeds per arm; each effect's noise is estimated from those three pairs.",
+            "Bike's failure is small in dB but beyond its very low seed noise.",
+        ],
+    }
+
+
+def tab_budget50k(n):
+    return {
+        "title": f"Training Budget: {n['k10']} Against {n['k50']} Steps (E8)",
+        "note": (
+            "Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes "
+            f"(buu, chair, sofa, bike) as E8 logged it; runs of {n['k10']} and {n['k50']} steps from the same seeds. "
+            f"{EFFECT_NOTE} Reading: E8's pre-registered reading (R1), the H1 rule's checks met (R2, R2-PH) or "
+            f"reported only (R3); Δ10 is the {n['k10']} reference for R1."),
+        "footnotes": [
+            ("a", f"Post hoc: the `{n['d_arm']}` run that diverged ({n['d_scene']}, {n['d_seed']}; loss not finite from "
+                  f"step {n['d_step']}) is left out, so {n['d_scene']} is paired on {n['short']} seeds."),
+        ],
+        "does": (
+            "The title gives both budgets. The note says the pooling covers four scenes, not five, and what each "
+            "reading is; the footnote names the run that diverged."),
+        "say": [
+            f"**What it shows:** `rung2id`'s {n['k10']} lead over `rung2` ({n['D10_eff']} dB) closes by {n['k50']} "
+            f"({n['R1_eff']}), so E8 R1 reads \"{n['E8R1_verdict']}\", as predicted: the gain at {n['k10']} is a "
+            "budget effect.",
+            f"**The longer budget itself:** `rung2` gains {n['r3_rung2']} dB from it (R3).",
+            "**Lead-in:** \"[[tab:budget50k]] compares the models after the standard and the longer budget.\"",
+        ],
+        "limits": [
+            "Four decision scenes only (shrub left out, as logged), and one longer budget, not a sweep.",
+            "The R2 rows include the diverged run, which inflates their noise; R2-PH leaves it out.",
+        ],
+    }
+
+
+def tab_h2_scenes(n):
+    return {
+        "title": "H2 per Scene: Rung 2 Against the Detached Baseline Under Varying Exposure",
+        "note": (
+            "Each effect: `rung2` − `detach`, paired by seed (seeds 0–2), both with the shared dark branch. "
+            f"{EFFECT_NOTE} {SET_12} H2's confirmatory number at ±1 is the 2 × 2 main effect of the curve model "
+            f"({n['H2_eff']} dB, {n['H2_x']}), which averages over the dark-branch factor; the plain difference "
+            f"shown here is a different quantity, so its pooled value ({n['p1']} dB) differs."),
+        "footnotes": [
+            ("a", "Pseudo-target leak: the share of each view's applied gain that survives in its pseudo-target, "
+                  "paired by view, mean over seeds; lower is better."),
+            ("b", "The leak was recorded per scene and pooled over all five scenes only."),
+        ],
+        "does": (
+            "The title names the comparison and the condition. The note says why the pooled ±1 value is not H2's "
+            "confirmatory number, so the two are not read as a discrepancy."),
+        "say": [
+            f"**What it shows:** pooled, `rung2` gains {n['p1']} dB bm PSNR over `detach` at ±1 and {n['p2']} dB at "
+            f"±2 (H2 {n['H2_verdict']}; at ±2 it {n['H22_verdict']}). The smallest ±2 gain is {n['min2_scene']}'s "
+            f"({n['min2']} dB).",
+            f"**The mechanism:** `rung2`'s pseudo-targets keep {n['leak_r2']} of the applied gain against "
+            f"{n['leak_d']} for `detach` (pooled): the per-view exposure absorbs it.",
+            "**Lead-in:** \"[[tab:h2_scenes]] breaks H2 down by scene.\"",
+            "**Same numbers elsewhere:** [[fig:h2_2x2]] (the ±1 2×2) and [[fig:dose]] (pooled, by gain range).",
+        ],
+        "limits": [
+            "Both models use the shared dark branch here; the exposure-aware variants are in [[fig:h2_2x2]].",
+            "The leak is shown at ±1 only; E9's leak is in its results document.",
+        ],
+    }
+
+
+def tab_ablations(n):
+    return {
+        "title": "Ablations of the Curve Model on the Rung 2 Base",
+        "note": (
+            "Each row: the change minus `rung2`, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, "
+            f"no shrub: the same effect pooled over the four decision scenes. {EFFECT_NOTE} {SET_1} Reading: the "
+            "experiment's reading, as fixed before its runs."),
+        "footnotes": [],
+        "does": "The title names the base model. The note says what each column pools and where the readings come "
+                "from.",
+        "say": [
+            f"**No shape prior** (E4) costs {n['e4']} dB pooled bm PSNR on LOM (reported only; no reading was set "
+            "for it).",
+            f"**Attaching s_k** to the image loss (E2, H3) changes little ({n['h3']} dB on LOM): {n['H3_verdict']}.",
+            "**Lead-in:** \"[[tab:ablations]] lists the ablations of the curve model.\"",
+        ],
+        "limits": [
+            "Each ablation changes one thing on the `rung2` base (HE-CDF initialization); the color variants on the "
+            "`rung2id` base are in [[tab:color_variants]].",
+        ],
+    }
+
+
+def tab_color_variants(n):
+    return {
+        "title": "Color Handling Variants on the Identity-Initialized Rung 2",
+        "note": (
+            "Each row: the variant minus `rung2id`, paired by seed (seeds 0–2), pooled over the five scenes; bm PSNR, "
+            f"no shrub: the same effect pooled over the four decision scenes. {EFFECT_NOTE} {SET_1} Overexposure: "
+            "LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs."),
+        "footnotes": [("a", "Exploratory: an overexposure check outside E5's reading.")],
+        "does": "The title names the base model. The note says what each column pools; the footnote marks the row "
+                "that is not part of the reading.",
+        "say": [
+            f"**E5** (F on the luminance only) {n['E5_verdict']}: it fixes bike's hue ([[tab:hue]]) but costs SSIM "
+            f"({n['e5_ssim']} pooled on LOM) and {n['e5_over']} dB bm PSNR on overexposure.",
+            f"**E7** (a fixed half blend) is {n['E7_verdict']}: bm PSNR {n['e7_bm']} dB on LOM with LPIPS better, "
+            f"but SSIM {n['e7_ssim']}; its bike hue reading is \"{n['E7hue_verdict']}\".",
+            "**Lead-in:** \"[[tab:color_variants]] compares the two ways of changing how F treats color.\"",
+        ],
+        "limits": ["Neither variant was adopted; the default stays per-channel."],
+    }
+
+
+def tab_hue(n):
+    return {
+        "title": "Hue Error on Bike's Saturated Pixels",
+        "note": (
+            "Mean ± sd over seeds 0–2 of the hue error on bike's test views: the mean circular difference in HSV hue "
+            f"between render and ground truth, over pixels where the ground truth has saturation above {n['sat']} and "
+            f"value above {n['val']} and the render has saturation above {n['pred_sat']}. sd: sample standard "
+            f"deviation over the three seeds. ↑/↓: higher/lower is better. {SET_1}"),
+        "footnotes": [("a", "E10 was run on LOM only.")],
+        "does": "The note defines the metric from the code, including the threshold that makes it unreliable on "
+                "pale renders.",
+        "say": [
+            f"**What it shows:** the default per-channel curve keeps bike's hue error ({n['rung2id']}° for "
+            f"`rung2id` on LOM); E5's luminance mode ({n['rung2idlum']}°, \"{n['E5_verdict']}\"), E7's half blend "
+            f"({n['rung2idmix']}°, \"{n['E7hue_verdict']}\") and the Zero-DCE target ({n['enhfit']}°) remove most "
+            "of it.",
+            f"**Caveat:** `official`'s {n['official']}° is low because the metric skips nearly gray render pixels, "
+            f"not because its hue is right (`detach`: {n['detach']}°).",
+            "**Lead-in:** \"[[tab:hue]] gives bike's hue error for every variant that targets it.\"",
+            "**Same numbers elsewhere:** [[fig:hue_bike]]; keep one of the two in the body.",
+        ],
+        "limits": ["Bike only, and saturated pixels only.", "The metric is unreliable on desaturated renders."],
+    }
+
+
+def tab_rung3(n):
+    return {
+        "title": "Rung 3 and Rung 3b: Zone Targets and Curve Freedom",
+        "note": (
+            "(a) Mean ± sd over seeds 0–2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the "
+            "three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R′ combine the four "
+            f"arms (I's noise is the four-arm noise). {EFFECT_NOTE} {SET_1} Verdicts as in [[tab:scorecard]]."),
+        "footnotes": [],
+        "does": "The title names the two factors. Panel (a) gives the four arms, so each reading in (b) can be "
+                "traced to two of them.",
+        "say": [
+            f"**What it shows:** M6's zone curves lose {n['H4_LOM']} dB on LOM and {n['H4_±1']} dB at ±1 (H4: "
+            f"{n['H4_verdict']}). With anchored targets, freeing the curves gains {n['H4b_LOM']} dB on LOM but "
+            f"{n['H4b_±1']} at ±1 (H4b: {n['H4b_verdict']}).",
+            f"**Why:** the interaction I is {n['I_LOM']} dB on LOM and {n['I_±1']} dB at ±1, with R′ {n['Rp_LOM']} "
+            f"and {n['Rp_±1']}: M6's loss comes from the brightness allocation of its zone targets (H4c: "
+            f"{n['H4c_verdict']}; predicted: {n['H4c_pred']}).",
+            "**Lead-in:** \"[[tab:rung3]] decomposes the Rung 3 result.\"",
+            "**Same numbers elsewhere:** [[fig:rung3_decomp]] (per scene) and [[fig:rung3_contrast]] (the targets' "
+            "lit/shadow ratio).",
+        ],
+        "limits": [
+            "Pooled over the five scenes; the per-scene values are in [[fig:rung3_decomp]].",
+            "`rung2id` doubles as the tied arm with M6's targets (the same gradients), as logged for M6b.",
+        ],
+    }
+
+
+def tab_overexp(n):
+    return {
+        "title": "Overexposure (E6): The H1 Checks on LOM's Overexposed Photos",
+        "note": (
+            "Each cell: `rung2` − `detach`, paired by seed (seeds 0–2), on LOM's overexposed photos (the same views "
+            f"and ground truth). {RULE} Pooled: the mean over the five scenes; it decides nothing. {EFFECT_NOTE} For "
+            f"reference, `detach` − `official`, pooled bm PSNR: {n['do']}."),
+        "footnotes": [("a", "Shrub is shown but never decides; its checks carry no †.")],
+        "does": "The title says the low-light rule is applied to the overexposed photos; the note gives the "
+                "baseline's own loss there.",
+        "say": [
+            f"**What it shows:** `rung2` meets {n['met']} checks against `detach` on overexposure (H1-over: "
+            f"{n['verdict']}); pooled bm PSNR {n['pooled']} dB.",
+            f"**The baseline too:** `detach` already trails the official code by {n['do_eff']} dB pooled "
+            f"({n['do_x']}), so detaching the curve costs on overexposure; reported as a limitation.",
+            "**Lead-in:** \"[[tab:overexp]] applies the H1 rule to overexposed photos.\"",
+        ],
+        "limits": ["The H1 rule is applied unchanged; it was set for low light."],
+    }
+
+
+TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
+              "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
+              "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp}
