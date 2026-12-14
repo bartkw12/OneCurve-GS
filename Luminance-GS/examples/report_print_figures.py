@@ -2202,13 +2202,362 @@ def fig_m1_varying(ctx, plt, widths):
     return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
 
 
+# ------------------------------------------------------------------ Fig. 1: teaser
+def fig_teaser(ctx, plt, widths):
+    """Bike, seed 0, the first test view (V1's fixed rule; final_figures.scene_views with its PNG check): the dark input
+    as captured, official, rung2id and the GT, each render with this view's PSNR and bm PSNR; one line of curve-parameter
+    counts, computed (rung2_analyze.OFFICIAL_CURVE_PARAMS + 5 N; rung2_state.json) and checked against T1 (C2)."""
+    import final_figures as ff
+    import rung2_analyze as ra
+    key, n, names = "teaser", rs.Numbers(), {}
+    labels, views, checks = ctx.memo("bike_views", lambda: ff.scene_views("bike", ff.MAIN))
+    bad = [c for c in checks if not c["pass"]]
+    if bad or labels != list(ff.MAIN):
+        raise SystemExit(f"[teaser] the PNG check failed or a model is missing: {bad or labels}")
+    v = views[0]
+    if v["i"] != 0:
+        raise SystemExit("[teaser] not the first test view")
+    show = ("official", "rung2id")
+    for m in show:
+        rd = ff.run_dir("bike", m, ff.MAIN)
+        ctx.inputs |= {rd / "renders" / "val_0000_enh.png", rd / "rescore" / "val_metrics.csv", rd / "cfg.json"}
+        src = rel(rd / "rescore" / "val_metrics.csv")
+        p, b = v["labels"][m]
+        names[f"{m}_psnr"] = n.add(f"{p:.2f}", p, src, f"view {v['name']}/psnr")
+        names[f"{m}_bm"] = n.add(f"{b:.2f}", b, src, f"view {v['name']}/psnr_gtmean")
+    names["view"] = n.add(v["name"], None, "final_figures.scene_views(\"bike\")", "the first test view's file name")
+    names["tol"] = n.add(f"{ff.PNG_TOL:g}", ff.PNG_TOL, "Luminance-GS/examples/final_figures.py", "PNG_TOL")
+    worst = max(c["abs_d"] for c in checks)
+    out_checks = {"png_check": {"views": len(checks), "max_abs_d_db": worst, "tol_db": ff.PNG_TOL, "result": "pass",
+                                "view": v["name"]}}
+    # the curve-parameter counts on bike (LOM, seed 0), checked against T1
+    run = ctx.runs()[("LOM", "rung2id")][("bike", 0)]
+    st_p, st = rung2_state(run["dir"])
+    ctx.inputs.add(st_p)
+    p_off = ra.OFFICIAL_CURVE_PARAMS + 5 * st["N"]
+    t1 = ctx.J("final_tables")["T1"]["LOM"]
+    ib = ft.SCENES.index("bike")
+    ctx.cmp(key, "official params vs T1 LOM bike", p_off, t1["official"]["pooled"]["params"][ib])
+    ctx.cmp(key, "rung2id params vs T1 LOM bike", st["n_params"], t1["rung2id"]["pooled"]["params"][ib])
+    names["p_off"] = n.add(f"{p_off:,}", p_off, "Luminance-GS/examples/rung2_analyze.py",
+                           f"OFFICIAL_CURVE_PARAMS + 5 × {st['N']} views")
+    names["p_one"] = n.add(str(st["n_params"]), st["n_params"], rel(st_p), "n_params")
+
+    h_img, w_img = v["gt"].shape[:2]
+    W, gap, head, lab, foot = widths["full"], 0.05, 0.2, 0.2, 0.28
+    pw = (W - gap * 3) / 4
+    ph = pw * h_img / w_img
+    H = head + ph + lab + foot
+    fig = fixed_figure(plt, (W, H))
+    cols = [("input (as captured)", v["input"], None), ("official", v["renders"]["official"], "official"),
+            ("rung2id", v["renders"]["rung2id"], "rung2id"), ("ground truth", v["gt"], None)]
+    for j, (title, img, m) in enumerate(cols):
+        x0 = j * (pw + gap)
+        fig.text((x0 + pw / 2) / W, (H - head / 2) / H, title, ha="center", va="center", fontsize=rs.LABEL_PT)
+        ax = fig.add_axes([x0 / W, (H - head - ph) / H, pw / W, ph / H])
+        ax.imshow(img, interpolation="none")
+        ax.set_axis_off()
+        if m:
+            fig.text((x0 + pw / 2) / W, (H - head - ph - 0.03) / H,
+                     f"PSNR {names[f'{m}_psnr']} · bm PSNR {names[f'{m}_bm']}", ha="center", va="top",
+                     fontsize=rs.TICK_PT)
+    fig.text(0.5, (foot * 0.45) / H, f"Luminance-GS: {names['p_off']} curve parameters   ·   OneCurve-GS: "
+             rf"$L_k(x) = F(\min(1,\,2^{{s_k}}x))$, {names['p_one']} parameters", ha="center", va="center",
+             fontsize=rs.LABEL_PT)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names, "checks": out_checks}
+
+
+# ------------------------------------------------------------------ Fig. 2: background
+def fig_background(ctx, plt, widths):
+    """Bike rung2id, seed 0, LOM, step 10k: (a) one training view's composed curve L_k = F(min(1, 2^{s_k} x)) against
+    its curve-loss target (rung2.hist_target of the view's HE-CDF) and the identity, over the levels the photos use;
+    (b) F(min(1, 2^s x)) for s = -1, 0, +1 on a log2 axis. C2-style checks (stop on failure): the npz's F equals
+    rung2_state.json's heights, and its curve_adj equals F(min(1, 2^{s_k} x)) recomputed with rung2.interp."""
+    import diagnostics
+    import rung2
+    import torch
+    key, n, names = "background", rs.Numbers(), {}
+    run = ctx.runs()[("LOM", "rung2id")][("bike", 0)]
+    st_p, st = rung2_state(run["dir"])
+    z_p = run["dir"] / "diagnostics" / "curves_step10000.npz"
+    ctx.inputs |= {st_p, z_p}
+    zz = np.load(z_p)
+    z = {k: zz[k] for k in zz.files}
+    if int(z["step"]) != 10000 or [str(v) for v in z["view_names"]] != st["view_names"]:
+        raise SystemExit("[background] the npz is not step 10000 or its views differ from rung2_state.json")
+    knots, h = z["F_knots"].astype(np.float64), z["F_heights"].astype(np.float64)
+    if np.abs(h - np.array(st["heights"])).max() > 1e-6 or np.abs(knots - np.array(st["knots"])).max() > 1e-7:
+        raise SystemExit("[background] the npz's F differs from rung2_state.json")
+    if np.abs(z["s"] - np.array(st["s_final"])).max() > 1e-6:
+        raise SystemExit("[background] the npz's s differs from rung2_state.json")
+    kt, ht = torch.from_numpy(knots), torch.from_numpy(h)
+
+    def F(y):
+        return rung2.interp(torch.as_tensor(np.asarray(y, dtype=np.float64)), kt, ht).numpy()
+
+    view = diagnostics.RESCORE_EXAMPLES["bike"]
+    k = st["view_names"].index(f"{view}.JPG")
+    grid = np.arange(255) / 254.0
+    s_k = float(z["s"][k])
+    L_k = F(np.minimum(1.0, 2.0 ** s_k * grid))
+    d = float(np.abs(L_k - z["curve_adj"][k]).max())
+    if d > 1e-5:
+        raise SystemExit(f"[background] curve_adj differs from F(min(1, 2^s x)) by {d}")
+    T_k = rung2.hist_target(torch.from_numpy(z["cdf_target"][k:k + 1].astype(np.float64)))[0].numpy()
+    cum = z["bin_hist"].sum(0).cumsum() / z["bin_hist"].sum()
+    top_bin = int(np.searchsorted(cum, 0.999))          # 99.9% of all views' channel values lie at or below it
+    top = top_bin / 254.0
+    src_st, src_z = rel(st_p), rel(z_p)
+    names["view"] = n.add(view, None, "Luminance-GS/examples/diagnostics.py", "RESCORE_EXAMPLES['bike']")
+    names["s_k"] = n.add(rs.f_num(s_k, 2, True), s_k, src_z, f"s[{k}] (view {view})")
+    names["top"] = n.add(f"{top:.2f}", top, src_z, "bin_hist over all views: the level (bin / 254) at or below which "
+                         "99.9% of the values lie")
+    names["q"] = n.add("99.9%", 0.999, "figure setting", "the share of values below panel (a)'s x limit")
+    names["K"] = n.add(str(st["K"]), st["K"], src_st, "K")
+    names["step"] = n.add("10k", 10000, src_z, "step")
+    for s in (-1, 0, 1):
+        names[f"s{s}"] = n.add(rs.f_num(s, 0, s != 0), s, "figure setting", "the exposures drawn in (b)")
+    names["doubles"] = n.add("2", 2.0, "definition", "one stop multiplies the light by 2")
+    # where F reaches one half: the shift in (b) is drawn there
+    y_half = float(np.interp(0.5, h, knots))
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(widths["2/3"], 2.35))
+    st_c, st_t = rs.nonmodel_style(0, "composed curve L_k"), rs.nonmodel_style(1, "curve-loss target T_k")
+    hist = z["bin_hist"][k].astype(float)
+    hist = hist / hist.max() * 0.25
+    a1.fill_between(grid, 0, hist, step="mid", color=rs.BAND, lw=0, zorder=0, label=f"view {view}'s histogram")
+    a1.plot(grid, grid, color=rs.NEUTRAL, lw=0.75, ls=":", zorder=1, label="identity")
+    a1.plot(grid, T_k, color=st_t["color"], ls=st_t["linestyle"], lw=1.1, zorder=2, label=r"target $T_k$")
+    a1.plot(grid, L_k, color=st_c["color"], lw=1.3, zorder=3, label=r"$L_k$, learned")
+    a1.set_xlim(0, top)
+    a1.set_ylim(0, 1.02)
+    a1.set_xlabel("input level x")
+    a1.set_ylabel("output level")
+    a1.grid(True, color=rs.GRID, lw=0.4)
+    a1.legend(loc="center right", handlelength=1.8, fontsize=rs.TICK_PT)
+    rs.panel_letter(a1, "a")
+
+    xs = np.logspace(-9, 0, 600, base=2)
+    styles = {1: rs.nonmodel_style(2, "s = +1"), 0: rs.nonmodel_style(0, "s = 0"), -1: rs.nonmodel_style(3, "s = −1")}
+    for s in (1, 0, -1):
+        stl = styles[s]
+        a2.plot(xs, F(np.minimum(1.0, 2.0 ** s * xs)), color=stl["color"], ls=stl["linestyle"], lw=1.2,
+                label=f"s = {names[f's{s}']}")
+    a2.set_xscale("log", base=2)
+    a2.set_xlim(2 ** -9, 1)
+    a2.set_ylim(0, 1.02)
+    a2.set_xticks([2.0 ** e for e in (-8, -6, -4, -2, 0)], [rf"$2^{{{e}}}$" if e else "1" for e in (-8, -6, -4, -2, 0)])
+    a2.minorticks_off()
+    a2.annotate("", xy=(y_half / 2, 0.5), xytext=(y_half, 0.5),
+                arrowprops={"arrowstyle": "->", "color": rs.INK, "lw": 0.8, "shrinkA": 0, "shrinkB": 0})
+    a2.text(y_half / 2 * 0.85, 0.5, "1 stop", ha="right", va="center", fontsize=rs.TICK_PT)
+    a2.set_xlabel(r"input level x (log$_2$ scale)")
+    a2.grid(True, color=rs.GRID, lw=0.4)
+    a2.legend(loc="upper left", handlelength=1.8, fontsize=rs.TICK_PT)
+    rs.panel_letter(a2, "b", r"$F(\min(1,\,2^{s}x))$")
+    names["one"] = n.add("1 stop", 1, "definition", "the arrow's length on the log2 axis")
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names,
+            "checks": {"background": {"view": view, "s_k": s_k, "curve_adj_max_abs_d": d, "top_level": top}}}
+
+
+# ------------------------------------------------------------------ Figs. 23 and 24: oracle, enhancer_pilot
+SCENE_MARK = {"buu": "o", "chair": "s", "sofa": "^", "bike": "D", "shrub": "v"}
+SCENE_GRAY = "#8c8c8c"   # the scenes' markers: no group color (their identity is the marker)
+
+
+def strip_panel(ax, cats, vals, letter, heading, ylabel=None, slant=False):
+    """Per category: each scene's value as a gray marker (one shape per scene, offset sideways) and the pooled
+    value as a black bar with its value above it."""
+    x = np.arange(len(cats))
+    offs = np.linspace(-0.22, 0.22, len(ft.SCENES))
+    st0 = rs.nonmodel_style(0, "pooled (five scenes)")
+    for i, c in enumerate(cats):
+        for o, sc in zip(offs, ft.SCENES):
+            ax.plot(x[i] + o, vals[c][sc], marker=SCENE_MARK[sc], ms=3.6, color=SCENE_GRAY, mfc="none", mew=0.8,
+                    ls="none", zorder=2)
+        p = vals[c]["pooled"]
+        ax.plot([x[i] - 0.3, x[i] + 0.3], [p, p], color=st0["color"], lw=1.6, zorder=3, solid_capstyle="butt")
+        # the pooled value in a row along the panel's top, clear of the markers
+        ax.text(x[i], 0.975, f"{p:.2f}", ha="center", va="top", fontsize=rs.TICK_PT, zorder=4,
+                transform=ax.get_xaxis_transform())
+    lo = min(v[sc] for v in vals.values() for sc in ft.SCENES)
+    hi = max(v[sc] for v in vals.values() for sc in ft.SCENES)
+    ax.set_xticks(x, cats)
+    if slant:
+        for tl in ax.get_xticklabels():
+            tl.set_rotation(30)
+            tl.set_ha("right")
+            tl.set_rotation_mode("anchor")
+    ax.set_xlim(-0.6, len(cats) - 0.4)
+    ax.grid(True, axis="y", color=rs.GRID, lw=0.4)
+    if ylabel:
+        ax.set_ylabel(ylabel)
+    rs.panel_letter(ax, letter, heading)
+    return lo, hi
+
+
+def scene_legend(fig):
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], marker=SCENE_MARK[sc], ms=3.6, color=SCENE_GRAY, mfc="none", mew=0.8, ls="none", label=sc)
+          for sc in ft.SCENES]
+    hs.append(Line2D([], [], color=rs.nonmodel_style(0, "pooled (five scenes)")["color"], lw=1.6,
+                     label="pooled (five scenes)"))
+    fig.legend(handles=hs, loc="outside upper center", ncols=6, **MARKER_LEGEND)
+
+
+def fig_oracle(ctx, plt, widths):
+    """F17 re-plotted from results/oracle/summary/numbers.json (A3; deterministic): (a) pseudo-target bm PSNR of the
+    curve classes fitted to the training views' GT, with rung2id's own pseudo-targets; (b) LOM's 2D enhancers' outputs.
+    C2: the classes against final_tables' T4a and A3's gaps; Zero-DCE's output against enhfit's (the same images)."""
+    key, n, names = "oracle", rs.Numbers(), {}
+    o, ftj, ef = ctx.J("oracle/summary"), ctx.J("final_tables"), ctx.J("enhfit/summary")
+    src = "results/oracle/summary/numbers.json"
+    bm, enh = o["bm"], o["low_light_enhancers_bm"]
+    classes = ["actual", "O-R2", "O-view", "O-R3", "O-lum", "O-RGB"]
+    groups = ft.SCENES + ["pooled", "pooled_no_shrub"]
+    for c in classes:
+        for g in groups:
+            ctx.cmp(key, f"{c} {g} vs T4a", bm[c][g], ftj["T4"]["T4a"][c][g])
+        ctx.cmp(key, f"{c} pooled = mean of scenes", np.mean([bm[c][s] for s in ft.SCENES]), bm[c]["pooled"])
+    for gap, (a, b) in {"O-view − O-R2": ("O-view", "O-R2"), "O-R2 − actual": ("O-R2", "actual"),
+                        "O-R3 − O-R2": ("O-R3", "O-R2"), "O-RGB − O-R2": ("O-RGB", "O-R2"),
+                        "O-lum − O-R2": ("O-lum", "O-R2")}.items():
+        for g in ft.SCENES + ["pooled"]:
+            ctx.cmp(key, f"gap {gap} {g}", bm[a][g] - bm[b][g], o["gaps_bm"][gap][g])
+    for g in groups:
+        ctx.cmp(key, f"Zero-DCE output {g}: oracle vs enhfit u:raw", enh["enh_zerodce"][g],
+                ef["bm"]["enh_zerodce:u:raw"][g])
+    gp = o["gaps_bm"]
+
+    def reg(name, x, nd, path, sign=True):
+        names[name] = n.add(rs.f_num(x, nd, sign), x, src, path)
+
+    dec = ["buu", "chair", "sofa", "bike"]
+    v1 = [gp["O-view − O-R2"][s] for s in dec]
+    names["p1"] = n.add(f"{rs.f_num(min(v1), 2, True)} to {rs.f_num(max(v1), 2, True)}", v1, src,
+                        "gaps_bm/O-view − O-R2, decision scenes, min and max")
+    reg("p2", gp["O-R3 − O-R2"]["pooled"], 2, "gaps_bm/O-R3 − O-R2/pooled")
+    v3 = [gp["O-R2 − actual"][s] for s in dec]
+    names["p3"] = n.add(f"{min(v3):.2f}–{max(v3):.2f}", v3, src, "gaps_bm/O-R2 − actual, decision scenes, min and max")
+    reg("p3_pooled", gp["O-R2 − actual"]["pooled"], 2, "gaps_bm/O-R2 − actual/pooled")
+    reg("p4_buu", gp["O-lum − O-R2"]["buu"], 2, "gaps_bm/O-lum − O-R2/buu")
+    reg("p4_chair", gp["O-lum − O-R2"]["chair"], 2, "gaps_bm/O-lum − O-R2/chair")
+    reg("p5_chair", gp["O-RGB − O-R2"]["chair"], 2, "gaps_bm/O-RGB − O-R2/chair")
+    for c in ("actual", "O-R2"):
+        reg(f"{c}_pooled", bm[c]["pooled"], 2, f"bm/{c}/pooled", sign=False)
+    for p in ("P1", "P2", "P3", "P4", "P5"):
+        row = t2_words(ctx, n, names, f"A3 {p}", p, fields=("Verdict", "Class"))
+        if row["Verdict"] != o["verdicts"][p]:
+            raise SystemExit(f"[oracle] {p}: T2 says {row['Verdict']}, A3 says {o['verdicts'][p]}")
+    enh_names = {"enh_zerodce": "Zero-DCE", "enh_SCI": "SCI", "enh_MBLLEN": "MBLLEN", "enh_IAT": "IAT",
+                 "enh_LLVE": "LLVE", "enh_RetiNexNet": "RetinexNet"}
+    if set(enh) != set(enh_names):
+        raise SystemExit(f"[oracle] the enhancers in A3: {sorted(enh)}")
+    order = sorted(enh_names, key=lambda e: -enh[e]["pooled"])
+    best = order[0]
+    names["enh_best"] = enh_names[best]
+    reg("enh_best_pooled", enh[best]["pooled"], 2, f"low_light_enhancers_bm/{best}/pooled", sign=False)
+    names["n_enh"] = n.add(str(len(enh)), len(enh), src, "low_light_enhancers_bm: entries")
+    above = [enh_names[e] for e in order if enh[e]["pooled"] > bm["actual"]["pooled"]]
+    names["enh_above"] = ", ".join(above) if above else "none"
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(widths["full"], 2.75), sharey=True,
+                                 gridspec_kw={"width_ratios": [6, 7]})
+    lab = {"actual": "rung2id\n(actual)", "O-R2": "O-R2", "O-view": "O-view", "O-R3": "O-R3", "O-lum": "O-lum",
+           "O-RGB": "O-RGB"}
+    r1 = strip_panel(a1, [lab[c] for c in classes], {lab[c]: bm[c] for c in classes}, "a", "curve classes fitted to the GT",
+                "pseudo-target bm PSNR (dB)")
+    cats2 = ["actual"] + order
+    lab2 = {"actual": "rung2id (actual)", **enh_names}
+    r2 = strip_panel(a2, [lab2[c] for c in cats2], {lab2[c]: (bm["actual"] if c == "actual" else enh[c]) for c in cats2},
+                "b", "2D enhancers' outputs", slant=True)
+    a1.set_ylim(min(r1[0], r2[0]) - 0.8, max(r1[1], r2[1]) + 2.4)  # one range: the axes share y
+    for ax in (a1, a2):
+        ax.axhline(bm["actual"]["pooled"], color=rs.NEUTRAL, lw=0.6, ls=(0, (2, 2)), zorder=1)
+        for t in ax.get_xticklabels():
+            t.set_fontsize(rs.TICK_PT)
+    scene_legend(fig)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+def fig_enhancer_pilot(ctx, plt, widths):
+    """F18 re-plotted from results/enhfit/summary/ and summary_more/numbers.json (A4, A4+ step 1; deterministic):
+    (a) Zero-DCE's anchored output T_a and our curve classes fitted to it, with rung2id's own pseudo-targets and the
+    GT-fitted O-R2 bound; (b) O-R2 fitted to each anchored enhancer. C2: Q1-Q3 and S1 recomputed from the bm table
+    against the stored gaps; the two summaries agree on Zero-DCE and on rung2id; T2's E10 effects equal summary_e10's."""
+    key, n, names = "enhancer_pilot", rs.Numbers(), {}
+    e1, e2, e10 = ctx.J("enhfit/summary"), ctx.J("enhfit/summary_more"), ctx.J("enhfit/summary_e10")
+    s1_src, s2_src, s10 = "results/enhfit/summary/numbers.json", "results/enhfit/summary_more/numbers.json", \
+        "results/enhfit/summary_e10/numbers.json"
+    groups = ft.SCENES + ["pooled", "pooled_no_shrub"]
+    for k in ("actual", "GT:O-R2", "enh_zerodce:a:O-R2", "enh_zerodce:a:raw"):
+        for g in groups:
+            ctx.cmp(key, f"{k} {g}: summary vs summary_more", e1["bm"][k][g], e2["bm"][k][g])
+    ctx.cmp(key, "actual pooled vs A3's", e1["bm"]["actual"]["pooled"], ctx.J("oracle/summary")["bm"]["actual"]["pooled"])
+    enh = {"enh_zerodce": ("Zero-DCE", e1), "enh_SCI": ("SCI", e1), "enh_MBLLEN": ("MBLLEN", e1),
+           "enh_IAT": ("IAT", e2), "enh_LLVE": ("LLVE", e2), "enh_RetiNexNet": ("RetinexNet", e2)}
+    for e, (_, J) in enh.items():
+        b, gaps = J["bm"], J["readings"]["by_enhancer"][e]["gaps"]
+        for g in ft.SCENES + ["pooled"]:
+            ctx.cmp(key, f"{e} Q1 {g}", b[f"{e}:a:O-R2"][g] - b["actual"][g], gaps["Q1"][g])
+            ctx.cmp(key, f"{e} Q2a {g}", b[f"{e}:a:O-R2"][g] - b[f"{e}:a:raw"][g], gaps["Q2a"][g])
+            ctx.cmp(key, f"{e} Q2b {g}", b[f"{e}:a:O-R2"][g] - b[f"{e}:a:O-view"][g], gaps["Q2b"][g])
+            ctx.cmp(key, f"{e} Q3 {g}", b[f"{e}:a:O-RGB"][g] - b[f"{e}:a:O-R2"][g], gaps["Q3"][g])
+            if J is e2 and e != "enh_zerodce":
+                ctx.cmp(key, f"{e} S1 {g}", b[f"{e}:a:O-R2"][g] - b["enh_zerodce:a:O-R2"][g], e2["S1"][e]["gaps"][g])
+    b1 = e1["bm"]
+    zq = e1["readings"]["by_enhancer"]["enh_zerodce"]["gaps"]
+    names["q1"] = n.add(rs.f_num(zq["Q1"]["pooled"], 2, True), zq["Q1"]["pooled"], s1_src,
+                        "readings/by_enhancer/enh_zerodce/gaps/Q1/pooled")
+    names["q1_bike"] = n.add(rs.f_num(zq["Q1"]["bike"], 2, True), zq["Q1"]["bike"], s1_src,
+                             "readings/by_enhancer/enh_zerodce/gaps/Q1/bike")
+    names["q3_chair"] = n.add(rs.f_num(zq["Q3"]["chair"], 2, True), zq["Q3"]["chair"], s1_src,
+                              "readings/by_enhancer/enh_zerodce/gaps/Q3/chair")
+    for q in ("Q1", "Q2a", "Q2b", "Q3"):
+        t2_words(ctx, n, names, f"A4 {q}", q, fields=("Verdict",))
+    for e in ("enh_IAT", "enh_LLVE", "enh_RetiNexNet"):
+        x = e2["S1"][e]["gaps"]["pooled"]
+        names[f"s1_{e}"] = n.add(rs.f_num(x, 2, True), x, s2_src, f"S1/{e}/gaps/pooled")
+    t2_words(ctx, n, names, "A4+ S1", "S1", fields=("Verdict", "Class"))
+    # E10's trained effects (T2 prints them; summary_e10 holds them)
+    for rid in ("R1", "R1b"):
+        e = e10["effects"][rid]["pooled"]["psnr_gtmean"]
+        row = t2_words(ctx, n, names, f"E10 {rid}", rid, fields=("Effect", "× noise", "Verdict", "Class"))
+        check_t2_effect(key, row, ft.norm(e), 2)
+    names["n_pooled"] = n.add(f"{b1['enh_zerodce:a:O-R2']['pooled']:.2f}", b1["enh_zerodce:a:O-R2"]["pooled"], s1_src,
+                              "bm/enh_zerodce:a:O-R2/pooled")
+    names["actual"] = n.add(f"{b1['actual']['pooled']:.2f}", b1["actual"]["pooled"], s1_src, "bm/actual/pooled")
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(widths["full"], 2.75), sharey=True,
+                                 gridspec_kw={"width_ratios": [6, 7]})
+    cats = [("actual", "rung2id\n(actual)"), ("enh_zerodce:a:raw", "T_a\nas is"), ("enh_zerodce:a:O-R2", "O-R2\nof T_a"),
+            ("enh_zerodce:a:O-view", "O-view\nof T_a"), ("enh_zerodce:a:O-WB", "O-WB\nof T_a"),
+            ("enh_zerodce:a:O-RGB", "O-RGB\nof T_a"), ("GT:O-R2", "O-R2\nof GT")]
+    cats = [(k, l.replace("T_a", "$T_a$")) for k, l in cats]
+    r1 = strip_panel(a1, [l for _, l in cats], {l: b1[k] for k, l in cats}, "a", "Zero-DCE's anchored output $T_a$",
+                "pseudo-target bm PSNR (dB)")
+    order = sorted(enh, key=lambda e: -enh[e][1]["bm"][f"{e}:a:O-R2"]["pooled"])
+    cats2 = [("actual", "rung2id (actual)", b1["actual"])] + [(e, enh[e][0], enh[e][1]["bm"][f"{e}:a:O-R2"])
+                                                                for e in order]
+    r2 = strip_panel(a2, [l for _, l, _ in cats2], {l: v for _, l, v in cats2}, "b", "O-R2 fitted to each enhancer's $T_a$",
+                slant=True)
+    a1.set_ylim(min(r1[0], r2[0]) - 0.8, max(r1[1], r2[1]) + 2.4)  # one range: the axes share y
+    for ax in (a1, a2):
+        ax.axhline(b1["actual"]["pooled"], color=rs.NEUTRAL, lw=0.6, ls=(0, (2, 2)), zorder=1)
+        for t in ax.get_xticklabels():
+            t.set_fontsize(rs.TICK_PT)
+    scene_legend(fig)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
 BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
             "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
             "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
             "training_step": fig_training_step, "curves_bike": fig_curves_bike, "vexp_examples": fig_vexp_examples,
             "roadmap": fig_roadmap, "method_overview": fig_method_overview, "official_curves": fig_official_curves,
             "pc1_brightness": fig_pc1_brightness, "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip,
-            "m1_varying": fig_m1_varying}
+            "m1_varying": fig_m1_varying, "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
+            "enhancer_pilot": fig_enhancer_pilot}
 
 
 # ------------------------------------------------------------------ words: placeholders, LaTeX
