@@ -200,7 +200,10 @@ class RTable:
             if p.startswith("`"):
                 c = p[1:-1]
                 out.append({"md": f"`{c}`", "tex": "\\texttt{" + tex(c) + "}",
-                            "html": f'<span class="code">{html.escape(c)}</span>', "csv": c}[fmt])
+                            "html": '<span class="code">' + " ".join(  # a browser breaks at "-": keep "--flag value" whole
+                                f'<span style="white-space:nowrap">{html.escape(g)}</span>' if g.startswith("--")
+                                else html.escape(g) for g in re.split(r" (?=--)", c)) + "</span>",
+                            "csv": c}[fmt])
             else:
                 out.append({"md": p, "tex": tex(p), "html": html.escape(p), "csv": p}[fmt])
         return "".join(out)
@@ -319,7 +322,7 @@ class RTable:
                            f"{self.inline(r['group'], 'html')}</td></tr>")
             else:
                 out.append("<tr>" + "".join(
-                    f'<td style="text-align:{al[c.align]};{last}{"" if c.width is None else "vertical-align:top;"}">'
+                    f'<td style="text-align:{al[c.align]};{last}vertical-align:top;">'  # rows read from their top line
                     f'{self.cell(t, c.code, r.get("foot", {}).get(i), "html")}</td>'
                     for i, (t, c) in enumerate(zip(r["cells"], self.cols))) + "</tr>")
         out.append("</tbody></table>")
@@ -1254,6 +1257,16 @@ HYP_GROUPS = [("Rung 0.5", ["old H3"]), ("M3", ["H1", "H2"]), ("M5", ["H1b", "H1
                                                                                                     "E9 I"])]
 
 
+# Where the report cites a different source than T2's "Pre-registered" (T2 is protected): Bart, 2026-12-14, after
+# Table prereg showed that the log entry T2 cites for E5 was committed after E5's first run while the plan section
+# holding the same rules was committed before it. Checked in tab_hypotheses and tab_prereg.
+PREREG_CITE = {"E5": "E5_luminance_plan.md 4 (2026-11-25)", "E5 adopt": "E5_luminance_plan.md 4 (2026-11-25)"}
+
+
+def prereg_cite(ctx, rid):
+    return PREREG_CITE.get(rid, ctx.t2(rid)["Pre-registered"])
+
+
 def log_entries(ctx):
     ctx.inputs.add(LOG)
     out = []
@@ -1274,7 +1287,7 @@ def tab_hypotheses(ctx):
     entries = log_entries(ctx)
     rows, src_check = [], {}
     for label, ids in HYP_GROUPS:
-        pre = {t2[rid]["Pre-registered"] for rid in ids}
+        pre = {prereg_cite(ctx, rid) for rid in ids}
         if len(pre) != 1:
             raise SystemExit(f"[hypotheses] {label}: readings fixed in different places: {pre}")
         pre = pre.pop()
@@ -1301,7 +1314,7 @@ def tab_hypotheses(ctx):
         else:
             raise SystemExit(f"[hypotheses] {label}: cannot read {pre!r}")
         for rid in ids:
-            phrase = RULES[rid][0]
+            phrase = PREREG_ALSO[rid][2] if rid in PREREG_CITE else RULES[rid][0]
             if not any(phrase in t for t in texts):
                 raise SystemExit(f"[hypotheses] {rid}: {phrase!r} not in {pre}")
             src_check[rid] = pre
@@ -1311,12 +1324,18 @@ def tab_hypotheses(ctx):
             metric = HYP_METRIC.get(rid, r["Metric"])
             comp = rs.codeify(rs.americanize(f"{r['Comparison']}; {metric}"))
             pred = "—" if r["Logged prediction"] == "none logged" else r["Logged prediction"]
-            rows.append({"cells": [rid, rs.americanize(rs.codeify(r["Claim"])), comp, RULES[rid][1], pred]})
+            rows.append({"cells": [rid, rs.americanize(rs.codeify(r["Claim"])), comp, RULES[rid][1], pred],
+                         "foot": {0: "a"} if rid in PREREG_CITE else {}})
     cols = [Col("ID", "l"), Col("Claim", "l", width=88), Col("Comparison; metric", "l", width=84),
-            Col("Decision rule", "l", width=134), Col("Logged\nprediction", "l", width=40)]
+            Col("Decision rule", "l", width=132), Col("Logged\nprediction", "l", width=40)]
     w = {"n": n.add(str(len(conf)), len(conf), SRC_T2, "rows with Class = confirmatory"),
          "n_pred": n.add(str(sum(r["Logged prediction"] != "none logged" for r in conf)), None, SRC_T2,
                          "confirmatory rows with a logged prediction")}
+    t2_cites = {t2[rid]["Pre-registered"] for rid in PREREG_CITE}
+    if len(t2_cites) != 1:
+        raise SystemExit(f"[hypotheses] the overridden readings cite different T2 sources: {t2_cites}")
+    w["cite_ids"] = " and ".join(PREREG_CITE)
+    w["cite_t2"] = n.add(t2_cites.pop(), None, SRC_T2, "E5/Pre-registered")
     ctx.rules_checked = src_check
     words = rc.TABLE_TEXT[key](w)
     return RTable(key, cols, rows, words, n, [SRC_T2, "docs/RESEARCH_LOG.md",
@@ -2181,12 +2200,14 @@ def tab_scorecard_full_b(ctx):
                 raise SystemExit(f"[scorecard_full_b] {r['ID']}: Matched {r['Matched']!r}")
             pred = f"{r['Logged prediction']} ({'matched' if r['Matched'] == 'yes' else 'not matched'})"
         rows.append({"cells": [r["ID"], rs.codeify(rs.americanize(r["Claim"])), pred,
-                               rs.codeify(rs.americanize(r["Note"])), rs.americanize(r["Pre-registered"])]})
+                               rs.codeify(rs.americanize(r["Note"])), rs.americanize(prereg_cite(ctx, r["ID"]))],
+                     "foot": {4: "a"} if r["ID"] in PREREG_CITE else {}})
     cols = [Col("ID", "l"), Col("Claim", "l", width=88), Col("Logged prediction", "l", width=64),
             Col("Note", "l", width=86), Col("Pre-registered", "l", width=98)]
     preds = [r for r in every if r["Logged prediction"] != "none logged"]
     w = {"n_pred": n.add(str(len(preds)), len(preds), SRC_T2, "rows with a logged prediction"),
-         "n_match": n.add(str(sum(r["Matched"] == "yes" for r in preds)), None, SRC_T2, "rows with Matched = yes")}
+         "n_match": n.add(str(sum(r["Matched"] == "yes" for r in preds)), None, SRC_T2, "rows with Matched = yes"),
+         "cite_t2": n.add(ctx.t2("E5")["Pre-registered"], None, SRC_T2, "E5/Pre-registered")}
     return RTable(key, cols, rows, rc.TABLE_TEXT[key](w), n, [SRC_T2, "results/final_tables/numbers.json"], long=True)
 
 
@@ -2553,15 +2574,22 @@ def tab_prereg(ctx):
                 if len(part) != 2 or ph not in re.split(r"(?m)^## ", part[1])[0]:
                     raise SystemExit(f"[prereg] {rid}: {ph!r} not in {pf_} section {sec}")
                 ph_h, ph_when = first_commit(ppath, ph)
-                commit = f"log: `{h}`, {when}; plan: `{ph_h}`, {ph_when}"
+                commit = f"plan: `{ph_h}`, {ph_when}; log: `{h}`, {when}"
                 plan_note.append((rid, pf_, sec, ph_h, ph_when, h, when))
+                if rid in PREREG_CITE:  # the report cites the plan: its date must be the plan commit's day
+                    m_c = re.match(rf"{re.escape(pf_)} {re.escape(sec)} \((\d{{4}}-\d{{2}}-\d{{2}})\)$",
+                                   PREREG_CITE[rid])
+                    if not m_c or m_c.group(1) != ph_when[:10]:
+                        raise SystemExit(f"[prereg] {rid}: PREREG_CITE {PREREG_CITE[rid]!r} vs the plan's commit "
+                                         f"{ph_when}")
                 when = min(when, ph_when)
-                foot = {2: "b"}
+                foot = {1: "b"}
             ok = when <= start
             if not ok:
                 late.append((rid, when, start))
                 foot[4] = "a"
-            rows.append({"cells": [rid, rs.americanize(pre), commit, start, "before" if ok else "after"],
+            rows.append({"cells": [rid, rs.americanize(prereg_cite(ctx, rid)), commit, start,
+                                   "before" if ok else "after"],
                          "foot": foot})
     for rid, when, start in late if not isinstance(ctx, Ctx2) else []:  # once, not again for check C7's rebuild
         print(f"[report_tables] prereg: {rid}: the first commit holding its rule ({when}) is later than its first "
@@ -2584,7 +2612,8 @@ def tab_prereg(ctx):
           "also_log": n.add(when, None, "git log -S", "the log entry's first commit"),
           "also_start": n.add(first_run(ctx, PREREG_RUNS[plan_note[0][0]]), None, "results/<root>/runs.csv",
                               "the first run's start")}
-    cols = [Col("ID", "l"), Col("Fixed in (T2)", "l", width=100), Col("First commit holding it", "l", width=104,
+    w["also_t2"] = n.add(t2[plan_note[0][0]]["Pre-registered"], None, SRC_T2, f"{plan_note[0][0]}/Pre-registered")
+    cols = [Col("ID", "l"), Col("Fixed in", "l", width=100), Col("First commit holding it", "l", width=104,
                                                                     ident=True),
             Col("First run started", "l"), Col("Commit vs\nfirst run", "l")]
     ctx.prereg_late = late
@@ -2833,6 +2862,27 @@ def write_text(p, s, enc="utf-8"):
         f.write(s)
 
 
+NOMENCLATURE = [  # (item, meaning, section): symbols first, then abbreviations (plan 7.3 "Front matter")
+    ("x", "an input pixel level (RGB value) of a dark training photo, in [0, 1]", "V-A"),
+    ("k", "the index of a training view", "V-A"),
+    ("N", "the number of training views of a scene", "V-A"),
+    ("s_k", "view k's learned exposure, in stops; its mean over the views is held at 0", "V-A"),
+    ("F", "the one shared monotone curve, with F(0) = 0 and F(1) = 1", "V-A"),
+    ("K", "the number of F's increments (K = 32, on K + 1 quadratically spaced knots)", "V-A"),
+    ("γ", "the one learned shape-prior exponent on F", "V-A"),
+    ("L_k(x)", "view k's curve, F(min(1, 2^(s_k) x)): it maps the dark photo to its pseudo-target", "V-A"),
+    ("u_k", "the gain, in stops, applied to view k's photo to build a varying-exposure set", "VI-B"),
+    ("L_low, L_enh, L_spa, L_curve", "the training losses: the dark render against the photo, the enhanced render "
+     "against the pseudo-target, spatial consistency, and the curve's fit to its histogram target; the total is "
+     "L_low + 0.5 L_enh + L_spa + 10 L_curve", "V"),
+    ("bm PSNR", "brightness-matched PSNR: PSNR after scaling the render to the ground truth's mean brightness",
+     "pending (Bart); first used in [[tab:reproduction]]"),
+    ("HE-CDF", "the cumulative histogram of a photo's levels (the histogram-equalization curve)", "IV-D"),
+    ("LOM", "the low-light multi-view dataset (five scenes: buu, chair, sofa, bike, shrub)", "VI-B"),
+    ("sd", "sample standard deviation over seeds 0–2 (ddof = 1)", "pending (Bart); first used in [[tab:reproduction]]"),
+]
+
+
 def table_captions_md(parts):
     out = ["# Report tables: titles, notes and talking points (M8)", "",
            "Generated by `Luminance-GS/examples/report_tables.py`; a rerun overwrites this file. Every number below "
@@ -2844,13 +2894,20 @@ def table_captions_md(parts):
            "\"Above selected item\". Center the caption and put the title on the next line in Small Caps. Paste the "
            "notes below the table.",
            "- **LaTeX:** `\\input{tables_preamble.tex}` in the preamble and `\\input{tables.tex}` (or one "
-           "`body/NN_key.tex`) in the text; IEEEtran prints \"TABLE N\" and sets the title in small caps.",
+           "`body/NN_key.tex`) in the text; IEEEtran prints \"TABLE N\" and sets the title in small caps. The four "
+           "long appendix tables (`main_scenes`, `scorecard_full_a`, `scorecard_full_b`, `hyper_full`) are "
+           "`longtable`s, which break across pages only in one-column mode: put them after `\\onecolumn` (or in a "
+           "one-column appendix).",
            "- Code names are monospace in every format (`\\texttt{}`, Consolas).", "",
            "## Name glossary", "", "| Code name | Readable name |", "|---|---|"]
     out += [f"| `{k}` | {v} |" for k, v in rs.GLOSSARY.items()]
-    out += ["", "## Nomenclature", "", "pending (batch TD writes the symbols and abbreviations, each with the "
-            "section that defines it).", "",
-            "## Tables", "", "| Table | Key | Section | Priority | Files | Status |", "|---|---|---|---|---|---|"]
+    out += ["", "## Nomenclature", "",
+            resolve("An unnumbered list for the front matter. \"Section\" is where the report defines the item, from "
+                    "the figure and table section map (`report_style.SECTIONS`); where no figure or table fixes it, "
+                    "it says pending. Variant (code) names are in [[tab:variants]] and the glossary above."), "",
+            "| Item | Meaning | Section |", "|---|---|---|"]
+    out += [f"| {a} | {resolve(b)} | {resolve(c)} |" for a, b, c in NOMENCLATURE]
+    out += ["", "## Tables", "", "| Table | Key | Section | Priority | Files | Status |", "|---|---|---|---|---|---|"]
     for k in ORDER:
         status = "built" if k in parts else f"not built yet (batch {BATCH[k]})"
         files = f"`{stem(k)}.tex`, `.html`, `.csv`, `.md`" if k in parts else "—"
