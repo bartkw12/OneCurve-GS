@@ -83,7 +83,8 @@ NUMBER = {k: i + 1 for i, (k, *_) in enumerate(FIGURES)}
 
 # the existing scripts this one imports: their sha256 goes into the manifest (they must stay unchanged)
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
-          "vexp_analyze.py", "paths.py", "final_figures.py", "render_3d.py", "diagnostics.py"]
+          "vexp_analyze.py", "paths.py", "final_figures.py", "render_3d.py", "diagnostics.py", "build_vexp.py",
+          "rung2.py", "simple_trainer_ours.py", "readme_media.py"]
 
 
 # ------------------------------------------------------------------ shared data, read once, every input recorded
@@ -1087,9 +1088,617 @@ def fig_scorecard(ctx, plt, widths):
     return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
 
 
+# ------------------------------------------------------------------ batch B helpers: diagrams
+TRAINER = EXAMPLES / "simple_trainer_ours.py"
+LOG = REPO / "docs" / "RESEARCH_LOG.md"
+GRAY_EDGE, GRAY_FILL = "#7f7f7f", "#f2f2f2"          # the 3DGS part (unchanged from Luminance-GS)
+ORANGE_EDGE, ORANGE_FILL = "#d35400", "#fdf0e6"      # OneCurve-GS's curve branch (the rung2id hue)
+STOP_RED = "#b2182b"                                 # the stop-gradient (the non-model dark red)
+
+
+def source_value(ctx, path, pattern, what):
+    """One value parsed from a source file (never typed): the pattern must match exactly once."""
+    text = Path(path).read_text(encoding="utf-8")
+    ctx.inputs.add(Path(path))
+    hits = re.findall(pattern, text, re.M)
+    if len(hits) != 1:
+        raise SystemExit(f"[report_print_figures] {what}: {len(hits)} matches of {pattern!r} in {Path(path).name}")
+    return hits[0]
+
+
+def diagram_box(ax, x, y, w, h, lines, edge, fill, ls="-", bold_first=True, size=None, lw=0.9):
+    from matplotlib.patches import FancyBboxPatch
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", lw=lw, ec=edge, fc=fill,
+                                ls=ls))
+    size = size or rs.TICK_PT
+    step = size * 1.32 / 72
+    y0 = y + h / 2 + step * (len(lines) - 1) / 2
+    for i, t in enumerate(lines):
+        ax.text(x + w / 2, y0 - i * step, t, ha="center", va="center", fontsize=size,
+                fontweight="bold" if (bold_first and i == 0) else "normal")
+
+
+def diagram_arrow(ax, p0, p1, color=rs.INK, ls="-", lw=0.9, cs="arc3"):
+    from matplotlib.patches import FancyArrowPatch
+    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=7, lw=lw, color=color, ls=ls,
+                                 shrinkA=0, shrinkB=0, connectionstyle=cs))
+
+
+def diagram_axes(plt, W, H):
+    fig = fixed_figure(plt, (W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.set_axis_off()
+    return fig, ax
+
+
+def rung2_state(run_dir):
+    p = Path(run_dir) / "diagnostics" / "rung2_state.json"
+    return p, json.loads(p.read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ Fig. 9: training_step
+def fig_training_step(ctx, plt, widths):
+    """One training step of OneCurve-GS for view k, drawn from the code (section 12 findings 1-3): the loss line and
+    the Config defaults are parsed from simple_trainer_ours.py, the curve loss's constants from rung2.py, and K + N + 1
+    from bike's rung2id run (checked against T1)."""
+    import rung2
+    key, n, names = "training_step", rs.Numbers(), {}
+    src_tr, src_r2 = "Luminance-GS/examples/simple_trainer_ours.py", "Luminance-GS/examples/rung2.py"
+    w_enh, w_curve = source_value(ctx, TRAINER, r"^\s*loss = loss_regress_low \+ ([\d.]+)\*loss_regress_enh \+ "
+                                                r"loss_co \+ ([\d.]+) \* hist_loss\s*$", "the training loss")
+    cfg = {}
+    for name, typ in (("ssim_lambda", "float"), ("rung2_knots", "int"), ("rung2_smooth_lambda", "float"),
+                      ("rung2_lr_F", "float"), ("rung2_lr_s", "float")):
+        cfg[name] = source_value(ctx, TRAINER, rf"^\s*{name}: {typ} = ([^\s#]+)", f"Config.{name}")
+    for name, want in (("rung2_attach", "none"), ("dark_branch", "shared"), ("rung2_knot_spacing", "quadratic"),
+                       ("rung2_s_init", "measured")):
+        got = source_value(ctx, TRAINER, rf"^\s*{name}: [^=]+= \"(\w+)\"", f"Config.{name}")
+        if got != want:
+            raise SystemExit(f"[training_step] Config.{name} defaults to {got!r}; the diagram draws {want!r}")
+    step_w = source_value(ctx, EXAMPLES / "rung2.py", r"^\s*if step < (\d+):", "curve_weight's step")
+    w0, w1 = rung2.curve_weight(0), rung2.curve_weight(int(step_w))
+    names["w_enh"] = n.add(w_enh, float(w_enh), src_tr, "train(): loss = … line")
+    names["w_curve"] = n.add(w_curve, float(w_curve), src_tr, "train(): loss = … line")
+    names["ssim"] = n.add(cfg["ssim_lambda"], float(cfg["ssim_lambda"]), src_tr, "Config.ssim_lambda")
+    names["K"] = n.add(cfg["rung2_knots"], int(cfg["rung2_knots"]), src_tr, "Config.rung2_knots")
+    names["K1"] = n.add(str(int(cfg["rung2_knots"]) + 1), int(cfg["rung2_knots"]) + 1, src_tr,
+                        "Config.rung2_knots + 1 (knot positions)")
+    names["smooth"] = n.add(cfg["rung2_smooth_lambda"], float(cfg["rung2_smooth_lambda"]), src_tr,
+                            "Config.rung2_smooth_lambda")
+    names["lr_F"] = n.add(cfg["rung2_lr_F"], float(cfg["rung2_lr_F"]), src_tr, "Config.rung2_lr_F")
+    names["lr_s"] = n.add(cfg["rung2_lr_s"], float(cfg["rung2_lr_s"]), src_tr, "Config.rung2_lr_s")
+    names["prior_w"] = n.add(f"{rung2.PRIOR_WEIGHT:g}", rung2.PRIOR_WEIGHT, src_r2, "PRIOR_WEIGHT")
+    names["prior_t"] = n.add(f"{rung2.PRIOR_TARGET_WEIGHT:g}", rung2.PRIOR_TARGET_WEIGHT, src_r2,
+                             "PRIOR_TARGET_WEIGHT")
+    names["step_w"] = n.add(step_w, int(step_w), src_r2, "curve_weight: the step where w drops")
+    names["w0"] = n.add(f"{w0:g}", w0, src_r2, "curve_weight(0)")
+    names["w1"] = n.add(f"{w1:g}", w1, src_r2, f"curve_weight({step_w}), low light")
+    # K + N + 1 on bike, from the run (rung2_state.json), checked against T1
+    run = ctx.runs()[("LOM", "rung2id")][("bike", 0)]
+    p, st = rung2_state(run["dir"])
+    ctx.inputs.add(p)
+    if st["K"] != int(cfg["rung2_knots"]) or st["n_params"] != st["K"] + st["N"] + 1 or st["prior"] != "F":
+        raise SystemExit(f"[training_step] bike's rung2_state.json: K {st['K']}, N {st['N']}, n_params "
+                         f"{st['n_params']}, prior {st['prior']}")
+    t1p = ctx.J("final_tables")["T1"]["LOM"]["rung2id"]["pooled"]["params"][ft.SCENES.index("bike")]
+    ctx.cmp(key, "bike rung2id params vs T1", st["n_params"], t1p)
+    if len(st["knots"]) != st["K"] + 1 or st["knot_spacing"] != "quadratic":
+        raise SystemExit("[training_step] the knots are not K + 1 quadratic positions")
+    src_st = rel(p)
+    names["N_bike"] = n.add(str(st["N"]), st["N"], src_st, "N")
+    names["P_bike"] = n.add(str(st["n_params"]), st["n_params"], src_st, "n_params")
+    t2_words(ctx, n, names, "H3", "H3", fields=("Verdict", "Class"))
+
+    W, H = widths["full"], 3.75
+    fig, ax = diagram_axes(plt, W, H)
+    # lane titles
+    ax.text(0.05, 3.62, "3DGS (Luminance-GS's renderer, unchanged)", fontsize=rs.LABEL_PT, fontweight="bold",
+            color=GRAY_EDGE, va="center")
+    ax.text(0.3, 1.27, "OneCurve-GS's curve branch", fontsize=rs.LABEL_PT, fontweight="bold", color=ORANGE_EDGE,
+            va="center")
+    # the 3DGS lane
+    y3, h3 = 2.72, 0.66
+    diagram_box(ax, 0.05, y3, 1.0, h3, [r"photo $I_k$", "and its pose"], GRAY_EDGE, GRAY_FILL)
+    diagram_box(ax, 1.3, y3, 1.45, h3, ["3D Gaussians", "geometry, SH color c,", "per-Gaussian k, b"], GRAY_EDGE,
+                GRAY_FILL)
+    diagram_box(ax, 3.0, y3, 0.95, h3, ["dual", "rasterizer"], GRAY_EDGE, GRAY_FILL, bold_first=False)
+    diagram_box(ax, 4.2, 3.12, 1.15, 0.4, ["dark render", "color c·k + b"], GRAY_EDGE, GRAY_FILL)
+    diagram_box(ax, 4.2, 2.6, 1.15, 0.4, ["enhanced render", "color c"], GRAY_EDGE, GRAY_FILL)
+    diagram_box(ax, 5.55, 3.05, 0.9, 0.55, [r"× $2^{-s_k}$", "dark-branch", "variants only"], GRAY_EDGE, rs.WHITE,
+                ls=(0, (3, 2)), bold_first=False)
+    for a, b in (((1.05, y3 + h3 / 2), (1.3, y3 + h3 / 2)), ((2.75, y3 + h3 / 2), (3.0, y3 + h3 / 2)),
+                 ((3.95, 3.18), (4.2, 3.32)), ((3.95, 2.92), (4.2, 2.8)), ((5.35, 3.32), (5.55, 3.32))):
+        diagram_arrow(ax, a, b)
+    # the losses
+    diagram_box(ax, 5.55, 2.2, 0.9, 0.55, [r"$L_\mathrm{low}$", "dark render", r"vs $I_k$"], rs.INK, rs.WHITE)
+    diagram_box(ax, 3.2, 1.62, 1.15, 0.55, [r"$L_\mathrm{spa}$", "local contrast", r"vs $I_k$'s"], rs.INK, rs.WHITE)
+    diagram_box(ax, 4.55, 1.62, 1.15, 0.55, [rf"{w_enh} · $L_\mathrm{{enh}}$", "enhanced render", r"vs $P_k$"],
+                rs.INK, rs.WHITE)
+    diagram_arrow(ax, (6.0, 3.05), (6.0, 2.75))
+    diagram_arrow(ax, (4.5, 2.6), (3.95, 2.17))
+    diagram_arrow(ax, (4.95, 2.6), (5.05, 2.17))
+    # the curve lane
+    yc, hc = 0.42, 0.66
+    diagram_box(ax, 0.05, yc, 1.3, hc, [r"histogram of $I_k$", "HE-CDF shifted", r"one bin: $T_k$"], ORANGE_EDGE,
+                ORANGE_FILL, bold_first=False)
+    diagram_box(ax, 1.6, yc, 1.75, hc, [rf"{w_curve} · $L_\mathrm{{curve}}$", rf"$w$·fit to $T_k$ + {cfg['rung2_smooth_lambda']}·smoothness",
+                                        f"+ {names['prior_w']}·γ prior"], ORANGE_EDGE, ORANGE_FILL)
+    diagram_box(ax, 3.8, yc, 1.1, hc, [f"θ: K = {cfg['rung2_knots']} (F)", r"$s_k$: one per view",
+                                       "γ: one exponent"], ORANGE_EDGE, ORANGE_FILL, bold_first=False)
+    diagram_box(ax, 5.1, yc, 1.35, hc, [r"pseudo-target", r"$P_k = F(\min(1,\,2^{s_k} I_k))$", "per channel"],
+                ORANGE_EDGE, ORANGE_FILL)
+    diagram_arrow(ax, (0.17, y3), (0.17, yc + hc), color=ORANGE_EDGE)
+    diagram_arrow(ax, (1.35, yc + hc / 2), (1.6, yc + hc / 2), color=ORANGE_EDGE)
+    diagram_arrow(ax, (3.35, yc + hc / 2), (3.8, yc + hc / 2), color=ORANGE_EDGE)
+    diagram_arrow(ax, (4.9, yc + hc / 2), (5.1, yc + hc / 2), color=ORANGE_EDGE)
+    ax.text(3.575, yc + hc / 2 + 0.04, "trains", ha="center", va="bottom", fontsize=rs.TICK_PT, color=ORANGE_EDGE)
+    diagram_arrow(ax, (5.78, yc + hc), (5.4, 1.62), color=STOP_RED, ls=(0, (3, 2)))
+    ax.text(5.5, 1.35, "stop-gradient", ha="right", va="center", fontsize=rs.TICK_PT, color=STOP_RED)
+    # which loss trains what (finding 2), and the total
+    tx, ty, dy = 0.3, 2.42, 0.17
+    ax.text(tx, ty, rf"loss = $L_\mathrm{{low}}$ + {w_enh}·$L_\mathrm{{enh}}$ + $L_\mathrm{{spa}}$ + "
+                    rf"{w_curve}·$L_\mathrm{{curve}}$", fontsize=rs.TICK_PT, va="center")
+    for i, t in enumerate((r"$L_\mathrm{low}$ trains geometry, c, k, b",
+                           r"$L_\mathrm{enh}$, $L_\mathrm{spa}$ train geometry, c",
+                           r"$L_\mathrm{curve}$ alone trains θ, $s_k$, γ",
+                           f"K + N + 1 = {st['n_params']} curve parameters on bike")):
+        ax.text(tx, ty - (i + 1) * dy, t, fontsize=rs.TICK_PT, va="center")
+    # legend
+    ly = 0.16
+    diagram_arrow(ax, (0.05, ly), (0.4, ly))
+    ax.text(0.47, ly, "data", fontsize=rs.TICK_PT, va="center")
+    diagram_arrow(ax, (0.95, ly), (1.3, ly), color=STOP_RED, ls=(0, (3, 2)))
+    ax.text(1.37, ly, "no gradient", fontsize=rs.TICK_PT, va="center")
+    from matplotlib.patches import Rectangle
+    ax.add_patch(Rectangle((2.2, ly - 0.07), 0.3, 0.14, fc=rs.WHITE, ec=GRAY_EDGE, lw=0.9, ls=(0, (3, 2))))
+    ax.text(2.57, ly, "some variants only", fontsize=rs.TICK_PT, va="center")
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names,
+            "checks": {"code": {"loss_line": f"L_low + {w_enh}*L_enh + L_spa + {w_curve}*L_curve", **cfg,
+                                "curve_weight": [w0, w1], "bike_rung2_state": st["n_params"]}}}
+
+
+# ------------------------------------------------------------------ Fig. 10: curves_bike
+DIVERGING = ("#257de0", "#9a9a9a", "#ec4647")  # readme_media.DIVERGING["light"] (the dataviz pair)
+
+
+def fig_curves_bike(ctx, plt, widths):
+    """The README's curves_bike in print style: bike, ±1 set, seed 0, every training view's curve at step 10k, colored
+    by its applied gain u_k; official's per-view curves (a) against rung2id's one F slid by s_k (b). Counts computed
+    (rung2_analyze.OFFICIAL_CURVE_PARAMS + 5 N; rung2_state.json) and checked against T1; the leak from R5a."""
+    import matplotlib.colors as mcolors
+    import rung2_analyze as ra
+    key, n, names = "curves_bike", rs.Numbers(), {}
+    g_p = RESULTS / "vexp" / "dataset" / "gains.json"
+    ctx.inputs.add(g_p)
+    gains = {r["view"]: r["u"] for r in json.loads(g_p.read_text(encoding="utf-8"))["rows"] if r["scene"] == "bike"}
+    runs = {m: ctx.runs()[("±1", m)][("bike", 0)]["dir"] for m in ("official", "rung2id")}
+    z = {}
+    for m, d in runs.items():
+        p = d / "diagnostics" / "curves_step10000.npz"
+        ctx.inputs.add(p)
+        zz = np.load(p)
+        z[m] = {k: zz[k] for k in zz.files}
+        if [str(v) for v in z[m]["view_names"]] != list(gains) and sorted(map(str, z[m]["view_names"])) != sorted(gains):
+            raise SystemExit(f"[curves_bike] {m}: the npz views do not match gains.json")
+    N = len(gains)
+    steps = {int(z[m]["step"]) for m in z}
+    if len(steps) != 1:
+        raise SystemExit(f"[curves_bike] the two npz files are at different steps: {steps}")
+    step = steps.pop()
+    names["step"] = n.add(f"{step // 1000}k", step, "diagnostics/curves_step10000.npz", "step")
+    names["xmax"] = n.add("0.35", 0.35, "Luminance-GS/examples/readme_media.py", "curves_figure: panel (b)'s x limit")
+    st_p, st = rung2_state(runs["rung2id"])
+    ctx.inputs.add(st_p)
+    p_off = ra.OFFICIAL_CURVE_PARAMS + 5 * N
+    t1 = ctx.J("final_tables")["T1"]["±1"]
+    ib = ft.SCENES.index("bike")
+    ctx.cmp(key, "official params vs T1 ±1 bike", p_off, t1["official"]["pooled"]["params"][ib])
+    ctx.cmp(key, "rung2id params vs T1 ±1 bike", st["n_params"], t1["rung2id"]["pooled"]["params"][ib])
+    names["p_off"] = n.add(f"{p_off:,}", p_off, "Luminance-GS/examples/rung2_analyze.py",
+                           f"OFFICIAL_CURVE_PARAMS + 5 × {N} views")
+    names["p_r2"] = n.add(str(st["n_params"]), st["n_params"], rel(st_p), "n_params")
+    names["N"] = n.add(str(N), N, rel(g_p), "rows of bike")
+    # what the panels show, measured on the same arrays
+    u = np.array([gains[str(v)] for v in z["official"]["view_names"]])
+    r_off = float(np.corrcoef(u, z["official"]["curve_adj"].mean(axis=1))[0, 1])
+    if r_off <= 0:
+        raise SystemExit("[curves_bike] the talking point says official's curves rise with the gain; r <= 0")
+    names["r_off"] = n.add(f"{r_off:.2f}", r_off, rel(runs["official"] / "diagnostics" / "curves_step10000.npz"),
+                           "corr(u_k, mean of curve_adj_k)")
+    s_fin = dict(zip(st["view_names"], st["s_final"]))
+    us = np.array([gains[v] for v in st["view_names"]])
+    slope = float(np.polyfit(us, np.array([s_fin[v] for v in st["view_names"]]), 1)[0])
+    names["s_slope"] = n.add(rs.f_num(slope, 2), slope, rel(st_p), "slope of s_final on u_k")
+    # the leak (R5a): official, detach, rung2 from rung2/summary; rung2id from summary_rung2id
+    leak = {}
+    for rel_p, rows in (("rung2/summary/R5a_leak.csv", ("official", "detach", "rung2")),
+                        ("rung2/summary_rung2id/R5a_leak.csv", ("rung2id",))):
+        for r in ctx.csv(rel_p):
+            if r["metric"] == "pseudo_leak_paired" and r["row"] in rows and r["scene"] in ("pooled", "bike"):
+                v = np.array([float(r[f"seed{s}"]) for s in (0, 1, 2)])
+                leak[(r["row"], r["scene"])] = v
+                txt = f"{v.mean():.3f}" if r["scene"] == "pooled" else f"{v[0]:.3f}"
+                names[f"leak_{r['row']}_{r['scene']}"] = n.add(
+                    txt, float(v.mean() if r["scene"] == "pooled" else v[0]), f"Luminance-GS/results/{rel_p}",
+                    f"{r['scene']}/{r['row']}/pseudo_leak_paired/" + ("mean of seeds 0–2" if r["scene"] == "pooled"
+                                                                      else "seed0"))
+    if len(leak) != 8:
+        raise SystemExit(f"[curves_bike] leak rows found: {sorted(leak)}")
+    r5 = ctx.J("rung2/summary")["R5a_leak_rung2_minus_detach"]["pooled"]
+    ctx.cmp(key, "R5a pooled rung2 − detach", leak[("rung2", "pooled")].mean() - leak[("detach", "pooled")].mean(),
+            r5["diff"])
+
+    cmap = mcolors.LinearSegmentedColormap.from_list("div", DIVERGING)
+    norm = mcolors.Normalize(-1, 1)
+    fig, axes = plt.subplots(1, 2, figsize=(widths["full"], 2.75))
+    x = np.arange(255) / 254.0
+    panels = (("official", "a", "official: one curve per view", 1.0,
+               "curve input: the view's color-basis\nchannel, min–max encoded", f"{names['p_off']} curve parameters"),
+              ("rung2id", "b", r"rung2id: one F, $F(\min(1,\,2^{s_k}x))$", float(names["xmax"]),
+               "curve input x: the RGB value",
+               f"{names['p_r2']} curve parameters"))
+    from matplotlib.lines import Line2D
+    for ax, (m, letter, head, xmax, xlabel, note) in zip(axes, panels):
+        vn = [str(v) for v in z[m]["view_names"]]
+        for name, c in sorted(zip(vn, z[m]["curve_adj"]), key=lambda nc: abs(gains[nc[0]])):
+            ax.plot(x, c, color=cmap(norm(gains[name])), lw=0.8)
+        if m == "rung2id":
+            ax.plot(x, z[m]["curve_global"], color=rs.INK, lw=1.8)
+            ax.legend(handles=[Line2D([], [], color=rs.INK, lw=1.8, label="shared F")], loc="center right",
+                      handlelength=1.6)
+        ax.set_xlim(0, xmax)
+        ax.set_ylim(0, 1.02)
+        ax.set_xlabel(xlabel)
+        ax.text(0.98, 0.04, note, transform=ax.transAxes, ha="right", va="bottom", fontsize=rs.TICK_PT,
+                color=rs.INK2)
+        rs.panel_letter(ax, letter, head)
+        ax.grid(True, axis="both", color=rs.GRID, lw=0.4)
+    axes[0].set_ylabel("curve output")
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    cb = fig.colorbar(sm, ax=list(axes), fraction=0.03, pad=0.02)
+    cb.set_label("applied gain $u_k$ (stops)")
+    cb.outline.set_visible(False)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names}
+
+
+# ------------------------------------------------------------------ Fig. 11: vexp_examples
+def fig_vexp_examples(ctx, plt, widths):
+    """bike's training photos on LOM, ±1 and ±2: the six views build_vexp.save_preview picks (sorted by u_k, six evenly
+    spaced), all at the preview's display gain. Checks: ±2's u_k = 2 × ±1's for every view; build_vexp.draw_gains
+    reproduces each manifest; high/ and the test views are byte-identical to LOM's; the realized errors are under the
+    verify tolerances (0.1 stops: verify_scene's default; 0.15: the log's ±2 re-verify)."""
+    import inspect
+    import build_vexp as bv
+    key, n, names = "vexp_examples", rs.Numbers(), {}
+    sets = {"±1": ("vexp", "LOM_vexp"), "±2": ("vexp2", "LOM_vexp2")}
+    man, rows = {}, {}
+    for s, (root, _) in sets.items():
+        p = RESULTS / root / "dataset" / "gains.json"
+        ctx.inputs.add(p)
+        man[s] = json.loads(p.read_text(encoding="utf-8"))
+        rows[s] = man[s]["rows"]
+    # ±2's gains are exactly twice ±1's (the same draw), view by view, in every scene
+    u1 = {(r["scene"], r["view"]): r["u"] for r in rows["±1"]}
+    u2 = {(r["scene"], r["view"]): r["u"] for r in rows["±2"]}
+    if u1.keys() != u2.keys() or max(abs(u2[k] - 2 * u1[k]) for k in u1) > 1e-12:
+        raise SystemExit("[vexp_examples] ±2's u_k is not twice ±1's")
+    for s in sets:
+        m = man[s]["meta"]
+        for sc in ft.SCENES:
+            scene_rows = sorted((r for r in rows[s] if r["scene"] == sc), key=lambda r: r["train_index"])
+            g = bv.draw_gains(sc, len(scene_rows), m["seed"], m["u_max"], m["sampling"])
+            if max(abs(a - r["u"]) for a, r in zip(g, scene_rows)) > 1e-12:
+                raise SystemExit(f"[vexp_examples] {s} {sc}: draw_gains does not reproduce the manifest")
+    meta = man["±1"]["meta"]
+    if {k: man["±2"]["meta"][k] for k in ("seed", "sampling", "jpeg")} != {k: meta[k] for k in
+                                                                         ("seed", "sampling", "jpeg")}:
+        raise SystemExit("[vexp_examples] the two sets were built with different settings")
+    src1 = "Luminance-GS/results/vexp/dataset/gains.json"
+    names["seed"] = n.add(str(meta["seed"]), meta["seed"], src1, "meta/seed")
+    names["q"] = n.add(str(meta["jpeg"]["quality"]), meta["jpeg"]["quality"], src1, "meta/jpeg/quality")
+    if meta["jpeg"]["subsampling"] != 0 or meta["sampling"] != "stratified":
+        raise SystemExit("[vexp_examples] the caption says stratified sampling and no chroma subsampling")
+    names["sub"] = n.add("4:4:4", 0, src1, "meta/jpeg/subsampling = 0")
+    # realized errors |log2(mean out / mean in) − u_k| and the verify tolerances
+    tol = {"±1": inspect.signature(bv.verify_scene).parameters["ratio_tol"].default,
+           "±2": float(source_value(ctx, LOG, r"`--verify_only --ratio_tol (0\.\d+)`, which passed",
+                                    "the ±2 re-verify tolerance"))}
+    for s, (root, _) in sets.items():
+        errs = [(abs(r["log2_ratio"] - r["u"]), r["scene"]) for r in rows[s]]
+        e, sc = max(errs)
+        if e >= tol[s]:
+            raise SystemExit(f"[vexp_examples] {s}: realized error {e} not under {tol[s]}")
+        src = f"Luminance-GS/results/{root}/dataset/gains.json"
+        names[f"err_{s}"] = n.add(f"{e:.3f}", e, src, "max |log2_ratio − u| over all rows")
+        names[f"err_{s}_scene"] = sc
+        names[f"tol_{s}"] = n.add(f"{tol[s]:g}", tol[s], "Luminance-GS/examples/build_vexp.py" if s == "±1" else
+                                  "docs/RESEARCH_LOG.md", "verify_scene(ratio_tol=…) default" if s == "±1" else
+                                  "E7/E8/E9/V1 step 3, part 1: --verify_only --ratio_tol")
+    names["gain"] = n.add(f"{bv.PREVIEW_DISPLAY_GAIN:g}", bv.PREVIEW_DISPLAY_GAIN,
+                          "Luminance-GS/examples/build_vexp.py", "PREVIEW_DISPLAY_GAIN")
+    # the six views: save_preview's rule on ±1 (the same order at ±2)
+    bike = sorted((r for r in rows["±1"] if r["scene"] == "bike"), key=lambda r: r["u"])
+    idx = np.unique(np.linspace(0, len(bike) - 1, min(6, len(bike))).round().astype(int))
+    pick = [bike[i] for i in idx]
+    data = REPO / "Luminance-GS" / "data"
+    lom = data / "LOM_full" / "bike"
+    # high/ and the test views are copied byte for byte
+    tests = bv.test_view_names(lom)
+    same = 0
+    for s, (_, folder) in sets.items():
+        d = data / folder / "bike"
+        for f in sorted((lom / "high").iterdir()):
+            if f.is_file() and rs.sha256_file(f) != rs.sha256_file(d / "high" / f.name):
+                raise SystemExit(f"[vexp_examples] {folder}/bike/high/{f.name} differs from LOM's")
+            same += f.is_file()
+        for t in tests:
+            if rs.sha256_file(lom / "low" / t) != rs.sha256_file(d / "low" / t):
+                raise SystemExit(f"[vexp_examples] {folder}/bike/low/{t} (a test view) differs from LOM's")
+            same += 1
+    names["n_test"] = n.add(str(len(tests)), len(tests), "data/LOM_full/bike/transforms_test.json", "frames")
+    names["n_same"] = n.add(str(same), same, "data/LOM_full, LOM_vexp, LOM_vexp2 (bike)",
+                            "files in high/ and test views in low/, sha256 equal")
+
+    def load(folder, view):
+        p = data / folder / "bike" / "low" / view
+        ctx.inputs.add(p)
+        img = bv.read_rgb(p).astype(np.float64) * bv.PREVIEW_DISPLAY_GAIN
+        return np.clip(img, 0, 255).astype(np.uint8)
+
+    imgs = ctx.memo("vexp_imgs", lambda: {(f, r["view"]): load(f, r["view"]) for f in ("LOM_full", "LOM_vexp",
+                                                                                        "LOM_vexp2")
+                                          for r in pick})
+    us = {}
+    for r in pick:
+        us[("±1", r["view"])] = u1[("bike", r["view"])]
+        us[("±2", r["view"])] = u2[("bike", r["view"])]
+        ctx.cmp(key, f"±1 u {r['view']}", us[("±1", r["view"])], r["u"])
+    names["u_lo"] = n.add(rs.f_num(pick[0]["u"], 2, True), pick[0]["u"], src1, f"bike/{pick[0]['view']}/u")
+    names["u_hi"] = n.add(rs.f_num(pick[-1]["u"], 2, True), pick[-1]["u"], src1, f"bike/{pick[-1]['view']}/u")
+    names["n_views"] = n.add(str(len(bike)), len(bike), src1, "bike rows")
+
+    h_img, w_img = imgs[("LOM_full", pick[0]["view"])].shape[:2]
+    W, left, gap, head, lab, rgap = widths["full"], 0.62, 0.04, 0.2, 0.17, 0.04
+    pw = (W - left - gap * (len(pick) - 1)) / len(pick)
+    ph = pw * h_img / w_img
+    H = head + 3 * (ph + lab) + 2 * rgap
+    fig = fixed_figure(plt, (W, H))
+    row_lab = [("LOM_full", "LOM", None), ("LOM_vexp", "±1 stop", "±1"), ("LOM_vexp2", "±2 stops", "±2")]
+    for j, r in enumerate(pick):
+        x0 = left + j * (pw + gap)
+        fig.text((x0 + pw / 2) / W, (H - head / 2) / H, f"view {r['view'].split('.')[0]}", ha="center",
+                 va="center", fontsize=rs.TICK_PT)
+        for i, (folder, title, s) in enumerate(row_lab):
+            top = H - head - i * (ph + lab + rgap)
+            ax = fig.add_axes([x0 / W, (top - ph) / H, pw / W, ph / H])
+            ax.imshow(imgs[(folder, r["view"])], interpolation="none")
+            ax.set_axis_off()
+            txt = "u = 0 (original)" if s is None else f"u = {rs.f_num(us[(s, r['view'])], 2, True)}"
+            fig.text((x0 + pw / 2) / W, (top - ph - 0.02) / H, txt, ha="center", va="top", fontsize=rs.TICK_PT)
+    for i, (_, title, _) in enumerate(row_lab):
+        top = H - head - i * (ph + lab + rgap)
+        fig.text(0.02 / W, (top - ph / 2) / H, title, ha="left", va="center", fontsize=rs.LABEL_PT)
+    return {"fig": fig, "kind": "photo", "numbers": n, "names": names,
+            "checks": {"vexp": {"views": [r["view"] for r in pick], "u2_is_2u1": "pass", "draw_gains": "pass",
+                                "unchanged_files": same, "tol": tol,
+                                "max_err": {s: float(names[f"err_{s}"]) for s in sets}}}}
+
+
+# ------------------------------------------------------------------ Fig. 12: roadmap
+# One node per experiment, in time order. The question (at most 8 words) is the only typed text; dates come from the
+# log's headings (first match of start, last match of end), runs from index.csv (the reproduction from its folder),
+# chips from T2 (every reading on exactly one node).
+ROADMAP = [
+    # node, question, index IDs, log start, log end, T2 readings
+    ("reproduction", "Reproduce the official LOM results", [], r"Reproduced the LOM", r"Reproduced the LOM", []),
+    ("Rung 0", "What does the official curve learn?", ["Rung 0"], r"Rung 0, diagnostics", r"Rung 0, diagnostics", []),
+    ("Rung 0.5", "Curve or color basis: what explains detach?", ["Rung 0.5"], r"^Rung 0\.5, untangling",
+     r"^Rung 0\.5 results", ["old H3"]),
+    ("M1", "Varying exposure: the bar for H2", ["M1"], r"^M1 plan", r"^M1 done", []),
+    ("M2", "Exposure-aware dark branch; OneCurve-GS built", ["M2"], r"^M2 start", r"^M2 part C", []),
+    ("M3", "Does one curve match (H1), win (H2)?", ["M3"], r"^M3 batch|M3 batch launched", r"^M3 results", ["H1", "H2"]),
+    ("M3 5.3", "Head start: F initialized at the identity", ["M3 5.3"], r"^Head-start check", r"^Identity init confirmed",
+     ["head start"]),
+    ("M5", "Replication, ablations, overexposure (with A1)", ["M5", "A1"], r"^M5 decisions", r"^M5 E6",
+     ["H1b", "H1-over", "H2b(a)", "H2b(b)", "H3"]),
+    ("E5", "Apply the curve to luminance only?", ["E5"], r"^E5 plan", r"^E5 results", ["E5", "E5 adopt"]),
+    ("M6", "Rung 3: two local zone curves", ["M6"], r"^M6 step 0", r"^M6 results", ["H4", "M6 4.2", "M6 4.3"]),
+    ("A2", "Is Rung 3's loss a budget effect?", ["A2"], r"^M6 A2:", r"^M6 A2 result", []),
+    ("M6b", "Why did the zone curves hurt?", ["M6b"], r"^M6b step 0", r"^M6b results", ["H4b", "H4c", "M6b 4.3",
+                                                                                        "M6b 4.4"]),
+    ("A3", "Oracle error budget of each curve class", ["A3"], r"^A3 predictions", r"^A3 results",
+     ["A3 P1", "A3 P2", "A3 P3", "A3 P4", "A3 P5"]),
+    ("E7", "A fixed half-blend of color modes", ["E7"], r"^E7/E8/V1 step 0", r"^E7 results", ["E7", "E7 hue", "E7 mech"]),
+    ("E8", "Do the gaps survive 50k steps?", ["E8"], r"^E7/E8/V1 step 0", r"E8 tier 3", ["E8 R1", "E8 R1b", "R2-PH"]),
+    ("E9", "Does H2's gain grow at ±2 stops?", ["E9"], r"^E7/E8/E9/V1 step 1", r"^E9 results", ["H2 ±2", "E9 I"]),
+    ("A4", "2D-enhancer outputs through the shared curve", ["A4"], r"^A4/E10 step 0", r"^A4 results",
+     ["A4 Q1", "A4 Q2a", "A4 Q2b", "A4 Q3"]),
+    ("E10", "Enhancer targets trained into 3DGS", ["E10"], r"^A4/E10 step 0", r"^E10 results",
+     ["E10 R0", "E10 R1", "E10 R1b", "E10 R2", "E10 R3"]),
+    ("A4+", "LOM's other enhancers through A4", ["A4+"], r"^A4\+ step 1:", r"^A4\+ step 1 results",
+     ["A4+ S1", "A4+ D"]),
+]
+ROADMAP_ARROWS = [("Rung 0", "Rung 0.5", 5), ("Rung 0.5", "M2", 13), ("M3 5.3", "M5", 5), ("M6", "M6b", 5),
+                  ("M6", "A3", 13), ("A3", "A4", 20), ("A4", "E10", 5)]
+MONTHS = {10: "Oct", 11: "Nov", 12: "Dec"}
+
+
+def log_headings(ctx):
+    ctx.inputs.add(LOG)
+    out = []
+    for line in LOG.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^### (\d{4})-(\d{2})-(\d{2})(?: to (\d{4})-(\d{2})-(\d{2}))?: (.*)$", line)
+        if m:
+            d0 = (int(m.group(2)), int(m.group(3)))
+            d1 = (int(m.group(5)), int(m.group(6))) if m.group(4) else d0
+            out.append((d0, d1, m.group(7)))
+    return out
+
+
+def date_span(d0, d1):
+    if d0 == d1:
+        return f"{MONTHS[d0[0]]} {d0[1]}"
+    if d0[0] == d1[0]:
+        return f"{MONTHS[d0[0]]} {d0[1]}–{d1[1]}"
+    return f"{MONTHS[d0[0]]} {d0[1]}–{MONTHS[d1[0]]} {d1[1]}"
+
+
+def text_width_in(s, size):
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.textpath import TextPath
+    return TextPath((0, 0), s, size=size, prop=FontProperties(family=rs.FONT)).get_extents().width / 72
+
+
+def fig_roadmap(ctx, plt, widths):
+    """Every experiment in time order: dates (log headings), question, runs (index.csv; the reproduction from its
+    folder), and one chip per T2 reading (verdict printed; the border gives the class). Arrows: what led to what.
+    Totals from index.csv and final_tables' index_totals."""
+    import textwrap
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import FancyBboxPatch
+    key, n, names = "roadmap", rs.Numbers(), {}
+    heads = log_headings(ctx)
+    index = {r["ID"]: r for r in ctx.csv("final_tables/index.csv")}
+    t2 = ctx.t2()
+    used = [rid for node in ROADMAP for rid in node[5]]
+    if sorted(used) != sorted(t2) or len(used) != len(set(used)):
+        raise SystemExit(f"[roadmap] T2 readings not placed once each: missing {set(t2) - set(used)}, "
+                         f"extra {set(used) - set(t2)}")
+    in_nodes = [i for node in ROADMAP for i in node[2]]
+    if sorted(in_nodes) != sorted(index):
+        raise SystemExit(f"[roadmap] index rows not placed once each: {set(index) ^ set(in_nodes)}")
+    rep = RESULTS / "reproduction"
+    rep_runs = sorted(p.name for p in rep.glob("run*_val_step*.json"))
+    ctx.inputs |= {rep / f for f in rep_runs}
+    nodes = []
+    for node, q, ids, s_re, e_re, chips in ROADMAP:
+        if len(q.split()) > 8:
+            raise SystemExit(f"[roadmap] {node}: question over 8 words")
+        starts = [h for h in heads if re.search(s_re, h[2])]
+        ends = [h for h in heads if re.search(e_re, h[2])]
+        if not starts or not ends:
+            raise SystemExit(f"[roadmap] {node}: no log heading for {s_re!r} or {e_re!r}")
+        d0, d1 = starts[0][0], ends[-1][1]
+        if d1 < d0:
+            raise SystemExit(f"[roadmap] {node}: ends before it starts")
+        runs = str(len(rep_runs)) if node == "reproduction" else index[ids[0]]["Runs"]
+        nodes.append({"node": node, "q": q, "dates": date_span(d0, d1), "d0": d0, "runs": runs,
+                      "chips": [(rid, t2[rid]["Verdict"], t2[rid]["Class"]) for rid in chips]})
+    if [x["d0"] for x in nodes] != sorted(x["d0"] for x in nodes):
+        raise SystemExit("[roadmap] the nodes are not in time order of their start dates")
+    freeze = [h for h in heads if re.search(r"^Experiments frozen", h[2])]
+    if len(freeze) != 1:
+        raise SystemExit("[roadmap] the freeze heading")
+    names["freeze"] = n.add(date_span(freeze[0][0], freeze[0][0]), None, "docs/RESEARCH_LOG.md",
+                            "### heading 'Experiments frozen'")
+    names["first"] = n.add(nodes[0]["dates"], None, "docs/RESEARCH_LOG.md", "reproduction heading")
+    names["n_rep"] = n.add(str(len(rep_runs)), len(rep_runs), "Luminance-GS/results/reproduction/",
+                           "run*_val_step*.json")
+    tot = ctx.J("final_tables")["index_totals"]
+    gpu = [float(re.match(r"[\d.]+", r["GPU-h"]).group(0)) for r in index.values() if r["GPU-h"] != "—"]
+    slept = sum(int(x) for r in index.values() for x in re.findall(r"\+(\d+) slept", r["GPU-h"]))
+    runs_sum = sum(int(r["Runs"]) for r in index.values() if r["Runs"] != "CPU")
+    ctx.cmp(key, "index runs vs index_totals", runs_sum, tot["runs"])
+    src_i = "Luminance-GS/results/final_tables/index.csv"
+    names["runs"] = n.add(f"{runs_sum}", runs_sum, src_i, "sum of Runs")
+    names["gpu"] = n.add(f"{sum(gpu):.1f}", sum(gpu), src_i, "sum of GPU-h (sleep-interrupted runs left out)")
+    names["gpu_log"] = n.add(f"{tot['gpu_h_as_logged']:.1f}", tot["gpu_h_as_logged"],
+                             "Luminance-GS/results/final_tables/numbers.json", "index_totals/gpu_h_as_logged")
+    names["slept"] = n.add({1: "one", 2: "two", 3: "three"}.get(slept, str(slept)), slept, src_i,
+                           "the '(+N slept)' notes")
+    names["n_nodes"] = n.add(str(len(nodes)), len(nodes), "report_print_figures.ROADMAP", "nodes")
+    names["n_chips"] = n.add(str(len(used)), len(used), "results/final_tables/T2.csv", "rows")
+    cls = {ft.C: "-", ft.X: (0, (3, 1.6)), ft.P: (0, (1, 1.2))}
+    names["cls_c"], names["cls_x"], names["cls_p"] = ft.C, ft.X, ft.P
+
+    W = widths["full"]
+    chip_pt, line_h, pad = 7.5, 0.142, 0.06
+    x_date, x_id, x_q, x_runs, x_chip = 0.0, 1.0, 1.82, 3.6, 3.72
+    q_w = x_runs - 0.3 - x_q
+    chip_w_max = W - x_chip
+    layout = []
+    for nd in nodes:
+        q_lines = textwrap.wrap(nd["q"], 27)
+        if max(text_width_in(s, rs.TICK_PT) for s in q_lines) > q_w:
+            raise SystemExit(f"[roadmap] {nd['node']}: question too wide")
+        rows_c, cur, cx = [], [], 0.0
+        for rid, verdict, c in nd["chips"]:
+            t = f"{rid}: {verdict}"
+            w = text_width_in(t, chip_pt) + 0.1
+            if cur and cx + w > chip_w_max:
+                rows_c.append(cur)
+                cur, cx = [], 0.0
+            cur.append((t, w, c))
+            cx += w + 0.05
+        if cur:
+            rows_c.append(cur)
+        nl = max(len(q_lines), len(rows_c), 1)
+        layout.append((nd, q_lines, rows_c, nl * line_h + pad))
+    head_h, foot_h = 0.3, 0.62
+    H = head_h + sum(h for *_, h in layout) + foot_h
+    if H > rs.MAX_HEIGHT_IN:
+        raise SystemExit(f"[roadmap] {H:.2f} in tall")
+    fig, ax = diagram_axes(plt, W, H)
+    y = H - 0.05
+    for x, t, ha in ((x_date, "dates (2026)", "left"), (x_id, "experiment", "left"), (x_q, "question", "left"),
+                     (x_runs, "runs", "right"), (x_chip, "readings: the verdict of each", "left")):
+        ax.text(x, y - 0.1, t, ha=ha, va="center", fontsize=rs.TICK_PT, fontweight="bold")
+    y -= head_h
+    ax.plot([0, W], [y + 0.04, y + 0.04], color=rs.INK, lw=0.6)
+    ymid = {}
+    for i, (nd, q_lines, rows_c, h) in enumerate(layout):
+        yc = y - h / 2
+        ymid[nd["node"]] = yc
+        if i % 2 == 0:
+            ax.add_patch(FancyBboxPatch((0, y - h), W, h, boxstyle="square,pad=0", fc=rs.SHADE, ec="none"))
+        ax.text(x_date, yc, nd["dates"], ha="left", va="center", fontsize=rs.TICK_PT)
+        ax.text(x_id, yc, nd["node"], ha="left", va="center", fontsize=rs.TICK_PT, fontweight="bold")
+        ax.text(x_q, yc, "\n".join(q_lines), ha="left", va="center", fontsize=rs.TICK_PT, linespacing=1.15)
+        ax.text(x_runs, yc, nd["runs"], ha="right", va="center", fontsize=rs.TICK_PT)
+        cy = yc + (len(rows_c) - 1) * line_h / 2
+        for row in rows_c:
+            cx = x_chip
+            for t, w, c in row:
+                ax.add_patch(FancyBboxPatch((cx, cy - 0.055), w, 0.11, boxstyle="round,pad=0,rounding_size=0.03",
+                                            fc=rs.WHITE, ec=rs.INK, lw=0.7, ls=cls[c]))
+                ax.text(cx + w / 2, cy, t, ha="center", va="center", fontsize=chip_pt)
+                cx += w + 0.05
+            cy -= line_h
+        y -= h
+    ax.plot([0, W], [y, y], color=rs.INK, lw=0.6)
+    # arrows: what led to what, in the gutter left of the experiment names
+    for a, b, arm in ROADMAP_ARROWS:  # an elbow: left by arm points, down, then right into the experiment's name
+        x1, gx = x_id - 0.03, x_id - 0.03 - arm / 72
+        ax.plot([x1, gx, gx, x1 - 0.06], [ymid[a], ymid[a], ymid[b], ymid[b]], color=rs.INK2, lw=0.7,
+                solid_joinstyle="miter")
+        diagram_arrow(ax, (x1 - 0.07, ymid[b]), (x1, ymid[b]), color=rs.INK2, lw=0.7)
+    # the freeze line and the legend
+    y -= 0.08
+    ax.plot([0, W], [y, y], color=STOP_RED, lw=1.0, ls=(0, (4, 2)))
+    ax.text(0, y - 0.12, f"{names['freeze']}: experiments frozen (tag v2.0)",
+            ha="left", va="center", fontsize=rs.TICK_PT, color=STOP_RED)
+    ly = y - 0.36
+    lx = 0.0
+    for c, label in ((ft.C, "confirmatory"), (ft.X, "exploratory, pre-registered"), (ft.P, "post hoc")):
+        w = 0.3
+        ax.add_patch(FancyBboxPatch((lx, ly - 0.06), w, 0.12, boxstyle="round,pad=0,rounding_size=0.03",
+                                    fc=rs.WHITE, ec=rs.INK, lw=0.7, ls=cls[c]))
+        ax.text(lx + w + 0.06, ly, label, ha="left", va="center", fontsize=rs.TICK_PT)
+        lx += w + 0.12 + text_width_in(label, rs.TICK_PT) + 0.2
+    ax.add_line(Line2D([lx, lx + 0.3], [ly, ly], color=rs.INK2, lw=0.7))
+    diagram_arrow(ax, (lx + 0.2, ly), (lx + 0.3, ly), color=rs.INK2, lw=0.7)
+    ax.text(lx + 0.37, ly, "led to", ha="left", va="center", fontsize=rs.TICK_PT)
+    return {"fig": fig, "kind": "chart", "numbers": n, "names": names,
+            "checks": {"roadmap": {"nodes": len(nodes), "chips": len(used), "height_in": round(H, 3)}}}
+
+
 BUILDERS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
             "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
-            "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard}
+            "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
+            "training_step": fig_training_step, "curves_bike": fig_curves_bike, "vexp_examples": fig_vexp_examples,
+            "roadmap": fig_roadmap}
 
 
 # ------------------------------------------------------------------ words: placeholders, LaTeX
