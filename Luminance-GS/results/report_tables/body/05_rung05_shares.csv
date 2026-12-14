@@ -1,0 +1,13 @@
+﻿Group,Scene,Detach gain (× noise),"Curve, cut first (%)","Basis, frozen first (%)","Basis, frozen last (%)"
+bm PSNR (dB),buu,+0.38 (+1.1×),—,—,—
+bm PSNR (dB),chair,+2.15 (+11.3×)*,85,26,15
+bm PSNR (dB),sofa,+2.19 (+5.7×)*,129,31,−29
+bm PSNR (dB),bike,+1.87 (+24.2×)*,100,−23,0
+bm PSNR (dB),shrub,−0.31 (−0.4×),—,—,—
+bm PSNR (dB),pooled,+1.26 (+6.8×)*,90,42,10
+LPIPS,buu,+0.016 (+2.9×)*,85,−125,15
+LPIPS,chair,−0.027 (−6.6×)*,90,60,10
+LPIPS,sofa,−0.016 (−2.6×)*,210,150,−110
+LPIPS,bike,−0.118 (−10.5×)*,99,0,1
+LPIPS,shrub,+0.025 (+0.7×),—,—,—
+LPIPS,pooled,−0.024 (−3.0×)*,89,64,11

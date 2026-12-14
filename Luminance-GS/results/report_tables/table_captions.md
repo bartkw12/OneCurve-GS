@@ -42,10 +42,10 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | Table | Key | Section | Priority | Files | Status |
 |---|---|---|---|---|---|
 | I | `related_reported` | III | opt | — | not built yet (batch TD) |
-| II | `diffs_key` | IV-B | core | — | not built yet (batch TC) |
-| III | `reproduction` | IV-C | core | — | not built yet (batch TC) |
-| IV | `rung0_diag` | IV-D | rec | — | not built yet (batch TC) |
-| V | `rung05_shares` | IV-E | rec | — | not built yet (batch TC) |
+| II | `diffs_key` | IV-B | core | `body/02_diffs_key.tex`, `.html`, `.csv`, `.md` | built |
+| III | `reproduction` | IV-C | core | `body/03_reproduction.tex`, `.html`, `.csv`, `.md` | built |
+| IV | `rung0_diag` | IV-D | rec | `body/04_rung0_diag.tex`, `.html`, `.csv`, `.md` | built |
+| V | `rung05_shares` | IV-E | rec | `body/05_rung05_shares.tex`, `.html`, `.csv`, `.md` | built |
 | VI | `params` | V-F | core | `body/06_params.tex`, `.html`, `.csv`, `.md` | built |
 | VII | `variants` | V-G | core | `body/07_variants.tex`, `.html`, `.csv`, `.md` | built |
 | VIII | `hypotheses` | VI-A | core | `body/08_hypotheses.tex`, `.html`, `.csv`, `.md` | built |
@@ -78,6 +78,167 @@ pending (batch TD writes the symbols and abbreviations, each with the section th
 | XXXV | `environment` | App. F | appendix | — | not built yet (batch TE) |
 | XXXVI | `release` | App. G | appendix | — | not built yet (batch TE) |
 | XXXVII | `prereg` | App. H | appendix | — | not built yet (batch TE) |
+
+---
+
+#### TABLE II: `diffs_key` · Section IV-B · core
+
+**Files:** `body/02_diffs_key.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Key Differences Between the Paper and the Released Code
+
+**Notes** (below the table):
+
+- Note: The differences between the paper [1] and the authors' released code that matter here: rows 5, 7, 8, 12, 13, 14 of the 14 in Appendix A, which also gives the code locations. Every run in this report uses the released code. L_low, L_enh: the losses on the dark and the enhanced render. The authors' README reports training fixes made after publication.
+
+**What the title and notes do:** It tells the reader that the baseline is the released code, not the paper's description, and why each difference matters.
+
+**What to say about it in the text:**
+
+- **What it shows:** the released code lets the image loss train the curve, weights the enhanced-render loss by half, and composes a shape prior that lifts the black level; each matters for a result below.
+- **Wording:** "differs from", not "bug".
+- **Lead-in:** "Table II lists the differences between the paper and the released code that matter here."
+- **Same content elsewhere:** Fig. 3.
+
+**Numbers used:**
+
+- 6 (= 6): `docs/repo_vs_paper.md`, `rows shown`
+- 14 (= 14): `docs/repo_vs_paper.md`, `rows in the differences table`
+- 5, 7, 8, 12, 13, 14: `docs/repo_vs_paper.md`, `the rows shown`
+
+**Sources of the table's values:** `docs/repo_vs_paper.md`
+
+**Limits:**
+
+- The paper's side is our reading of its method section; the code's side is what runs.
+
+---
+
+#### TABLE III: `reproduction` · Section IV-C · core
+
+**Files:** `body/03_reproduction.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): The Official Code: Reported and Reproduced Results on LOM
+
+**Notes** (below the table):
+
+- Note: [1]: the values the paper reports (its Tables 6 and 7). Ours: the released code, mean ± sd over seeds 0–2; the mean row averages each seed's five scenes first. PSNR is raw PSNR, as in [1]; [1] does not report bm PSNR. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is better. A separate seed-42 reproduction (3 runs per scene, made before seeds were added) gave PSNR buu 21.30, chair 17.48, sofa 23.41 dB.
+
+**What the title and notes do:** It puts the paper's numbers and ours side by side, with how ours were averaged.
+
+**What to say about it in the text:**
+
+- **What it shows:** on low light our mean raw PSNR is 18.47 dB against the reported 18.34 (SSIM 0.803 against 0.799, LPIPS 0.294 against 0.294); per scene, ours minus the paper's runs from −3.27 dB (shrub) to +3.10 dB (sofa). On overexposure: 20.12 against 20.71 dB, per scene −2.13 (buu) to +0.73 (bike).
+- **What it means:** every comparison in this report is against our own runs of the released code, so these gaps do not change the conclusions. The authors' README reports training fixes after publication, which may explain part of them (inferred).
+- **Lead-in:** "Table III compares the released code's results with the paper's."
+- **Same numbers elsewhere:** Table XII.
+
+**Numbers used:**
+
+- 18.47 (= 18.4666): `results/final_tables/numbers.json`, `T1/LOM/official/pooled/psnr/mean`
+- 18.34 (= 18.34): `report/paper_reported.csv`, `table 6/Luminance-GS/mean/psnr`
+- 0.803 (= 0.803173): `results/final_tables/numbers.json`, `T1/LOM/official/pooled/ssim/mean`
+- 0.799 (= 0.799): `report/paper_reported.csv`, `table 6/Luminance-GS/mean/ssim`
+- 0.294 (= 0.294372): `results/final_tables/numbers.json`, `T1/LOM/official/pooled/lpips/mean`
+- 0.294 (= 0.294): `report/paper_reported.csv`, `table 6/Luminance-GS/mean/lpips`
+- −3.27 (= -3.2687): `results/final_tables/numbers.json`, `ours − [1], raw PSNR, the smallest over scenes`
+- +3.10 (= 3.09751): `results/final_tables/numbers.json`, `ours − [1], raw PSNR, the largest over scenes`
+- 20.12 (= 20.1247): `results/final_tables/numbers.json`, `T1/over_exp/official/pooled/psnr/mean`
+- 20.71 (= 20.71): `report/paper_reported.csv`, `table 7/Luminance-GS/mean/psnr`
+- 0.840 (= 0.840208): `results/final_tables/numbers.json`, `T1/over_exp/official/pooled/ssim/mean`
+- 0.835 (= 0.835): `report/paper_reported.csv`, `table 7/Luminance-GS/mean/ssim`
+- 0.221 (= 0.220768): `results/final_tables/numbers.json`, `T1/over_exp/official/pooled/lpips/mean`
+- 0.222 (= 0.222): `report/paper_reported.csv`, `table 7/Luminance-GS/mean/lpips`
+- −2.13 (= -2.1347): `results/final_tables/numbers.json`, `ours − [1], raw PSNR, the smallest over scenes`
+- +0.73 (= 0.731931): `results/final_tables/numbers.json`, `ours − [1], raw PSNR, the largest over scenes`
+- 3 (= 3): `results/reproduction/average_results.md`, `runs per scene`
+- buu 21.30, chair 17.48, sofa 23.41: `results/reproduction/average_results.md`, `PSNR means, buu chair sofa`
+- 42 (= 42): `results/reproduction/average_results.md`, `set_random_seed(…)`
+- 6: `report/paper_reported.csv`, `table of the low rows`
+- 7: `report/paper_reported.csv`, `table of the over rows`
+
+**Sources of the table's values:** `report/paper_reported.csv`, `results/final_tables/numbers.json`, `results/final_tables/T1_scenes.csv`, `results/reproduction/average_results.md`
+
+**Limits:**
+
+- The paper does not state its seeds, and the code hard-codes 42 (Table II).
+- The paper's numbers are transcribed from arXiv v2 and checked against its text (`report/paper_reported.csv`).
+
+---
+
+#### TABLE IV: `rung0_diag` · Section IV-D · rec
+
+**Files:** `body/04_rung0_diag.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): Diagnostics of the Official Learned Curves (Rung 0)
+
+**Notes** (below the table):
+
+- Note: The released code (runs named baseline), seeds 0–2, at step 10k; means over seeds, except the two "max" columns (the worst view in any seed). Decreasing steps: adjacent levels where a view's curve falls; negative mass: the total fall, in 1/255. PC1 share: the share of the variance of the centered per-view curves that the first principal component explains; correlation: of its score with the view's mean input level. Cross-view spread: the per-level standard deviation across views, over the levels the pixels use. Levels used: the share of the 255 levels that any pixel uses.
+
+**What the title and notes do:** It defines each diagnostic, so the reader can read the columns without the Rung 0 report.
+
+**What to say about it in the text:**
+
+- **What it shows:** PC1 explains 99.3–99.8% of the cross-view variance in every run, and its correlation with brightness is at least 0.976 in absolute value. The curves are monotone except shrub's (up to 11 decreasing steps, 5.1 (1/255) in all); the views differ by 1.6–4.3 (1/255) per level; the pixels use 14.1–24.8% of the levels.
+- **What it means:** the per-view curves are, in effect, one curve plus one number per view, which is OneCurve-GS's model (Fig. 5).
+- **Lead-in:** "Table IV summarizes what the official curves learn."
+- **Same content elsewhere:** Fig. 4.
+
+**Numbers used:**
+
+- 10k (= 10000): `rung0/summary/monotonicity_per_run_step.csv`, `the final step`
+- 255 (= 255): `Luminance-GS/examples/rung0_analyze.py`, `IDENTITY = np.linspace(0, 1, 255)`
+- 99.3–99.8%: `rung0/summary/pca_per_run.csv`, `pc1_frac, 15 runs`
+- 0.976 (= 0.975756): `rung0/summary/pca_per_run.csv`, `abs_r_pc1_brightness, the smallest of 15 runs`
+- 1.6–4.3: `rung0/summary/cross_view_spread.csv`, `perbin_std_hit_x255, scene means`
+- 14.1–24.8%: `rung0/summary/bin_coverage.csv`, `bins_hit_frac_mean, scene means`
+- 5.1 (= 5.13406): `rung0/summary/monotonicity_per_run_step.csv`, `shrub, neg_mass_max × 255`
+- 11 (= 11): `rung0/summary/monotonicity_per_run_step.csv`, `shrub, n_dec_max`
+
+**Sources of the table's values:** `rung0/summary/pca_per_run.csv`, `rung0/summary/monotonicity_per_run_step.csv`, `rung0/summary/bin_coverage.csv`, `rung0/summary/cross_view_spread.csv`, `rung0/summary/numbers.json`
+
+**Limits:**
+
+- Measured on the curves, not on the images.
+- The plan's monotone-fit column is left out: the summary has no fit with OneCurve-GS's knot spacing.
+
+---
+
+#### TABLE V: `rung05_shares` · Section IV-E · rec
+
+**Files:** `body/05_rung05_shares.tex`, `.html`, `.csv`, `.md`
+
+**Title** (above the table): What Carries the Detach Gain (Rung 0.5)
+
+**Notes** (below the table):
+
+- Note: Detach gain: `detach` minus `official`, paired by seed, mean over seeds 0–2 (×: divided by the pooled per-run seed noise; *: beyond 2× noise, taken as real); for LPIPS a gain is a decrease. Shares of that gain: from detaching the curve first (`detachcurve` − `official`), and from freezing the color basis first (`frozenbasis` − `official`) or last (`detach` − `detachcurve`). Shares are shown only where the gain is real (—: not real); a share can exceed 100% or be negative. bm PSNR: brightness-matched PSNR.
+
+**What the title and notes do:** It defines the gain, the three shares and the order of removal, and when a share is shown.
+
+**What to say about it in the text:**
+
+- **What it shows:** detaching the curve carries 85–129% of the bm PSNR gain where the gain is real (chair, sofa, bike; 90% pooled); freezing the basis carries 10% to 42% pooled, depending on the order. Old H3 is not supported.
+- **Large shares:** sofa's LPIPS share from the curve is 210%: when the two factors pull in opposite directions, one part can exceed the whole.
+- **Lead-in:** "Table V splits the detach gain between the curve and the color basis."
+- **Same content elsewhere:** Fig. 6.
+
+**Numbers used:**
+
+- 85–129%: `results/rung0/summary_rung05/detach_gain_shares.csv`, `share_curve_first, psnr_gtmean, real`
+- 90% (= 0.900132): `results/rung0/summary_rung05/detach_gain_shares.csv`, `pooled/psnr_gtmean/share_curve_first`
+- 42% (= 0.41597): `results/rung0/summary_rung05/detach_gain_shares.csv`, `pooled/psnr_gtmean/share_freeze_first`
+- 10% (= 0.0998678): `results/rung0/summary_rung05/detach_gain_shares.csv`, `pooled/psnr_gtmean/share_freeze_last`
+- 100% (= 1): `definition`, `a share equal to the whole detach gain`
+- 210% (= 2.09813): `results/rung0/summary_rung05/detach_gain_shares.csv`, `sofa/lpips/share_curve_first`
+
+**Sources of the table's values:** `results/rung0/summary_rung05/detach_gain_shares.csv`, `results/rung0/summary_rung05/factorial_effects.csv`, `results/rung0/summary_rung05/val_metrics_per_run.csv`
+
+**Limits:**
+
+- A 2 × 2 on LOM, seeds 0–2; the two factors were not crossed on the varying set.
+- Hue error is left out: it is unreliable where renders are desaturated (Fig. 7).
 
 ---
 

@@ -1,0 +1,6 @@
+﻿Group,Scene,Training views,"Decreasing steps, max","Negative mass, max (1/255)",PC1 share (%),PC1–brightness correlation (abs.),Cross-view spread (1/255),Levels used (%)
+,buu,22,0,0.01,99.8,1.000,4.3,24.8
+,chair,43,0,0.00,99.3,0.987,2.2,14.1
+,sofa,29,0,0.00,99.5,0.976,2.7,18.9
+,bike,36,1,0.05,99.3,0.998,1.6,21.1
+,shrub,30,11,5.13,99.5,0.996,2.8,23.2

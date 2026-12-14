@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TABLE V</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; font-size: 8pt; margin: 2em auto; max-width: 6.5in; }
+div.tbl { margin: 0 0 28pt 0; }
+p.tnum { text-align: center; font-size: 8pt; margin: 0; }
+p.ttitle { text-align: center; font-size: 8pt; font-variant: small-caps; margin: 0 0 4pt 0; }
+table.ieee { border-collapse: collapse; margin: 0 auto; }
+table.ieee th, table.ieee td { font-family: "Times New Roman", Times, serif; font-size: 8pt; font-weight: normal;
+  padding: 1pt 5pt; vertical-align: bottom; }
+tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
+span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
+p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
+</style></head><body>
+<div class="tbl" id="tab-rung05_shares">
+<p class="tnum">TABLE V</p>
+<p class="ttitle">What Carries the Detach Gain (Rung 0.5)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Detach gain<br>(× noise)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Curve,<br>cut first (%)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Basis,<br>frozen first (%)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Basis,<br>frozen last (%)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="5" style="">bm PSNR (dB)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">+0.38 (+1.1×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">+2.15 (+11.3×)*</td><td style="text-align:right;">85</td><td style="text-align:right;">26</td><td style="text-align:right;">15</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">+2.19 (+5.7×)*</td><td style="text-align:right;">129</td><td style="text-align:right;">31</td><td style="text-align:right;">−29</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">+1.87 (+24.2×)*</td><td style="text-align:right;">100</td><td style="text-align:right;">−23</td><td style="text-align:right;">0</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">−0.31 (−0.4×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:right;">+1.26 (+6.8×)*</td><td style="text-align:right;">90</td><td style="text-align:right;">42</td><td style="text-align:right;">10</td></tr>
+<tr class="grp"><td colspan="5" style="">LPIPS</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">+0.016 (+2.9×)*</td><td style="text-align:right;">85</td><td style="text-align:right;">−125</td><td style="text-align:right;">15</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">−0.027 (−6.6×)*</td><td style="text-align:right;">90</td><td style="text-align:right;">60</td><td style="text-align:right;">10</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">−0.016 (−2.6×)*</td><td style="text-align:right;">210</td><td style="text-align:right;">150</td><td style="text-align:right;">−110</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">−0.118 (−10.5×)*</td><td style="text-align:right;">99</td><td style="text-align:right;">0</td><td style="text-align:right;">1</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">+0.025 (+0.7×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">pooled</td><td style="text-align:right;border-bottom:1pt solid #000;">−0.024 (−3.0×)*</td><td style="text-align:right;border-bottom:1pt solid #000;">89</td><td style="text-align:right;border-bottom:1pt solid #000;">64</td><td style="text-align:right;border-bottom:1pt solid #000;">11</td></tr>
+</tbody></table>
+<p class="tnote">Note: Detach gain: <span class="code">detach</span> minus <span class="code">official</span>, paired by seed, mean over seeds 0–2 (×: divided by the pooled per-run seed noise; *: beyond 2× noise, taken as real); for LPIPS a gain is a decrease. Shares of that gain: from detaching the curve first (<span class="code">detachcurve</span> − <span class="code">official</span>), and from freezing the color basis first (<span class="code">frozenbasis</span> − <span class="code">official</span>) or last (<span class="code">detach</span> − <span class="code">detachcurve</span>). Shares are shown only where the gain is real (—: not real); a share can exceed 100% or be negative. bm PSNR: brightness-matched PSNR.</p>
+</div>
+</body></html>

@@ -11,6 +11,107 @@ tr.grp td { font-style: italic; text-align: left; padding-top: 4pt; }
 span.code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; }
 p.tnote { font-size: 8pt; margin: 2pt 0 0 0; text-align: left; }
 </style></head><body>
+<div class="tbl" id="tab-diffs_key">
+<p class="tnum">TABLE II</p>
+<p class="ttitle">Key Differences Between the Paper and the Released Code</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:center;">No.</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:50pt;">Item</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:88pt;">Paper [1]</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:112pt;">Released code</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;width:104pt;">Consequence here</th>
+</tr></thead><tbody>
+<tr><td style="text-align:center;">5</td><td style="text-align:left;vertical-align:top;">Monotonicity</td><td style="text-align:left;vertical-align:top;">not enforced</td><td style="text-align:left;vertical-align:top;">not enforced (clamp to [0, 1] only)</td><td style="text-align:left;vertical-align:top;">Curves came out monotone anyway (shrub at most 5/255); OneCurve-GS makes F monotone by construction</td></tr>
+<tr><td style="text-align:center;">7</td><td style="text-align:left;vertical-align:top;">Shape prior</td><td style="text-align:left;vertical-align:top;">L_po · L_s with learnable G, A, B; ε = 1e-4</td><td style="text-align:left;vertical-align:top;">composition S(gamma curve); gamma = 1 + 0.1g, alpha = 0.5 + 0.002a, beta = 1 + 0.002b; input clamped at 1e-3 (lifts black to 0.30 to 0.64)</td><td style="text-align:left;vertical-align:top;">Lifts the black level, the inferred cause of the gray look on bike and shrub; OneCurve-GS fixes F(0) = 0</td></tr>
+<tr><td style="text-align:center;">8</td><td style="text-align:left;vertical-align:top;">CDF weight after step 3000</td><td style="text-align:left;vertical-align:top;">0.1</td><td style="text-align:left;vertical-align:top;">0.5 for low light (0.1 only for overexposure)</td><td style="text-align:left;vertical-align:top;">With rows 9 and 10 and the ×10 weight, the curve priors dominate the loss; kept unchanged in every model</td></tr>
+<tr><td style="text-align:center;">12</td><td style="text-align:left;vertical-align:top;">Regression weights</td><td style="text-align:left;vertical-align:top;">L_in + L_out with equal weight</td><td style="text-align:left;vertical-align:top;">L_low + 0.5·L_enh</td><td style="text-align:left;vertical-align:top;">The method section quotes 0.5·L_enh, not equal weights</td></tr>
+<tr><td style="text-align:center;">13</td><td style="text-align:left;vertical-align:top;">Pseudo-target gradient</td><td style="text-align:left;vertical-align:top;">not discussed</td><td style="text-align:left;vertical-align:top;">not detached, so L_enh trains the curve, the bias net and the color basis</td><td style="text-align:left;vertical-align:top;">The image loss also trains the curve and the color basis; <span class="code">detach</span> stops it (Rung 0, Rung 0.5)</td></tr>
+<tr><td style="text-align:center;border-bottom:1pt solid #000;">14</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">Seed</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">not stated</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">hard-coded 42</td><td style="text-align:left;border-bottom:1pt solid #000;vertical-align:top;">The reproduction&#x27;s runs all used seed 42; every other run uses seeds 0–2</td></tr>
+</tbody></table>
+<p class="tnote">Note: The differences between the paper [1] and the authors&#x27; released code that matter here: rows 5, 7, 8, 12, 13, 14 of the 14 in Appendix A, which also gives the code locations. Every run in this report uses the released code. L_low, L_enh: the losses on the dark and the enhanced render. The authors&#x27; README reports training fixes made after publication.</p>
+</div>
+<div class="tbl" id="tab-reproduction">
+<p class="tnum">TABLE III</p>
+<p class="ttitle">The Official Code: Reported and Reproduced Results on LOM</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">PSNR (dB) ↑<br>[1]</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;"><br>ours</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">SSIM ↑<br>[1]</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;"><br>ours</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">LPIPS ↓<br>[1]</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;"><br>ours</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">bm PSNR (dB) ↑<br>ours</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="8" style="">(a) Low light</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">18.09</td><td style="text-align:right;">20.81 ± 0.21</td><td style="text-align:right;">0.877</td><td style="text-align:right;">0.909 ± 0.002</td><td style="text-align:right;">0.193</td><td style="text-align:right;">0.186 ± 0.005</td><td style="text-align:right;">26.00 ± 0.33</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">19.82</td><td style="text-align:right;">17.76 ± 0.36</td><td style="text-align:right;">0.835</td><td style="text-align:right;">0.839 ± 0.003</td><td style="text-align:right;">0.367</td><td style="text-align:right;">0.338 ± 0.007</td><td style="text-align:right;">20.94 ± 0.16</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">20.12</td><td style="text-align:right;">23.22 ± 0.58</td><td style="text-align:right;">0.871</td><td style="text-align:right;">0.899 ± 0.008</td><td style="text-align:right;">0.259</td><td style="text-align:right;">0.276 ± 0.010</td><td style="text-align:right;">25.22 ± 0.46</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">18.27</td><td style="text-align:right;">18.42 ± 0.45</td><td style="text-align:right;">0.749</td><td style="text-align:right;">0.752 ± 0.004</td><td style="text-align:right;">0.411</td><td style="text-align:right;">0.409 ± 0.021</td><td style="text-align:right;">19.45 ± 0.13</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">15.40</td><td style="text-align:right;">12.13 ± 1.13</td><td style="text-align:right;">0.666</td><td style="text-align:right;">0.616 ± 0.020</td><td style="text-align:right;">0.241</td><td style="text-align:right;">0.263 ± 0.005</td><td style="text-align:right;">18.37 ± 0.99</td></tr>
+<tr><td style="text-align:left;">mean</td><td style="text-align:right;">18.34</td><td style="text-align:right;">18.47 ± 0.40</td><td style="text-align:right;">0.799</td><td style="text-align:right;">0.803 ± 0.005</td><td style="text-align:right;">0.294</td><td style="text-align:right;">0.294 ± 0.004</td><td style="text-align:right;">22.00 ± 0.32</td></tr>
+<tr class="grp"><td colspan="8" style="">(b) Overexposure</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">19.67</td><td style="text-align:right;">17.54 ± 0.37</td><td style="text-align:right;">0.811</td><td style="text-align:right;">0.854 ± 0.002</td><td style="text-align:right;">0.311</td><td style="text-align:right;">0.303 ± 0.010</td><td style="text-align:right;">21.60 ± 0.17</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">22.63</td><td style="text-align:right;">21.85 ± 0.30</td><td style="text-align:right;">0.856</td><td style="text-align:right;">0.841 ± 0.001</td><td style="text-align:right;">0.207</td><td style="text-align:right;">0.225 ± 0.003</td><td style="text-align:right;">21.24 ± 0.33</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">21.16</td><td style="text-align:right;">20.63 ± 0.07</td><td style="text-align:right;">0.878</td><td style="text-align:right;">0.871 ± 0.005</td><td style="text-align:right;">0.204</td><td style="text-align:right;">0.210 ± 0.010</td><td style="text-align:right;">20.33 ± 0.06</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">24.05</td><td style="text-align:right;">24.78 ± 0.02</td><td style="text-align:right;">0.851</td><td style="text-align:right;">0.857 ± 0.001</td><td style="text-align:right;">0.216</td><td style="text-align:right;">0.192 ± 0.005</td><td style="text-align:right;">24.84 ± 0.09</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">16.04</td><td style="text-align:right;">15.83 ± 0.04</td><td style="text-align:right;">0.780</td><td style="text-align:right;">0.778 ± 0.002</td><td style="text-align:right;">0.173</td><td style="text-align:right;">0.175 ± 0.001</td><td style="text-align:right;">20.44 ± 0.03</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">mean</td><td style="text-align:right;border-bottom:1pt solid #000;">20.71</td><td style="text-align:right;border-bottom:1pt solid #000;">20.12 ± 0.06</td><td style="text-align:right;border-bottom:1pt solid #000;">0.835</td><td style="text-align:right;border-bottom:1pt solid #000;">0.840 ± 0.001</td><td style="text-align:right;border-bottom:1pt solid #000;">0.222</td><td style="text-align:right;border-bottom:1pt solid #000;">0.221 ± 0.004</td><td style="text-align:right;border-bottom:1pt solid #000;">21.69 ± 0.10</td></tr>
+</tbody></table>
+<p class="tnote">Note: [1]: the values the paper reports (its Tables 6 and 7). Ours: the released code, mean ± sd over seeds 0–2; the mean row averages each seed&#x27;s five scenes first. PSNR is raw PSNR, as in [1]; [1] does not report bm PSNR. bm PSNR: PSNR after scaling the render to the ground truth&#x27;s mean brightness. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is better. A separate seed-42 reproduction (3 runs per scene, made before seeds were added) gave PSNR buu 21.30, chair 17.48, sofa 23.41 dB.</p>
+</div>
+<div class="tbl" id="tab-rung0_diag">
+<p class="tnum">TABLE IV</p>
+<p class="ttitle">Diagnostics of the Official Learned Curves (Rung 0)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Training<br>views</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Decreasing<br>steps, max</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Negative mass,<br>max (1/255)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">PC1<br>share (%)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">PC1–brightness<br>correlation (abs.)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Cross-view<br>spread (1/255)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Levels<br>used (%)</th>
+</tr></thead><tbody>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">22</td><td style="text-align:right;">0</td><td style="text-align:right;">0.01</td><td style="text-align:right;">99.8</td><td style="text-align:right;">1.000</td><td style="text-align:right;">4.3</td><td style="text-align:right;">24.8</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">43</td><td style="text-align:right;">0</td><td style="text-align:right;">0.00</td><td style="text-align:right;">99.3</td><td style="text-align:right;">0.987</td><td style="text-align:right;">2.2</td><td style="text-align:right;">14.1</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">29</td><td style="text-align:right;">0</td><td style="text-align:right;">0.00</td><td style="text-align:right;">99.5</td><td style="text-align:right;">0.976</td><td style="text-align:right;">2.7</td><td style="text-align:right;">18.9</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">36</td><td style="text-align:right;">1</td><td style="text-align:right;">0.05</td><td style="text-align:right;">99.3</td><td style="text-align:right;">0.998</td><td style="text-align:right;">1.6</td><td style="text-align:right;">21.1</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">shrub</td><td style="text-align:right;border-bottom:1pt solid #000;">30</td><td style="text-align:right;border-bottom:1pt solid #000;">11</td><td style="text-align:right;border-bottom:1pt solid #000;">5.13</td><td style="text-align:right;border-bottom:1pt solid #000;">99.5</td><td style="text-align:right;border-bottom:1pt solid #000;">0.996</td><td style="text-align:right;border-bottom:1pt solid #000;">2.8</td><td style="text-align:right;border-bottom:1pt solid #000;">23.2</td></tr>
+</tbody></table>
+<p class="tnote">Note: The released code (runs named baseline), seeds 0–2, at step 10k; means over seeds, except the two &quot;max&quot; columns (the worst view in any seed). Decreasing steps: adjacent levels where a view&#x27;s curve falls; negative mass: the total fall, in 1/255. PC1 share: the share of the variance of the centered per-view curves that the first principal component explains; correlation: of its score with the view&#x27;s mean input level. Cross-view spread: the per-level standard deviation across views, over the levels the pixels use. Levels used: the share of the 255 levels that any pixel uses.</p>
+</div>
+<div class="tbl" id="tab-rung05_shares">
+<p class="tnum">TABLE V</p>
+<p class="ttitle">What Carries the Detach Gain (Rung 0.5)</p>
+<table class="ieee" align="center">
+<thead><tr>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:left;">Scene</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Detach gain<br>(× noise)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Curve,<br>cut first (%)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Basis,<br>frozen first (%)</th>
+<th style="border-top:1pt solid #000;border-bottom:0.5pt solid #000;text-align:right;">Basis,<br>frozen last (%)</th>
+</tr></thead><tbody>
+<tr class="grp"><td colspan="5" style="">bm PSNR (dB)</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">+0.38 (+1.1×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">+2.15 (+11.3×)*</td><td style="text-align:right;">85</td><td style="text-align:right;">26</td><td style="text-align:right;">15</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">+2.19 (+5.7×)*</td><td style="text-align:right;">129</td><td style="text-align:right;">31</td><td style="text-align:right;">−29</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">+1.87 (+24.2×)*</td><td style="text-align:right;">100</td><td style="text-align:right;">−23</td><td style="text-align:right;">0</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">−0.31 (−0.4×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;">pooled</td><td style="text-align:right;">+1.26 (+6.8×)*</td><td style="text-align:right;">90</td><td style="text-align:right;">42</td><td style="text-align:right;">10</td></tr>
+<tr class="grp"><td colspan="5" style="">LPIPS</td></tr>
+<tr><td style="text-align:left;">buu</td><td style="text-align:right;">+0.016 (+2.9×)*</td><td style="text-align:right;">85</td><td style="text-align:right;">−125</td><td style="text-align:right;">15</td></tr>
+<tr><td style="text-align:left;">chair</td><td style="text-align:right;">−0.027 (−6.6×)*</td><td style="text-align:right;">90</td><td style="text-align:right;">60</td><td style="text-align:right;">10</td></tr>
+<tr><td style="text-align:left;">sofa</td><td style="text-align:right;">−0.016 (−2.6×)*</td><td style="text-align:right;">210</td><td style="text-align:right;">150</td><td style="text-align:right;">−110</td></tr>
+<tr><td style="text-align:left;">bike</td><td style="text-align:right;">−0.118 (−10.5×)*</td><td style="text-align:right;">99</td><td style="text-align:right;">0</td><td style="text-align:right;">1</td></tr>
+<tr><td style="text-align:left;">shrub</td><td style="text-align:right;">+0.025 (+0.7×)</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td><td style="text-align:right;">—</td></tr>
+<tr><td style="text-align:left;border-bottom:1pt solid #000;">pooled</td><td style="text-align:right;border-bottom:1pt solid #000;">−0.024 (−3.0×)*</td><td style="text-align:right;border-bottom:1pt solid #000;">89</td><td style="text-align:right;border-bottom:1pt solid #000;">64</td><td style="text-align:right;border-bottom:1pt solid #000;">11</td></tr>
+</tbody></table>
+<p class="tnote">Note: Detach gain: <span class="code">detach</span> minus <span class="code">official</span>, paired by seed, mean over seeds 0–2 (×: divided by the pooled per-run seed noise; *: beyond 2× noise, taken as real); for LPIPS a gain is a decrease. Shares of that gain: from detaching the curve first (<span class="code">detachcurve</span> − <span class="code">official</span>), and from freezing the color basis first (<span class="code">frozenbasis</span> − <span class="code">official</span>) or last (<span class="code">detach</span> − <span class="code">detachcurve</span>). Shares are shown only where the gain is real (—: not real); a share can exceed 100% or be negative. bm PSNR: brightness-matched PSNR.</p>
+</div>
 <div class="tbl" id="tab-params">
 <p class="tnum">TABLE VI</p>
 <p class="ttitle">Curve Parameters and Cost per Model</p>

@@ -5,8 +5,8 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C11_values": {
-  "n": 1012,
-  "numbers": 604,
+  "n": 1233,
+  "numbers": 762,
   "max_abs_diff": 5.551115123125783e-17,
   "tol": 1e-09,
   "result": "pass"
@@ -223,6 +223,108 @@
  },
  "C16_numbering": "pass",
  "tables": {
+  "diffs_key": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 3
+   },
+   "C14_width": {
+    "columns_pt": [
+     17.8,
+     62.0,
+     100.0,
+     124.0,
+     110.0
+    ],
+    "total_pt": 413.8,
+    "with_margin_pt": 455.2,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "reproduction": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 23
+   },
+   "C14_width": {
+    "columns_pt": [
+     25.1,
+     54.7,
+     52.4,
+     36.7,
+     56.4,
+     38.9,
+     56.4,
+     60.9
+    ],
+    "total_pt": 381.4,
+    "with_margin_pt": 419.6,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "rung0_diag": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 8
+   },
+   "C14_width": {
+    "columns_pt": [
+     25.1,
+     39.5,
+     48.0,
+     60.9,
+     42.9,
+     66.6,
+     58.4,
+     34.7
+    ],
+    "total_pt": 376.1,
+    "with_margin_pt": 413.7,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
+  "rung05_shares": {
+   "C7_determinism": "pass",
+   "C3_words": {
+    "unregistered": [],
+    "numbers": 6
+   },
+   "C14_width": {
+    "columns_pt": [
+     27.8,
+     68.9,
+     50.7,
+     61.3,
+     53.5
+    ],
+    "total_pt": 262.1,
+    "with_margin_pt": 288.3,
+    "limit_pt": 468.0,
+    "method": "estimate (no pdflatex on this PC)",
+    "result": "pass"
+   },
+   "C15_text": "pass",
+   "C16_numbering": "pass",
+   "C17_names": "pass (glossary; Table variants not built yet)"
+  },
   "params": {
    "C7_determinism": "pass",
    "C3_words": {
