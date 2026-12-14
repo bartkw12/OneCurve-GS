@@ -3413,3 +3413,26 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
 - **Next:**
   - Bart looks at Figs. 3–8 and Tables II–V.
   - Then batches D and TD (teaser, background, oracle and enhancer pilot; related work, oracle, enhancers, E10).
+
+### 2026-12-13: M8 step 5: batch D (Figs. 1, 2, 23, 24) and batch TD (Tables I, XXII–XXIV)
+
+- **Rung / type:** M8 (report figures and tables) · code. CPU only, no training.
+- **Why:** Bart asked for batches D and TD: the teaser, the background sketch, the oracle and enhancer-pilot figures; [1]'s reported results, the oracle budget, the enhancer targets and E10.
+- **What was done:** four figure builders in `report_print_figures.py` (`fig_teaser`, `fig_background`, `fig_oracle`, `fig_enhancer_pilot`, with the helpers `strip_panel` and `scene_legend`), four table builders in `report_tables.py` (`tab_related_reported`, `tab_oracle`, `tab_enhancers`, `tab_e10`), their words in `report_captions.py`. Figs. 23 and 24 are re-plotted from the protected `numbers.json` files; no refit.
+- **Reproduce:** branch `main`, commit `92525c9` plus uncommitted changes to the three M8 scripts; from `Luminance-GS/examples`: `python report_print_figures.py --batch D`, `python report_tables.py`, `python report_tables.py --selftest`.
+- **Results (measured):**
+  - **Figures:** C2 made 556 comparisons (T4a, A3's gaps, A4's Q1–Q3 and S1 recomputed from the bm tables, `summary` against `summary_more`, T2's E10 effects), and none differ. C1 and C9 pass; the smallest text is 8 pt. All 24 body figures are now assembled.
+  - **Tables:** C11 made 1,474 comparisons (867 numbers), and none differ; C13 checked 43 verdicts, and none differ; C12, C1, C14–C16 pass. 24 of 37 tables are assembled (every body table). `--selftest` makes C11 fail, as it must.
+  - **The 40 original `examples/*.py`:** sha256 unchanged.
+- **Notes for the text (measured):**
+  - **Fig. 1 (bike, seed 0, first test view):** `official` PSNR 17.88 / bm 18.95 dB, `rung2id` 15.90 / 20.53; 255,413 curve parameters against 69 (both checked against T1).
+  - **Fig. 2:** training view 29 (Rung 0's fixed rule), s_k = +0.14; panel (a) runs to 0.15, the level below which 99.9% of bike's training values lie. `curve_adj` equals F(min(1, 2^(s_k) x)) recomputed with `rung2.interp` to 4.5e-8.
+  - **Fig. 23 (b):** among LOM's six enhancers, MBLLEN's raw output scores highest pooled (25.30 dB bm), above `rung2id`'s own targets (24.31), as Zero-DCE's does (25.18).
+- **Corrections caught (rule 5):** my first draft of Table XXII's note called the `actual` row "seed 0". `oracle_budget.py` (and `enhancer_fit.py`) score `rung2id`'s final pseudo-targets as the mean over seeds 0–2; the note and both captions now say so.
+- **Choices (C10, Claude looked at every PNG):**
+  - Figs. 23 and 24 show scenes as gray markers, one shape each, and pooled values as black bars, with the values in a row along each panel's top. A legend never mixes core-model and non-model colors (C8), and no series needs more than the four non-model colors. The two panels share one y range.
+  - Fig. 2 (a) stops at the 99.9% level, not at the highest level used (0.42), so the steep part is readable.
+  - Table I's approach column follows [1]'s naming ("A + 3DGS" = photos first). AME-NeRF's asterisk is described only as [1]'s mark.
+  - In Table XXIV the comparison column wraps, and the first column is headed "ID", to fit 468 pt.
+- **Takeaway:** batches D and TD are done, and every automatic check passes. Every body figure and table is built.
+- **Next:** Bart looks at Figs. 1, 2, 23, 24 and Tables I, XXII–XXIV. Then batch E/TE (appendix) and steps 7–8. Bart fills in the stills' "What to point at" bullet.
