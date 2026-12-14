@@ -93,7 +93,7 @@ PRIORITY = {**{k: p for k, _, p, _ in TABLES}, **{k: "appendix" for k, _ in APPE
 BATCH = {**{k: b for k, _, _, b in TABLES}, **{k: "TE" for k, _ in APPENDIX}}
 REUSED = ["final_tables.py", "rung2_ablation.py", "protected.py", "rung0_analyze.py", "rung2_analyze.py",
           "vexp_analyze.py", "paths.py", "utils.py", "run_rung0.py", "e10_runs.py", "rung2.py",
-          "simple_trainer_ours.py", "final_figures.py"]
+          "simple_trainer_ours.py", "final_figures.py", "rung05_analyze.py"]
 
 
 # ------------------------------------------------------------------ shared data
@@ -1514,11 +1514,269 @@ def tab_index(ctx):
     return RTable(key, cols, rows, words, n, [src, "results/final_tables/numbers.json"])
 
 
+# ------------------------------------------------------------------ batch TC (section IV)
+RVP = REPO / "docs" / "repo_vs_paper.md"
+DIFFS_KEY = [5, 7, 8, 12, 13, 14]   # the outline's six (plan 7.4)
+# "Consequence here": short phrases written from repo_vs_paper.md's "Why each one matters"; every number in a phrase
+# must occur in that file (checked)
+CONSEQUENCE = {
+    5: "Curves came out monotone anyway (shrub at most 5/255); OneCurve-GS makes F monotone by construction",
+    7: "Lifts the black level, the inferred cause of the gray look on bike and shrub; OneCurve-GS fixes F(0) = 0",
+    8: "With rows 9 and 10 and the ×10 weight, the curve priors dominate the loss; kept unchanged in every model",
+    12: "The method section quotes 0.5·L_enh, not equal weights",
+    13: "The image loss also trains the curve and the color basis; `detach` stops it (Rung 0, Rung 0.5)",
+    14: "The reproduction's runs all used seed 42; every other run uses seeds 0–2",
+}
+
+
+def repo_vs_paper_rows(ctx):
+    """The differences table of docs/repo_vs_paper.md: {number: [aspect, paper, repo, where]} (bold removed)."""
+    text = RVP.read_text(encoding="utf-8")
+    ctx.inputs.add(RVP)
+    rows = {}
+    for line in text.splitlines():
+        m = re.match(r"^\| (\d+) \| (.+) \|\s*$", line)
+        if m:
+            cells = [c.strip().replace("**", "") for c in m.group(2).split(" | ")]
+            if len(cells) != 4:
+                raise SystemExit(f"[diffs_key] row {m.group(1)}: {len(cells)} cells, not 4")
+            rows[int(m.group(1))] = cells
+    return rows, text
+
+
+def tab_diffs_key(ctx):
+    """Six of repo_vs_paper.md's 14 differences, parsed from its table (C11: every printed cell equals the parsed
+    source after the American-spelling map); the consequences from CONSEQUENCE, whose numbers must occur in it."""
+    key, n = "diffs_key", rs.Numbers()
+    rows_src, text = repo_vs_paper_rows(ctx)
+    if sorted(rows_src) != list(range(1, len(rows_src) + 1)):
+        raise SystemExit(f"[diffs_key] repo_vs_paper.md's rows are not numbered 1..N: {sorted(rows_src)}")
+    for k, phrase in CONSEQUENCE.items():
+        for num in re.findall(r"\d+(?:\.\d+)?", phrase):
+            if num not in text:
+                raise SystemExit(f"[diffs_key] consequence {k}: {num} does not occur in repo_vs_paper.md")
+    cols = [Col("No.", "c"), Col("Item", "l", width=50), Col("Paper [1]", "l", width=88),
+            Col("Released code", "l", width=112), Col("Consequence here", "l", width=104)]
+    rows = []
+    for k in DIFFS_KEY:
+        aspect, paper, repo, _ = (rs.americanize(c) for c in rows_src[k])
+        for what, a, b in (("aspect", aspect, rows_src[k][0]), ("paper", paper, rows_src[k][1]),
+                           ("repo", repo, rows_src[k][2])):
+            ctx.cmp(key, f"row {k} {what}", a, rs.americanize(b))
+        rows.append({"cells": [str(k), aspect, paper, repo, CONSEQUENCE[k]]})
+    w = {"n": n.add(str(len(DIFFS_KEY)), len(DIFFS_KEY), "docs/repo_vs_paper.md", "rows shown"),
+         "N": n.add(str(len(rows_src)), len(rows_src), "docs/repo_vs_paper.md", "rows in the differences table"),
+         "rows": n.add(", ".join(str(k) for k in DIFFS_KEY), DIFFS_KEY, "docs/repo_vs_paper.md", "the rows shown")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["docs/repo_vs_paper.md"])
+
+
+def paper_rows(ctx):
+    ctx.inputs.add(PAPER)
+    with open(PAPER, encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f)]
+
+
+def tab_reproduction(ctx):
+    """The paper's Tables 6 (low light) and 7 (overexposure) against official (runs named baseline), seeds 0-2, from
+    the T1 runs; the mean row is T1's pooled value. C11: ours against T1_scenes.csv's printed cells and numbers.json;
+    the paper's against paper_reported.csv (C12 checks that file)."""
+    import rung0_analyze as r0
+    key, n = "reproduction", rs.Numbers()
+    ftj = ctx.J("final_tables")
+    printed = {(r["Scene"], r["Data"], r["Model"]): r for r in ctx.csv("final_tables/T1_scenes.csv")}
+    paper = {(r["condition"], r["scene"]): r for r in paper_rows(ctx) if r["method"] == "Luminance-GS"
+             and r["table"] in ("6", "7")}
+    mets = [("psnr", 2, "raw PSNR"), ("ssim", 3, "SSIM"), ("lpips", 3, "LPIPS")]
+    cols = [Col("Scene", "l"), Col("PSNR (dB) ↑\n[1]", "r", nd=2), Col("\nours", "r", nd=2),
+            Col("SSIM ↑\n[1]", "r", nd=3), Col("\nours", "r", nd=3), Col("LPIPS ↓\n[1]", "r", nd=3),
+            Col("\nours", "r", nd=3), Col("bm PSNR (dB) ↑\nours", "r", nd=2)]
+    rows, w = [], {}
+    src_t1 = "results/final_tables/numbers.json"
+    for cond, data, label in (("low", "LOM", "(a) Low light"), ("over", "over_exp", "(b) Overexposure")):
+        rows.append({"group": label})
+        t1 = ftj["T1"][data]["official"]
+        for sc in ft.SCENES + ["mean"]:
+            g = "pooled" if sc == "mean" else sc
+            cells = [sc]
+            p = paper[(cond, sc)]
+            for k, nd, _ in mets:
+                cell = t1[g][k]
+                x = per_seed_t1(ctx, data, k, g)
+                ctx.cmp(key, f"{data} {g} {k} mean", x.mean(), cell["mean"])
+                ctx.cmp(key, f"{data} {g} {k} sd", x.std(ddof=1), cell["sd"])
+                if g != "pooled":
+                    want = printed[(sc, data, "official")][{"psnr": "raw PSNR", "ssim": "SSIM", "lpips": "LPIPS"}[k]]
+                    ctx.cmp(key, f"{data} {sc} {k} vs T1_scenes", ft.pm(x.mean(), x.std(ddof=1), 4 if k != "psnr"
+                                                                          else 2), want)
+                cells += [f"{float(p[k]):.{nd}f}", ft.pm(x.mean(), x.std(ddof=1), nd)]
+            x = per_seed_t1(ctx, data, "psnr_gtmean", g)
+            ctx.cmp(key, f"{data} {g} bm mean", x.mean(), t1[g]["psnr_gtmean"]["mean"])
+            cells.append(ft.pm(x.mean(), x.std(ddof=1), 2))
+            rows.append({"cells": cells})
+            if sc == "mean":
+                for k, nd, _ in mets:
+                    v = per_seed_t1(ctx, data, k, g).mean()
+                    w[f"{cond}_{k}_ours"] = n.add(f"{v:.{nd}f}", v, src_t1, f"T1/{data}/official/pooled/{k}/mean")
+                    w[f"{cond}_{k}_paper"] = n.add(f"{float(p[k]):.{nd}f}", float(p[k]), "report/paper_reported.csv",
+                                                   f"table {p['table']}/Luminance-GS/mean/{k}")
+        diffs = {sc: per_seed_t1(ctx, data, "psnr", sc).mean() - float(paper[(cond, sc)]["psnr"]) for sc in ft.SCENES}
+        w[f"{cond}_dmin"] = n.add(rs.f_num(min(diffs.values()), 2, True), min(diffs.values()), src_t1,
+                                  "ours − [1], raw PSNR, the smallest over scenes")
+        w[f"{cond}_dmax"] = n.add(rs.f_num(max(diffs.values()), 2, True), max(diffs.values()), src_t1,
+                                  "ours − [1], raw PSNR, the largest over scenes")
+        w[f"{cond}_dmin_sc"] = min(diffs, key=diffs.get)
+        w[f"{cond}_dmax_sc"] = max(diffs, key=diffs.get)
+    # footnote: the seed-42 reproduction (rung0_analyze's reader, checked against the md's averages table)
+    ref = r0.load_seed42_reference()
+    md = (RESULTS / "reproduction" / "average_results.md").read_text(encoding="utf-8")
+    ctx.inputs.add(RESULTS / "reproduction" / "average_results.md")
+    rep = []
+    for sc in ("buu", "chair", "sofa"):
+        v = float(np.mean([x["psnr"] for x in ref[sc]]))
+        m = re.search(rf"^\| {sc} \| ([\d.]+) ± ", md, re.M)
+        ctx.cmp(key, f"seed-42 {sc} mean vs the averages table", f"{v:.2f}", m.group(1))
+        rep.append(f"{sc} {v:.2f}")
+        w["n42"] = n.add(str(len(ref[sc])), len(ref[sc]), "results/reproduction/average_results.md", "runs per scene")
+    w["rep"] = n.add(", ".join(rep), None, "results/reproduction/average_results.md", "PSNR means, buu chair sofa")
+    seed = re.findall(r"set_random_seed\((\d+)\)", md)
+    if len(set(seed)) != 1:
+        raise SystemExit(f"[reproduction] the seed in average_results.md: {seed}")
+    w["seed42"] = n.add(seed[0], int(seed[0]), "results/reproduction/average_results.md", "set_random_seed(…)")
+    for cond, t in (("low", "t_low"), ("over", "t_over")):
+        tabs = {r["table"] for (c, _), r in paper.items() if c == cond}
+        if len(tabs) != 1:
+            raise SystemExit(f"[reproduction] {cond}: paper tables {tabs}")
+        w[t] = n.add(tabs.pop(), None, "report/paper_reported.csv", f"table of the {cond} rows")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, ["report/paper_reported.csv", src_t1, "results/final_tables/T1_scenes.csv",
+                                              "results/reproduction/average_results.md"])
+
+
+def per_seed_t1(ctx, data, k, g):
+    return ft.per_seed(ctx.runs(), (data, "official"), k, g)
+
+
+def tab_rung0_diag(ctx):
+    """Rung 0's per-run CSVs (official, runs named baseline, seeds 0-2, step 10k), aggregated as rung0_analyze does
+    (mean over seeds; max for *_max) and checked against rung0/summary/numbers.json (C11). The monotone-fit column is
+    dropped (plan 12.3, finding 10; D3)."""
+    key, n = "rung0_diag", rs.Numbers()
+    base = "rung0/summary/"
+    src = {"pca": "pca_per_run.csv", "mono": "monotonicity_per_run_step.csv", "cover": "bin_coverage.csv",
+           "spread": "cross_view_spread.csv"}
+    data = {k: [r for r in ctx.csv(base + f) if r["variant"] == "baseline" and r.get("step", "10000") == "10000"]
+            for k, f in src.items()}
+    J = ctx.J("rung0/summary")
+    agg_keys = {"pca": ("pca", ["n_views", "pc1_frac", "abs_r_pc1_brightness"]),
+                "mono": ("mono_final", ["n_dec_max", "neg_mass_max"]),
+                "cover": ("coverage", ["bins_hit_frac_mean"]), "spread": ("spread", ["perbin_std_hit_x255"])}
+    vals = {}
+    for k, (jk, fields) in agg_keys.items():
+        for sc in ft.SCENES:
+            rs_ = [r for r in data[k] if r["scene"] == sc]
+            if len(rs_) != len(ft.SEEDS):
+                raise SystemExit(f"[rung0_diag] {k} {sc}: {len(rs_)} runs")
+            ref = next(r for r in J[jk] if r["scene"] == sc and r["variant"] == "baseline")
+            for f in fields:
+                xs = [float(r[f]) for r in rs_]
+                v = max(xs) if f.endswith("_max") else float(np.mean(xs))
+                ctx.cmp(key, f"{sc} {f}", v, ref[f])
+                vals[(sc, f)] = v
+    cols = [Col("Scene", "l"), Col("Training\nviews", "r", nd=0), Col("Decreasing\nsteps, max", "r", nd=0),
+            Col("Negative mass,\nmax (1/255)", "r", nd=2), Col("PC1\nshare (%)", "r", nd=1),
+            Col("PC1–brightness\ncorrelation (abs.)", "r", nd=3), Col("Cross-view\nspread (1/255)", "r", nd=1),
+            Col("Levels\nused (%)", "r", nd=1)]
+    rows = []
+    for sc in ft.SCENES:
+        rows.append({"cells": [sc, f"{vals[(sc, 'n_views')]:.0f}", f"{vals[(sc, 'n_dec_max')]:.0f}",
+                               f"{vals[(sc, 'neg_mass_max')] * 255:.2f}", f"{vals[(sc, 'pc1_frac')] * 100:.1f}",
+                               f"{vals[(sc, 'abs_r_pc1_brightness')]:.3f}", f"{vals[(sc, 'perbin_std_hit_x255')]:.1f}",
+                               f"{vals[(sc, 'bins_hit_frac_mean')] * 100:.1f}"]})
+    # the plan's check: Rung0_results.md's quoted ranges hold, per run
+    pc = [float(r["pc1_frac"]) for r in data["pca"]]
+    ar = [float(r["abs_r_pc1_brightness"]) for r in data["pca"]]
+    if not (min(pc) >= 0.992 and max(pc) <= 0.998 and min(ar) >= 0.97):
+        raise SystemExit(f"[rung0_diag] the quoted ranges do not hold: PC1 {min(pc)}-{max(pc)}, |r| {min(ar)}")
+    s = base + "pca_per_run.csv"
+    steps = {r["step"] for r in ctx.csv(base + src["mono"]) if r["variant"] == "baseline"}
+    if max(steps, key=int) != "10000":
+        raise SystemExit(f"[rung0_diag] the final step is {max(steps, key=int)}, not 10000")
+    w = {"step": n.add("10k", 10000, base + src["mono"], "the final step"),
+         "L": n.add("255", 255, "Luminance-GS/examples/rung0_analyze.py", "IDENTITY = np.linspace(0, 1, 255)"),
+         "pc": n.add(f"{min(pc) * 100:.1f}–{max(pc) * 100:.1f}%", pc, s, "pc1_frac, 15 runs"),
+         "r": n.add(f"{min(ar):.3f}", min(ar), s, "abs_r_pc1_brightness, the smallest of 15 runs"),
+         "spread": n.add(f"{min(vals[(sc, 'perbin_std_hit_x255')] for sc in ft.SCENES):.1f}–"
+                         f"{max(vals[(sc, 'perbin_std_hit_x255')] for sc in ft.SCENES):.1f}", None,
+                         base + "cross_view_spread.csv", "perbin_std_hit_x255, scene means"),
+         "used": n.add(f"{min(vals[(sc, 'bins_hit_frac_mean')] for sc in ft.SCENES) * 100:.1f}–"
+                       f"{max(vals[(sc, 'bins_hit_frac_mean')] for sc in ft.SCENES) * 100:.1f}%", None,
+                       base + "bin_coverage.csv", "bins_hit_frac_mean, scene means"),
+         "shrub_mass": n.add(f"{vals[('shrub', 'neg_mass_max')] * 255:.1f}", vals[("shrub", "neg_mass_max")] * 255,
+                             base + "monotonicity_per_run_step.csv", "shrub, neg_mass_max × 255"),
+         "shrub_dec": n.add(f"{vals[('shrub', 'n_dec_max')]:.0f}", vals[("shrub", "n_dec_max")],
+                            base + "monotonicity_per_run_step.csv", "shrub, n_dec_max")}
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [base + f for f in src.values()] + [base + "numbers.json"])
+
+
+def tab_rung05_shares(ctx):
+    """detach_gain_shares.csv, with every share recomputed from the per-run CSV with rung05_analyze.effects and the
+    detach gain's × noise from factorial_effects.csv (C11). Shares only where the gain is real."""
+    import report_print_figures as pf
+    key, n = "rung05_shares", rs.Numbers()
+    eff, fe, sh = pf.r05_effects(ctx, key)
+    groups = ft.SCENES + ["pooled"]
+    cols = [Col("Scene", "l"), Col("Detach gain\n(× noise)", "r"), Col("Curve,\ncut first (%)", "r", nd=0),
+            Col("Basis,\nfrozen first (%)", "r", nd=0), Col("Basis,\nfrozen last (%)", "r", nd=0)]
+    rows = []
+    for m, label, nd in (("psnr_gtmean", "bm PSNR (dB)", 2), ("lpips", "LPIPS", 3)):
+        rows.append({"group": label})
+        for g in groups:
+            e, row, s = eff[(g, m)], fe[(g, m)], sh[(g, m)]
+            tot = e["eff"]["detach_total"].mean()
+            real = abs(tot) > 2 * e["noise"]
+            ctx.cmp(key, f"{g} {m} real", str(real), s["detach_gain_real"])
+            x = tot / e["noise"]
+            ctx.cmp(key, f"{g} {m} total x", x, float(row["detach_total_x_noise"]))
+            v = e["vals"]
+            shares = {"share_curve_first": (np.mean(v["detachcurve"]) - np.mean(v["baseline"])) / tot,
+                      "share_freeze_first": e["eff"]["freeze_only"].mean() / tot,
+                      "share_freeze_last": e["eff"]["basis_given_detached"].mean() / tot}
+            cells = [g, f"{ft.fnd(tot, nd)} ({ft.fx(x)})" + ("*" if real else "")]
+            for k, sv in shares.items():
+                if real:
+                    ctx.cmp(key, f"{g} {m} {k}", sv, float(s[k]))
+                pct = f"{sv * 100:.0f}"
+                cells.append(rs.uminus("0" if pct == "-0" else pct) if real else "—")
+            rows.append({"cells": cells})
+    src = "results/rung0/summary_rung05/detach_gain_shares.csv"
+    p = sh[("pooled", "psnr_gtmean")]
+    real = [g for g in ft.SCENES if sh[(g, "psnr_gtmean")]["detach_gain_real"] == "True"]
+    cs = [float(sh[(g, "psnr_gtmean")]["share_curve_first"]) for g in real]
+    w = {"cs": n.add(f"{min(cs) * 100:.0f}–{max(cs) * 100:.0f}%", cs, src, "share_curve_first, psnr_gtmean, real"),
+         "real": ", ".join(real),
+         "cs_pooled": n.add(f"{float(p['share_curve_first']) * 100:.0f}%", float(p["share_curve_first"]), src,
+                            "pooled/psnr_gtmean/share_curve_first"),
+         "bf": n.add(f"{float(p['share_freeze_first']) * 100:.0f}%", float(p["share_freeze_first"]), src,
+                     "pooled/psnr_gtmean/share_freeze_first"),
+         "bl": n.add(f"{float(p['share_freeze_last']) * 100:.0f}%", float(p["share_freeze_last"]), src,
+                     "pooled/psnr_gtmean/share_freeze_last"),
+         "full": n.add("100%", 1.0, "definition", "a share equal to the whole detach gain")}
+    for sc in ("sofa",):
+        w["sofa_lpips"] = n.add(f"{float(sh[(sc, 'lpips')]['share_curve_first']) * 100:.0f}%",
+                                float(sh[(sc, "lpips")]["share_curve_first"]), src, "sofa/lpips/share_curve_first")
+    words = rc.TABLE_TEXT[key](w)
+    return RTable(key, cols, rows, words, n, [src, "results/rung0/summary_rung05/factorial_effects.csv",
+                                              "results/rung0/summary_rung05/val_metrics_per_run.csv"])
+
+
 BUILDERS = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
             "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
             "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
             "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
-            "training": tab_training, "index": tab_index}
+            "training": tab_training, "index": tab_index, "diffs_key": tab_diffs_key,
+            "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares}
 
 
 # ------------------------------------------------------------------ checks C12, C14, C15, C17
