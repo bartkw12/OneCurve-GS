@@ -3436,3 +3436,21 @@ Entries up to 2026-10-23 were backfilled from git history, the run folders and t
   - In Table XXIV the comparison column wraps, and the first column is headed "ID", to fit 468 pt.
 - **Takeaway:** batches D and TD are done, and every automatic check passes. Every body figure and table is built.
 - **Next:** Bart looks at Figs. 1, 2, 23, 24 and Tables I, XXII–XXIV. Then batch E/TE (appendix) and steps 7–8. Bart fills in the stills' "What to point at" bullet.
+
+### 2026-12-14: M8 step 6: batch E (Figs. 25–36) and batch TE (appendix Tables XXV–XXXVII)
+
+- **Rung / type:** M8 · code (CPU only, no training, no new experiment)
+- **Why:** `M8_figures_plan.md` batch E (the appendix figures) and TE (the appendix tables), on Bart's go-ahead ("batch E and TE").
+- **What was done:**
+  - Figs. 25–36 (`appendix/`): Rung 0.5 on all 7 metrics, the paired leak per scene, s_k recovery at ±1/±2, sofa's curves, E9 per scene, per-scene stills (buu, chair, sofa, bike, shrub) and the two keyframe sheets. The optional Rung 3 zone-curves figure was not built (only if Bart wants it).
+  - Tables XXV–XXXVII (`appendix/`): `diffs_full`, `variants_flags`, `main_scenes`, `main_no_shrub`, `scorecard_full_a`/`_b`, `t3t4_rest` (T3b in full), `dose_scenes`, `rung05_factorial`, `hyper_full`, `environment`, `release`, `prereg`. Long tables (`main_scenes`, both scorecards, `hyper_full`) are LaTeX `longtable`s (`RTable(long=True)`); `Col(ident=True)` exempts identifier columns from C17.
+  - C10 look at all 12 PNGs. One fix: Fig. 25's long y labels now read "effect on" + a line break, as the others do.
+- **Reproduce:** from `Luminance-GS/examples`, `report_print_figures.py` and `report_tables.py` (full runs); `--appendix` / `--batch TE` build only the new ones. Code uncommitted (`report_print_figures.py`, `report_tables.py`, `report_captions.py`) on top of `bf2f3dc`.
+- **Results (source: `results/final_figures/print/checks.json`, `results/report_tables/checks.json`):**
+  - Figures: C2 5,238 comparisons, max |Δ| 3.3e-16, 0 differ; C1 and C9 pass; min text 8 pt; 36 of 36 assembled.
+  - Tables: C11 4,309 comparisons (1,675 numbers, max |Δ| 5.6e-17), 0 differ; C12 pass; C13 91 verdicts, 0 differ; C1 and C16 pass; 37 of 37 assembled. `--selftest` fails C11 as it must.
+  - The 40 original `examples/*.py` are byte-identical (sha256).
+  - `prereg` (git log -S, read-only): 14 of the 16 confirmatory rules were committed before their first run. **E5 and E5 adopt are the exception as T2 cites them** (log entry committed 2026-11-26 11:48, E5's first run started 2026-11-25 13:53), but the same rules are in `E5_luminance_plan.md` section 4, committed 2026-11-25 13:25 (`64aa846`), before that run. The table shows both and says so (footnote b). A commit dates the commit, not the writing.
+  - `hyper_full`: 73 `Config` fields. The fields added after M3 (`rung2_color`, `rung3_*`) are absent from all four main models' saved configs; the table footnotes this.
+- **Takeaway:** all figures and tables are built and check clean. *Inferred:* the E5 order is sound on the plan file; T2's pointer to the log entry is the later of the two commits, so the report should cite the plan.
+- **Next:** Bart's review; the stills' "What to point at" bullet (his); step 7 onward. Proposed commit: "M8 step 6: batch E (Figs. 25–36) and batch TE (Tables XXV–XXXVII); every check passes".
