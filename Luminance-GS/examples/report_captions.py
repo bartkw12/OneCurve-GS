@@ -14,7 +14,11 @@ STRUCTURAL = ["seeds 0–2", "seeds 3–5", "seed 0", "±1", "±2", "2×2", "2 �
               # formulas (batch B)
               "min(1, 2^(s_k)", "2^(s_k)", "2^(u_k)", "(1 − λ)", "(1 − SSIM)", "F(0) = 0", "F(1) = 1", "log2", "#13",
               # units and references (batch C)
-              "1/255", "[1]", "arXiv v2"]
+              "1/255", "[1]", "arXiv v2", "sha256",
+              # definitions (batch E)
+              "ratio of 1 matches", "Slope 1 (dashed)", "slope 0 (dotted)",
+              # names (batch TE)
+              "rung2_*", "rung2_"]
 BM = ("brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness)")
 
 
@@ -808,6 +812,146 @@ def fig_enhancer_pilot(n):
     }
 
 
+# ------------------------------------------------------------------ appendix figures (batch E)
+def fig_rung05_all(n):
+    return {
+        "caption": (
+            f"Rung 0.5's 2 × 2 on all {n['n_metrics']} validation metrics: the effects of freezing the color basis, "
+            "detaching the curve and their interaction, per scene and pooled. Bar: mean over seeds 0–2; whisker: sd; "
+            "gray band: ±2× the pooled per-run seed noise. For LPIPS and the two color errors, negative is better; "
+            "a saturation ratio of 1 matches the ground truth. [[fig:rung05_effects]] shows bm PSNR and hue error."),
+        "does": "It names the three effects, the band and the direction of each metric.",
+        "say": [
+            f"**Pooled:** detaching the curve moves bm PSNR by {n['curve_psnr_gtmean']} dB "
+            f"({n['curve_psnr_gtmean_x']}), SSIM by {n['curve_ssim']} ({n['curve_ssim_x']}) and the saturation "
+            f"ratio by {n['sat']} ({n['sat_x']}).",
+            "**Lead-in:** \"[[fig:rung05_all]] gives every metric of the Rung 0.5 factorial.\"",
+            "**Same numbers elsewhere:** [[tab:rung05_factorial]].",
+        ],
+        "limits": ["LOM only; the two factors were not crossed on the varying set.",
+                   "Hue error is unreliable where renders are desaturated ([[fig:hue_flip]])."],
+    }
+
+
+def fig_leak_scenes(n):
+    return {
+        "caption": (
+            "Pseudo-target leak per scene, seed 0: for each training view, the change of its mean pseudo-target "
+            "brightness (log₂, ±1 against LOM, same view) against the gain u_k applied to its photo, for the four core "
+            "models. Slope 1 (dashed) passes the gain into the target; slope 0 (dotted) compensates it. Legend: the "
+            "paired leak (the slope), pooled over the five scenes, mean over seeds 0–2."),
+        "does": "It defines the axes, the two reference slopes and the pooled number in the legend.",
+        "say": [
+            f"**What it shows:** the per-view curves pass about half the gain into their targets (`official` "
+            f"{n['pooled_official']}, `detach` {n['pooled_detach']}); the shared curve compensates it (`rung2` "
+            f"{n['pooled_rung2']}, `rung2id` {n['pooled_rung2id']}).",
+            "**Lead-in:** \"[[fig:leak_scenes]] shows the leak view by view.\"",
+        ],
+        "limits": ["The points are seed 0; the legend's numbers are means over seeds 0–2.",
+                   "The leak measures the pseudo-targets, not the renders."],
+    }
+
+
+def fig_s_recovery(n):
+    return {
+        "caption": (
+            "Learned exposures against the applied gains, seed 0: for each training view, s_k on the varying set "
+            "minus s_k on LOM (same view, centered) against u_k, on (a) ±1 and (b) ±2, for `rung2` and `rung2id`. "
+            "The dotted line is the ideal, −u_k."),
+        "does": "It defines the paired, centered exposure change and the ideal line.",
+        "say": [
+            f"**What it shows:** the per-panel paired slopes run from {n['slope_rung2']} for `rung2` and "
+            f"{n['slope_rung2id']} for `rung2id`: the exposures undo the applied gains almost exactly, at both "
+            "spreads.",
+            "**Lead-in:** \"[[fig:s_recovery]] checks that the learned exposures track the gains.\"",
+        ],
+        "limits": ["Only seed 0.",
+                   "Tracking is not the H2 criterion: the initialization already tracks the gains (the plan's note)."],
+    }
+
+
+def fig_sofa_curves(n):
+    return {
+        "caption": (
+            "Sofa, seed 0, on (a) LOM and (b) the ±1 set: each training view's HE-CDF (gray), `detach`'s per-view "
+            "curves (blue), `rung2id`'s per-view curves F(min(1, 2^(s_k) x)) (thin orange) and its one shared F "
+            "(thick orange). The x axis runs to "
+            f"{n['xmax']} times the highest level at which a view's HE-CDF reaches 0.995."),
+        "does": "It names the four kinds of curve and how the x range is set.",
+        "say": [
+            f"**What it shows:** on ±1 the views' HE-CDFs spread apart; `rung2id` follows them by sliding one F "
+            f"({n['K']} pieces) with one exposure per view ({n['N']} views), while `detach` keeps one curve per view.",
+            "**Lead-in:** \"[[fig:sofa_curves]] shows the curves of one scene in full.\"",
+        ],
+        "limits": ["One scene, one seed.", "The HE-CDFs are the raw targets, before the one-bin shift."],
+    }
+
+
+def fig_dose_scenes(n):
+    return {
+        "caption": (
+            "E9's dose response per scene and pooled: bm PSNR (mean ± sd over seeds 0–2) of `detach`, `rung2` and "
+            "`rung2id` trained on LOM and on the sets with training-view gains of up to ±1 and ±2 stops. Each "
+            "panel has its own y range."),
+        "does": "It names the arms and sets and warns that the y ranges differ.",
+        "say": [
+            f"**Where the interaction comes from:** `detach` collapses at ±2 in buu ({n['detach_buu_LOM']} to "
+            f"{n['detach_buu_±2']} dB) and sofa ({n['detach_sofa_LOM']} to {n['detach_sofa_±2']}).",
+            "**Lead-in:** \"[[fig:dose_scenes]] breaks [[fig:dose]] down by scene.\"",
+            "**Same numbers elsewhere:** [[tab:dose_scenes]].",
+        ],
+        "limits": ["The ±2 set has no official runs.", "Shrub does not decide any reading."],
+    }
+
+
+def stills_caption(scene):
+    def words(n):
+        return {
+            "caption": (
+                f"Every test view of {scene} ({n['n_views']}; rows, by file name), seed 0: the low-light input "
+                f"(scaled ×{n['gain']} for display), the four core models' renders as rendered, and the ground truth. "
+                "Under each render: PSNR / bm PSNR (dB) for that view."),
+            "does": "It gives the selection (all test views, seed 0), the display gain and the two numbers.",
+            "say": [f"**What to point at:** `rung2id` has the highest bm PSNR of the four in {n['best_rung2id']} of "
+                    f"the {n['n_views']} views.",
+                    f"**Lead-in:** \"[[fig:stills_all_{scene}]] shows every test view of {scene}.\""],
+            "limits": ["Only seed 0.",
+                       f"PSNR is recomputed from the saved PNGs and agrees with the re-score within {n['tol']} dB."],
+        }
+    return words
+
+
+def fig_keyframes_rung2id(n):
+    return {
+        "caption": (
+            f"Bike, `rung2id`, seed 0, along camera path P1 through the {n['ncam']} captured cameras ({n['nf']} "
+            f"frames, azimuth span {n['span']}): four keyframes (frames {n['frames']}) of the dark render multiplied "
+            f"by {n['gain']} for display, the enhanced render and the depth (turbo colormap from {n['lo']} to "
+            f"{n['hi']}, scene units). Cut from the V1c keyframe sheet (sha256 {n['sha']}); its baked-in labels are "
+            "cropped off and set again."),
+        "does": "It states the path, the frames, the display gain, the depth scale and the crop.",
+        "say": ["**What it shows:** the enhanced render stays consistent along the path, and the depth shows the "
+                "geometry behind it.",
+                "**Lead-in:** \"[[fig:keyframes_rung2id]] follows one model along a camera path.\""],
+        "limits": ["No ground truth on a novel path: the frames show consistency, not accuracy.",
+                   "The display gain is one number per scene, from `rung2id`'s path."],
+    }
+
+
+def fig_keyframes_compare(n):
+    return {
+        "caption": (
+            f"Bike, seed 0, along camera path P1 ({n['nf']} frames): three keyframes (frames {n['frames']}) of the "
+            "four core models' enhanced renders. Cut from the V1c comparison sheet (sha256 "
+            f"{n['sha']}), whose two-by-two layout is set as one row per keyframe; its baked-in labels are cropped off."),
+        "does": "It states the path, the frames and the crop.",
+        "say": ["**What to point at:** `official`'s red front wheel in every frame (the hue flip), which the other "
+                "three do not show.",
+                "**Lead-in:** \"[[fig:keyframes_compare]] compares the four models frame by frame.\""],
+        "limits": ["No ground truth on a novel path.", "Only seed 0."],
+    }
+
+
 FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
                 "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
                 "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
@@ -816,7 +960,10 @@ FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom"
                 "official_curves": fig_official_curves, "pc1_brightness": fig_pc1_brightness,
                 "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip, "m1_varying": fig_m1_varying,
                 "teaser": fig_teaser, "background": fig_background, "oracle": fig_oracle,
-                "enhancer_pilot": fig_enhancer_pilot}
+                "enhancer_pilot": fig_enhancer_pilot, "rung05_all": fig_rung05_all, "leak_scenes": fig_leak_scenes,
+                "s_recovery": fig_s_recovery, "sofa_curves": fig_sofa_curves, "dose_scenes": fig_dose_scenes,
+                "keyframes_rung2id": fig_keyframes_rung2id, "keyframes_compare": fig_keyframes_compare,
+                **{f"stills_all_{sc}": stills_caption(sc) for sc in ("buu", "chair", "sofa", "bike", "shrub")}}
 
 
 # ------------------------------------------------------------------ tables
@@ -1453,6 +1600,283 @@ def tab_e10(n):
     }
 
 
+# ------------------------------------------------------------------ batch TE (appendix tables)
+SET_PLAIN = ("±1, ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views and ground truth are "
+             "unchanged).")
+MEAN_SD = ("Each cell: mean ± sd over seeds 0–2 (sd: the sample standard deviation over the seeds). bm PSNR: PSNR "
+           "after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better.")
+
+
+def tab_diffs_full(n):
+    return {
+        "title": "Differences Between the Paper and the Released Code",
+        "note": (
+            f"All {n['N']} differences we found between the paper [1] and the authors' released code, with where "
+            "each one is in the code: functions and classes of `simple_trainer_ours.py`, `losses.py` and `tools.py`. "
+            "Every run in this report uses the released code. L_low, L_enh: the losses on the dark and the "
+            "enhanced render."),
+        "footnotes": [("a", f"One of the {n['n_key']} rows in [[tab:diffs_key]], which gives its consequence here.")],
+        "does": "It is the full record behind [[tab:diffs_key]], with the code location of each difference.",
+        "say": [
+            f"**What it shows:** all {n['N']} differences; the marked ones matter for a result in the report.",
+            "**Lead-in:** \"[[tab:diffs_full]] lists every difference between the paper and the released code.\"",
+            "**Wording:** \"differs from\", not \"bug\".",
+        ],
+        "limits": ["The paper's side is our reading of its method section; the code's side is what runs."],
+    }
+
+
+def tab_variants_flags(n):
+    return {
+        "title": "Every Variant and Its Exact Flags",
+        "note": (
+            f"The flags each of the {n['n']} variants adds to the training command, verbatim from `run_rung0.py` "
+            f"(`VARIANTS`) and, for E10's four arms, from `e10_runs.py`. Every run also gets {n['per_run']}. E10's "
+            "arms run `e10_train.py`, a wrapper around the unchanged trainer that swaps in fixed pseudo-targets; "
+            "S: the run's seed. What each variant changes: [[tab:variants]]."),
+        "footnotes": [],
+        "does": "It lets a reader rerun any variant from the code names used in the report.",
+        "say": [
+            "**What it shows:** each variant is the official trainer plus a few flags; every default reproduces "
+            "the official code.",
+            "**Lead-in:** \"[[tab:variants_flags]] gives the exact flags of every variant.\"",
+            "**Same content elsewhere:** [[tab:variants]] (what each changes), [[tab:hyper_full]] (every default).",
+        ],
+        "limits": ["The data and result folders are set per run by `run_rung0.py`."],
+    }
+
+
+def tab_main_scenes(n):
+    return {
+        "title": "Per-Scene Results of the Four Main Models",
+        "note": (
+            f"{MEAN_SD} {SET_PLAIN} Curve params: the curve's parameters for that scene. Min/run: wall-clock "
+            "minutes per run, mean over the seeds. Not run: the official code was not trained at ±2 stops."),
+        "footnotes": [],
+        "does": "It gives the per-scene numbers behind [[tab:main]], one panel per data set.",
+        "say": [
+            f"**What it shows:** the {n['n']} scene × model × data-set cells of [[tab:main]], unpooled.",
+            "**Lead-in:** \"[[tab:main_scenes]] breaks [[tab:main]] down by scene.\"",
+        ],
+        "limits": ["Shrub never decides a reading; its rows are shown for completeness.",
+                   "The sd is over three seeds of one scene, so it is larger than the pooled sd in [[tab:main]]."],
+    }
+
+
+def tab_main_no_shrub(n):
+    return {
+        "title": "The Main Results Without Shrub",
+        "note": (
+            f"As [[tab:main]], pooled over the four decision scenes only ({n['scenes']}). {MEAN_SD} {SET_PLAIN} Curve "
+            "params: the range over the four scenes. Min/run: wall-clock minutes per run. Not run: the official code "
+            "was not trained at ±2 stops."),
+        "footnotes": [],
+        "does": "It shows that the main comparison does not hinge on shrub, the scene that never decides.",
+        "say": [
+            ("**What it shows:** without shrub, the models rank the same by bm PSNR on every data set." if not
+             n["differ"] else "**What it shows:** without shrub, the models' bm PSNR order changes on "
+             + ", ".join(n["differ"]) + "; say how."),
+            "**Lead-in:** \"[[tab:main_no_shrub]] repeats [[tab:main]] without shrub.\"",
+        ],
+        "limits": ["Four scenes, three seeds: the pooled sd is over the seeds' four-scene means."],
+    }
+
+
+def tab_scorecard_full_a(n):
+    return {
+        "title": "Every Reading: Results",
+        "note": (
+            f"All {n['n_all']} readings, by class: {n['n_conf']} confirmatory, {n['n_expl']} pre-registered "
+            f"exploratory and {n['n_post']} post hoc. Effect: the reading's number (mostly a paired difference of "
+            "seed means, in the metric's units); Noise: its seed noise; ×: Effect divided by Noise. The verdict "
+            "follows the rule fixed before the runs (after them, for post hoc readings). bm PSNR: brightness-matched "
+            f"PSNR. {SET_PLAIN} Claims, predictions and sources: [[tab:scorecard_full_b]]."),
+        "footnotes": [],
+        "does": "It is the complete outcome list behind [[tab:scorecard]].",
+        "say": [
+            f"**What it shows:** every reading's outcome; the {n['n_conf']} confirmatory ones are also in "
+            "[[tab:scorecard]].",
+            "**Lead-in:** \"[[tab:scorecard_full_a]] lists the outcome of every reading.\"",
+        ],
+        "limits": ["A dash means the reading is not one number (a count of checks, or a sign pattern); its note in "
+                   "[[tab:scorecard_full_b]] says what it is."],
+    }
+
+
+def tab_scorecard_full_b(n):
+    return {
+        "title": "Every Reading: Claims, Predictions and Provenance",
+        "note": (
+            "The readings of [[tab:scorecard_full_a]], in the same order, grouped by the summary file each number "
+            "comes from. Logged prediction: the outcome logged before the runs, and whether it matched. Note: a "
+            "second number or a caveat (×: divided by the seed noise; *: beyond 2× noise). Pre-registered: where the "
+            "rule was fixed, a plan section or a research-log entry, with its date. bm PSNR: brightness-matched "
+            f"PSNR. {SET_PLAIN}"),
+        "footnotes": [],
+        "does": "It shows where each reading's rule, prediction and number come from.",
+        "say": [
+            f"**What it shows:** {n['n_match']} of the {n['n_pred']} logged predictions matched.",
+            "**Lead-in:** \"[[tab:scorecard_full_b]] gives each reading's claim, prediction and source.\"",
+        ],
+        "limits": ["The claims are one-line summaries; the cited plan or log entry is the binding text."],
+    }
+
+
+def tab_t3t4_rest(n):
+    return {
+        "title": "Color Variants and Zone Curves on the Identity Base, in Full",
+        "note": (
+            "Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in "
+            "[[tab:rung3]]). Each row: variant minus base, paired by seed (seeds 0–2), pooled over the five scenes; "
+            f"bm PSNR, no shrub: the same effect over the four decision scenes. {EFFECT_NOTE} {SET_1} Overexposure: "
+            "LOM's overexposed photos. Every other ablation table is in the body."),
+        "footnotes": [("a", "Exploratory: a data set outside the reading named in the group row.")],
+        "does": "It gives all four metrics for every color and zone-curve comparison.",
+        "say": [
+            f"**What it shows:** the {n['n']} rows of T3b; Rung 3 {n['H4_verdict']}, the tied-versus-free "
+            f"comparison is {n['H4b_verdict']}, E5 {n['E5_verdict']} and E7 {n['E7_verdict']}.",
+            "**Lead-in:** \"[[tab:t3t4_rest]] gives these comparisons on every metric.\"",
+        ],
+        "limits": ["The readings are fixed per experiment; a row marked (a) is not part of one."],
+    }
+
+
+def tab_dose_scenes(n):
+    return {
+        "title": "Dose Response per Scene (E9)",
+        "note": (
+            "bm PSNR effect (dB) of each OneCurve-GS model over `detach`: the paired difference of seed means, seeds "
+            f"0–2. {EFFECT_NOTE} {SET_PLAIN}"),
+        "footnotes": [("a", "I: the ±2 effect minus the ±1 effect, paired by seed; its noise combines the four "
+                            "arms.")],
+        "does": "It shows which scenes drive E9's interaction.",
+        "say": [
+            f"**What it shows:** pooled I = {n['I']} dB ({n['I_x']}), {n['verdict']}; the largest scene is "
+            f"{n['big']} ({n['big_I']} dB).",
+            "**Lead-in:** \"[[tab:dose_scenes]] gives E9 per scene.\"",
+            "**Same content elsewhere:** [[fig:dose]], [[fig:dose_scenes]].",
+        ],
+        "limits": ["Per-scene effects use three seeds; read the pooled row for the verdict."],
+    }
+
+
+def tab_rung05_factorial(n):
+    return {
+        "title": "Rung 0.5: Factorial Effects on Every Metric",
+        "note": (
+            "Rung 0.5's 2 × 2 on LOM with the official code: the color basis learned or frozen × the curve attached "
+            "or detached in the pseudo-target. Freeze basis and detach curve: the main effects (each averaged over "
+            "the other factor); interaction: the curve's effect with the basis frozen minus with it learned; detach "
+            "total: `detach` − `official`. Each cell: mean over seeds 0–2 (×: divided by the seed noise, the "
+            "root-mean-square seed sd of the four cells; *: beyond 2× noise). bm PSNR: brightness-matched PSNR. Hue "
+            "and RGB angle errors are in degrees on the ground truth's saturated pixels; saturation ratio: the "
+            "render's saturation over the ground truth's."),
+        "footnotes": [],
+        "does": "It gives all the metrics behind the Rung 0.5 shares in [[tab:rung05_shares]].",
+        "say": [
+            f"**What it shows:** pooled, detaching the curve moves bm PSNR by {n['curve']} dB of the {n['total']} dB "
+            f"detach total; old H3 is {n['oldH3']}.",
+            "**Lead-in:** \"[[tab:rung05_factorial]] gives Rung 0.5's factorial effects on every metric.\"",
+            "**Same content elsewhere:** [[fig:rung05_all]].",
+        ],
+        "limits": ["The hue metric is unreliable on desaturated renders (Rung 0.5, Q5)."],
+    }
+
+
+def tab_hyper_full(n):
+    return {
+        "title": "Every Training Configuration Field",
+        "note": (
+            f"All {n['n']} fields of the trainer's `Config`, with the default and the values our runs set, read from "
+            f"the saved configuration of every LOM run of the four main models ({n['n_cfg']} runs). Default: every "
+            "run uses the default; per run: the data and result folders and the seed. Meaning: the field's comment "
+            "in the code, as written (upstream comments included, spelling made American); in a comment, "
+            "rung2_*: every flag whose name starts with rung2_."),
+        "footnotes": [("a", "Not in the saved configuration of the `official` and `detach` runs, whose code predated "
+                            "the flag; the default is the official code's behavior."),
+                      ("b", "Added after these runs (for the color variants and the zone curves); not in any of the "
+                            "four models' saved configurations, so all of them ran with the default behavior.")],
+        "does": "It documents every setting, so nothing else differs between the models.",
+        "say": [
+            f"**What it shows:** apart from the curve flags, every field is the same for all models; {n['n_abs']} "
+            "fields were added during the project.",
+            "**Lead-in:** \"[[tab:hyper_full]] lists every configuration field.\"",
+            "**Same content elsewhere:** [[tab:training]] (the settings that matter).",
+        ],
+        "limits": ["Upstream comments are quoted as written, so some are terse or out of date."],
+    }
+
+
+def tab_environment(n):
+    return {
+        "title": "Hardware and Software",
+        "note": (
+            f"The one PC that trained every run, as measured on {n['date']} (`environment/system.md`). \"Also "
+            "checked against\": the version also equals the pip freeze of the same environment and, where loaded, "
+            "the interpreter that built these tables."),
+        "footnotes": [],
+        "does": "It lets a reader rebuild the environment.",
+        "say": [
+            "**What it shows:** one GPU and one conda environment for every run.",
+            "**Lead-in:** \"[[tab:environment]] gives the hardware and software.\"",
+        ],
+        "limits": ["Measured after the experiments froze: a component updated during the project cannot be ruled "
+                   "out."],
+    }
+
+
+def tab_release(n):
+    return {
+        "title": "Released Checkpoints",
+        "note": (
+            f"The {n['n']} checkpoints of seed 0 in the Release `{n['tag']}` (commit {n['commit']}), one per scene and "
+            f"main model, saved at step {n['step']}: file name, size in MiB, the first {n['hex']} hex digits of the "
+            "file's sha256, and the run's bm PSNR on LOM's test views. bm PSNR: brightness-matched PSNR. ↑/↓: "
+            "higher/lower is better. `download_pretrained.py` puts each file in its run folder and checks the full "
+            "hash."),
+        "footnotes": [],
+        "does": "It identifies each released file and ties it to a reported number.",
+        "say": [
+            "**What it shows:** every main model on every scene can be re-scored from the Release.",
+            "**Lead-in:** \"The trained models are released ([[tab:release]]).\"",
+        ],
+        "limits": ["Only seed 0 is released; the other seeds' checkpoints are not."],
+    }
+
+
+def tab_prereg(n):
+    late = n["late_list"]
+    late_say = ("every rule was committed before its first run" if not late else
+                f"the first commit came after the first run for {n['n_late']} of the {n['n']} readings "
+                f"({n['late']}): " + "; ".join(f"{rid}, committed {n['when_' + rid]}, first run "
+                                                f"{n['start_' + rid]}" for rid, *_ in late))
+    return {
+        "title": "When Each Confirmatory Rule Was Fixed",
+        "note": (
+            "For each confirmatory reading: where its rule was fixed (T2's \"Pre-registered\"), the oldest commit "
+            "whose change adds the rule's text (`git log -S`, local time), and when the first training run the "
+            "reading uses started (each results root's `runs.csv`: finish time minus run time, every attempt "
+            "counted). Runs reused from earlier experiments, such as the baselines, are not counted. ±2: the "
+            "varying-exposure set with gains of up to ±2 stops."),
+        "footnotes": [("a", "The text reached a commit only after the first run started. A commit dates when the "
+                            "text was committed, not when it was written."),
+                      ("b", f"The same rule is in `{n['also_plan']}`, section {n['also_sec']}, committed first; "
+                            "the order column uses the earlier of the two commits.")],
+        "does": "It checks the pre-registration against the record, and shows any reading where the record cannot "
+                "prove the order.",
+        "say": [
+            f"**What it shows:** {late_say}.",
+            f"**{n['also_ids']}:** the log entry T2 cites was committed at {n['also_log']}, after E5's first run "
+            f"({n['also_start']}); the same rules are in `{n['also_plan']}` section {n['also_sec']}, committed at "
+            f"{n['also_when']}, before it. Say both.",
+            "**Lead-in:** \"[[tab:prereg]] dates each rule against the first run it governs.\"",
+            "**Bart:** the plan asks that any reading committed after its first run be reported, not fixed; say "
+            "what the log shows for it.",
+        ],
+        "limits": ["A log entry's own date is when it was written down; git only bounds when it was committed."],
+    }
+
+
 TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
               "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
               "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
@@ -1460,4 +1884,9 @@ TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_
               "training": tab_training, "index": tab_index, "diffs_key": tab_diffs_key,
               "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares,
               "related_reported": tab_related_reported, "oracle": tab_oracle, "enhancers": tab_enhancers,
-              "e10": tab_e10}
+              "e10": tab_e10, "diffs_full": tab_diffs_full, "variants_flags": tab_variants_flags,
+              "main_scenes": tab_main_scenes, "main_no_shrub": tab_main_no_shrub,
+              "scorecard_full_a": tab_scorecard_full_a, "scorecard_full_b": tab_scorecard_full_b,
+              "t3t4_rest": tab_t3t4_rest, "dose_scenes": tab_dose_scenes, "rung05_factorial": tab_rung05_factorial,
+              "hyper_full": tab_hyper_full, "environment": tab_environment, "release": tab_release,
+              "prereg": tab_prereg}
