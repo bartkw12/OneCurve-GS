@@ -12,7 +12,9 @@ mention (report_style.GLOSSARY).
 STRUCTURAL = ["seeds 0–2", "seeds 3–5", "seed 0", "±1", "±2", "2×2", "2 × 2", "2×", "8-bit", "K + N + 1", "3DGS",
               "Δ50", "Δ10", "R′ = 1 − L_a/L_z", "3D", "2D",
               # formulas (batch B)
-              "min(1, 2^(s_k)", "2^(s_k)", "2^(u_k)", "(1 − λ)", "(1 − SSIM)", "F(0) = 0", "F(1) = 1", "log2", "#13"]
+              "min(1, 2^(s_k)", "2^(s_k)", "2^(u_k)", "(1 − λ)", "(1 − SSIM)", "F(0) = 0", "F(1) = 1", "log2", "#13",
+              # units and references (batch C)
+              "1/255", "[1]", "arXiv v2"]
 BM = ("brightness-matched PSNR (bm PSNR: PSNR after scaling the render to the ground truth's mean brightness)")
 
 
@@ -502,11 +504,201 @@ def fig_roadmap(n):
     }
 
 
+# ------------------------------------------------------------------ batch C (section IV)
+def fig_method_overview(n):
+    return {
+        "caption": (
+            "One training step for view k in the two models. Top: Luminance-GS (official code): two networks predict "
+            f"a per-view curve L_k of {n['g']} values on a learned color basis, and the pseudo-target is attached, so "
+            "the image loss also trains the curve. Bottom: OneCurve-GS: one exposure s_k per view and one shared "
+            f"monotone curve F (K = {n['K']} increments, F(0) = 0) give P_k = F(min(1, 2^(s_k) I_k)), detached from "
+            "the image loss. Gray: the 3D Gaussians and their two renders, the same in both. Curve parameters on "
+            f"LOM's five scenes: {n['off']} against {n['one']}."),
+        "does": (
+            "It names the two differences, the curve model and whether the image loss reaches it, so that the "
+            "reader does not credit the Gaussians with either."),
+        "say": [
+            f"**What it shows:** Luminance-GS's curve comes from a bias network ({n['bias']} parameters), a shape "
+            f"network ({n['shape']}), a {n['g']}-value global curve and a color basis per view; OneCurve-GS replaces "
+            "all of it with K + N + 1 numbers.",
+            "**Correction to the README diagram:** the README's version says the target is detached in both rows. In "
+            "the official code it is attached (`docs/repo_vs_paper.md` #13); `detach` is the variant that detaches "
+            "it ([[tab:diffs_key]]).",
+            "**Lead-in:** \"[[fig:method_overview]] compares one training step of the two models.\"",
+            "**Same content elsewhere:** [[fig:training_step]] (OneCurve-GS in detail) and [[tab:params]] (the "
+            "counts).",
+        ],
+        "limits": [
+            "A schematic: both rows leave out the histogram and shape-prior losses, which both models have "
+            "([[fig:training_step]]).",
+            "The counts are for the curves only; the Gaussians are the same in both.",
+        ],
+    }
+
+
+def fig_official_curves(n):
+    return {
+        "caption": (
+            f"The learned curves of Luminance-GS (official code, seed 0, step {n['step']}), one panel per scene: "
+            "every training view's curve (light blue), the global curve (black), the view-mean HE-CDF target of the "
+            "histogram loss (purple, dashed), the view-mean shape-prior curve (green, dash-dot) and the identity "
+            "(gray, dotted). Shaded: the input levels any pixel uses. The per-view curves are monotone except in "
+            "shrub, whose "
+            f"worst view drops by {n['neg']} in all, and every view's pixels use the bottom {n['used']} of the "
+            f"{n['levels']} levels."),
+        "does": "It names every line, and it states the two facts the panels show, so the reader knows what to look for.",
+        "say": [
+            "**What it shows:** the per-view curves lie close together ([[fig:pc1_brightness]] measures how), and "
+            "only the dark end of each curve is used.",
+            f"**Monotone in practice:** at step {n['step']}, only shrub's curves have decreasing steps (up to "
+            f"{n['n_dec_shrub']} in one view, {n['neg']} in all), apart from {n['other']} ({n['other_n']} step, "
+            f"{n['other_mass']}). So OneCurve-GS's monotone F changes little on its own; its case rests on the shared "
+            "structure ([[tab:rung0_diag]]).",
+            f"**Levels used:** the pixels use the bottom {n['used']} of the levels, so most of the curve never "
+            "receives a gradient from the images.",
+            "**Lead-in:** \"[[fig:official_curves]] shows what the official curve learns.\"",
+        ],
+        "limits": [
+            "One seed is drawn; [[tab:rung0_diag]] gives all three.",
+            "The HE-CDF target is the raw one the official loss uses; OneCurve-GS's target shifts it one bin "
+            "(`rung2.hist_target`).",
+            "The curves act on the color-basis channels, min–max encoded, not on raw RGB.",
+            "The global curve on its own is not monotone in any scene, most visibly at the top; only the per-view "
+            "curves (the global curve plus the bias network's output, clamped) are applied, and the monotonicity "
+            "claims are about them.",
+        ],
+    }
+
+
+def fig_pc1_brightness(n):
+    return {
+        "caption": (
+            f"How the official per-view curves differ across views (official code, step {n['step']}). (a) sofa's "
+            f"{n['n_sofa']} per-view curves over the input levels the pixels use, colored by the view's mean input "
+            "level. (b)–(f) Each scene's first principal component (PC1) of its per-view curves, as an RMS shift in "
+            "1/255, against the view's mean input level (seed 0). In every scene and seed, PC1 explains "
+            f"{n['share']} of the cross-view variance and correlates with brightness at r = {n['r']}: brighter "
+            "photos get higher curves."),
+        "does": "It defines the score's sign and unit and gives the ranges over all fifteen runs, not only the ones drawn.",
+        "say": [
+            f"**What it shows:** the {n['levels']}-value per-view curves differ by essentially one number per view, "
+            "and that number follows the photo's brightness.",
+            "**What it means:** one exposure per view can replace the per-view curve. The sign matters: the official "
+            "curve follows brightness rather than compensating it, so a brighter training photo gets a brighter "
+            "target. On the varying-exposure set this passes the exposure changes into the targets "
+            "([[fig:curves_bike]], [[fig:m1_varying]]).",
+            "**Method:** each view's curve is centered on the scene's mean curve and the matrix decomposed by SVD; the "
+            "PC1 score is oriented so that positive means higher and scaled to the RMS shift over the levels; the "
+            "share is the first squared singular value over their sum (`rung0_analyze.py`).",
+            f"**Size:** the score spans {n['span']} (1/255) across a scene's views (seed 0).",
+            "**Lead-in:** \"[[fig:pc1_brightness]] shows that the per-view curves differ by one number.\"",
+        ],
+        "limits": [
+            "The correlation is across one scene's training views: it describes the curves, not test quality.",
+            "The panels show seed 0; the share and r ranges cover seeds 0–2.",
+        ],
+    }
+
+
+def fig_rung05_effects(n):
+    return {
+        "caption": (
+            "What carries the detach gain (Rung 0.5: the color basis learned or frozen × the curve attached or "
+            "detached, seeds 0–2). Bars: the factorial effects of freezing the basis (½[(`frozenbasis` − `official`) + "
+            "(`detach` − `detachcurve`)]), of detaching the curve (the same over the other factor) and their "
+            "interaction, on (a) bm PSNR and (b) hue error, per scene and pooled; whiskers: sd over seeds; band: ±2× "
+            f"seed noise. Detaching the curve gives {n['curve_share']} of the bm PSNR gain where the gain is real "
+            f"({n['real']}; {n['curve_share_pooled']} pooled)."),
+        "does": "It defines the three effects, the whiskers and the band, and it states the result to take away.",
+        "say": [
+            f"**What it shows:** detaching the curve carries the gain: {n['curve_share']} of the bm PSNR detach gain "
+            f"in {n['real']} ({n['curve_share_pooled']} pooled; bike's curve effect {n['curve_bike']} dB, "
+            f"{n['curve_bike_x']}). Freezing the basis explains {n['basis_last']} to {n['basis_first']} of the "
+            f"pooled gain of {n['gain_pooled']} dB, depending on which factor is removed first. Old H3 is not "
+            "supported ([[tab:rung05_shares]]).",
+            f"**Hue:** on bike the hue error moves by {n['bike_hue']} with `detach`, and the curve effect alone is "
+            f"{n['bike_hue_curve']}. The metric uses the render's saturated pixels, and `detach`'s bike render is "
+            "paler, so this number does not say the hue got worse; [[fig:hue_flip]] shows what happens.",
+            f"**Where detaching hurts:** buu's LPIPS gets worse by {n['buu_lpips']} ({n['buu_lpips_x']}) from the "
+            "curve effect; that loss is what H3 was set up to recover ([[tab:ablations]]).",
+            f"**Wording:** sofa's curve share is above {n['full']}, so write {n['curve_share']}, not the shorter range "
+            "in the project notes.",
+            "**Lead-in:** \"[[fig:rung05_effects]] splits the detach gain between its two parts.\"",
+        ],
+        "limits": [
+            "Hue error is unreliable where a render is desaturated (`docs/experiment_protocol.md`); read panel (b) "
+            "with [[fig:hue_flip]].",
+            f"Shares are defined only where the detach gain is real; a share of a small gain can exceed {n['full']} "
+            "or be negative.",
+            "The all-metric version is in the appendix.",
+        ],
+    }
+
+
+def fig_hue_flip(n):
+    return {
+        "caption": (
+            f"Rung 0.5's fixed example: bike, training view {n['view']} (the middle one of its {n['N']} training "
+            "views, by Rung 0's fixed rule), seed 0. Rows: the four cells (color basis learned or frozen, curve "
+            f"attached or detached). Columns: the dark input (×{n['gain']} for display), the pseudo-target, the "
+            "enhanced render and the ground truth. With the curve attached, the pseudo-target turns the yellow wheel "
+            "red, whether the basis is learned or frozen; detaching the curve removes the flip. Under the images: "
+            "this view's bm PSNR, and the pseudo-target's hue error."),
+        "does": "It says how the view was chosen, what the rows and columns are, and what to look at.",
+        "say": [
+            f"**What it shows:** the flip follows the curve, not the basis. Pseudo-target hue error: "
+            f"{n['ph_baseline']}° (`official`) and {n['ph_frozenbasis']}° (`frozenbasis`) with the curve attached, "
+            f"{n['ph_detachcurve']}° (`detachcurve`) and {n['ph_detach']}° (`detach`) detached; bm PSNR "
+            f"{n['p_baseline']} and {n['p_frozenbasis']} against {n['p_detachcurve']} and {n['p_detach']} dB.",
+            "**The renders:** the attached-curve renders keep a reddish wheel; the detached renders are paler, which "
+            "is why the hue-error metric on renders is unreliable here ([[tab:hue]]).",
+            f"**Why this view:** Rung 0's rule fixed it (the first, middle and last training view, `diagnostics.py`), "
+            f"and the re-score keeps the middle one, view {n['view']}, number {n['idx']} of {n['N']}. It was not "
+            "picked by eye.",
+            "**Lead-in:** \"[[fig:hue_flip]] shows the hue flip on one view.\"",
+        ],
+        "limits": [
+            "One training view and one seed; [[fig:rung05_effects]] and [[tab:rung05_shares]] give the averages.",
+            "A training view, so the render is not a test-time result.",
+            "The input is brightened for display only.",
+        ],
+    }
+
+
+def fig_m1_varying(n):
+    return {
+        "caption": (
+            "Luminance-GS trained on LOM and on the varying-exposure set (training views gained by up to ±1 stop, "
+            "M1), per scene and pooled over the five scenes, mean ± sd over seeds 0–2. Hollow markers: LOM; filled: "
+            "±1; a line joins each pair. (a) bm PSNR, (b) raw PSNR, (c) LPIPS (lower is better). Both variants lose "
+            f"quality when the training exposures vary: pooled bm PSNR changes by {n['cost_official']} dB for "
+            f"`official` and {n['cost_detach']} dB for `detach`."),
+        "does": "It says which marker is which set and gives the headline cost, the problem H2 targets.",
+        "say": [
+            f"**What it shows:** `official` goes from {n['official_LOM']} to {n['official_±1']} dB pooled bm PSNR "
+            f"({n['cost_official']}, {n['cost_official_x']}); `detach` from {n['detach_LOM']} to {n['detach_±1']} "
+            f"({n['cost_detach']}, {n['cost_detach_x']}). This is the problem H2 targets.",
+            f"**Bike:** `official` changes by {n['bike_official']} dB ({n['bike_official_x']}), within noise; "
+            f"`detach` by {n['bike_detach']} ({n['bike_detach_x']}).",
+            "**Why:** the per-view curves follow each photo's brightness instead of compensating it "
+            "([[fig:pc1_brightness]], [[fig:curves_bike]]), so the exposure changes leak into the pseudo-targets.",
+            "**Lead-in:** \"[[fig:m1_varying]] shows what varying exposure costs the upstream method.\"",
+            "**Same numbers elsewhere:** [[tab:main]].",
+        ],
+        "limits": [
+            "Raw PSNR also moves with the renders' overall brightness; bm PSNR removes that.",
+            "The gains are synthetic ([[fig:vexp_examples]]).",
+        ],
+    }
+
+
 FIG_CAPTIONS = {"dose": fig_dose, "params_quality": fig_params_quality, "h1_lom": fig_h1_lom, "h2_2x2": fig_h2_2x2,
                 "hue_bike": fig_hue_bike, "rung3_decomp": fig_rung3_decomp, "rung3_contrast": fig_rung3_contrast,
                 "stills_bike": fig_stills_bike, "gaussians": fig_gaussians, "scorecard": fig_scorecard,
                 "training_step": fig_training_step, "curves_bike": fig_curves_bike,
-                "vexp_examples": fig_vexp_examples, "roadmap": fig_roadmap}
+                "vexp_examples": fig_vexp_examples, "roadmap": fig_roadmap, "method_overview": fig_method_overview,
+                "official_curves": fig_official_curves, "pc1_brightness": fig_pc1_brightness,
+                "rung05_effects": fig_rung05_effects, "hue_flip": fig_hue_flip, "m1_varying": fig_m1_varying}
 
 
 # ------------------------------------------------------------------ tables
@@ -935,8 +1127,124 @@ def tab_index(n):
     }
 
 
+# ------------------------------------------------------------------ batch TC (section IV)
+def tab_diffs_key(n):
+    return {
+        "title": "Key Differences Between the Paper and the Released Code",
+        "note": (
+            "The differences between the paper [1] and the authors' released code that matter here: rows "
+            f"{n['rows']} of the {n['N']} in Appendix A, which also gives the code locations. "
+            "Every run in this report uses the released code. L_low, L_enh: the losses on the dark and the enhanced "
+            "render. The authors' README reports training fixes made after publication."),
+        "footnotes": [],
+        "does": "It tells the reader that the baseline is the released code, not the paper's description, and why "
+                "each difference matters.",
+        "say": [
+            "**What it shows:** the released code lets the image loss train the curve, weights the enhanced-render "
+            "loss by half, and composes a shape prior that lifts the black level; each matters for a result below.",
+            "**Wording:** \"differs from\", not \"bug\".",
+            "**Lead-in:** \"[[tab:diffs_key]] lists the differences between the paper and the released code that "
+            "matter here.\"",
+            "**Same content elsewhere:** [[fig:method_overview]].",
+        ],
+        "limits": ["The paper's side is our reading of its method section; the code's side is what runs."],
+    }
+
+
+def tab_reproduction(n):
+    return {
+        "title": "The Official Code: Reported and Reproduced Results on LOM",
+        "note": (
+            f"[1]: the values the paper reports (its Tables {n['t_low']} and {n['t_over']}). Ours: the released code, "
+            "mean ± sd over seeds 0–2; the mean row averages each seed's five scenes first. PSNR is raw PSNR, as in "
+            "[1]; [1] does not report bm PSNR. bm PSNR: PSNR after scaling the render to the ground truth's mean "
+            "brightness. sd: sample standard deviation over the three seeds. ↑/↓: higher/lower is "
+            f"better. A separate seed-{n['seed42']} reproduction ({n['n42']} runs per scene, made before seeds were "
+            "added) gave "
+            f"PSNR {n['rep']} dB."),
+        "footnotes": [],
+        "does": "It puts the paper's numbers and ours side by side, with how ours were averaged.",
+        "say": [
+            f"**What it shows:** on low light our mean raw PSNR is {n['low_psnr_ours']} dB against the reported "
+            f"{n['low_psnr_paper']} (SSIM {n['low_ssim_ours']} against {n['low_ssim_paper']}, LPIPS "
+            f"{n['low_lpips_ours']} against {n['low_lpips_paper']}); per scene, ours minus the paper's runs from "
+            f"{n['low_dmin']} dB ({n['low_dmin_sc']}) to {n['low_dmax']} dB ({n['low_dmax_sc']}). On overexposure: "
+            f"{n['over_psnr_ours']} against {n['over_psnr_paper']} dB, per scene {n['over_dmin']} "
+            f"({n['over_dmin_sc']}) to {n['over_dmax']} ({n['over_dmax_sc']}).",
+            "**What it means:** every comparison in this report is against our own runs of the released code, so "
+            "these gaps do not change the conclusions. The authors' README reports training fixes after "
+            "publication, which may explain part of them (inferred).",
+            "**Lead-in:** \"[[tab:reproduction]] compares the released code's results with the paper's.\"",
+            "**Same numbers elsewhere:** [[tab:main]].",
+        ],
+        "limits": [
+            f"The paper does not state its seeds, and the code hard-codes {n['seed42']} ([[tab:diffs_key]]).",
+            "The paper's numbers are transcribed from arXiv v2 and checked against its text "
+            "(`report/paper_reported.csv`).",
+        ],
+    }
+
+
+def tab_rung0_diag(n):
+    return {
+        "title": "Diagnostics of the Official Learned Curves (Rung 0)",
+        "note": (
+            f"The released code (runs named baseline), seeds 0–2, at step {n['step']}; means over seeds, except the "
+            "two \"max\" columns (the worst view in any seed). Decreasing steps: adjacent levels where a view's curve "
+            "falls; negative mass: the total fall, in 1/255. PC1 share: the share of the variance of the centered "
+            "per-view curves that the first principal component explains; correlation: of its score with the view's "
+            "mean input level. Cross-view spread: the per-level standard deviation across views, over the levels "
+            f"the pixels use. Levels used: the share of the {n['L']} levels that any pixel uses."),
+        "footnotes": [],
+        "does": "It defines each diagnostic, so the reader can read the columns without the Rung 0 report.",
+        "say": [
+            f"**What it shows:** PC1 explains {n['pc']} of the cross-view variance in every run, and its "
+            f"correlation with brightness is at least {n['r']} in absolute value. The curves are monotone except "
+            f"shrub's (up to {n['shrub_dec']} decreasing steps, {n['shrub_mass']} (1/255) in all); the views differ "
+            f"by {n['spread']} (1/255) per level; the pixels use {n['used']} of the levels.",
+            "**What it means:** the per-view curves are, in effect, one curve plus one number per view, which is "
+            "OneCurve-GS's model ([[fig:pc1_brightness]]).",
+            "**Lead-in:** \"[[tab:rung0_diag]] summarizes what the official curves learn.\"",
+            "**Same content elsewhere:** [[fig:official_curves]].",
+        ],
+        "limits": [
+            "Measured on the curves, not on the images.",
+            "The plan's monotone-fit column is left out: the summary has no fit with OneCurve-GS's knot spacing.",
+        ],
+    }
+
+
+def tab_rung05_shares(n):
+    return {
+        "title": "What Carries the Detach Gain (Rung 0.5)",
+        "note": (
+            "Detach gain: `detach` minus `official`, paired by seed, mean over seeds 0–2 (×: divided by the pooled "
+            "per-run seed noise; *: beyond 2× noise, taken as real); for LPIPS a gain is a decrease. Shares of that "
+            "gain: from detaching the curve first (`detachcurve` − `official`), and from freezing the color basis "
+            "first (`frozenbasis` − `official`) or last (`detach` − `detachcurve`). Shares are shown only where the "
+            f"gain is real (—: not real); a share can exceed {n['full']} or be negative. bm PSNR: brightness-matched "
+            "PSNR."),
+        "footnotes": [],
+        "does": "It defines the gain, the three shares and the order of removal, and when a share is shown.",
+        "say": [
+            f"**What it shows:** detaching the curve carries {n['cs']} of the bm PSNR gain where the gain is real "
+            f"({n['real']}; {n['cs_pooled']} pooled); freezing the basis carries {n['bl']} to {n['bf']} pooled, "
+            "depending on the order. Old H3 is not supported.",
+            f"**Large shares:** sofa's LPIPS share from the curve is {n['sofa_lpips']}: when the two factors pull in "
+            "opposite directions, one part can exceed the whole.",
+            "**Lead-in:** \"[[tab:rung05_shares]] splits the detach gain between the curve and the color basis.\"",
+            "**Same content elsewhere:** [[fig:rung05_effects]].",
+        ],
+        "limits": [
+            "A 2 × 2 on LOM, seeds 0–2; the two factors were not crossed on the varying set.",
+            "Hue error is left out: it is unreliable where renders are desaturated ([[fig:hue_flip]]).",
+        ],
+    }
+
+
 TABLE_TEXT = {"main": tab_main, "scorecard": tab_scorecard, "h1_checks": tab_h1_checks, "budget50k": tab_budget50k,
               "h2_scenes": tab_h2_scenes, "ablations": tab_ablations, "color_variants": tab_color_variants,
               "hue": tab_hue, "rung3": tab_rung3, "overexp": tab_overexp, "params": tab_params,
               "variants": tab_variants, "hypotheses": tab_hypotheses, "datasets": tab_datasets,
-              "training": tab_training, "index": tab_index}
+              "training": tab_training, "index": tab_index, "diffs_key": tab_diffs_key,
+              "reproduction": tab_reproduction, "rung0_diag": tab_rung0_diag, "rung05_shares": tab_rung05_shares}
