@@ -207,49 +207,56 @@
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/30_stills_all_buu.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/30_zone_curves.pdf}
+\caption{Rung 3's zone curves on LOM, seed 0, at the end of training, one row per scene. (a) \texttt{rung3}'s two shared curves, for the lit zone (solid) and the shadow zone (dashed), against \texttt{rung2id}'s one F (orange). (b) The same for \texttt{rung3b} (anchored targets, curves free) and \texttt{rung3bt} (anchored targets, curves tied: one curve). (c) The middle training view's zone targets: M6's (\texttt{rung3}) and the anchored ones (\texttt{rung3b}), with \texttt{rung2id}'s target for the whole view (orange). In (a) and (b) the x axis is the gained level the curves read, shown up to 0.3: above it the curves flatten and differ by at most 0.008. In (c) the x axis is the photo level, and runs to 1.25 times the level at which the view's HE-CDF reaches 0.995.}
+\label{fig:zone_curves}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=1.000\textwidth]{appendix/31_stills_all_buu.pdf}
 \caption{Every test view of buu (3; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
 \label{fig:stills_all_buu}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/31_stills_all_chair.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/32_stills_all_chair.pdf}
 \caption{Every test view of chair (5; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
 \label{fig:stills_all_chair}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/32_stills_all_sofa.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/33_stills_all_sofa.pdf}
 \caption{Every test view of sofa (4; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
 \label{fig:stills_all_sofa}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/33_stills_all_bike.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/34_stills_all_bike.pdf}
 \caption{Every test view of bike (4; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
 \label{fig:stills_all_bike}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/34_stills_all_shrub.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/35_stills_all_shrub.pdf}
 \caption{Every test view of shrub (5; rows, by file name), seed 0: the low-light input (scaled $\times$4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.}
 \label{fig:stills_all_shrub}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/35_keyframes_rung2id.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/36_keyframes_rung2id.pdf}
 \caption{Bike, \texttt{rung2id}, seed 0, along camera path P1 through the 40 captured cameras (312 frames, azimuth span 37$^\circ$): four keyframes (frames 1, 105, 208, 312) of the dark render multiplied by 22.2 for display, the enhanced render and the depth (turbo colormap from 5.34 to 9.88, scene units). Cut from the V1c keyframe sheet (sha256 7bee5d1c548eddb5); its baked-in labels are cropped off and set again.}
 \label{fig:keyframes_rung2id}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=1.000\textwidth]{appendix/36_keyframes_compare.pdf}
+\includegraphics[width=1.000\textwidth]{appendix/37_keyframes_compare.pdf}
 \caption{Bike, seed 0, along camera path P1 (312 frames): three keyframes (frames 1, 157, 312) of the four core models' enhanced renders. Cut from the V1c comparison sheet (sha256 aceacd1ccda66ec4), whose two-by-two layout is set as one row per keyframe; its baked-in labels are cropped off.}
 \label{fig:keyframes_compare}
 \end{figure}

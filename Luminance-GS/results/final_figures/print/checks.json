@@ -5,10 +5,10 @@
   "method": "size and mtime of every file in protected.FINISHED, before and after; sha256 of every input in manifest.json"
  },
  "C2_numbers": {
-  "n": 5238,
-  "numbers": 4584,
-  "printed_values": 654,
-  "max_abs_diff": 3.3306690738754696e-16,
+  "n": 110,
+  "numbers": 110,
+  "printed_values": 0,
+  "max_abs_diff": 0.0,
   "tol": 1e-09,
   "result": "pass"
  },
@@ -1071,6 +1071,33 @@
      "±2": 0.102
     }
    }
+  },
+  "zone_curves": {
+   "C4_legibility": {
+    "problems": [],
+    "min_pt": 8.0,
+    "size_in": [
+     6.5,
+     7.8
+    ]
+   },
+   "C8_legend_mix": "pass",
+   "C7_determinism": "pass",
+   "C5_fonts": {
+    "problems": [],
+    "fonts": [
+     "Arial-BoldMT",
+     "Arial-ItalicMT",
+     "ArialMT"
+    ]
+   },
+   "C3_captions": {
+    "unregistered": [],
+    "numbers": 9
+   },
+   "C6_spelling": "pass",
+   "caption_words": 128,
+   "caption_words_warn": "128 words (plan 4.5: 40-110)"
   }
  }
 }

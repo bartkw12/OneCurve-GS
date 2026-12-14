@@ -1,11 +1,11 @@
 {
  "key": "stills_all_sofa",
- "number": 32,
+ "number": 33,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/32_stills_all_sofa.pdf",
-  "appendix/32_stills_all_sofa.png"
+  "appendix/33_stills_all_sofa.pdf",
+  "appendix/33_stills_all_sofa.png"
  ],
  "words": {
   "caption": "Every test view of sofa (4; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",

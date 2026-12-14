@@ -1,11 +1,11 @@
 {
  "key": "stills_all_shrub",
- "number": 34,
+ "number": 35,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/34_stills_all_shrub.pdf",
-  "appendix/34_stills_all_shrub.png"
+  "appendix/35_stills_all_shrub.pdf",
+  "appendix/35_stills_all_shrub.png"
  ],
  "words": {
   "caption": "Every test view of shrub (5; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",

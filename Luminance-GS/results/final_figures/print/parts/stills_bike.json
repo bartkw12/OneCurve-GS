@@ -12,7 +12,7 @@
   "does": "It states the fixed selection rule, so the example is not read as cherry-picked. It says what the bottom row does and that it is only for display, and that the numbers belong to this one view.",
   "say": [
    "**The numbers on this view** (PSNR / bm PSNR, dB): `official` 17.88 / 18.95, `detach` 15.31 / 20.56, `rung2` 16.02 / 20.42, `rung2id` 15.90 / 20.53.",
-   "**What to point at:** pending (Bart, after looking at the figure): describe what differs between the renders in your own words.",
+   "**What to point at** (Bart's reading by eye, this view only): the input as rendered is the darkest panel. The ground truth is the most vibrant, with a deep yellow that no render reaches. The brightness-matched input comes close in color but lacks the ground truth's sharpness. `official` is smudged and foggy, with little background detail; its front rim is clearly red and its back rim slightly red, in both rows, and it is the only column with this red failure on the rims. `detach` has no red on the rims, and its background is much better: the bricks, the ground and the color chart are clear. `rung2` shows more detail on the bike than `detach` and looks sharper; the frame is less washed out (`detach`'s frame looks as if it had sun glare on it). `rung2` and `rung2id` look much alike; `rung2id`'s colors are the most vibrant and the closest to the ground truth.",
    "**Why bike:** it is the scene of the hue flip and the scene where H1 fails, so the example does not flatter OneCurve-GS by choice.",
    "**Lead-in:** \"[[fig:stills_bike]] shows one test view of bike for the four main models.\""
   ],

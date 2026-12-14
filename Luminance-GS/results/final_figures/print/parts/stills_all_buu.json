@@ -1,11 +1,11 @@
 {
  "key": "stills_all_buu",
- "number": 30,
+ "number": 31,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/30_stills_all_buu.pdf",
-  "appendix/30_stills_all_buu.png"
+  "appendix/31_stills_all_buu.pdf",
+  "appendix/31_stills_all_buu.png"
  ],
  "words": {
   "caption": "Every test view of buu (3; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",

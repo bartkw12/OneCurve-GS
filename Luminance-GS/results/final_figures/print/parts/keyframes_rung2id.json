@@ -1,11 +1,11 @@
 {
  "key": "keyframes_rung2id",
- "number": 35,
+ "number": 36,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/35_keyframes_rung2id.pdf",
-  "appendix/35_keyframes_rung2id.png"
+  "appendix/36_keyframes_rung2id.pdf",
+  "appendix/36_keyframes_rung2id.png"
  ],
  "words": {
   "caption": "Bike, `rung2id`, seed 0, along camera path P1 through the 40 captured cameras (312 frames, azimuth span 37°): four keyframes (frames 1, 105, 208, 312) of the dark render multiplied by 22.2 for display, the enhanced render and the depth (turbo colormap from 5.34 to 9.88, scene units). Cut from the V1c keyframe sheet (sha256 7bee5d1c548eddb5); its baked-in labels are cropped off and set again.",

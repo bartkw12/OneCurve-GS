@@ -1,11 +1,11 @@
 {
  "key": "keyframes_compare",
- "number": 36,
+ "number": 37,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/36_keyframes_compare.pdf",
-  "appendix/36_keyframes_compare.png"
+  "appendix/37_keyframes_compare.pdf",
+  "appendix/37_keyframes_compare.png"
  ],
  "words": {
   "caption": "Bike, seed 0, along camera path P1 (312 frames): three keyframes (frames 1, 157, 312) of the four core models' enhanced renders. Cut from the V1c comparison sheet (sha256 aceacd1ccda66ec4), whose two-by-two layout is set as one row per keyframe; its baked-in labels are cropped off.",

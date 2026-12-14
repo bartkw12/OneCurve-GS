@@ -1,11 +1,11 @@
 {
  "key": "stills_all_bike",
- "number": 33,
+ "number": 34,
  "width": "full",
  "kind": "photo",
  "files": [
-  "appendix/33_stills_all_bike.pdf",
-  "appendix/33_stills_all_bike.png"
+  "appendix/34_stills_all_bike.pdf",
+  "appendix/34_stills_all_bike.png"
  ],
  "words": {
   "caption": "Every test view of bike (4; rows, by file name), seed 0: the low-light input (scaled ×4 for display), the four core models' renders as rendered, and the ground truth. Under each render: PSNR / bm PSNR (dB) for that view.",
