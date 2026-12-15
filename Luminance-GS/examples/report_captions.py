@@ -1050,9 +1050,9 @@ def tab_main(n):
     }
 
 
-EFFECT_NOTE = ("×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken "
-               "as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: "
-               "higher/lower is better.")
+EFFECT_NOTE = ("×: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, "
+               "effects paired by seed); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to "
+               "the ground truth's mean brightness. ↑/↓: higher/lower is better.")
 SET_1 = "±1: LOM's training views with gains of up to ±1 stop (the test views are unchanged)."
 SET_12 = "±1 and ±2: LOM's training views with gains of up to ±1 and ±2 stops (the test views are unchanged)."
 RULE = ("The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is "
@@ -1102,7 +1102,9 @@ def tab_h1_checks(n):
         "note": (
             "Each cell: the first model minus `detach`, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), "
             f"pooled over the scene's test views. {RULE} H1 holds only if all {n['total']} checks are met. Pooled: "
-            f"the mean over the five scenes; it decides nothing. {EFFECT_NOTE}"),
+            f"the mean over the five scenes; it decides nothing. {EFFECT_NOTE}"
+            + (" A check's × that one decimal would round up to the 2× threshold is printed to two decimals."
+               if n["near"] else "")),
         "footnotes": [
             ("a", "Shrub is shown but never decides; its checks carry no †."),
             ("b", "The head-start summary records only the rule's three metrics."),
@@ -1349,9 +1351,10 @@ def tab_hypotheses(n):
         "title": "Hypotheses and Pre-Registered Decision Rules",
         "note": (
             "The confirmatory readings, each with the rule and any prediction fixed before its runs, grouped by the "
-            "plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the paired spread over the "
-            "seeds; \"beyond 2×\": larger than twice that noise. ±1, ±2: the varying-exposure sets (training-view "
-            "gains up to ±1 and ±2 stops). The outcomes are in [[tab:scorecard]]; the "
+            "plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the square root of the mean "
+            "of the arms' seed variances, effects paired by seed; \"beyond 2×\": larger than twice that noise. ±1, ±2: "
+            "the varying-exposure sets (training-view gains up to ±1 and ±2 stops). The outcomes are in "
+            "[[tab:scorecard]]; the "
             "exploratory readings are in Appendix C."),
         "footnotes": [("a", f"Cited from the plan. The final scorecard cites the research-log entry “{n['cite_t2']}”, "
                             "which holds the same rules but was committed after E5's first run; the plan section was "
