@@ -565,10 +565,27 @@ def tab_scorecard(ctx):
 
 
 # ------------------------------------------------------------------ TABLE: h1_checks
+def near_threshold(k, e):
+    """A rule check (H1 rule, M2 plan 6.5) on the worse side but within 2× noise whose one-decimal × would read as the
+    threshold itself ('−2.0×' with no † looks like a failure that was missed: buu's SSIM in H1, Bart's answer 9 to the
+    G1 guide, 2026-12-14). Such a × is printed to two decimals."""
+    worse = e["diff"] > 0 if k == "lpips" else e["diff"] < 0
+    return worse and not e["real"] and abs(float(f"{e['x_noise']:.1f}")) >= 2.0
+
+
+def eff_near(e, nd):
+    """eff() with the × to two decimals (no * : such an effect is not real)."""
+    e = ft.norm(e)
+    if e["real"]:
+        raise SystemExit(f"[eff_near] a real effect is never printed this way: {e}")
+    return f"{ft.fnd(e['diff'], nd)} ({rs.uminus(format(e['x_noise'], '+.2f'))}×)"
+
+
 def h1_panel(ctx, key, effs, decide_only=False):
-    """Rows for one panel: each scene's effects, † on a failed check (decision scenes only); returns rows, fails."""
+    """Rows for one panel: each scene's effects, † on a failed check (decision scenes only); returns rows, fails and
+    the checks printed to two decimals (near_threshold)."""
     import report_print_figures as pf
-    rows, fails = [], {}
+    rows, fails, near = [], {}, []
     groups = DECIDE if decide_only else [*ft.SCENES, "pooled"]
     for g in groups:
         e = effs[g]
@@ -581,9 +598,15 @@ def h1_panel(ctx, key, effs, decide_only=False):
                 cells.append("—")
                 foot[len(cells) - 1] = "b"
                 continue
+            if g in DECIDE and k in RULE_NAME and near_threshold(k, ft.norm(e[k])):
+                if RULE_NAME[k] in f:
+                    raise SystemExit(f"[{key}] {g} {k}: within 2× noise but marked as a failed check")
+                near.append((g, k))
+                cells.append(eff_near(e[k], nd))
+                continue
             cells.append(eff(e[k], nd) + ("†" if RULE_NAME.get(k) in f else ""))
         rows.append({"cells": cells, "foot": foot})
-    return rows, fails
+    return rows, fails, near
 
 
 def met(fails):
@@ -607,7 +630,7 @@ def tab_h1_checks(ctx):
             a = [float(cells[(g, "rung2")][f"{k}_seed{s}"]) for s in ft.SEEDS]
             b = [float(cells[(g, "detach")][f"{k}_seed{s}"]) for s in ft.SEEDS]
             same_effect(ctx, key, f"(a) {g} {k}: R1_H1_lom_cells.csv -> R1", ab.effect(a, b), r1[g][k])
-    rows_a, fails_a = h1_panel(ctx, key, r1)
+    rows_a, fails_a, near_a = h1_panel(ctx, key, r1)
     dec = r2["decisions"][0]
     for g in DECIDE:
         ctx.cmp(key, f"(a) {g} in rung2/summary's decision", f"{g}: {scene_text(fails_a[g])}" in dec, True)
@@ -623,7 +646,7 @@ def tab_h1_checks(ctx):
         for k, _, _ in EFF:
             same_effect(ctx, key, f"(b) {g} {k}: effects.csv = numbers.json", effs_b[g][k],
                         hbj["effects"]["rung2id − detach"][g][k])
-    rows_b, fails_b = h1_panel(ctx, key, effs_b)
+    rows_b, fails_b, near_b = h1_panel(ctx, key, effs_b)
     for g in DECIDE:
         ctx.cmp(key, f"(b) {g}: h1.per_scene", scene_text(fails_b[g]), hbj["h1"]["per_scene"][g])
     met_b = met(fails_b)
@@ -641,7 +664,7 @@ def tab_h1_checks(ctx):
             effs_c[g][k] = {"diff": x["diff"], "noise": x["noise"], "x_noise": x["x"],
                             "real": abs(x["diff"]) > 2 * x["noise"]}
             ctx.cmp(key, f"(c) {g} {k}: x = diff / noise", x["x"], x["diff"] / x["noise"])
-    rows_c, fails_c = h1_panel(ctx, key, effs_c, decide_only=True)
+    rows_c, fails_c, near_c = h1_panel(ctx, key, effs_c, decide_only=True)
     for g in DECIDE:
         for k in RULE_NAME:
             ctx.cmp(key, f"(c) {g} {k}: meets", RULE_NAME[k] not in fails_c[g], hx[f"{g}/{k}"]["meets"])
@@ -659,7 +682,8 @@ def tab_h1_checks(ctx):
          "met_c": n.add(str(met_c), met_c, src_c, "h1_exploratory/n_pass"),
          "bike_a": n.add(eff(r1["bike"]["psnr_gtmean"], 2), r1["bike"]["psnr_gtmean"]["diff"], src_a,
                          "R1_rung2_minus_detach/bike/psnr_gtmean"),
-         "H1_verdict": t2_field(n, ctx, "H1", "Verdict"), "H1b_verdict": t2_field(n, ctx, "H1b", "Verdict")}
+         "H1_verdict": t2_field(n, ctx, "H1", "Verdict"), "H1b_verdict": t2_field(n, ctx, "H1b", "Verdict"),
+         "near": bool(near_a or near_b or near_c)}  # a flag for the note's sentence on two-decimal ×, not a number
     for nm, txt in (("met_a_t", f"{met_a} of {total}"), ("met_b_t", f"{met_b} of {total}"),
                     ("met_c_t", f"{met_c} of {total}")):
         w[nm] = n.add(txt, None, "this table's panel headers", nm)
@@ -994,7 +1018,9 @@ def tab_overexp(ctx):
             mine = ab.effect(ft.per_seed(ctx.runs(), ("over_exp", "rung2"), k, g),
                              ft.per_seed(ctx.runs(), ("over_exp", "detach"), k, g))
             same_effect(ctx, key, f"{g} {k}: the runs -> effects.csv", mine, effs[g][k])
-    rows, fails = h1_panel(ctx, key, effs)
+    rows, fails, near = h1_panel(ctx, key, effs)
+    if near:  # this table's note does not explain a two-decimal ×; h1_checks' does
+        raise SystemExit(f"[{key}] checks near the 2× threshold {near}: add the h1_checks note's sentence here")
     for g in DECIDE:
         ctx.cmp(key, f"{g}: h1.per_scene", scene_text(fails[g]), oj["h1"]["per_scene"][g])
     m_ = met(fails)
