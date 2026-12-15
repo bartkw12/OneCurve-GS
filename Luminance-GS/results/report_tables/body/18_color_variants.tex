@@ -21,7 +21,7 @@ $\pm$1 & +0.52 (+2.2$\times$)* & $-$0.18 ($-$2.3$\times$)* & $-$0.0040 ($-$3.8$\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each row: the variant minus \texttt{rung2id}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs.
+\item[] Note: Each row: the variant minus \texttt{rung2id}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs.
 \item[a] Exploratory: an overexposure check outside E5's reading.
 \end{tablenotes}
 \end{threeparttable}

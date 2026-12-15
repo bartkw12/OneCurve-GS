@@ -10,7 +10,7 @@
 Scene & \begin{tabular}[b]{@{}c@{}}bm PSNR\\(dB) $\uparrow$\end{tabular} & \begin{tabular}[b]{@{}c@{}}PSNR\\(dB) $\uparrow$\end{tabular} & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{(a) H1: \texttt{rung2} $-$ \texttt{detach}, seeds 0--2 (11 of 12 checks met; not supported)}} \\
-buu & $-$0.12 ($-$0.5$\times$) & $-$1.54 ($-$3.8$\times$)* & $-$0.0071 ($-$2.0$\times$) & $-$0.0202 ($-$2.3$\times$)* \\
+buu & $-$0.12 ($-$0.5$\times$) & $-$1.54 ($-$3.8$\times$)* & $-$0.0071 ($-$1.96$\times$) & $-$0.0202 ($-$2.3$\times$)* \\
 chair & +0.40 (+2.0$\times$) & +1.07 (+4.5$\times$)* & +0.0065 (+7.7$\times$)* & $-$0.0164 ($-$7.6$\times$)* \\
 sofa & $-$0.39 ($-$1.1$\times$) & $-$0.34 ($-$1.0$\times$) & $-$0.0002 ($-$0.1$\times$) & $-$0.0090 ($-$1.3$\times$) \\
 bike & $-$0.15 ($-$3.8$\times$)*\dag{} & +0.33 (+4.2$\times$)* & $-$0.0004 ($-$0.1$\times$) & +0.0076 (+1.4$\times$) \\
@@ -34,7 +34,7 @@ bike & +0.10 (+3.1$\times$)* & ---\tnote{b} & +0.0244 (+8.0$\times$)* & +0.0111 
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each cell: the first model minus \texttt{detach}, paired by seed (seeds 0--2 in (a) and (c), seeds 3--5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better.
+\item[] Note: Each cell: the first model minus \texttt{detach}, paired by seed (seeds 0--2 in (a) and (c), seeds 3--5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. A check's $\times$ that one decimal would round up to the 2$\times$ threshold is printed to two decimals.
 \item[a] Shrub is shown but never decides; its checks carry no \dag{}.
 \item[b] The head-start summary records only the rule's three metrics.
 \end{tablenotes}

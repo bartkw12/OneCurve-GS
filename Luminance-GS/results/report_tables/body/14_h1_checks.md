@@ -3,7 +3,7 @@
 | Scene | bm PSNR (dB) ↑ | PSNR (dB) ↑ | SSIM ↑ | LPIPS ↓ |
 |:---|:---:|:---:|:---:|:---:|
 | *(a) H1: `rung2` − `detach`, seeds 0–2 (11 of 12 checks met; not supported)* | | | | |
-| buu | −0.12 (−0.5×) | −1.54 (−3.8×)* | −0.0071 (−2.0×) | −0.0202 (−2.3×)* |
+| buu | −0.12 (−0.5×) | −1.54 (−3.8×)* | −0.0071 (−1.96×) | −0.0202 (−2.3×)* |
 | chair | +0.40 (+2.0×) | +1.07 (+4.5×)* | +0.0065 (+7.7×)* | −0.0164 (−7.6×)* |
 | sofa | −0.39 (−1.1×) | −0.34 (−1.0×) | −0.0002 (−0.1×) | −0.0090 (−1.3×) |
 | bike | −0.15 (−3.8×)*† | +0.33 (+4.2×)* | −0.0004 (−0.1×) | +0.0076 (+1.4×) |
@@ -22,6 +22,6 @@
 | sofa | +0.87 (+2.2×)* | —<sup>b</sup> | +0.0087 (+2.2×)* | −0.0274 (−4.8×)* |
 | bike | +0.10 (+3.1×)* | —<sup>b</sup> | +0.0244 (+8.0×)* | +0.0111 (+1.7×) |
 
-Note: Each cell: the first model minus `detach`, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better.  
+Note: Each cell: the first model minus `detach`, paired by seed (seeds 0–2 in (a) and (c), seeds 3–5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2× noise. †: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. ×: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2× noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. ↑/↓: higher/lower is better. A check's × that one decimal would round up to the 2× threshold is printed to two decimals.  
 <sup>a</sup> Shrub is shown but never decides; its checks carry no †.  
 <sup>b</sup> The head-start summary records only the rule's three metrics.  

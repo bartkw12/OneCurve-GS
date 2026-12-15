@@ -279,7 +279,7 @@ E9 I & Rung 2's advantage over \texttt{detach} grows with the exposure spread & 
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: The confirmatory readings, each with the rule and any prediction fixed before its runs, grouped by the plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the paired spread over the seeds; "beyond 2$\times$": larger than twice that noise. $\pm$1, $\pm$2: the varying-exposure sets (training-view gains up to $\pm$1 and $\pm$2 stops). The outcomes are in Table XIII; the exploratory readings are in Appendix C.
+\item[] Note: The confirmatory readings, each with the rule and any prediction fixed before its runs, grouped by the plan or log entry that fixed them. bm PSNR: brightness-matched PSNR. Noise: the square root of the mean of the arms' seed variances, effects paired by seed; "beyond 2$\times$": larger than twice that noise. $\pm$1, $\pm$2: the varying-exposure sets (training-view gains up to $\pm$1 and $\pm$2 stops). The outcomes are in Table XIII; the exploratory readings are in Appendix C.
 \item[a] Cited from the plan. The final scorecard cites the research-log entry “log 2026-11-25 (E5 readings)”, which holds the same rules but was committed after E5's first run; the plan section was committed before it (Table XXXVII).
 \end{tablenotes}
 \end{threeparttable}
@@ -485,7 +485,7 @@ old H3 & Rung 0.5 2$\times$2 (basis $\times$ curve detach), LOM & share of the b
 Scene & \begin{tabular}[b]{@{}c@{}}bm PSNR\\(dB) $\uparrow$\end{tabular} & \begin{tabular}[b]{@{}c@{}}PSNR\\(dB) $\uparrow$\end{tabular} & SSIM $\uparrow$ & LPIPS $\downarrow$ \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{(a) H1: \texttt{rung2} $-$ \texttt{detach}, seeds 0--2 (11 of 12 checks met; not supported)}} \\
-buu & $-$0.12 ($-$0.5$\times$) & $-$1.54 ($-$3.8$\times$)* & $-$0.0071 ($-$2.0$\times$) & $-$0.0202 ($-$2.3$\times$)* \\
+buu & $-$0.12 ($-$0.5$\times$) & $-$1.54 ($-$3.8$\times$)* & $-$0.0071 ($-$1.96$\times$) & $-$0.0202 ($-$2.3$\times$)* \\
 chair & +0.40 (+2.0$\times$) & +1.07 (+4.5$\times$)* & +0.0065 (+7.7$\times$)* & $-$0.0164 ($-$7.6$\times$)* \\
 sofa & $-$0.39 ($-$1.1$\times$) & $-$0.34 ($-$1.0$\times$) & $-$0.0002 ($-$0.1$\times$) & $-$0.0090 ($-$1.3$\times$) \\
 bike & $-$0.15 ($-$3.8$\times$)*\dag{} & +0.33 (+4.2$\times$)* & $-$0.0004 ($-$0.1$\times$) & +0.0076 (+1.4$\times$) \\
@@ -509,7 +509,7 @@ bike & +0.10 (+3.1$\times$)* & ---\tnote{b} & +0.0244 (+8.0$\times$)* & +0.0111 
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each cell: the first model minus \texttt{detach}, paired by seed (seeds 0--2 in (a) and (c), seeds 3--5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better.
+\item[] Note: Each cell: the first model minus \texttt{detach}, paired by seed (seeds 0--2 in (a) and (c), seeds 3--5 in (b)), pooled over the scene's test views. The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. H1 holds only if all 12 checks are met. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. A check's $\times$ that one decimal would round up to the 2$\times$ threshold is printed to two decimals.
 \item[a] Shrub is shown but never decides; its checks carry no \dag{}.
 \item[b] The head-start summary records only the rule's three metrics.
 \end{tablenotes}
@@ -540,7 +540,7 @@ Comparison & \begin{tabular}[b]{@{}c@{}}bm PSNR\\(dB) $\uparrow$\end{tabular} & 
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes (buu, chair, sofa, bike) as E8 logged it; runs of 10k and 50k steps from the same seeds. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. Reading: E8's pre-registered reading (R1), the H1 rule's checks met (R2, R2-PH) or reported only (R3); $\Delta$10 is the 10k reference for R1.
+\item[] Note: Each effect: the first arm minus the second, paired by seed, pooled over the four decision scenes (buu, chair, sofa, bike) as E8 logged it; runs of 10k and 50k steps from the same seeds. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. Reading: E8's pre-registered reading (R1), the H1 rule's checks met (R2, R2-PH) or reported only (R3); $\Delta$10 is the 10k reference for R1.
 \item[a] Post hoc: the \texttt{detach} run that diverged (buu, seed 0; loss not finite from step 30,200) is left out, so buu is paired on two seeds.
 \end{tablenotes}
 \end{threeparttable}
@@ -568,7 +568,7 @@ pooled, no shrub & +2.19 (+3.4$\times$)* & +1.16 (+1.2$\times$) & ---\tnote{b} &
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each effect: \texttt{rung2} $-$ \texttt{detach}, paired by seed (seeds 0--2), both with the shared dark branch. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1 and $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views are unchanged). H2's confirmatory number at $\pm$1 is the 2 $\times$ 2 main effect of the curve model (+2.11 dB, 5.3$\times$), which averages over the dark-branch factor; the plain difference shown here is a different quantity, so its pooled value (+2.09 dB) differs.
+\item[] Note: Each effect: \texttt{rung2} $-$ \texttt{detach}, paired by seed (seeds 0--2), both with the shared dark branch. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1 and $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views are unchanged). H2's confirmatory number at $\pm$1 is the 2 $\times$ 2 main effect of the curve model (+2.11 dB, 5.3$\times$), which averages over the dark-branch factor; the plain difference shown here is a different quantity, so its pooled value (+2.09 dB) differs.
 \item[a] Pseudo-target leak: the share of each view's applied gain that survives in its pseudo-target, paired by view, mean over seeds; lower is better.
 \item[b] The leak was recorded per scene and pooled over all five scenes only.
 \end{tablenotes}
@@ -596,7 +596,7 @@ $\pm$1 & $-$0.01 ($-$0.1$\times$) & +0.17 (+1.9$\times$) & +0.0004 (+0.1$\times$
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each row: the change minus \texttt{rung2}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Reading: the experiment's reading, as fixed before its runs.
+\item[] Note: Each row: the change minus \texttt{rung2}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Reading: the experiment's reading, as fixed before its runs.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -624,7 +624,7 @@ $\pm$1 & +0.52 (+2.2$\times$)* & $-$0.18 ($-$2.3$\times$)* & $-$0.0040 ($-$3.8$\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each row: the variant minus \texttt{rung2id}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs.
+\item[] Note: Each row: the variant minus \texttt{rung2id}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Reading: the experiment's reading, as fixed before its runs.
 \item[a] Exploratory: an overexposure check outside E5's reading.
 \end{tablenotes}
 \end{threeparttable}
@@ -691,7 +691,7 @@ H4c & R$'$ = 1 $-$ L\_a/L\_z & 1.10 & 1.00 \\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: (a) Mean $\pm$ sd over seeds 0--2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R$'$ combine the four arms (I's noise is the four-arm noise). $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Verdicts as in Table XIII.
+\item[] Note: (a) Mean $\pm$ sd over seeds 0--2 of the five-scene pooled bm PSNR; sd: sample standard deviation over the three seeds. (b) Each effect: the first arm minus the second, paired by seed; I and R$'$ combine the four arms (I's noise is the four-arm noise). $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Verdicts as in Table XIII.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -718,7 +718,7 @@ pooled & $-$1.26 ($-$17.6$\times$)* & +0.09 (+5.5$\times$)* & $-$0.0156 ($-$34.6
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each cell: \texttt{rung2} $-$ \texttt{detach}, paired by seed (seeds 0--2), on LOM's overexposed photos (the same views and ground truth). The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. For reference, \texttt{detach} $-$ \texttt{official}, pooled bm PSNR: $-$0.94 ($-$9.7$\times$)*.
+\item[] Note: Each cell: \texttt{rung2} $-$ \texttt{detach}, paired by seed (seeds 0--2), on LOM's overexposed photos (the same views and ground truth). The rule, fixed before the runs: a decision scene (buu, chair, sofa, bike) fails a check if its bm PSNR is lower, its SSIM lower or its LPIPS higher, each beyond 2$\times$ noise. \dag{}: a failed check. Raw PSNR is shown beside bm PSNR but is not part of the rule. Pooled: the mean over the five scenes; it decides nothing. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. For reference, \texttt{detach} $-$ \texttt{official}, pooled bm PSNR: $-$0.94 ($-$9.7$\times$)*.
 \item[a] Shrub is shown but never decides; its checks carry no \dag{}.
 \end{tablenotes}
 \end{threeparttable}
@@ -1282,7 +1282,7 @@ $\pm$1 & $-$0.29 ($-$2.6$\times$)* & $-$0.91 ($-$8.6$\times$)* & $-$0.0087 ($-$1
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in Table XX). Each row: variant minus base, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Every other ablation table is in the body.
+\item[] Note: Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in Table XX). Each row: variant minus base, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Every other ablation table is in the body.
 \item[a] Exploratory: a data set outside the reading named in the group row.
 \end{tablenotes}
 \end{threeparttable}
@@ -1320,7 +1320,7 @@ pooled, no shrub & +2.94 (+4.5$\times$)* & +5.49 (+14.9$\times$)* & +2.55 (+3.4$
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: bm PSNR effect (dB) of each OneCurve-GS model over \texttt{detach}: the paired difference of seed means, seeds 0--2. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1, $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views and ground truth are unchanged).
+\item[] Note: bm PSNR effect (dB) of each OneCurve-GS model over \texttt{detach}: the paired difference of seed means, seeds 0--2. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1, $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views and ground truth are unchanged).
 \item[a] I: the $\pm$2 effect minus the $\pm$1 effect, paired by seed; its noise combines the four arms.
 \end{tablenotes}
 \end{threeparttable}

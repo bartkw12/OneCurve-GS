@@ -19,7 +19,7 @@ $\pm$1 & $-$0.01 ($-$0.1$\times$) & +0.17 (+1.9$\times$) & +0.0004 (+0.1$\times$
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Each row: the change minus \texttt{rung2}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Reading: the experiment's reading, as fixed before its runs.
+\item[] Note: Each row: the change minus \texttt{rung2}, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect pooled over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Reading: the experiment's reading, as fixed before its runs.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

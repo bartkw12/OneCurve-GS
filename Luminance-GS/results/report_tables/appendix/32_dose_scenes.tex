@@ -30,7 +30,7 @@ pooled, no shrub & +2.94 (+4.5$\times$)* & +5.49 (+14.9$\times$)* & +2.55 (+3.4$
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: bm PSNR effect (dB) of each OneCurve-GS model over \texttt{detach}: the paired difference of seed means, seeds 0--2. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1, $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views and ground truth are unchanged).
+\item[] Note: bm PSNR effect (dB) of each OneCurve-GS model over \texttt{detach}: the paired difference of seed means, seeds 0--2. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1, $\pm$2: LOM's training views with gains of up to $\pm$1 and $\pm$2 stops (the test views and ground truth are unchanged).
 \item[a] I: the $\pm$2 effect minus the $\pm$1 effect, paired by seed; its noise combines the four arms.
 \end{tablenotes}
 \end{threeparttable}

@@ -46,7 +46,7 @@ $\pm$1 & $-$0.29 ($-$2.6$\times$)* & $-$0.91 ($-$8.6$\times$)* & $-$0.0087 ($-$1
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Note: Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in Table XX). Each row: variant minus base, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect over the four decision scenes. $\times$: the effect divided by its seed noise (the paired spread over the seeds); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Every other ablation table is in the body.
+\item[] Note: Every row of the final ablation table T3b (the body shows the zone-curve rows as bm PSNR only, in Table XX). Each row: variant minus base, paired by seed (seeds 0--2), pooled over the five scenes; bm PSNR, no shrub: the same effect over the four decision scenes. $\times$: the effect divided by its seed noise (the square root of the mean of the arms' seed variances, effects paired by seed); *: beyond 2$\times$ noise, taken as real. bm PSNR: PSNR after scaling the render to the ground truth's mean brightness. $\uparrow$/$\downarrow$: higher/lower is better. $\pm$1: LOM's training views with gains of up to $\pm$1 stop (the test views are unchanged). Overexposure: LOM's overexposed photos. Every other ablation table is in the body.
 \item[a] Exploratory: a data set outside the reading named in the group row.
 \end{tablenotes}
 \end{threeparttable}
